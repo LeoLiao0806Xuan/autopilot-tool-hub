@@ -1,4 +1,4 @@
-"""极简工具港 ClearTool Hub - 官方 IndexNow / 百度搜索收录自动推送器。"""
+"""LootMath — IndexNow / 搜索引擎收录自动推送器。"""
 
 from __future__ import annotations
 
@@ -37,10 +37,11 @@ def main() -> None:
     deploy = json.loads((CFG_DIR / "deploy.json").read_text(encoding="utf-8"))
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
-    urls = [u["url"] for u in manifest.get("urls", [])]
-    host = urllib.parse.urlparse(site["base_url"]).netloc
+    urls = [u["url"] for u in manifest.get("urls", []) if u.get("indexable", True)]
+    base = (manifest.get("base_url") or site["base_url"]).rstrip("/")
+    host = urllib.parse.urlparse(base).netloc
     key = site["indexnow_key"]
-    key_location = f"{site['base_url'].rstrip('/')}/{key}.txt"
+    key_location = f"{base}/{key}.txt"
 
     result = {
         "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

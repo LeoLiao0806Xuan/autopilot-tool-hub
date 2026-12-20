@@ -1,4 +1,4 @@
-"""LootMath — Automated QA Verifier (XML + Links + Unique Calculators + Playwright E2E on all 10 calculators)."""
+"""LootMath — Automated QA Verifier (XML + Links + Unique Calculators + Code Sources/Noindex + Playwright E2E)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,11 @@ import xml.etree.ElementTree as ET
 HUB_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = HUB_DIR / "docs"
 GAMES_PATH = HUB_DIR / "data" / "games.json"
+CODES_PATH = HUB_DIR / "data" / "codes.json"
 LINK_RE = re.compile(r'(?:href|src)="([^"]+)"')
+THIRD_PARTY_MOCK_RE = re.compile(
+    r"^https?://(static\.cloudflareinsights\.com|cloudflareinsights\.com|www\.googletagmanager\.com|pagead2\.googlesyndication\.com)/"
+)
 
 
 def check_unique_calcs() -> None:
@@ -31,9 +35,36 @@ def check_xml() -> None:
     print("[PASS] sitemap.xml / rss.xml / robots.txt / llms.txt valid")
 
 
+def check_codes_integrity() -> None:
+    games = json.loads(GAMES_PATH.read_text(encoding="utf-8"))
+    games_map = {g["slug"]: g for g in games}
+    codes = json.loads(CODES_PATH.read_text(encoding="utf-8"))
+    sitemap_text = (DOCS_DIR / "sitemap.xml").read_text(encoding="utf-8")
+    for c in codes:
+        slug = c["slug"]
+        assert slug in games_map, f"Code page '{slug}' has no matching game in games.json"
+        assert c["calc_slug"] == games_map[slug]["calc_slug"], (
+            f"Code page '{slug}' calc_slug '{c['calc_slug']}' != game calc_slug '{games_map[slug]['calc_slug']}'"
+        )
+        active = c.get("active", [])
+        for item in active:
+            src = (item.get("source") or "").strip()
+            assert src.startswith("https://"), f"Code '{item.get('code')}' in '{slug}' missing https:// source"
+        page_html = (DOCS_DIR / "codes" / slug / "index.html").read_text(encoding="utf-8")
+        if not active:
+            assert 'name="robots" content="noindex, follow"' in page_html, f"Empty code page '{slug}' missing noindex"
+            title_m = re.search(r"<title>(.*?)</title>", page_html, flags=re.IGNORECASE | re.DOTALL)
+            assert title_m and "Verified" not in title_m.group(1), f"Empty code page '{slug}' title must not contain 'Verified'"
+            assert f"/codes/{slug}/" not in sitemap_text, f"Empty code page '{slug}' must not appear in sitemap.xml"
+    print(f"[PASS] All {len(codes)} code pages match games 1-to-1, carry https:// sources, and noindex empty pages")
+
+
 def check_links() -> None:
+    games = json.loads(GAMES_PATH.read_text(encoding="utf-8"))
+    min_pages = len(games) * 2 + 3
     html_files = sorted(DOCS_DIR.rglob("*.html"))
-    assert len(html_files) >= 39, f"Expected >=39 HTML pages, got {len(html_files)}"
+    assert len(html_files) >= min_pages, f"Expected >={min_pages} HTML pages, got {len(html_files)}"
+    assert (DOCS_DIR / "og-card.png").exists(), "Missing docs/og-card.png"
     broken = []
     for hf in html_files:
         cleaned = re.sub(r"<script[\s\S]*?</script>", "", hf.read_text(encoding="utf-8"), flags=re.IGNORECASE)
@@ -45,7 +76,7 @@ def check_links() -> None:
             if ref_path and not (hf.parent / ref_path).resolve().exists():
                 broken.append((str(hf.relative_to(DOCS_DIR)), ref))
     assert not broken, f"Broken internal links: {broken[:10]}"
-    print(f"[PASS] All {len(html_files)} HTML pages have zero broken internal links")
+    print(f"[PASS] All {len(html_files)} HTML pages have zero broken internal links (and og-card.png present)")
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -65,6 +96,10 @@ def check_playwright() -> None:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             ctx = browser.new_context(viewport={"width": 1280, "height": 860})
+            ctx.route(
+                THIRD_PARTY_MOCK_RE,
+                lambda route: route.fulfill(status=200, content_type="application/javascript", body=""),
+            )
 
             def visit(path: str):
                 page = ctx.new_page()
@@ -81,35 +116,62 @@ def check_playwright() -> None:
             assert not errs, errs
             pg.close()
 
-            checks = [
-                ("/calc/palworld-breeding/index.html", "wheat", lambda p: p.fill("#pwEggs", "40")),
-                ("/calc/valheim-crafting/index.html", "Iron", lambda p: p.select_option("#vhLvl", "4")),
-                ("/calc/enshrouded-build/index.html", "HP", lambda p: p.fill("#enLvl", "30")),
-                ("/calc/abiotic-power/index.html", "cap", lambda p: p.fill("#abMk", "5")),
-                ("/calc/soulmask-tribe/index.html", "Charcoal", lambda p: p.fill("#smQty", "200")),
-                ("/calc/fisch-value/index.html", "C$", lambda p: p.click("#chkShiny")),
-                ("/calc/grow-a-garden/index.html", "×", lambda p: p.select_option("#growthMut", "50")),
-                ("/calc/blox-fruits-trade/index.html", "M", lambda p: p.click("#tabStats")),
-                ("/calc/anime-vanguards-traits/index.html", "%", lambda p: p.fill("#avRolls", "1200")),
-                ("/calc/sols-rng-odds/index.html", "1 in", lambda p: p.fill("#srLuck", "25")),
-            ]
-            for path, must_contain, action in checks:
+            checks_map = {
+                "palworld-breeding": ("wheat", lambda p: p.fill("#pwEggs", "40")),
+                "valheim-crafting": ("Iron", lambda p: p.select_option("#vhLvl", "4")),
+                "enshrouded-build": ("HP", lambda p: p.fill("#enLvl", "30")),
+                "abiotic-power": ("cap", lambda p: p.fill("#abMk", "5")),
+                "soulmask-tribe": ("Charcoal", lambda p: p.fill("#smQty", "200")),
+                "fisch-value": ("C$", lambda p: p.click("#chkShiny")),
+                "grow-a-garden": ("×", lambda p: p.select_option("#growthMut", "50")),
+                "blox-fruits-trade": ("M", lambda p: p.click("#tabStats")),
+                "anime-vanguards-traits": ("%", lambda p: p.fill("#avRolls", "1200")),
+                "sols-rng-odds": ("1 in", lambda p: p.fill("#srLuck", "25")),
+            }
+            calc_pages = sorted((DOCS_DIR / "calc").glob("*/index.html"))
+            for cp in calc_pages:
+                slug = cp.parent.name
+                path = f"/calc/{slug}/index.html"
                 pg, errs = visit(path)
-                action(pg)
-                pg.wait_for_timeout(80)
-                body = pg.inner_text("body")
-                assert must_contain in body and "NaN" not in body and "Formula & Methodology" in body, f"{path} check failed"
+                if slug in checks_map:
+                    must_contain, action = checks_map[slug]
+                    action(pg)
+                    pg.wait_for_timeout(80)
+                    body = pg.inner_text("body")
+                    assert must_contain in body and "NaN" not in body and "Formula & Methodology" in body, f"{path} check failed"
+                else:
+                    assert pg.locator("h1").count() == 1, f"{path} expected 1 h1"
+                    body = pg.inner_text("body")
+                    assert "Formula & Methodology" in body and "NaN" not in body, f"{path} smoke check failed"
+                    num_inp = pg.locator('input[type="number"]:visible').first
+                    sel_inp = pg.locator("select:visible").first
+                    if num_inp.count() > 0:
+                        val = num_inp.input_value() or "1"
+                        num_inp.fill(val)
+                        num_inp.dispatch_event("change")
+                    elif sel_inp.count() > 0:
+                        sel_inp.dispatch_event("change")
+                    pg.wait_for_timeout(80)
+                    assert "NaN" not in pg.inner_text("body"), f"{path} produced NaN after input"
                 assert not errs, f"{path} errors: {errs}"
                 pg.close()
 
-            for path in ("/about/index.html", "/privacy/index.html", "/codes/fisch/index.html", "/games/palworld/index.html", "/guides/fisch-mutation-money-guide/index.html"):
+            extra_paths = (
+                "/about/index.html",
+                "/privacy/index.html",
+                "/codes/fisch/index.html",
+                "/codes/anime-vanguards/index.html",
+                "/games/palworld/index.html",
+                "/guides/fisch-mutation-money-guide/index.html",
+            )
+            for path in extra_paths:
                 pg, errs = visit(path)
-                assert pg.locator("h1").count() == 1 and "NaN" not in pg.inner_text("body")
+                assert pg.locator("h1").count() == 1 and "NaN" not in pg.inner_text("body"), f"{path} content check failed"
                 assert not errs, f"{path} errors: {errs}"
                 pg.close()
 
             browser.close()
-        print("[PASS] Playwright verified homepage + all 10 dedicated calculators + about/privacy/codes/game/guide (0 errors)")
+        print(f"[PASS] Playwright verified homepage + all {len(calc_pages)} dedicated calculators + about/privacy/codes/game/guide (0 errors)")
     finally:
         server.shutdown()
 
@@ -121,6 +183,7 @@ def main() -> None:
     check_unique_calcs()
     check_xml()
     check_links()
+    check_codes_integrity()
     if not args.fast:
         check_playwright()
 

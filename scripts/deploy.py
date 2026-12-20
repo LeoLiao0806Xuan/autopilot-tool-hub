@@ -1,4 +1,4 @@
-"""极简工具港 ClearTool Hub - 全自动 CI/CD 部署脚本（构建 → 校验 → Git 提交推送 → IndexNow 推送）。"""
+"""LootMath — 全自动 CI/CD 部署脚本（构建 → 校验 → Git 提交推送 → IndexNow 推送）。"""
 
 from __future__ import annotations
 
@@ -25,15 +25,28 @@ def run(cmd: list[str], allow_fail: bool = False) -> subprocess.CompletedProcess
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="全自动构建校验推送流水线")
-    parser.add_argument("--fast", action="store_true", help="使用快速静态校验（跳过 Playwright）")
+    parser.add_argument("--fast", action="store_true", help="使用快速静态校验（仅在未改计算器/模板时跳过 Playwright）")
+    parser.add_argument("--skip-browser", action="store_true", help="强制跳过 Playwright 浏览器校验")
     args = parser.parse_args()
 
     # 1. 构建静态站
     run([sys.executable, str(SCRIPTS_DIR / "build_site.py")])
 
-    # 2. 校验链接与 XML（可选 Playwright）
+    # 2. 校验链接、兑换码来源、noindex、XML（改动计算器/模板时自动升级为完整 Playwright）
     vcmd = [sys.executable, str(SCRIPTS_DIR / "verify_site.py")]
-    if args.fast:
+    use_fast = args.fast
+    if args.skip_browser:
+        use_fast = True
+    elif args.fast and (HUB_DIR / ".git").exists():
+        changed = run(["git", "status", "--porcelain"], allow_fail=True).stdout
+        touches_calc = any(
+            ("site_src/calculators/" in line or "scripts/build_site.py" in line)
+            for line in changed.splitlines()
+        )
+        if touches_calc:
+            print("[INFO] 检测到计算器或模板变更，自动启用完整 Playwright 校验")
+            use_fast = False
+    if use_fast:
         vcmd.append("--fast")
     run(vcmd)
 

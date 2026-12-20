@@ -12,6 +12,7 @@ Key SEO & compliance features:
 from __future__ import annotations
 
 from datetime import datetime
+import hashlib
 import html as html_mod
 import json
 from pathlib import Path
@@ -210,16 +211,28 @@ def footer_html(site: dict, rel: str) -> str:
 </footer>"""
 
 
-def shell(site: dict, mon: dict, title: str, desc: str, canon: str, rel: str, body: str, lds: list[dict] | None = None, is_roblox: bool = False) -> str:
+def shell(site: dict, mon: dict, title: str, desc: str, canon: str, rel: str, body: str, lds: list[dict] | None = None, is_roblox: bool = False, noindex: bool = False, og_image_url: str = "") -> str:
     ld_html = "\n  ".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (lds or []))
+    robots_meta = '\n  <meta name="robots" content="noindex, follow" />' if noindex else ""
+    og_img = og_image_url or f"{('https://' + site['custom_domain'].strip()) if (site.get('custom_domain') or '').strip() else site['base_url'].rstrip('/')}/og-card.png"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(title)}</title>
-  <meta name="description" content="{esc(desc)}" />
+  <meta name="description" content="{esc(desc)}" />{robots_meta}
   <link rel="canonical" href="{esc(canon)}" />
+  <meta property="og:site_name" content="{esc(site['site_name'])}" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{esc(canon)}" />
+  <meta property="og:image" content="{esc(og_img)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{esc(og_img)}" />
   <link rel="alternate" type="application/rss+xml" title="{esc(site['site_name'])}" href="{rel}rss.xml" />
   <link rel="stylesheet" href="{rel}styles.css" />
   {ld_html}
@@ -246,7 +259,26 @@ def main() -> None:
 
     custom_domain = (site.get("custom_domain") or "").strip()
     base_url = f"https://{custom_domain}" if custom_domain else site["base_url"].rstrip("/")
+    og_image_url = f"{base_url}/og-card.png"
     today = datetime.now().strftime("%Y-%m-%d")
+
+    prev_urls: dict[str, dict] = {}
+    manifest_path = DATA_DIR / "build_manifest.json"
+    if manifest_path.exists():
+        try:
+            prev_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            prev_urls = {u["url"]: u for u in prev_manifest.get("urls", []) if u.get("url")}
+        except Exception:
+            prev_urls = {}
+
+    def resolve_lastmod(url: str, payload_text: str, explicit_date: str | None = None) -> tuple[str, str]:
+        h = hashlib.sha256(payload_text.encode("utf-8")).hexdigest()[:16]
+        prev = prev_urls.get(url)
+        if prev and prev.get("content_hash") == h:
+            return (prev.get("lastmod") or explicit_date or today, h)
+        if prev and "content_hash" not in prev:
+            return (explicit_date or prev.get("lastmod") or today, h)
+        return (today if prev else (explicit_date or today), h)
 
     if DOCS_DIR.exists():
         shutil.rmtree(DOCS_DIR)
@@ -257,6 +289,9 @@ def main() -> None:
         (DOCS_DIR / "CNAME").write_text(custom_domain + "\n", encoding="utf-8")
 
     shutil.copy2(SRC_DIR / "styles.css", DOCS_DIR / "styles.css")
+    og_src = SRC_DIR / "og-card.png"
+    if og_src.exists():
+        shutil.copy2(og_src, DOCS_DIR / "og-card.png")
     idx_key = site["indexnow_key"]
     (DOCS_DIR / f"{idx_key}.txt").write_text(idx_key, encoding="utf-8")
 
@@ -291,11 +326,13 @@ def main() -> None:
             {"@context": "https://schema.org", "@type": "WebApplication", "name": meta["title"], "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": meta["desc"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in meta["faqs"]]},
         ]
+        page_title = f"{meta['title']} | {site['site_name']}"
         (out_dir / "index.html").write_text(
-            shell(site, mon, f"{meta['title']} | {site['site_name']}", meta["desc"], canon, "../../", body, lds, is_roblox=(meta["platform"] == "Roblox")),
+            shell(site, mon, page_title, meta["desc"], canon, "../../", body, lds, is_roblox=(meta["platform"] == "Roblox"), og_image_url=og_image_url),
             encoding="utf-8",
         )
-        urls.append({"url": canon, "lastmod": today, "priority": "0.95", "title": meta["title"]})
+        lm, ch = resolve_lastmod(canon, page_title + "\n" + meta["desc"] + "\n" + body)
+        urls.append({"url": canon, "lastmod": lm, "priority": "0.95", "title": meta["title"], "content_hash": ch, "indexable": True})
 
     # ---- 2. Secondary Active Codes Pages ----
     for c in codes:
@@ -303,26 +340,39 @@ def main() -> None:
         out_dir.mkdir(parents=True, exist_ok=True)
         canon = f"{base_url}/codes/{c['slug']}/"
         active_list = c.get("active", [])
+        is_empty = len(active_list) == 0
         if active_list:
-            code_rows = "\n".join(
-                f'<div class="code-row"><div><span class="code-tag" id="code_{i}">{esc(it["code"])}</span> <span style="margin-left:8px;font-size:13.5px;color:#334155;">{esc(it["reward"])}</span></div><button class="copy-btn" data-copy="code_{i}" type="button">Copy</button></div>'
-                for i, it in enumerate(active_list)
-            )
+            rows = []
+            for i, it in enumerate(active_list):
+                src_html = ""
+                if it.get("source"):
+                    src_lbl = it.get("source_label") or "Official Source"
+                    src_html = f'<div style="margin-top:4px;font-size:12px;color:#64748b;">Source: <a href="{esc(it["source"])}" target="_blank" rel="noopener noreferrer">{esc(src_lbl)}</a></div>'
+                rows.append(
+                    f'<div class="code-row"><div><span class="code-tag" id="code_{i}">{esc(it["code"])}</span> <span style="margin-left:8px;font-size:13.5px;color:#334155;">{esc(it["reward"])}</span>{src_html}</div><button class="copy-btn" data-copy="code_{i}" type="button">Copy</button></div>'
+                )
+            code_rows = "\n".join(rows)
         else:
-            code_rows = '<div class="verdict-box warn"><div><strong>No newly verified active codes right now.</strong><div style="font-size:13px;">We never list fake or unverified codes. Check back after the next game patch.</div></div></div>'
+            code_rows = '<div class="verdict-box warn"><div><strong>No newly confirmed active codes right now.</strong><div style="font-size:13px;">We never list fake or unverified codes. Check back after the next game patch.</div></div></div>'
         exp_html = " ".join(f'<span class="badge" style="background:#f1f5f9;color:#64748b;text-decoration:line-through;">{esc(e)}</span>' for e in c.get("expired", []))
         steps_html = "".join(f"<li>{esc(s)}</li>" for s in c.get("redeem_steps", []))
         faqs = [
-            (f"When were these {c['game_name']} codes last checked?", f"Last verified on {c['last_verified']}. Codes can expire without notice after events or patches."),
+            (f"When were these {c['game_name']} codes last checked?", f"Last checked on {c['last_verified']}. Codes can expire without notice after events or patches."),
             (f"Do you offer free Robux or generators?", "No. LootMath only lists official developer-issued in-game redeem codes and transparent probability calculators."),
         ]
         faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
-        title = f"{c['game_name']} Codes (Verified {c['last_verified']}) | {site['site_name']}"
-        desc = f"Verified active {c['game_name']} codes ({len(active_list)} active as of {c['last_verified']}), redemption steps, and companion calculator."
+        if is_empty:
+            title = f"{c['game_name']} Codes Status (Last Checked {c['last_verified']}) | {site['site_name']}"
+            desc = f"Last checked {c['last_verified']}: no currently confirmed active {c['game_name']} codes. Includes redemption steps and companion calculator."
+            hero_pill = f"Last Checked: {esc(c['last_verified'])} · 0 Active"
+        else:
+            title = f"{c['game_name']} Codes (Checked {c['last_verified']}) | {site['site_name']}"
+            desc = f"Checked {c['last_verified']}: {len(active_list)} sourced active {c['game_name']} codes, redemption steps, and companion calculator."
+            hero_pill = f"Last Checked: {esc(c['last_verified'])} · {len(active_list)} Active"
         body = f"""<main class="wrap-narrow">
   <div class="breadcrumb"><a href="../../index.html">Home</a> / Codes / {esc(c['game_name'])}</div>
   <section class="hero">
-    <span class="hero-pill">Last Verified: {esc(c['last_verified'])} · {len(active_list)} Active</span>
+    <span class="hero-pill">{hero_pill}</span>
     <h1>{esc(c['game_name'])} Codes</h1>
     <p>{esc(c['note'])}</p>
   </section>
@@ -347,8 +397,12 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   }});
 }});
 </script>"""
-        (out_dir / "index.html").write_text(shell(site, mon, title, desc, canon, "../../", body, [faq_ld], is_roblox=True), encoding="utf-8")
-        urls.append({"url": canon, "lastmod": c["last_verified"], "priority": "0.65", "title": title})
+        (out_dir / "index.html").write_text(
+            shell(site, mon, title, desc, canon, "../../", body, [faq_ld], is_roblox=True, noindex=is_empty, og_image_url=og_image_url),
+            encoding="utf-8",
+        )
+        lm, ch = resolve_lastmod(canon, title + "\n" + desc + "\n" + body, explicit_date=c["last_verified"])
+        urls.append({"url": canon, "lastmod": lm, "priority": "0.65", "title": title, "content_hash": ch, "indexable": not is_empty})
 
     # ---- 3. Game Hubs ----
     for g in games:
@@ -374,8 +428,10 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   </section>
   <section class="panel"><span class="badge {plat_cls}">{esc(g['platform'])}</span><span class="badge info" style="margin-left:6px;">{esc(g['badge'])}</span><p style="margin:12px 0 0;color:#334155;">100% dedicated calculator with published formulas—no generic clones.</p></section>
 </main>"""
-        (out_dir / "index.html").write_text(shell(site, mon, f"{g['name']} Calculator & Guide | {site['site_name']}", g["summary"], canon, "../../", body, is_roblox=(g["platform"] == "Roblox")), encoding="utf-8")
-        urls.append({"url": canon, "lastmod": today, "priority": "0.8", "title": f"{g['name']} Hub"})
+        page_title = f"{g['name']} Calculator & Guide | {site['site_name']}"
+        (out_dir / "index.html").write_text(shell(site, mon, page_title, g["summary"], canon, "../../", body, is_roblox=(g["platform"] == "Roblox"), og_image_url=og_image_url), encoding="utf-8")
+        lm, ch = resolve_lastmod(canon, page_title + "\n" + g["summary"] + "\n" + body)
+        urls.append({"url": canon, "lastmod": lm, "priority": "0.8", "title": f"{g['name']} Hub", "content_hash": ch, "indexable": True})
 
     # ---- 4. Guides ----
     for gu in guides:
@@ -404,8 +460,10 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     <a class="btn btn-primary" href="../../calc/{esc(g['calc_slug'])}/index.html">Launch Calculator →</a>
   </section>
 </main>"""
-        (out_dir / "index.html").write_text(shell(site, mon, f"{gu['title']} | {site['site_name']}", gu["description"], canon, "../../", body, lds, is_roblox=(g["platform"] == "Roblox")), encoding="utf-8")
-        urls.append({"url": canon, "lastmod": gu["published_at"], "priority": "0.8", "title": gu["title"]})
+        page_title = f"{gu['title']} | {site['site_name']}"
+        (out_dir / "index.html").write_text(shell(site, mon, page_title, gu["description"], canon, "../../", body, lds, is_roblox=(g["platform"] == "Roblox"), og_image_url=og_image_url), encoding="utf-8")
+        lm, ch = resolve_lastmod(canon, page_title + "\n" + gu["description"] + "\n" + body, explicit_date=gu["published_at"])
+        urls.append({"url": canon, "lastmod": lm, "priority": "0.8", "title": gu["title"], "content_hash": ch, "indexable": True})
 
     # ---- 5. Trust Pages: /about/ & /privacy/ (AdSense & COPPA compliance) ----
     about_canon = f"{base_url}/about/"
@@ -420,8 +478,11 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     <p>LootMath is an independent resource and is not affiliated with, endorsed by, or sponsored by Valve Corporation, Roblox Corporation, Pocketpair, Iron Gate, Keen Games, Deep Field Games, or Campfire Studio.</p>
   </article>
 </main>"""
-    (DOCS_DIR / "about" / "index.html").write_text(shell(site, mon, f"About & Methodology | {site['site_name']}", "How LootMath builds transparent game calculators and verifies mechanics.", about_canon, "../", about_body), encoding="utf-8")
-    urls.append({"url": about_canon, "lastmod": today, "priority": "0.5", "title": "About LootMath"})
+    about_title = f"About & Methodology | {site['site_name']}"
+    about_desc = "How LootMath builds transparent game calculators and verifies mechanics."
+    (DOCS_DIR / "about" / "index.html").write_text(shell(site, mon, about_title, about_desc, about_canon, "../", about_body, og_image_url=og_image_url), encoding="utf-8")
+    lm, ch = resolve_lastmod(about_canon, about_title + "\n" + about_desc + "\n" + about_body)
+    urls.append({"url": about_canon, "lastmod": lm, "priority": "0.5", "title": "About LootMath", "content_hash": ch, "indexable": True})
 
     priv_canon = f"{base_url}/privacy/"
     priv_body = """<main class="wrap-narrow">
@@ -437,8 +498,11 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     <p>Some guides may link to official game stores, wikis, or optional affiliate links clearly labeled as such. We are not responsible for the privacy practices of external websites.</p>
   </article>
 </main>"""
-    (DOCS_DIR / "privacy" / "index.html").write_text(shell(site, mon, f"Privacy Policy | {site['site_name']}", "LootMath privacy policy, local client-side computation, and COPPA-safe ad disclosure.", priv_canon, "../", priv_body), encoding="utf-8")
-    urls.append({"url": priv_canon, "lastmod": today, "priority": "0.4", "title": "Privacy Policy"})
+    priv_title = f"Privacy Policy | {site['site_name']}"
+    priv_desc = "LootMath privacy policy, local client-side computation, and COPPA-safe ad disclosure."
+    (DOCS_DIR / "privacy" / "index.html").write_text(shell(site, mon, priv_title, priv_desc, priv_canon, "../", priv_body, og_image_url=og_image_url), encoding="utf-8")
+    lm, ch = resolve_lastmod(priv_canon, priv_title + "\n" + priv_desc + "\n" + priv_body)
+    urls.append({"url": priv_canon, "lastmod": lm, "priority": "0.4", "title": "Privacy Policy", "content_hash": ch, "indexable": True})
 
     # ---- 6. Homepage (Steam-First Calculators → Guides → Secondary Codes) ----
     def make_calc_card(slug: str, meta: dict) -> str:
@@ -457,7 +521,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         for gu in guides
     )
     code_cards = "\n".join(
-        f'<article class="card filter-item" data-plat="Roblox" data-q="{esc(c["game_name"] + " codes")}"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge {"ok" if c["active"] else "warn"}">{len(c["active"])} Active</span></div><h3 class="card-title">{esc(c["game_name"])} Codes</h3><p class="card-desc">Verified {esc(c["last_verified"])}</p><a class="btn btn-sm" href="./codes/{esc(c["slug"])}/index.html">View Codes →</a></article>'
+        f'<article class="card filter-item" data-plat="Roblox" data-q="{esc(c["game_name"] + " codes")}"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge {"ok" if c["active"] else "warn"}">{len(c["active"])} Active</span></div><h3 class="card-title">{esc(c["game_name"])} Codes</h3><p class="card-desc">{esc(("Checked " + c["last_verified"] + " · Sourced") if c["active"] else ("Last checked " + c["last_verified"]))}</p><a class="btn btn-sm" href="./codes/{esc(c["slug"])}/index.html">View Codes →</a></article>'
         for c in codes
     )
 
@@ -477,7 +541,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators (5)</h2><div class="grid-3">{steam_cards}</div></section>
   <section id="roblox-calcs" style="margin-top:28px;"><h2>Roblox Economy &amp; Probability Calculators (5)</h2><div class="grid-3">{roblox_cards}</div></section>
   <section id="guides" style="margin-top:28px;"><h2>Formula &amp; Strategy Guides ({len(guides)})</h2><div class="grid-3">{guide_cards}</div></section>
-  <section id="codes" style="margin-top:28px;"><h2>Companion Roblox Code Archive ({len(codes)})</h2><p style="margin:-6px 0 12px;font-size:13px;color:#64748b;">Secondary utility pages checked on our automated cycle—no fake codes or generators.</p><div class="grid-3">{code_cards}</div></section>
+  <section id="codes" style="margin-top:28px;"><h2>Companion Roblox Code Archive ({len(codes)})</h2><p style="margin:-6px 0 12px;font-size:13px;color:#64748b;">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3">{code_cards}</div></section>
 </main>
 <script>
 (function(){{
@@ -502,19 +566,22 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   }});
 }})();
 </script>"""
+    home_title = f"{site['site_name']} — {site['site_tagline']}"
     (DOCS_DIR / "index.html").write_text(
-        shell(site, mon, f"{site['site_name']} — {site['site_tagline']}", site["site_description"], base_url + "/", "./", home_body),
+        shell(site, mon, home_title, site["site_description"], base_url + "/", "./", home_body, og_image_url=og_image_url),
         encoding="utf-8",
     )
-    urls.insert(0, {"url": base_url + "/", "lastmod": today, "priority": "1.0", "title": f"{site['site_name']} — {site['site_tagline']}"})
+    lm, ch = resolve_lastmod(base_url + "/", home_title + "\n" + site["site_description"] + "\n" + home_body)
+    urls.insert(0, {"url": base_url + "/", "lastmod": lm, "priority": "1.0", "title": home_title, "content_hash": ch, "indexable": True})
 
     # ---- 7. sitemap.xml, robots.txt, rss.xml, llms.txt ----
+    indexable_urls = [u for u in urls if u.get("indexable", True)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
-        f"  <url><loc>{esc(u['url'])}</loc><lastmod>{u['lastmod']}</lastmod><priority>{u['priority']}</priority></url>" for u in urls
+        f"  <url><loc>{esc(u['url'])}</loc><lastmod>{u['lastmod']}</lastmod><priority>{u['priority']}</priority></url>" for u in indexable_urls
     ) + "\n</urlset>\n"
     (DOCS_DIR / "sitemap.xml").write_text(sm, encoding="utf-8")
     (DOCS_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base_url}/sitemap.xml\n", encoding="utf-8")
-    rss_items = "\n".join(f"    <item><title>{esc(u['title'])}</title><link>{esc(u['url'])}</link><guid>{esc(u['url'])}</guid><pubDate>{u['lastmod']}</pubDate></item>" for u in urls[:30])
+    rss_items = "\n".join(f"    <item><title>{esc(u['title'])}</title><link>{esc(u['url'])}</link><guid>{esc(u['url'])}</guid><pubDate>{u['lastmod']}</pubDate></item>" for u in indexable_urls[:30])
     (DOCS_DIR / "rss.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{esc(site["site_name"])}</title><link>{esc(base_url+"/")}</link><description>{esc(site["site_description"])}</description><language>en-us</language>\n{rss_items}\n</channel></rss>\n', encoding="utf-8")
     llms = [f"# {site['site_name']}", "", f"> {site['site_description']}", "", "## Dedicated Calculators"] + [
         f"- [{m['title']}]({base_url}/calc/{s}/): {m['formula']}" for s, m in CALC_META.items()
@@ -527,10 +594,11 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         "tool_count": len(CALC_META),
         "guide_count": len(guides),
         "total_urls": len(urls),
+        "indexable_urls": len(indexable_urls),
         "urls": urls,
     }
-    (DATA_DIR / "build_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[OK] Built LootMath: 1 home + {len(CALC_META)} dedicated calculators + {len(codes)} code pages + {len(games)} games + {len(guides)} guides + about + privacy = {len(urls)} URLs (0 shared calculators)")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[OK] Built LootMath: 1 home + {len(CALC_META)} dedicated calculators + {len(codes)} code pages + {len(games)} games + {len(guides)} guides + about + privacy = {len(urls)} HTML pages ({len(indexable_urls)} indexable in sitemap, 0 shared calculators)")
 
 
 if __name__ == "__main__":
