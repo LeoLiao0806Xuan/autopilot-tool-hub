@@ -95,9 +95,7 @@ def check_playwright() -> None:
             # 3. 图片批量压缩
             pg, errs = visit("/tools/image-compress/index.html")
             pg.click("#btnSample")
-            pg.wait_for_timeout(400)
-            sum_txt = pg.inner_text("#summaryBar")
-            assert "已处理 1 张图片" in sum_txt, f"image-compress failed: {sum_txt}"
+            pg.wait_for_function("document.getElementById('summaryBar').innerText.includes('已处理 1 张图片')", timeout=5000)
             assert not errs, f"image-compress errors: {errs}"
             pg.close()
 
