@@ -72,12 +72,12 @@
       <div class="kpi"><div class="kpi-lbl">Session Hit Chance</div><div class="kpi-val green" id="srChance">-</div></div>
       <div class="kpi"><div class="kpi-lbl">50% / 90% AFK Hours</div><div class="kpi-val" id="srHrs" style="font-size:17px;">-</div></div>
     </div>
-    <p style="font-size:12.5px;color:#64748b;margin:0;">Effective single-roll probability: <code>p = min(1, (Luck × BiomeBonus) / BaseX)</code>.</p>
+    <p style="font-size:12.5px;color:var(--subtle);margin:0;">Effective single-roll probability: <code>p = min(1, (Luck × BiomeBonus) / BaseX)</code>.</p>
   </section>
 </main>
 <div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:#475569;">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
@@ -86,8 +86,8 @@
   
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
-    <p style="margin:0;color:#334155;font-size:14px;">EffectiveProb = min(1, (Luck × BiomeBonus) / BaseDenominator). SessionChance = 1 − (1 − p)ʳᵒˡˡˢ where rolls = (Hours × 3600) / SecondsPerRoll.</p>
-    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+    <p style="margin:0;color:var(--muted);font-size:14px;">EffectiveProb = min(1, (Luck × BiomeBonus) / BaseDenominator). SessionChance = 1 − (1 − p)ʳᵒˡˡˢ where rolls = (Hours × 3600) / SecondsPerRoll.</p>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
   
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>How many rolls happen in an 8-hour AFK session?</strong><div>At 1.2 seconds per roll, 8 hours produces roughly 24,000 rolls.</div></div><div class="faq-item"><strong>Does matching the native biome stack with Luck?</strong><div>Yes. Native biome reductions substantially improve your effective denominator.</div></div></section>

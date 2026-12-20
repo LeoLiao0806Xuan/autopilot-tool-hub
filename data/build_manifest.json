@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-20 19:58:26",
+  "built_at": "2026-12-20 20:07:11",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 10,
   "guide_count": 10,
@@ -11,7 +11,7 @@
       "lastmod": "2026-12-20",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "d23f8131319b0823",
+      "content_hash": "16bf881d4dbf5649",
       "indexable": true
     },
     {
@@ -19,7 +19,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "d3aa1ee6f8f96399",
+      "content_hash": "246d5828a39a8c67",
       "indexable": true
     },
     {
@@ -27,7 +27,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Valheim Ore, Coal & Upgrade Calculator",
-      "content_hash": "3bd57c25841be55d",
+      "content_hash": "ec34097ffedbd0d1",
       "indexable": true
     },
     {
@@ -35,7 +35,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Enshrouded Skill Points, Food & Flame Altar Planner",
-      "content_hash": "b26246ab35c76045",
+      "content_hash": "d0bbd8e037cc9bc0",
       "indexable": true
     },
     {
@@ -43,7 +43,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "e12b1ddbf0b1c29e",
+      "content_hash": "26c00ec84dc0106a",
       "indexable": true
     },
     {
@@ -51,7 +51,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Soulmask Tribe Smelting & Charcoal Calculator",
-      "content_hash": "79066d3c75f6c48b",
+      "content_hash": "b8019c5d65f3deb8",
       "indexable": true
     },
     {
@@ -59,7 +59,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Fisch Catch & Mutation Value Calculator",
-      "content_hash": "7dfba6e2b0efe53c",
+      "content_hash": "57cfd433c8f7755e",
       "indexable": true
     },
     {
@@ -67,7 +67,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Grow a Garden Mutation Stack Calculator",
-      "content_hash": "e35a1c614c44e5f8",
+      "content_hash": "6647a4cc4efd4647",
       "indexable": true
     },
     {
@@ -75,7 +75,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Blox Fruits Trade Value (W/F/L) & Stat Calculator",
-      "content_hash": "9f1aa0356b30c2c1",
+      "content_hash": "f019d16dd6280040",
       "indexable": true
     },
     {
@@ -83,7 +83,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Anime Vanguards Trait Reroll & Gem Budget Calculator",
-      "content_hash": "7224cdc2711d70ab",
+      "content_hash": "c8b7201f993f2229",
       "indexable": true
     },
     {
@@ -91,7 +91,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Sol's RNG Aura Luck, Biome & AFK Hours Calculator",
-      "content_hash": "cf4cd08aaf0e62df",
+      "content_hash": "0697331f46a2e3e9",
       "indexable": true
     },
     {
@@ -99,7 +99,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.65",
       "title": "Blox Fruits Codes (Checked 2026-12-20) | LootMath",
-      "content_hash": "77930e090a5c691e",
+      "content_hash": "8a5441c83be901fd",
       "indexable": true
     },
     {
@@ -107,7 +107,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.65",
       "title": "Fisch Codes (Checked 2026-12-20) | LootMath",
-      "content_hash": "39eb0462879f5c95",
+      "content_hash": "bbbb287c08b677d1",
       "indexable": true
     },
     {
@@ -115,7 +115,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.65",
       "title": "Grow a Garden Codes (Checked 2026-12-20) | LootMath",
-      "content_hash": "d9b4b2a129c3340d",
+      "content_hash": "be6758d0640b4c3a",
       "indexable": true
     },
     {
@@ -123,7 +123,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.65",
       "title": "Anime Vanguards Codes Status (Last Checked 2026-12-20) | LootMath",
-      "content_hash": "07a7e310ebe9c92b",
+      "content_hash": "08fe8ae1d0142d5f",
       "indexable": false
     },
     {
@@ -131,7 +131,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.65",
       "title": "Sol's RNG Codes Status (Last Checked 2026-12-20) | LootMath",
-      "content_hash": "f1bfa549ebbdd056",
+      "content_hash": "f462f3076d4986ab",
       "indexable": false
     },
     {
@@ -139,7 +139,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "9c977c91d4fe6d90",
+      "content_hash": "f50c1d3052d03d38",
       "indexable": true
     },
     {
@@ -147,7 +147,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Valheim Hub",
-      "content_hash": "c19f8a7f45992287",
+      "content_hash": "394bc779797dd143",
       "indexable": true
     },
     {
@@ -155,7 +155,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Enshrouded Hub",
-      "content_hash": "e13f0547506710b5",
+      "content_hash": "a66d6bb15b6709cd",
       "indexable": true
     },
     {
@@ -163,7 +163,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Abiotic Factor Hub",
-      "content_hash": "e1c37d621af051d0",
+      "content_hash": "93b311907b386e45",
       "indexable": true
     },
     {
@@ -171,7 +171,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Soulmask Hub",
-      "content_hash": "ba15bbc77fca7c50",
+      "content_hash": "46e729fad253d116",
       "indexable": true
     },
     {
@@ -179,7 +179,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Fisch Hub",
-      "content_hash": "41884a1f3c383305",
+      "content_hash": "9a5d1baab82b2106",
       "indexable": true
     },
     {
@@ -187,7 +187,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Grow a Garden Hub",
-      "content_hash": "4472deab40959311",
+      "content_hash": "ac291e8ad64af047",
       "indexable": true
     },
     {
@@ -195,7 +195,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Blox Fruits Hub",
-      "content_hash": "240ffebe1e8e3d21",
+      "content_hash": "a6f22daab9708246",
       "indexable": true
     },
     {
@@ -203,7 +203,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Anime Vanguards Hub",
-      "content_hash": "c3708ba40182510f",
+      "content_hash": "f921180c9a068195",
       "indexable": true
     },
     {
@@ -211,7 +211,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Sol's RNG Hub",
-      "content_hash": "392c1bde0bc07191",
+      "content_hash": "7c11016ae908091c",
       "indexable": true
     },
     {
@@ -219,7 +219,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Fisch Mutation Multipliers & Appraise Profit Guide (2026)",
-      "content_hash": "3466b27372e0de5e",
+      "content_hash": "872d9e5c2f48dc9b",
       "indexable": true
     },
     {
@@ -227,7 +227,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Grow a Garden Mutation Stacking Formula: Reach Billions per Crop",
-      "content_hash": "a49f7164c5ed0bce",
+      "content_hash": "466e1cef948ae011",
       "indexable": true
     },
     {
@@ -235,7 +235,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Blox Fruits Trading Value Rules (40% Gap) & Fast Level 2600 Plan",
-      "content_hash": "81631485b86877ed",
+      "content_hash": "ffda0d2926dbffe3",
       "indexable": true
     },
     {
@@ -243,7 +243,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Anime Vanguards Trait Reroll Odds: Expected Rolls for Monarch & Ethereal",
-      "content_hash": "ab6e5a2954900359",
+      "content_hash": "f9d186bdcfebbf68",
       "indexable": true
     },
     {
@@ -251,7 +251,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Sol's RNG Luck Multiplier & AFK Aura Odds Explained",
-      "content_hash": "e2a24cfa4172b37e",
+      "content_hash": "1033c4d217664b92",
       "indexable": true
     },
     {
@@ -259,7 +259,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
-      "content_hash": "b11ea6cdf55ab1bb",
+      "content_hash": "c71535c2ff36d00a",
       "indexable": true
     },
     {
@@ -267,7 +267,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Valheim Ore & Coal Planning Guide: Stop Short-Shipping Iron & Silver",
-      "content_hash": "41eda64a85b34872",
+      "content_hash": "ccf9677050f78519",
       "indexable": true
     },
     {
@@ -275,7 +275,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Enshrouded Best Early Builds: Battlemage, Ranger & Barbarian Paths",
-      "content_hash": "3553526900ab4347",
+      "content_hash": "be813e5769f0aa97",
       "indexable": true
     },
     {
@@ -283,7 +283,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Abiotic Factor Survival Guide: Best Traits & Base Power Grid Setup",
-      "content_hash": "a6ca74fb89ae49b5",
+      "content_hash": "7441e9c353daf342",
       "indexable": true
     },
     {
@@ -291,7 +291,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast",
-      "content_hash": "dc7803eddf275273",
+      "content_hash": "bbc896c3f0e84fac",
       "indexable": true
     },
     {
@@ -331,7 +331,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.85",
       "title": "Game Math Formulas",
-      "content_hash": "f414aa9c9fdc9439",
+      "content_hash": "4d71754025087f7d",
       "indexable": true
     }
   ]

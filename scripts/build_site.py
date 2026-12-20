@@ -188,7 +188,7 @@ def server_affiliate_box(mon: dict, game_name: str, is_steam: bool) -> str:
     label = (mon.get("server_host_affiliate_label") or "Host a Dedicated Multiplayer Server").strip()
     note = (mon.get("server_host_affiliate_note") or "Affiliate partner link — supports LootMath at no extra cost.").strip()
     return f"""<section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-left:4px solid #4f46e5;">
-  <div><strong>Running a co-op world in {esc(game_name)}?</strong><div style="font-size:13px;color:#475569;">{esc(note)}</div></div>
+  <div><strong>Running a co-op world in {esc(game_name)}?</strong><div style="font-size:13px;color:var(--subtle);">{esc(note)}</div></div>
   <a class="btn btn-primary btn-sm" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
 </section>"""
 
@@ -342,7 +342,7 @@ def main() -> None:
         aff_box = server_affiliate_box(mon, g_name, is_steam=is_steam)
         extra_sections = f"""<div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:#475569;">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
@@ -351,8 +351,8 @@ def main() -> None:
   {mid_ad}
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
-    <p style="margin:0;color:#334155;font-size:14px;">{esc(meta["formula"])}</p>
-    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+    <p style="margin:0;color:var(--muted);font-size:14px;">{esc(meta["formula"])}</p>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
   {aff_box}
   <section class="panel"><h2>Frequently Asked Questions</h2>{faq_items}</section>
@@ -443,14 +443,14 @@ def main() -> None:
                 src_html = ""
                 if it.get("source"):
                     src_lbl = it.get("source_label") or "Official Source"
-                    src_html = f'<div style="margin-top:4px;font-size:12px;color:#64748b;">Source: <a href="{esc(it["source"])}" target="_blank" rel="noopener noreferrer">{esc(src_lbl)}</a></div>'
+                    src_html = f'<div style="margin-top:4px;font-size:12px;color:var(--subtle);">Source: <a href="{esc(it["source"])}" target="_blank" rel="noopener noreferrer">{esc(src_lbl)}</a></div>'
                 rows.append(
-                    f'<div class="code-row"><div><span class="code-tag" id="code_{i}">{esc(it["code"])}</span> <span style="margin-left:8px;font-size:13.5px;color:#334155;">{esc(it["reward"])}</span>{src_html}</div><button class="copy-btn" data-copy="code_{i}" type="button">Copy</button></div>'
+                    f'<div class="code-row"><div><span class="code-tag" id="code_{i}">{esc(it["code"])}</span> <span style="margin-left:8px;font-size:13.5px;color:var(--muted);">{esc(it["reward"])}</span>{src_html}</div><button class="copy-btn" data-copy="code_{i}" type="button">Copy</button></div>'
                 )
             code_rows = "\n".join(rows)
         else:
             code_rows = '<div class="verdict-box warn"><div><strong>No newly confirmed active codes right now.</strong><div style="font-size:13px;">We never list fake or unverified codes. Check back after the next game patch.</div></div></div>'
-        exp_html = " ".join(f'<span class="badge" style="background:#f1f5f9;color:#64748b;text-decoration:line-through;">{esc(e)}</span>' for e in c.get("expired", []))
+        exp_html = " ".join(f'<span class="badge" style="background:rgba(148,163,184,0.12);color:var(--subtle);text-decoration:line-through;">{esc(e)}</span>' for e in c.get("expired", []))
         steps_html = "".join(f"<li>{esc(s)}</li>" for s in c.get("redeem_steps", []))
         faqs = [
             (f"When were these {c['game_name']} codes last checked?", f"Last checked on {c['last_verified']}. Codes can expire without notice after events or patches."),
@@ -477,7 +477,7 @@ def main() -> None:
   <section class="panel"><h2>How to Redeem</h2><ol style="padding-left:20px;line-height:1.85;margin:0;">{steps_html}</ol></section>
   <section class="panel"><h2>Expired Archive</h2><div style="display:flex;flex-wrap:wrap;gap:6px;">{exp_html or "None archived."}</div></section>
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-    <div><strong>Open the {esc(c['game_name'])} Calculator</strong><div style="font-size:13px;color:#475569;">Use exact math alongside your in-game rewards.</div></div>
+    <div><strong>Open the {esc(c['game_name'])} Calculator</strong><div style="font-size:13px;color:var(--subtle);">Use exact math alongside your in-game rewards.</div></div>
     <a class="btn btn-primary" href="../../calc/{esc(c['calc_slug'])}/index.html">Open Calculator →</a>
   </section>
   <section class="panel"><h2>FAQ</h2>{''.join(f'<div class="faq-item"><strong>{esc(q)}</strong><div>{esc(a)}</div></div>' for q,a in faqs)}</section>
@@ -522,7 +522,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
       {codes_btn}
     </div>
   </section>
-  <section class="panel"><span class="badge {plat_cls}">{esc(g['platform'])}</span><span class="badge info" style="margin-left:6px;">{esc(g['badge'])}</span><p style="margin:12px 0 0;color:#334155;">100% dedicated calculator with published formulas—no generic clones.</p></section>
+  <section class="panel"><span class="badge {plat_cls}">{esc(g['platform'])}</span><span class="badge info" style="margin-left:6px;">{esc(g['badge'])}</span><p style="margin:12px 0 0;color:var(--muted);">100% dedicated calculator with published formulas—no generic clones.</p></section>
 </main>"""
         page_title = f"{g['name']} Calculator & Guide | {site['site_name']}"
         (out_dir / "index.html").write_text(shell(site, mon, page_title, g["summary"], canon, "../../", body, is_roblox=(g["platform"] == "Roblox"), og_image_url=og_image_url), encoding="utf-8")
@@ -546,13 +546,13 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   {ad_slot(mon, "adsense_slot_top")}
   <article class="panel" style="padding:30px 32px;">
     <h1 style="margin:0 0 8px;font-size:28px;">{esc(gu['title'])}</h1>
-    <div style="font-size:12.5px;color:#64748b;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">Updated {esc(gu['published_at'])} · {esc(g['name'])} ({esc(g['platform'])})</div>
-    <p style="font-weight:600;color:#1e293b;">{esc(gu['description'])}</p>
+    <div style="font-size:12.5px;color:var(--subtle);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);">Updated {esc(gu['published_at'])} · {esc(g['name'])} ({esc(g['platform'])})</div>
+    <p style="font-weight:600;color:var(--ink);">{esc(gu['description'])}</p>
     {secs}
     <h2>FAQ</h2>{faq_html}
   </article>
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-    <div><strong>Run the numbers interactively</strong><div style="font-size:13px;color:#475569;">Open {esc(g['calc_title'])}.</div></div>
+    <div><strong>Run the numbers interactively</strong><div style="font-size:13px;color:var(--subtle);">Open {esc(g['calc_title'])}.</div></div>
     <a class="btn btn-primary" href="../../calc/{esc(g['calc_slug'])}/index.html">Launch Calculator →</a>
   </section>
 </main>"""
@@ -662,7 +662,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     urls.append({"url": roblox_canon, "lastmod": lm, "priority": "0.85", "title": "Roblox Calculators Hub", "content_hash": ch, "indexable": True})
 
     formula_rows = "\n".join(
-        f'<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h2 style="margin:0;font-size:18px;">{esc(m["title"])}</h2><span class="badge {"steam" if m["platform"]=="Steam" else "roblox"}">{esc(m["platform"])}</span></div><p style="margin:10px 0 12px;color:#334155;font-size:14px;"><code>{esc(m["formula"])}</code></p><a class="btn btn-sm btn-primary" href="../calc/{esc(s)}/index.html">Open Calculator →</a></section>'
+        f'<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h2 style="margin:0;font-size:18px;">{esc(m["title"])}</h2><span class="badge {"steam" if m["platform"]=="Steam" else "roblox"}">{esc(m["platform"])}</span></div><p style="margin:10px 0 12px;color:var(--muted);font-size:14px;"><code>{esc(m["formula"])}</code></p><a class="btn btn-sm btn-primary" href="../calc/{esc(s)}/index.html">Open Calculator →</a></section>'
         for s, m in CALC_META.items()
     )
     formulas_canon = f"{base_url}/formulas/"
@@ -697,7 +697,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     steam_cards = "\n".join(make_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Steam")
     roblox_cards = "\n".join(make_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Roblox")
     guide_cards = "\n".join(
-        f'<a class="card" href="./guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><div style="font-size:12px;color:#64748b;margin-bottom:6px;">{esc(gu["published_at"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
+        f'<a class="card" href="./guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">{esc(gu["published_at"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
         for gu in guides
     )
     code_cards = "\n".join(
@@ -721,7 +721,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators (5)</h2><div class="grid-3">{steam_cards}</div></section>
   <section id="roblox-calcs" style="margin-top:28px;"><h2>Roblox Economy &amp; Probability Calculators (5)</h2><div class="grid-3">{roblox_cards}</div></section>
   <section id="guides" style="margin-top:28px;"><h2>Formula &amp; Strategy Guides ({len(guides)})</h2><div class="grid-3">{guide_cards}</div></section>
-  <section id="codes" style="margin-top:28px;"><h2>Companion Roblox Code Archive ({len(codes)})</h2><p style="margin:-6px 0 12px;font-size:13px;color:#64748b;">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3">{code_cards}</div></section>
+  <section id="codes" style="margin-top:28px;"><h2>Companion Roblox Code Archive ({len(codes)})</h2><p style="margin:-6px 0 12px;font-size:13px;color:var(--subtle);">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3">{code_cards}</div></section>
 </main>
 <script>
 (function(){{

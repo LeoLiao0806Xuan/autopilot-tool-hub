@@ -58,7 +58,7 @@
       <label for="growthMut">Growth Mutation</label>
       <select id="growthMut"><option value="1">Normal (1×)</option><option value="20" selected>Gold (20×)</option><option value="50">Rainbow (50×)</option></select>
     </div>
-    <label style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;">Stack Environmental Mutations</label>
+    <label style="font-size:12px;font-weight:700;color:var(--subtle);text-transform:uppercase;">Stack Environmental Mutations</label>
     <div class="check-grid" id="envBox"></div>
     <div class="kpi-row">
       <div class="kpi"><div class="kpi-lbl">Weight Scale (W/W0)²</div><div class="kpi-val" id="kScale">-</div></div>
@@ -66,16 +66,16 @@
       <div class="kpi"><div class="kpi-lbl">Total Combined Mult</div><div class="kpi-val brand" id="kMult">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Estimated Sell Value</div><div class="kpi-val green" id="kTotal">-</div></div>
     </div>
-    <p style="font-size:12.5px;color:#64748b;margin:0;">Formula: <code>BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1))</code></p>
+    <p style="font-size:12.5px;color:var(--subtle);margin:0;">Formula: <code>BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1))</code></p>
   </section>
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-    <div><strong>Active Grow a Garden Codes</strong><div style="font-size:13px;color:#475569;">Free seeds, watering cans, and cosmetic rewards updated Dec 2026.</div></div>
+    <div><strong>Active Grow a Garden Codes</strong><div style="font-size:13px;color:var(--subtle);">Sourced active Grow a Garden codes updated Dec 2026.</div></div>
     <a class="btn btn-primary" href="../../codes/grow-a-garden/index.html">View Active Codes →</a>
   </section>
 </main>
 <div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:#475569;">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
@@ -84,8 +84,8 @@
   
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
-    <p style="margin:0;color:#334155;font-size:14px;">FinalValue = BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1)).</p>
-    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+    <p style="margin:0;color:var(--muted);font-size:14px;">FinalValue = BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1)).</p>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
   
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why does crop weight matter so much?</strong><div>Weight enters as a squared ratio—doubling a fruit&#x27;s weight quadruples its sell value before mutations.</div></div><div class="faq-item"><strong>Is Rainbow stronger than Gold?</strong><div>Yes. Rainbow is 50× compared to Gold&#x27;s 20× growth multiplier.</div></div></section>

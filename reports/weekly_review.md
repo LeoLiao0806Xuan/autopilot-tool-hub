@@ -1,6 +1,6 @@
 # LootMath 自动化副业复盘看板
 
-> 生成时间：`2026-12-20 19:58` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
+> 生成时间：`2026-12-20 20:07` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
 
 ## 1. 站点资产与计算器深度
 | 指标 | 数值 | 说明 |
@@ -9,12 +9,12 @@
 | Steam 高单价工具 | `5` | 欧美成年玩家，主力变现层 |
 | Roblox 流量工具 | `5` | 搜索引流层（COPPA 友好） |
 | 有效兑换码页 | `3` / `5` | 全部强制带 `https://` 来源链接 |
-| 待加深计算器（< 6 KB） | `9` | `abiotic-power` (4.6 KB), `anime-vanguards-traits` (4.5 KB), `enshrouded-build` (5.6 KB), `fisch-value` (5.5 KB), `grow-a-garden` (5.3 KB), `palworld-breeding` (3.1 KB), `sols-rng-odds` (4.0 KB), `soulmask-tribe` (4.0 KB), `valheim-crafting` (4.4 KB) |
+| 待加深计算器（< 6 KB） | `9` | `abiotic-power` (4.6 KB), `anime-vanguards-traits` (4.6 KB), `enshrouded-build` (5.6 KB), `fisch-value` (5.5 KB), `grow-a-garden` (5.3 KB), `palworld-breeding` (3.1 KB), `sols-rng-odds` (4.0 KB), `soulmask-tribe` (4.0 KB), `valheim-crafting` (4.4 KB) |
 
 ## 2. 无人化运行与推送健康度
 - **每日 09:00 自动任务**：已运行 `0` 次（路线图已完成 `0` 项 / 队列剩余 `12` 项）
 - **最近一次自动产出**：尚未触发（等待明早 09:00 首次运行）
-- **最近一次 IndexNow 推送**：`2026-12-20 19:49:18 · live · HTTP 200 (36 URLs)`
+- **最近一次 IndexNow 推送**：`2026-12-20 19:58:39 · live · HTTP 200 (39 URLs)`
 
 ## 3. 变现与招行收款就绪清单
 | 模块 | 状态 | 下一步触发条件 |
