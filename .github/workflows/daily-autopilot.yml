@@ -1,0 +1,44 @@
+name: LootMath Cloud Daily Radar & Health Check
+
+on:
+  schedule:
+    # 01:00 UTC = 09:00 Asia/Shanghai (runs 24/7 in the cloud even when local PC is off)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cloud-autopilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Steam Blue-Ocean Opportunity Radar
+        run: python scripts/discover_opportunities.py
+
+      - name: Rebuild static site and run static integrity QA
+        run: |
+          python scripts/build_site.py
+          python scripts/verify_site.py --fast
+          python scripts/review_dashboard.py
+
+      - name: Commit & push updated radar/dashboard if changed
+        run: |
+          git config user.name "LootMath Cloud Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/opportunities.json data/build_manifest.json reports/weekly_review.md docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(cloud): daily Steam radar & dashboard refresh"
+            git push
+            python scripts/promote_ping.py --live || true
+          else
+            echo "No changes to commit."
+          fi

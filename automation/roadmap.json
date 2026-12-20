@@ -1,8 +1,8 @@
 {
   "roadmap": [
-    { "id": "lm-01", "kind": "calculator_deepen", "slug": "abiotic-power", "title": "Add full Abiotic Factor appliance & turret wattage reference table + multi-circuit presets", "status": "queued" },
-    { "id": "lm-02", "kind": "calculator_deepen", "slug": "soulmask-tribe", "title": "Add full Soulmask alloy & furnace fuel recipe table (Bronze, Iron, Steel, Mysterious)", "status": "queued" },
-    { "id": "lm-03", "kind": "calculator_deepen", "slug": "enshrouded-build", "title": "Add full Enshrouded top-tier food buff comparison table & Flame Altar material checklist", "status": "queued" },
+    { "id": "lm-01", "kind": "calculator_deepen", "slug": "abiotic-power", "title": "Add full Abiotic Factor appliance & turret wattage reference table + multi-circuit presets", "status": "shipped" },
+    { "id": "lm-02", "kind": "calculator_deepen", "slug": "soulmask-tribe", "title": "Add full Soulmask alloy & furnace fuel recipe table (Bronze, Iron, Steel, Mysterious)", "status": "shipped" },
+    { "id": "lm-03", "kind": "calculator_deepen", "slug": "enshrouded-build", "title": "Add full Enshrouded top-tier food buff comparison table & Flame Altar material checklist", "status": "shipped" },
     { "id": "lm-04", "kind": "calculator_deepen", "slug": "palworld-breeding", "title": "Add Palworld notable 4-passive parent-pair breeding planner & work-speed preset table", "status": "queued" },
     { "id": "lm-05", "kind": "codes_refresh", "slug": "fisch", "title": "Re-verify Fisch active codes with official Fischipedia source links", "status": "queued" },
     { "id": "lm-06", "kind": "calculator_deepen", "slug": "valheim-crafting", "title": "Add full Valheim Mistlands & Ashlands armor/weapon upgrade material tables", "status": "queued" },

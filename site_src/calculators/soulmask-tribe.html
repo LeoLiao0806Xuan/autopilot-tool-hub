@@ -1,19 +1,28 @@
 <main class="wrap">
   <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/soulmask/index.html">Soulmask</a> / Tribe Production Calculator</div>
   <section class="hero">
-    <span class="hero-pill">Steam · Soulmask</span>
-    <h1>Soulmask Tribe Smelting, Charcoal &amp; Proficiency Calculator</h1>
-    <p>Keep your tribe furnaces running without jams. Compute exact raw ore, alloy additives, charcoal wood, and smelting batch duration based on worker Kiln proficiency.</p>
+    <span class="hero-pill">Steam · Soulmask · Deep Foundry Planner</span>
+    <h1>Soulmask Tribe Smelting, Alloy &amp; Charcoal Calculator</h1>
+    <p>Keep your tribe furnaces running without fuel stalls. Calculate exact raw ore, alloy additives, charcoal wood, and smelting batch duration across Copper, Bronze, Iron, Steel, and Mysterious Alloy.</p>
   </section>
   <!--AD_TOP-->
   <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <h2 style="margin:0;">1. Foundry Batch Calculator</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-sm-preset="solo">Solo Starter Camp</button>
+        <button class="btn btn-sm" type="button" data-sm-preset="bronze">4-Furnace Bronze Rush</button>
+        <button class="btn btn-sm" type="button" data-sm-preset="steel">Endgame Steel Foundry</button>
+      </div>
+    </div>
     <div class="calc-grid-4">
       <div class="field"><label for="smMetal">Target Metal / Alloy</label>
         <select id="smMetal">
           <option value="copper">Copper Ingot</option>
           <option value="bronze" selected>Bronze Ingot (Cu + Sn)</option>
           <option value="iron">Iron Ingot</option>
-          <option value="steel">Steel Ingot (Fe + Coal + Flux)</option>
+          <option value="steel">Steel Ingot (Fe + Limestone + Coal)</option>
+          <option value="mysterious">Mysterious Alloy (Endgame)</option>
         </select>
       </div>
       <div class="field"><label for="smQty">Target Ingot Count</label><input id="smQty" type="number" min="1" max="5000" value="120" /></div>
@@ -26,37 +35,91 @@
       <div class="kpi"><div class="kpi-lbl">Charcoal Needed</div><div class="kpi-val" id="smChar">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Est. Smelt Time</div><div class="kpi-val green" id="smTime">-</div></div>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>Input Material</th><th>Per Ingot</th><th>Batch Total</th></tr></thead><tbody id="smTable"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Input Material</th><th>Per Ingot</th><th>Batch Total</th><th>Tribe Logistics Tip</th></tr></thead><tbody id="smTable"></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Kiln Worker Proficiency Speedup Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Worker Proficiency</th><th>Speed Multiplier</th><th>Batch Time (Current Setup)</th><th>Time Saved vs Lv 1</th></tr></thead>
+        <tbody id="smProfTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Full Soulmask Alloy Recipe Reference (Per 100 Ingots)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metal / Alloy</th><th>Primary Ore</th><th>Secondary / Flux</th><th>Charcoal</th><th>Est. Raw Wood (2:1)</th><th>Base Time / Ingot</th></tr></thead>
+        <tbody id="smRefTable"></tbody>
+      </table>
+    </div>
   </section>
 </main>
 <script>
 (function(){
   const RECIPES = {
-    copper: { ore: "Copper Ore", orePer: 2, add: "None", addPer: 0, charPer: 2, secPer: 18 },
-    bronze: { ore: "Copper Ore", orePer: 2, add: "Tin Ore", addPer: 1, charPer: 3, secPer: 24 },
-    iron:   { ore: "Iron Ore",   orePer: 2, add: "None", addPer: 0, charPer: 3, secPer: 30 },
-    steel:  { ore: "Iron Ore",   orePer: 3, add: "Limestone / Flux", addPer: 2, charPer: 5, secPer: 40 }
+    copper:     { label: "Copper Ingot",     ore: "Copper Ore", orePer: 2, add: "None",             addPer: 0, charPer: 2, secPer: 18, tip: "Assign 1 miner to starter rainforest copper nodes" },
+    bronze:     { label: "Bronze Ingot",     ore: "Copper Ore", orePer: 2, add: "Tin Ore",          addPer: 1, charPer: 3, secPer: 24, tip: "Keep Copper:Tin at strict 2:1 ratio to avoid idle slots" },
+    iron:       { label: "Iron Ingot",       ore: "Iron Ore",   orePer: 2, add: "None",             addPer: 0, charPer: 3, secPer: 30, tip: "Upgrade to Blast Furnace before bulk iron armor crafting" },
+    steel:      { label: "Steel Ingot",      ore: "Iron Ore",   orePer: 3, add: "Limestone / Flux", addPer: 2, charPer: 5, secPer: 40, tip: "Pair 2 Charcoal Kilns per Steel Furnace so fuel never stalls" },
+    mysterious: { label: "Mysterious Alloy", ore: "Steel Ingot",orePer: 2, add: "Mysterious Crystal",addPer: 2, charPer: 6, secPer: 50, tip: "Use a 100+ Kiln specialist to save 20+ mins per batch" }
   };
+  const PRESETS = {
+    solo:   { metal: "copper", qty: 60,  furnaces: 1, prof: 30 },
+    bronze: { metal: "bronze", qty: 240, furnaces: 4, prof: 75 },
+    steel:  { metal: "steel",  qty: 400, furnaces: 6, prof: 110 }
+  };
+
+  document.getElementById("smRefTable").innerHTML = Object.values(RECIPES).map(r =>
+    `<tr><td><strong>${r.label}</strong></td><td class="mono">${r.orePer*100} ${r.ore}</td><td class="mono">${r.addPer ? (r.addPer*100 + " " + r.add) : "—"}</td><td class="mono">${r.charPer*100}</td><td class="mono">${r.charPer*200}</td><td class="mono">${r.secPer}s</td></tr>`
+  ).join("");
+
   function calc(){
-    const r = RECIPES[document.getElementById("smMetal").value];
+    const r = RECIPES[document.getElementById("smMetal").value] || RECIPES.bronze;
     const qty = Math.max(1, Number(document.getElementById("smQty").value)||1);
     const furn = Math.max(1, Number(document.getElementById("smFurnaces").value)||1);
     const prof = Math.min(120, Math.max(1, Number(document.getElementById("smProf").value)||60));
     const speedMult = 1 + (prof / 120) * 0.65;
     const totalMins = Math.ceil((qty * r.secPer) / (furn * speedMult * 60));
+    const totalChar = qty * r.charPer;
 
     document.getElementById("smOre").textContent = `${(qty * r.orePer).toLocaleString()} ${r.ore}`;
     document.getElementById("smAdd").textContent = r.addPer ? `${(qty * r.addPer).toLocaleString()} ${r.add}` : "None";
-    document.getElementById("smChar").textContent = `${(qty * r.charPer).toLocaleString()} (~${qty*r.charPer*2} wood)`;
+    document.getElementById("smChar").textContent = `${totalChar.toLocaleString()} (${(totalChar*2).toLocaleString()} wood)`;
     document.getElementById("smTime").textContent = `${totalMins} mins`;
 
     const rows = [
-      `<tr><td>${r.ore}</td><td class="mono">${r.orePer}</td><td class="mono"><strong>${(qty*r.orePer).toLocaleString()}</strong></td></tr>`,
-      r.addPer ? `<tr><td>${r.add}</td><td class="mono">${r.addPer}</td><td class="mono"><strong>${(qty*r.addPer).toLocaleString()}</strong></td></tr>` : "",
-      `<tr><td>Charcoal Fuel</td><td class="mono">${r.charPer}</td><td class="mono"><strong>${(qty*r.charPer).toLocaleString()}</strong></td></tr>`
+      `<tr><td><strong>${r.ore}</strong></td><td class="mono">${r.orePer}</td><td class="mono"><strong>${(qty*r.orePer).toLocaleString()}</strong></td><td>${r.tip}</td></tr>`,
+      r.addPer ? `<tr><td><strong>${r.add}</strong></td><td class="mono">${r.addPer}</td><td class="mono"><strong>${(qty*r.addPer).toLocaleString()}</strong></td><td>Keep buffer chest next to furnace</td></tr>` : "",
+      `<tr><td><strong>Charcoal Fuel</strong></td><td class="mono">${r.charPer}</td><td class="mono"><strong>${totalChar.toLocaleString()}</strong></td><td>Needs ~${(totalChar*2).toLocaleString()} Hardwood/Log in Kilns</td></tr>`
     ].join("");
     document.getElementById("smTable").innerHTML = rows;
+
+    const baseMins = Math.ceil((qty * r.secPer) / (furn * (1 + (1/120)*0.65) * 60));
+    document.getElementById("smProfTable").innerHTML = [1, 30, 60, 90, 120].map(lv => {
+      const m = 1 + (lv / 120) * 0.65;
+      const mins = Math.ceil((qty * r.secPer) / (furn * m * 60));
+      const saved = Math.max(0, baseMins - mins);
+      const mark = Math.abs(lv - prof) <= 14 ? ' style="background:rgba(245,158,11,0.08);"' : '';
+      return `<tr${mark}><td><strong>Proficiency ${lv}</strong></td><td class="mono">${m.toFixed(2)}×</td><td class="mono"><strong>${mins} mins</strong></td><td class="mono">${saved ? "-" + saved + " mins" : "Baseline"}</td></tr>`;
+    }).join("");
   }
+
+  document.querySelectorAll("[data-sm-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = PRESETS[btn.dataset.smPreset];
+      if (!p) return;
+      document.getElementById("smMetal").value = p.metal;
+      document.getElementById("smQty").value = p.qty;
+      document.getElementById("smFurnaces").value = p.furnaces;
+      document.getElementById("smProf").value = p.prof;
+      calc();
+    });
+  });
+
   ["smMetal","smQty","smFurnaces","smProf"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
   calc();
 })();

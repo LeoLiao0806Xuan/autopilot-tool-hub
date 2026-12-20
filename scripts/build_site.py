@@ -229,7 +229,8 @@ def footer_html(site: dict, rel: str) -> str:
     <a href="{rel}privacy/index.html">Privacy Policy</a>·
     <a href="{rel}sitemap.xml">Sitemap</a>·
     <a href="{rel}rss.xml">RSS</a>·
-    <a href="{rel}llms.txt">llms.txt</a>
+    <a href="{rel}llms.txt">llms.txt</a>·
+    <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report Formula / Request Game</a>
   </div>
 </footer>"""
 
@@ -378,7 +379,7 @@ def main() -> None:
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
     <p style="margin:0;color:var(--muted);font-size:14px;">{esc(meta["formula"])}</p>
-    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
   {aff_box}
   <section class="panel"><h2>Frequently Asked Questions</h2>{faq_items}</section>
@@ -390,6 +391,7 @@ def main() -> None:
   const btn = document.getElementById('lmShareBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
+  const storeKey = 'lootmath_state_{esc(c_slug)}';
   function collectState(){{
     const st = {{}};
     scope.querySelectorAll('input[id], select[id]').forEach(el => {{
@@ -409,10 +411,20 @@ def main() -> None:
       el.dispatchEvent(new Event('change', {{bubbles: true}}));
     }});
   }}
+  function saveLocal(){{
+    try {{ localStorage.setItem(storeKey, JSON.stringify(collectState())); }} catch (_) {{}}
+  }}
   try {{
     const raw = new URLSearchParams(window.location.search).get('s');
-    if (raw) applyState(JSON.parse(raw));
+    if (raw) {{
+      applyState(JSON.parse(raw));
+    }} else {{
+      const saved = localStorage.getItem(storeKey);
+      if (saved) applyState(JSON.parse(saved));
+    }}
   }} catch (_) {{}}
+  scope.addEventListener('input', saveLocal);
+  scope.addEventListener('change', saveLocal);
   if (btn) btn.addEventListener('click', () => {{
     try {{
       const u = new URL(window.location.href);
@@ -428,6 +440,7 @@ def main() -> None:
     }} catch (_) {{}}
   }});
   if (rst) rst.addEventListener('click', () => {{
+    try {{ localStorage.removeItem(storeKey); }} catch (_) {{}}
     const u = new URL(window.location.href);
     u.searchParams.delete('s');
     window.location.href = u.toString();

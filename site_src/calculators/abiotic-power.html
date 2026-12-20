@@ -1,18 +1,26 @@
 <main class="wrap">
   <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/abiotic-factor/index.html">Abiotic Factor</a> / Power Grid Calculator</div>
   <section class="hero">
-    <span class="hero-pill">Steam · Abiotic Factor</span>
+    <span class="hero-pill">Steam · Abiotic Factor · Deep Grid Planner</span>
     <h1>Abiotic Factor Night Blackout &amp; Battery Chain Calculator</h1>
-    <p>Keep your refrigerators, repair benches, and Tesla coils alive through the 9:00 PM – 6:00 AM facility blackout by sizing Makeshift or Industrial batteries accurately.</p>
+    <p>Keep refrigerators, repair benches, grow lights, and Tesla coils alive through the 9:00 PM – 6:00 AM facility blackout. Compare Makeshift, Industrial, and Carbon batteries with 1-click base presets.</p>
   </section>
   <!--AD_TOP-->
   <section class="panel">
-    <h2>Select Appliances Connected to One Wall Socket</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <h2 style="margin:0;">1. Quick Base Presets &amp; Connected Appliances</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-ab-preset="starter">Office Starter</button>
+        <button class="btn btn-sm" type="button" data-ab-preset="cascade">Cascade Lab Mid-Game</button>
+        <button class="btn btn-sm" type="button" data-ab-preset="hydro">Hydroplant Tesla Defense</button>
+      </div>
+    </div>
     <div class="check-grid" id="abApps"></div>
-    <div class="calc-grid">
-      <div class="field"><label for="abHrs">Blackout Duration (In-Game Hrs)</label><input id="abHrs" type="number" min="1" max="14" value="9" /></div>
+    <div class="calc-grid-4">
+      <div class="field"><label for="abHrs">Blackout Hours</label><input id="abHrs" type="number" min="1" max="14" value="9" /></div>
       <div class="field"><label for="abMk">Makeshift Batteries (50 cap)</label><input id="abMk" type="number" min="0" max="20" value="2" /></div>
-      <div class="field"><label for="abInd">Industrial Batteries (150 cap)</label><input id="abInd" type="number" min="0" max="10" value="0" /></div>
+      <div class="field"><label for="abInd">Industrial Batteries (150 cap)</label><input id="abInd" type="number" min="0" max="12" value="0" /></div>
+      <div class="field"><label for="abCarb">Carbon Batteries (250 cap)</label><input id="abCarb" type="number" min="0" max="10" value="0" /></div>
     </div>
     <div class="verdict-box ok" id="abVerdict">
       <div><strong id="abTitle" style="font-size:18px;">Checking...</strong><div id="abSub" style="font-size:13px;"></div></div>
@@ -22,55 +30,139 @@
       <div class="kpi"><div class="kpi-lbl">Connected Draw</div><div class="kpi-val" id="abDraw">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Total Nightly Need</div><div class="kpi-val brand" id="abNeed">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Stored Capacity</div><div class="kpi-val" id="abCap">-</div></div>
-      <div class="kpi"><div class="kpi-lbl">Batteries Suggested</div><div class="kpi-val green" id="abRec">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">15% Safe Build</div><div class="kpi-val green" id="abRec">-</div></div>
+    </div>
+    <div style="background:#0c0f14;border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-family:var(--mono);font-size:12.5px;color:var(--muted);" id="abWiring">
+      Wiring Path: Wall Socket → Batteries → Power Strip → Appliances
     </div>
     <p style="font-size:12.5px;color:var(--subtle);margin:0;">Tip: In Abiotic Factor, batteries daisy-chain in series between the wall socket and power strips. Reserve an extra 15% safety margin for heavy Tesla defense nights.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Battery Tier Comparison for Your Current Load</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Battery Tier</th><th>Capacity / Unit</th><th>Exact Units Needed</th><th>With 15% Safety Margin</th><th>Best Use Case</th></tr></thead>
+        <tbody id="abTierTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Facility Appliance Power Reference</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Appliance / Defense</th><th>Category</th><th>Est. Draw / Hr</th><th>9-Hr Nightly Cost</th><th>Priority</th></tr></thead>
+        <tbody id="abRefTable"></tbody>
+      </table>
+    </div>
   </section>
 </main>
 <script>
 (function(){
   const APPS = [
-    { name: "Compact Refrigerator", draw: 10, on: true },
-    { name: "Freezer (Perishables)", draw: 12, on: true },
-    { name: "Charging Station", draw: 8, on: false },
-    { name: "Repair & Salvage Bench", draw: 6, on: false },
-    { name: "Crafting Bench", draw: 5, on: false },
-    { name: "Tesla Coil Defense", draw: 18, on: false },
-    { name: "Portable Heater / AC", draw: 14, on: false },
-    { name: "Cooking Stove", draw: 8, on: false }
+    { id: "fridge",   name: "Compact Refrigerator",   cat: "Food Preservation", draw: 10, prio: "Critical", on: true },
+    { id: "freezer",  name: "Freezer (Perishables)",  cat: "Food Preservation", draw: 12, prio: "Critical", on: true },
+    { id: "bench",    name: "Crafting Bench",         cat: "Workstation",       draw: 5,  prio: "High",     on: false },
+    { id: "repair",   name: "Repair & Salvage Bench", cat: "Workstation",       draw: 6,  prio: "Medium",   on: false },
+    { id: "charge",   name: "Charging Station",       cat: "Utility",           draw: 8,  prio: "Medium",   on: false },
+    { id: "stove",    name: "Cooking Stove",          cat: "Food Preservation", draw: 8,  prio: "Low",      on: false },
+    { id: "heater",   name: "Portable Heater / AC",   cat: "Climate",           draw: 14, prio: "Medium",   on: false },
+    { id: "grow",     name: "Hydro Grow Light",       cat: "Farming",           draw: 10, prio: "High",     on: false },
+    { id: "tesla",    name: "Tesla Coil Defense",     cat: "Defense",           draw: 18, prio: "Critical", on: false },
+    { id: "chop",     name: "Choppinator Trap",       cat: "Defense",           draw: 12, prio: "High",     on: false },
+    { id: "laser",    name: "Laser Emitter Relay",    cat: "Late-Game Power",   draw: 22, prio: "High",     on: false },
+    { id: "filter",   name: "Water Filter / Purifier",cat: "Utility",           draw: 7,  prio: "Medium",   on: false }
   ];
-  document.getElementById("abApps").innerHTML = APPS.map((a,i)=>`<label class="check-chip"><input type="checkbox" class="ab-chk" data-draw="${a.draw}" ${a.on?"checked":""}/> ${a.name} (${a.draw}/hr)</label>`).join("");
+  const PRESETS = {
+    starter: { apps: ["fridge","bench","charge"], hrs: 9, mk: 5, ind: 0, carb: 0 },
+    cascade: { apps: ["fridge","freezer","bench","repair","charge","grow","chop"], hrs: 9, mk: 2, ind: 4, carb: 0 },
+    hydro:   { apps: ["fridge","freezer","bench","grow","tesla","chop","laser","heater"], hrs: 9, mk: 0, ind: 3, carb: 3 }
+  };
+  const TIERS = [
+    { name: "Makeshift Battery",  cap: 50,  note: "Early Office Sector; cheap to daisy-chain 2–4 units" },
+    { name: "Industrial Battery", cap: 150, note: "Mid-game Manufacturing / Cascade Labs; best space efficiency" },
+    { name: "Carbon Battery",     cap: 250, note: "Late-game Hydroplant / heavy Tesla & Laser grids" }
+  ];
+
+  document.getElementById("abApps").innerHTML = APPS.map((a)=>`<label class="check-chip"><input type="checkbox" id="abApp_${a.id}" class="ab-chk" data-draw="${a.draw}" ${a.on?"checked":""}/> ${a.name} (${a.draw}/hr)</label>`).join("");
+  document.getElementById("abRefTable").innerHTML = APPS.map((a)=>`<tr><td><strong>${a.name}</strong></td><td>${a.cat}</td><td class="mono">${a.draw}/hr</td><td class="mono">${a.draw*9} cap</td><td><span class="badge ${a.prio==='Critical'?'warn':'info'}">${a.prio}</span></td></tr>`).join("");
+
   function calc(){
     let draw = 0;
-    document.querySelectorAll(".ab-chk:checked").forEach(el => draw += Number(el.dataset.draw)||0);
+    let activeCount = 0;
+    document.querySelectorAll(".ab-chk:checked").forEach(el => {
+      draw += Number(el.dataset.draw)||0;
+      activeCount += 1;
+    });
     const hrs = Math.max(1, Number(document.getElementById("abHrs").value)||9);
     const mk = Math.max(0, Number(document.getElementById("abMk").value)||0);
     const ind = Math.max(0, Number(document.getElementById("abInd").value)||0);
+    const carb = Math.max(0, Number(document.getElementById("abCarb").value)||0);
     const need = draw * hrs;
-    const cap = mk * 50 + ind * 150;
-    const recMk = Math.ceil((need * 1.15) / 50);
+    const safeNeed = Math.ceil(need * 1.15);
+    const cap = mk * 50 + ind * 150 + carb * 250;
+    const recMk = Math.ceil(safeNeed / 50);
+    const recInd = Math.ceil(safeNeed / 150);
+
     const vb = document.getElementById("abVerdict");
-    if (cap >= need && need > 0) {
+    if (cap >= safeNeed && need > 0) {
       vb.className = "verdict-box ok";
-      document.getElementById("abTitle").textContent = "Survives Full Blackout!";
-      document.getElementById("abSub").textContent = `Surplus reserve: ${cap - need} charge remaining at 6:00 AM.`;
+      document.getElementById("abTitle").textContent = "Survives Full Blackout (+15% Reserve Safe)";
+      document.getElementById("abSub").textContent = `Surplus charge at 6:00 AM: ${cap - need} cap (${Math.round(((cap - need)/need)*100)}% buffer).`;
+    } else if (cap >= need && need > 0) {
+      vb.className = "verdict-box warn";
+      document.getElementById("abTitle").textContent = "Survives Blackout (Tight Margin)";
+      document.getElementById("abSub").textContent = `Only ${cap - need} cap spare—add 1 Makeshift battery if running Tesla defenses.`;
     } else if (need === 0) {
       vb.className = "verdict-box warn";
       document.getElementById("abTitle").textContent = "Select at least one appliance";
-      document.getElementById("abSub").textContent = "";
+      document.getElementById("abSub").textContent = "Pick appliances above or click a 1-click base preset.";
     } else {
       vb.className = "verdict-box err";
       const shutHrs = (cap / Math.max(1, draw)).toFixed(1);
-      document.getElementById("abTitle").textContent = `Power Fails Early (~${shutHrs} hrs)`;
-      document.getElementById("abSub").textContent = `Short by ${need - cap} charge—add ${Math.ceil((need - cap)/50)} Makeshift or 1 Industrial battery.`;
+      const deficit = need - cap;
+      document.getElementById("abTitle").textContent = `Power Fails Early (~${shutHrs} hrs into blackout)`;
+      document.getElementById("abSub").textContent = `Short by ${deficit} cap — add ${Math.ceil(deficit/50)} Makeshift or ${Math.ceil(deficit/150)} Industrial battery.`;
     }
+
     document.getElementById("abDraw").textContent = `${draw}/hr`;
     document.getElementById("abNeed").textContent = `${need} cap`;
     document.getElementById("abCap").textContent = `${cap} cap`;
-    document.getElementById("abRec").textContent = `${recMk}× Makeshift`;
+    document.getElementById("abRec").textContent = safeNeed > 200 ? `${recInd}× Industrial` : `${recMk}× Makeshift`;
+
+    const chainParts = [];
+    if (carb) chainParts.push(`${carb}× Carbon`);
+    if (ind) chainParts.push(`${ind}× Industrial`);
+    if (mk) chainParts.push(`${mk}× Makeshift`);
+    const chainStr = chainParts.length ? chainParts.join(" → ") : "0 Batteries (Add batteries!)";
+    document.getElementById("abWiring").textContent = `Series Wiring: Wall Socket → ${chainStr} → Tech Scrap Power Strip → ${activeCount} Appliances (${draw}/hr)`;
+
+    document.getElementById("abTierTable").innerHTML = TIERS.map(t => {
+      const exact = need ? Math.ceil(need / t.cap) : 0;
+      const safe = safeNeed ? Math.ceil(safeNeed / t.cap) : 0;
+      return `<tr><td><strong>${t.name}</strong></td><td class="mono">${t.cap} cap</td><td class="mono">${exact}</td><td class="mono"><strong>${safe}</strong></td><td>${t.note}</td></tr>`;
+    }).join("");
   }
+
+  document.querySelectorAll("[data-ab-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = PRESETS[btn.dataset.abPreset];
+      if (!p) return;
+      APPS.forEach(a => {
+        const el = document.getElementById("abApp_" + a.id);
+        if (el) el.checked = p.apps.includes(a.id);
+      });
+      document.getElementById("abHrs").value = p.hrs;
+      document.getElementById("abMk").value = p.mk;
+      document.getElementById("abInd").value = p.ind;
+      document.getElementById("abCarb").value = p.carb;
+      calc();
+    });
+  });
+
   document.getElementById("abApps").addEventListener("change", calc);
-  ["abHrs","abMk","abInd"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  ["abHrs","abMk","abInd","abCarb"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
   calc();
 })();
 </script>

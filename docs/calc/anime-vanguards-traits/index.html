@@ -88,7 +88,7 @@
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
     <p style="margin:0;color:var(--muted);font-size:14px;">P(≥1 hit in n rolls) = 1 − (1 − p)ⁿ. Confidence rolls: n = ceil(ln(1 − C) / ln(1 − p)), where C = 0.50, 0.90, or 0.99.</p>
-    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
   
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why isn&#x27;t 1,000 rolls guaranteed to hit a 0.1% Monarch?</strong><div>Independent Bernoulli trials give 1 − 0.999¹⁰⁰⁰ ≈ 63.2% success; ~36.8% of players need over 1,000 rolls.</div></div><div class="faq-item"><strong>How many rerolls for a 90% chance at Monarch?</strong><div>2,302 trait rerolls give a 90% probability of hitting Monarch at least once.</div></div></section>
@@ -131,6 +131,7 @@
   const btn = document.getElementById('lmShareBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
+  const storeKey = 'lootmath_state_anime-vanguards-traits';
   function collectState(){
     const st = {};
     scope.querySelectorAll('input[id], select[id]').forEach(el => {
@@ -150,10 +151,20 @@
       el.dispatchEvent(new Event('change', {bubbles: true}));
     });
   }
+  function saveLocal(){
+    try { localStorage.setItem(storeKey, JSON.stringify(collectState())); } catch (_) {}
+  }
   try {
     const raw = new URLSearchParams(window.location.search).get('s');
-    if (raw) applyState(JSON.parse(raw));
+    if (raw) {
+      applyState(JSON.parse(raw));
+    } else {
+      const saved = localStorage.getItem(storeKey);
+      if (saved) applyState(JSON.parse(saved));
+    }
   } catch (_) {}
+  scope.addEventListener('input', saveLocal);
+  scope.addEventListener('change', saveLocal);
   if (btn) btn.addEventListener('click', () => {
     try {
       const u = new URL(window.location.href);
@@ -169,6 +180,7 @@
     } catch (_) {}
   });
   if (rst) rst.addEventListener('click', () => {
+    try { localStorage.removeItem(storeKey); } catch (_) {}
     const u = new URL(window.location.href);
     u.searchParams.delete('s');
     window.location.href = u.toString();
@@ -183,7 +195,8 @@
     <a href="../../privacy/index.html">Privacy Policy</a>·
     <a href="../../sitemap.xml">Sitemap</a>·
     <a href="../../rss.xml">RSS</a>·
-    <a href="../../llms.txt">llms.txt</a>
+    <a href="../../llms.txt">llms.txt</a>·
+    <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report Formula / Request Game</a>
   </div>
 </footer>
 </body>
