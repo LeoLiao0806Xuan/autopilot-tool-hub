@@ -1,19 +1,16 @@
 {
   "roadmap": [
-    { "id": "lm-01", "kind": "codes_refresh", "slug": "anime-vanguards", "title": "Refresh active December/January codes for Anime Vanguards via web search", "status": "queued" },
-    { "id": "lm-02", "kind": "game_guide", "slug": "steal-an-egg", "title": "Add Steal An Egg value/profit guide & verified codes page", "status": "queued" },
-    { "id": "lm-03", "kind": "codes_refresh", "slug": "fisch", "title": "Verify Fisch active codes & update Fischmas event status", "status": "queued" },
-    { "id": "lm-04", "kind": "game_guide", "slug": "anime-crusaders-x", "title": "Add Anime Crusaders X tier/value guide & codes page", "status": "queued" },
-    { "id": "lm-05", "kind": "codes_refresh", "slug": "grow-a-garden", "title": "Refresh Grow a Garden active codes & new weather mutations", "status": "queued" },
-    { "id": "lm-06", "kind": "codes_refresh", "slug": "blox-fruits", "title": "Verify Blox Fruits 2x EXP & Stat Reset codes", "status": "queued" },
-    { "id": "lm-07", "kind": "game_guide", "slug": "pet-simulator-99", "title": "Add Pet Simulator 99 mastery/diamonds guide & codes page", "status": "queued" },
-    { "id": "lm-08", "kind": "codes_refresh", "slug": "sols-rng", "title": "Check Sol's RNG for newly dropped Era patch codes", "status": "queued" },
-    { "id": "lm-09", "kind": "calculator", "slug": "abiotic-power-calc", "title": "Build Abiotic Factor Base Battery & Night Blackout Calculator", "status": "queued" },
-    { "id": "lm-10", "kind": "codes_refresh", "slug": "volleyball-legends", "title": "Verify fresh Volleyball Legends Lucky Style Spin codes", "status": "queued" },
-    { "id": "lm-11", "kind": "game_guide", "slug": "dress-to-impress", "title": "Add Dress To Impress active outfit codes & theme guide", "status": "queued" },
-    { "id": "lm-12", "kind": "game_guide", "slug": "jujutsu-shenanigans", "title": "Add Jujutsu Shenanigans combo & update guide", "status": "queued" },
-    { "id": "lm-13", "kind": "game_guide", "slug": "murder-mystery-2", "title": "Add Murder Mystery 2 trading value tiers guide", "status": "queued" },
-    { "id": "lm-14", "kind": "calculator", "slug": "enshrouded-food-buffs", "title": "Build Enshrouded Food Buff & Stamina/Mana Stack Planner", "status": "queued" },
-    { "id": "lm-15", "kind": "game_guide", "slug": "anime-adventures", "title": "Add Anime Adventures gem codes & banner odds guide", "status": "queued" }
+    { "id": "lm-01", "kind": "calculator", "slug": "stardew-crop-profit", "title": "Build Stardew Valley Season Crop Gold/Day & Keg/Jar ROI Calculator (Steam)", "status": "queued" },
+    { "id": "lm-02", "kind": "calculator", "slug": "balatro-mult-calc", "title": "Build Balatro Chips × Mult × XMult Scoring Simulator (Steam)", "status": "queued" },
+    { "id": "lm-03", "kind": "codes_refresh", "slug": "fisch", "title": "Verify Fisch active codes & event update status", "status": "queued" },
+    { "id": "lm-04", "kind": "calculator", "slug": "satisfactory-power-calc", "title": "Build Satisfactory Generator Fuel & Power Grid Calculator (Steam)", "status": "queued" },
+    { "id": "lm-05", "kind": "guide", "slug": "palworld-work-speed-math", "title": "Write Palworld Work Speed, Artisan & Nocturnal Throughput Guide (Steam)", "status": "queued" },
+    { "id": "lm-06", "kind": "calculator", "slug": "core-keeper-mining", "title": "Build Core Keeper Mining Damage & Drill Smelting Calculator (Steam)", "status": "queued" },
+    { "id": "lm-07", "kind": "codes_refresh", "slug": "grow-a-garden", "title": "Verify Grow a Garden active codes & new weather mutations", "status": "queued" },
+    { "id": "lm-08", "kind": "calculator", "slug": "terraria-dps-calc", "title": "Build Terraria Armor Defense & Crit DPS Math Calculator (Steam)", "status": "queued" },
+    { "id": "lm-09", "kind": "guide", "slug": "valheim-food-stamina-combinations", "title": "Write Valheim Best Food Combinations by Biome Formula Guide (Steam)", "status": "queued" },
+    { "id": "lm-10", "kind": "calculator", "slug": "v-rising-servant-calc", "title": "Build V Rising Servant Expertise & Hunt Success Odds Calculator (Steam)", "status": "queued" },
+    { "id": "lm-11", "kind": "codes_refresh", "slug": "blox-fruits", "title": "Verify Blox Fruits 2x EXP & Stat Reset codes", "status": "queued" },
+    { "id": "lm-12", "kind": "calculator", "slug": "risk-of-rain-2-proc", "title": "Build Risk of Rain 2 Proc Chain & Tougher Times Scaling Calculator (Steam)", "status": "queued" }
   ]
 }

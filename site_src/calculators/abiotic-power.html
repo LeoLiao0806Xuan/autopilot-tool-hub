@@ -1,0 +1,76 @@
+<main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/abiotic-factor/index.html">Abiotic Factor</a> / Power Grid Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · Abiotic Factor</span>
+    <h1>Abiotic Factor Night Blackout &amp; Battery Chain Calculator</h1>
+    <p>Keep your refrigerators, repair benches, and Tesla coils alive through the 9:00 PM – 6:00 AM facility blackout by sizing Makeshift or Industrial batteries accurately.</p>
+  </section>
+  <!--AD_TOP-->
+  <section class="panel">
+    <h2>Select Appliances Connected to One Wall Socket</h2>
+    <div class="check-grid" id="abApps"></div>
+    <div class="calc-grid">
+      <div class="field"><label for="abHrs">Blackout Duration (In-Game Hrs)</label><input id="abHrs" type="number" min="1" max="14" value="9" /></div>
+      <div class="field"><label for="abMk">Makeshift Batteries (50 cap)</label><input id="abMk" type="number" min="0" max="20" value="2" /></div>
+      <div class="field"><label for="abInd">Industrial Batteries (150 cap)</label><input id="abInd" type="number" min="0" max="10" value="0" /></div>
+    </div>
+    <div class="verdict-box ok" id="abVerdict">
+      <div><strong id="abTitle" style="font-size:18px;">Checking...</strong><div id="abSub" style="font-size:13px;"></div></div>
+      <span class="badge info">9 PM – 6 AM Cycle</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Connected Draw</div><div class="kpi-val" id="abDraw">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total Nightly Need</div><div class="kpi-val brand" id="abNeed">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Stored Capacity</div><div class="kpi-val" id="abCap">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Batteries Suggested</div><div class="kpi-val green" id="abRec">-</div></div>
+    </div>
+    <p style="font-size:12.5px;color:#64748b;margin:0;">Tip: In Abiotic Factor, batteries daisy-chain in series between the wall socket and power strips. Reserve an extra 15% safety margin for heavy Tesla defense nights.</p>
+  </section>
+</main>
+<script>
+(function(){
+  const APPS = [
+    { name: "Compact Refrigerator", draw: 10, on: true },
+    { name: "Freezer (Perishables)", draw: 12, on: true },
+    { name: "Charging Station", draw: 8, on: false },
+    { name: "Repair & Salvage Bench", draw: 6, on: false },
+    { name: "Crafting Bench", draw: 5, on: false },
+    { name: "Tesla Coil Defense", draw: 18, on: false },
+    { name: "Portable Heater / AC", draw: 14, on: false },
+    { name: "Cooking Stove", draw: 8, on: false }
+  ];
+  document.getElementById("abApps").innerHTML = APPS.map((a,i)=>`<label class="check-chip"><input type="checkbox" class="ab-chk" data-draw="${a.draw}" ${a.on?"checked":""}/> ${a.name} (${a.draw}/hr)</label>`).join("");
+  function calc(){
+    let draw = 0;
+    document.querySelectorAll(".ab-chk:checked").forEach(el => draw += Number(el.dataset.draw)||0);
+    const hrs = Math.max(1, Number(document.getElementById("abHrs").value)||9);
+    const mk = Math.max(0, Number(document.getElementById("abMk").value)||0);
+    const ind = Math.max(0, Number(document.getElementById("abInd").value)||0);
+    const need = draw * hrs;
+    const cap = mk * 50 + ind * 150;
+    const recMk = Math.ceil((need * 1.15) / 50);
+    const vb = document.getElementById("abVerdict");
+    if (cap >= need && need > 0) {
+      vb.className = "verdict-box ok";
+      document.getElementById("abTitle").textContent = "Survives Full Blackout!";
+      document.getElementById("abSub").textContent = `Surplus reserve: ${cap - need} charge remaining at 6:00 AM.`;
+    } else if (need === 0) {
+      vb.className = "verdict-box warn";
+      document.getElementById("abTitle").textContent = "Select at least one appliance";
+      document.getElementById("abSub").textContent = "";
+    } else {
+      vb.className = "verdict-box err";
+      const shutHrs = (cap / Math.max(1, draw)).toFixed(1);
+      document.getElementById("abTitle").textContent = `Power Fails Early (~${shutHrs} hrs)`;
+      document.getElementById("abSub").textContent = `Short by ${need - cap} charge—add ${Math.ceil((need - cap)/50)} Makeshift or 1 Industrial battery.`;
+    }
+    document.getElementById("abDraw").textContent = `${draw}/hr`;
+    document.getElementById("abNeed").textContent = `${need} cap`;
+    document.getElementById("abCap").textContent = `${cap} cap`;
+    document.getElementById("abRec").textContent = `${recMk}× Makeshift`;
+  }
+  document.getElementById("abApps").addEventListener("change", calc);
+  ["abHrs","abMk","abInd"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  calc();
+})();
+</script>

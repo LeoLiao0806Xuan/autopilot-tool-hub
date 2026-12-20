@@ -1,19 +1,15 @@
 # LootMath
 
-> Fast, no-bloat value calculators, crafting material planners, gacha odds simulators, and verified active codes for trending Roblox and Steam indie games.
+> Formula-transparent value calculators, crafting planners, power-grid sizers, and gacha odds simulators for Steam indie and Roblox games. Zero bloat, zero pop-ups.
 
-## Calculators
-- [Fisch Catch & Mutation Value Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/): Calculate exact C$ sell values with Shiny, Sparkling, and mutation multipliers.
-- [Grow a Garden Mutation Stack Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/): Weight-squared scaling with Gold/Rainbow and stacked environmental mutations.
-- [Blox Fruits Trade Value (W/F/L) & Stat Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/): Check fruit trade fairness, 40% Beli gap rules, and optimal Level 2600 stat splits.
-- [Trait Reroll & RNG Aura Odds Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/gacha-rng-odds/): Exact hit probability, 50%/90% rolls, and AFK hours for Anime Vanguards & Sol's RNG.
-- [Palworld Cake & 4-Passive Breeding Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/): Bulk Cake ingredients, egg incubation timers, and clean parent inheritance odds.
-- [Valheim Ore, Coal & Upgrade Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/): Exact ingot, coal (2:1 ratio), smelter time, and boat trip totals for Lv1-Lv4 gear.
-
-## Active Codes
-- [Blox Fruits Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/blox-fruits/): Verified 2026-12-20
-- [Fisch Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/fisch/): Verified 2026-12-20
-- [Grow a Garden Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/grow-a-garden/): Verified 2026-12-20
-- [Anime Vanguards Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/anime-vanguards/): Verified 2026-12-20
-- [Sol's RNG Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/sols-rng/): Verified 2026-12-20
-- [Volleyball Legends Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/volleyball-legends/): Verified 2026-12-20
+## Dedicated Calculators
+- [Palworld Cake & 4-Passive Breeding Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/): Cake = 5 Flour (15 Wheat) + 8 Red Berries + 7 Milk + 8 Eggs + 2 Honey per egg. Clean zero-noise parents (4+0, 3+1, or 2+2) yield roughly ~10% chance per egg of passing all 4 exact traits.
+- [Valheim Ore, Coal & Upgrade Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/): TotalIngots = BaseCraft + (UpgradePerLevel × (TargetLv − 1)). Smelting requires exactly 2 Coal (2 Wood in Charcoal Kiln) per 1 Ore at ~30s per ingot per Smelter.
+- [Enshrouded Skill Points, Food & Flame Altar Planner](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/): SkillPoints = (Level − 1) × 2 + ShroudRootBonus. Each Constitution point adds +50 HP, Endurance +10 Stamina, and Intelligence +20 Mana while food buffs are active.
+- [Abiotic Factor Night Blackout Battery Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/): NightlyNeed = Sum(ApplianceDrawPerHr) × BlackoutHours. StoredCapacity = (Makeshift × 50) + (Industrial × 150). Add ~15% reserve buffer for defense spikes.
+- [Soulmask Tribe Smelting & Charcoal Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/): SpeedMultiplier = 1 + (WorkerProficiency / 120) × 0.65. TotalMinutes = (Ingots × BaseSecPerIngot) / (FurnaceCount × SpeedMultiplier × 60).
+- [Fisch Catch & Mutation Value Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/): SellValue = (BaseC$PerKg × WeightKg) × Shiny(1.85) × Sparkling(1.85) × MutationMultiplier. BreakEvenRolls = floor((FinalValue − BaseValue) / AppraiseFee).
+- [Grow a Garden Mutation Stack Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/): FinalValue = BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1)).
+- [Blox Fruits Trade Value (W/F/L) & Stat Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/): TradeDelta = Sum(TheirCommunityValue) − Sum(YourCommunityValue). In-game trade lock triggers when min(BeliA, BeliB) < 0.60 × max(BeliA, BeliB). TotalStatPoints = (Level − 1) × 3.
+- [Anime Vanguards Trait Reroll & Gem Budget Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/anime-vanguards-traits/): P(≥1 hit in n rolls) = 1 − (1 − p)ⁿ. Confidence rolls: n = ceil(ln(1 − C) / ln(1 − p)), where C = 0.50, 0.90, or 0.99.
+- [Sol's RNG Aura Luck, Biome & AFK Hours Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sols-rng-odds/): EffectiveProb = min(1, (Luck × BiomeBonus) / BaseDenominator). SessionChance = 1 − (1 − p)ʳᵒˡˡˢ where rolls = (Hours × 3600) / SecondsPerRoll.

@@ -1,117 +1,111 @@
 {
-  "built_at": "2026-12-20 19:05:12",
+  "built_at": "2026-12-20 19:19:10",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 12,
+  "tool_count": 10,
   "guide_count": 10,
-  "total_urls": 33,
+  "total_urls": 39,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
       "lastmod": "2026-12-20",
       "priority": "1.0",
-      "title": "LootMath — Game Calculators, Verified Codes & Build Guides"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/",
-      "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "title": "Fisch Catch & Mutation Value Calculator"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/",
-      "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "title": "Grow a Garden Mutation Stack Calculator"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/",
-      "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "title": "Blox Fruits Trade Value (W/F/L) & Stat Calculator"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/gacha-rng-odds/",
-      "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "title": "Trait Reroll & RNG Aura Odds Calculator"
+      "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.95",
       "title": "Valheim Ore, Coal & Upgrade Calculator"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Enshrouded Skill Points, Food & Flame Altar Planner"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Abiotic Factor Night Blackout Battery Calculator"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Soulmask Tribe Smelting & Charcoal Calculator"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Fisch Catch & Mutation Value Calculator"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Grow a Garden Mutation Stack Calculator"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Blox Fruits Trade Value (W/F/L) & Stat Calculator"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/anime-vanguards-traits/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Anime Vanguards Trait Reroll & Gem Budget Calculator"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sols-rng-odds/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Sol's RNG Aura Luck, Biome & AFK Hours Calculator"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/blox-fruits/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.65",
       "title": "Blox Fruits Codes (Verified 2026-12-20) | LootMath"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/fisch/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.65",
       "title": "Fisch Codes (Verified 2026-12-20) | LootMath"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/grow-a-garden/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.65",
       "title": "Grow a Garden Codes (Verified 2026-12-20) | LootMath"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/anime-vanguards/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.65",
       "title": "Anime Vanguards Codes (Verified 2026-12-20) | LootMath"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/sols-rng/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.65",
       "title": "Sol's RNG Codes (Verified 2026-12-20) | LootMath"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/volleyball-legends/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
+      "priority": "0.65",
       "title": "Volleyball Legends Codes (Verified 2026-12-20) | LootMath"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/fisch/",
-      "lastmod": "2026-12-20",
-      "priority": "0.8",
-      "title": "Fisch Hub"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/grow-a-garden/",
-      "lastmod": "2026-12-20",
-      "priority": "0.8",
-      "title": "Grow a Garden Hub"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/blox-fruits/",
-      "lastmod": "2026-12-20",
-      "priority": "0.8",
-      "title": "Blox Fruits Hub"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/anime-vanguards/",
-      "lastmod": "2026-12-20",
-      "priority": "0.8",
-      "title": "Anime Vanguards Hub"
-    },
-    {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/sols-rng/",
-      "lastmod": "2026-12-20",
-      "priority": "0.8",
-      "title": "Sol's RNG Hub"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/palworld/",
@@ -144,64 +138,106 @@
       "title": "Soulmask Hub"
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/fisch/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Fisch Hub"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/grow-a-garden/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Grow a Garden Hub"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/blox-fruits/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Blox Fruits Hub"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/anime-vanguards/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Anime Vanguards Hub"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/sols-rng/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Sol's RNG Hub"
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/fisch-mutation-money-guide/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Fisch Mutation Multipliers & Appraise Profit Guide (2026)"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/grow-a-garden-mutation-stacking/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Grow a Garden Mutation Stacking Formula: Reach Billions per Crop"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/blox-fruits-trading-and-leveling-guide/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Blox Fruits Trading Value Rules (40% Gap) & Fast Level 2600 Plan"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/anime-vanguards-trait-reroll-math/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Anime Vanguards Trait Reroll Odds: Expected Rolls for Monarch & Ethereal"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/sols-rng-luck-and-afk-odds/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Sol's RNG Luck Multiplier & AFK Aura Odds Explained"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/palworld-breeding-cake-efficiency/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/valheim-biome-ore-upgrade-plan/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Valheim Ore & Coal Planning Guide: Stop Short-Shipping Iron & Silver"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/enshrouded-best-early-builds-guide/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Enshrouded Best Early Builds: Battlemage, Ranger & Barbarian Paths"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/abiotic-factor-base-and-trait-guide/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Abiotic Factor Survival Guide: Best Traits & Base Power Grid Setup"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/soulmask-tribe-automation-guide/",
       "lastmod": "2026-12-20",
-      "priority": "0.75",
+      "priority": "0.8",
       "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/about/",
+      "lastmod": "2026-12-20",
+      "priority": "0.5",
+      "title": "About LootMath"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/privacy/",
+      "lastmod": "2026-12-20",
+      "priority": "0.4",
+      "title": "Privacy Policy"
     }
   ]
 }

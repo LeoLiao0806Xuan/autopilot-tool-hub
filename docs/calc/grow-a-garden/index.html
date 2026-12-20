@@ -4,22 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grow a Garden Mutation Stack Calculator | LootMath</title>
-  <meta name="description" content="Weight-squared scaling with Gold/Rainbow and stacked environmental mutations." />
+  <meta name="description" content="Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations." />
   <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/" />
   <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
   <link rel="stylesheet" href="../../styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Grow a Garden Mutation Stack Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Weight-squared scaling with Gold/Rainbow and stacked environmental mutations.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Grow a Garden Mutation Stack Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does crop weight matter so much?", "acceptedAnswer": {"@type": "Answer", "text": "Weight enters as a squared ratio—doubling a fruit's weight quadruples its sell value before mutations."}}, {"@type": "Question", "name": "Is Rainbow stronger than Gold?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rainbow is 50× compared to Gold's 20× growth multiplier."}}]}</script>
+  <meta name="rating" content="general" />
+  <script>window.lootTrack=function(){};</script>
 </head>
 <body>
   <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../../index.html#calculators">Calculators</a>
-      <a href="../../index.html#codes">Active Codes</a>
-      <a href="../../index.html#games">Games</a>
+      <a href="../../index.html#steam-calcs">Steam Tools</a>
+      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
       <a href="../../index.html#guides">Guides</a>
+      <a href="../../index.html#codes">Codes</a>
+      <a href="../../about/index.html">About</a>
     </nav>
   </div>
 </header>
@@ -57,6 +60,14 @@
     <a class="btn btn-primary" href="../../codes/grow-a-garden/index.html">View Active Codes →</a>
   </section>
 </main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:#334155;font-size:14px;">FinalValue = BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1)).</p>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+  </section>
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why does crop weight matter so much?</strong><div>Weight enters as a squared ratio—doubling a fruit&#x27;s weight quadruples its sell value before mutations.</div></div><div class="faq-item"><strong>Is Rainbow stronger than Gold?</strong><div>Yes. Rainbow is 50× compared to Gold&#x27;s 20× growth multiplier.</div></div></section>
+</div>
 <script>
 (function(){
   const CROPS = [
@@ -105,9 +116,11 @@
 </script>
 
   <footer class="footer">
-  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
   <div style="margin-top:6px;">
     <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
     <a href="../../sitemap.xml">Sitemap</a>·
     <a href="../../rss.xml">RSS</a>·
     <a href="../../llms.txt">llms.txt</a>

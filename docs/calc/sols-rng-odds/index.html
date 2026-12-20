@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sol&#x27;s RNG Aura Luck, Biome &amp; AFK Hours Calculator | LootMath</title>
+  <meta name="description" content="Convert &#x27;1 in X&#x27; aura rarities with Luck Multipliers and biome bonuses into real AFK hours." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sols-rng-odds/" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sol's RNG Aura Luck, Biome & AFK Hours Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Convert '1 in X' aura rarities with Luck Multipliers and biome bonuses into real AFK hours.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many rolls happen in an 8-hour AFK session?", "acceptedAnswer": {"@type": "Answer", "text": "At 1.2 seconds per roll, 8 hours produces roughly 24,000 rolls."}}, {"@type": "Question", "name": "Does matching the native biome stack with Luck?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Native biome reductions substantially improve your effective denominator."}}]}</script>
+  <meta name="rating" content="general" />
+  <script>window.lootTrack=function(){};</script>
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html#steam-calcs">Steam Tools</a>
+      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
+      <a href="../../index.html#guides">Guides</a>
+      <a href="../../index.html#codes">Codes</a>
+      <a href="../../about/index.html">About</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/sols-rng/index.html">Sol's RNG</a> / Aura Luck Odds</div>
+  <section class="hero">
+    <span class="hero-pill">Roblox · Sol's RNG</span>
+    <h1>Sol's RNG Aura Luck, Biome &amp; AFK Hours Calculator</h1>
+    <p>Convert any "1 in X" aura rarity with your glove/potion Luck Multiplier and native Biome bonus into real odds and overnight AFK hours.</p>
+  </section>
+  
+  <section class="panel">
+    <div class="calc-grid">
+      <div class="field"><label for="srPreset">Aura Rarity Preset</label>
+        <select id="srPreset">
+          <option value="100000">1 in 100,000</option>
+          <option value="1000000" selected>1 in 1,000,000 (1M)</option>
+          <option value="10000000">1 in 10,000,000 (10M)</option>
+          <option value="99999999">1 in 99,999,999 (~100M)</option>
+          <option value="250000000">1 in 250,000,000 (250M)</option>
+        </select>
+      </div>
+      <div class="field"><label for="srBase">Base Denominator (X)</label><input id="srBase" type="number" min="2" value="1000000" /></div>
+      <div class="field"><label for="srLuck">Total Luck Multiplier</label><input id="srLuck" type="number" min="1" step="0.5" value="12" /></div>
+      <div class="field"><label for="srBiome">Native Biome Reduction</label>
+        <select id="srBiome"><option value="1">Standard (1×)</option><option value="2">Biome Match (2×)</option><option value="5">Rare Biome (5×)</option><option value="10">Breakthrough Match (10×)</option></select>
+      </div>
+      <div class="field"><label for="srSpr">Seconds per Roll</label><input id="srSpr" type="number" min="0.1" step="0.1" value="1.2" /></div>
+      <div class="field"><label for="srHours">AFK Session (Hours)</label><input id="srHours" type="number" min="0.5" step="0.5" value="8" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Effective Odds</div><div class="kpi-val brand" id="srEff">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Rolls in Session</div><div class="kpi-val" id="srSession">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Session Hit Chance</div><div class="kpi-val green" id="srChance">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">50% / 90% AFK Hours</div><div class="kpi-val" id="srHrs" style="font-size:17px;">-</div></div>
+    </div>
+    <p style="font-size:12.5px;color:#64748b;margin:0;">Effective single-roll probability: <code>p = min(1, (Luck × BiomeBonus) / BaseX)</code>.</p>
+  </section>
+</main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:#334155;font-size:14px;">EffectiveProb = min(1, (Luck × BiomeBonus) / BaseDenominator). SessionChance = 1 − (1 − p)ʳᵒˡˡˢ where rolls = (Hours × 3600) / SecondsPerRoll.</p>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+  </section>
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>How many rolls happen in an 8-hour AFK session?</strong><div>At 1.2 seconds per roll, 8 hours produces roughly 24,000 rolls.</div></div><div class="faq-item"><strong>Does matching the native biome stack with Luck?</strong><div>Yes. Native biome reductions substantially improve your effective denominator.</div></div></section>
+</div>
+<script>
+(function(){
+  const pre = document.getElementById("srPreset");
+  pre.addEventListener("change", () => { document.getElementById("srBase").value = pre.value; calc(); });
+  function calc(){
+    const base = Math.max(2, Number(document.getElementById("srBase").value)||1000000);
+    const luck = Math.max(1, Number(document.getElementById("srLuck").value)||1);
+    const biome = Math.max(1, Number(document.getElementById("srBiome").value)||1);
+    const spr = Math.max(0.05, Number(document.getElementById("srSpr").value)||1.2);
+    const hrs = Math.max(0.1, Number(document.getElementById("srHours").value)||8);
+    const effDenom = Math.max(1, base / (luck * biome));
+    const p = Math.min(1, 1 / effDenom);
+    const rolls = Math.floor((hrs * 3600) / spr);
+    const chance = p >= 1 ? 100 : (1 - Math.exp(rolls * Math.log(1 - p))) * 100;
+    const h50 = p >= 1 ? 0 : (Math.log(0.5) / Math.log(1 - p)) * spr / 3600;
+    const h90 = p >= 1 ? 0 : (Math.log(0.1) / Math.log(1 - p)) * spr / 3600;
+    document.getElementById("srEff").textContent = "1 in " + Math.round(effDenom).toLocaleString("en-US");
+    document.getElementById("srSession").textContent = rolls.toLocaleString("en-US");
+    document.getElementById("srChance").textContent = chance.toFixed(2) + "%";
+    document.getElementById("srHrs").textContent = `${h50.toFixed(1)}h / ${h90.toFixed(1)}h`;
+  }
+  ["srBase","srLuck","srBiome","srSpr","srHours"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  calc();
+})();
+</script>
+
+  <footer class="footer">
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -4,22 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator | LootMath</title>
-  <meta name="description" content="Check fruit trade fairness, 40% Beli gap rules, and optimal Level 2600 stat splits." />
+  <meta name="description" content="Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts." />
   <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/" />
   <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
   <link rel="stylesheet" href="../../styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Blox Fruits Trade Value (W/F/L) & Stat Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Check fruit trade fairness, 40% Beli gap rules, and optimal Level 2600 stat splits.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Blox Fruits Trade Value (W/F/L) & Stat Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do community values differ from Beli shop prices?", "acceptedAnswer": {"@type": "Answer", "text": "PvP and grinding demand (e.g., Buddha, Portal, Dragon) drives player trading value far above static NPC Beli prices."}}, {"@type": "Question", "name": "How do I reset my stats for free?", "acceptedAnswer": {"@type": "Answer", "text": "Use an active stat reset code (such as KITT_RESET) before reallocating."}}]}</script>
+  <meta name="rating" content="general" />
+  <script>window.lootTrack=function(){};</script>
 </head>
 <body>
   <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../../index.html#calculators">Calculators</a>
-      <a href="../../index.html#codes">Active Codes</a>
-      <a href="../../index.html#games">Games</a>
+      <a href="../../index.html#steam-calcs">Steam Tools</a>
+      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
       <a href="../../index.html#guides">Guides</a>
+      <a href="../../index.html#codes">Codes</a>
+      <a href="../../about/index.html">About</a>
     </nav>
   </div>
 </header>
@@ -72,6 +75,14 @@
     <a class="btn btn-primary" href="../../codes/blox-fruits/index.html">Copy Active Codes →</a>
   </section>
 </main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:#334155;font-size:14px;">TradeDelta = Sum(TheirCommunityValue) − Sum(YourCommunityValue). In-game trade lock triggers when min(BeliA, BeliB) &lt; 0.60 × max(BeliA, BeliB). TotalStatPoints = (Level − 1) × 3.</p>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+  </section>
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why do community values differ from Beli shop prices?</strong><div>PvP and grinding demand (e.g., Buddha, Portal, Dragon) drives player trading value far above static NPC Beli prices.</div></div><div class="faq-item"><strong>How do I reset my stats for free?</strong><div>Use an active stat reset code (such as KITT_RESET) before reallocating.</div></div></section>
+</div>
 <script>
 (function(){
   const FRUITS = [
@@ -141,9 +152,11 @@
 </script>
 
   <footer class="footer">
-  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
   <div style="margin-top:6px;">
     <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
     <a href="../../sitemap.xml">Sitemap</a>·
     <a href="../../rss.xml">RSS</a>·
     <a href="../../llms.txt">llms.txt</a>

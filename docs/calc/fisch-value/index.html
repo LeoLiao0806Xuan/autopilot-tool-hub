@@ -4,22 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fisch Catch &amp; Mutation Value Calculator | LootMath</title>
-  <meta name="description" content="Calculate exact C$ sell values with Shiny, Sparkling, and mutation multipliers." />
+  <meta name="description" content="Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls." />
   <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/" />
   <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
   <link rel="stylesheet" href="../../styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fisch Catch & Mutation Value Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Calculate exact C$ sell values with Shiny, Sparkling, and mutation multipliers.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fisch Catch & Mutation Value Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do Shiny and Sparkling stack together in Fisch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Together they give ~3.42× before multiplying by any single mutation."}}, {"@type": "Question", "name": "Can one fish hold two primary mutations?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only one mutation applies alongside Shiny/Sparkling."}}]}</script>
+  <meta name="rating" content="general" />
+  <script>window.lootTrack=function(){};</script>
 </head>
 <body>
   <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../../index.html#calculators">Calculators</a>
-      <a href="../../index.html#codes">Active Codes</a>
-      <a href="../../index.html#games">Games</a>
+      <a href="../../index.html#steam-calcs">Steam Tools</a>
+      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
       <a href="../../index.html#guides">Guides</a>
+      <a href="../../index.html#codes">Codes</a>
+      <a href="../../about/index.html">About</a>
     </nav>
   </div>
 </header>
@@ -59,6 +62,14 @@
     <a class="btn btn-primary" href="../../codes/fisch/index.html">View Active Fisch Codes →</a>
   </section>
 </main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:#334155;font-size:14px;">SellValue = (BaseC$PerKg × WeightKg) × Shiny(1.85) × Sparkling(1.85) × MutationMultiplier. BreakEvenRolls = floor((FinalValue − BaseValue) / AppraiseFee).</p>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+  </section>
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Do Shiny and Sparkling stack together in Fisch?</strong><div>Yes. Together they give ~3.42× before multiplying by any single mutation.</div></div><div class="faq-item"><strong>Can one fish hold two primary mutations?</strong><div>No. Only one mutation applies alongside Shiny/Sparkling.</div></div></section>
+</div>
 <script>
 (function(){
   const FISH = [
@@ -114,9 +125,11 @@
 </script>
 
   <footer class="footer">
-  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
   <div style="margin-top:6px;">
     <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
     <a href="../../sitemap.xml">Sitemap</a>·
     <a href="../../rss.xml">RSS</a>·
     <a href="../../llms.txt">llms.txt</a>

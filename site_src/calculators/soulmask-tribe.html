@@ -1,0 +1,63 @@
+<main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/soulmask/index.html">Soulmask</a> / Tribe Production Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · Soulmask</span>
+    <h1>Soulmask Tribe Smelting, Charcoal &amp; Proficiency Calculator</h1>
+    <p>Keep your tribe furnaces running without jams. Compute exact raw ore, alloy additives, charcoal wood, and smelting batch duration based on worker Kiln proficiency.</p>
+  </section>
+  <!--AD_TOP-->
+  <section class="panel">
+    <div class="calc-grid-4">
+      <div class="field"><label for="smMetal">Target Metal / Alloy</label>
+        <select id="smMetal">
+          <option value="copper">Copper Ingot</option>
+          <option value="bronze" selected>Bronze Ingot (Cu + Sn)</option>
+          <option value="iron">Iron Ingot</option>
+          <option value="steel">Steel Ingot (Fe + Coal + Flux)</option>
+        </select>
+      </div>
+      <div class="field"><label for="smQty">Target Ingot Count</label><input id="smQty" type="number" min="1" max="5000" value="120" /></div>
+      <div class="field"><label for="smFurnaces">Active Furnaces</label><input id="smFurnaces" type="number" min="1" max="12" value="2" /></div>
+      <div class="field"><label for="smProf">Worker Kiln Proficiency (1–120)</label><input id="smProf" type="number" min="1" max="120" value="60" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Primary Raw Ore</div><div class="kpi-val" id="smOre">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Alloy Additive</div><div class="kpi-val brand" id="smAdd" style="font-size:16px;">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Charcoal Needed</div><div class="kpi-val" id="smChar">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Smelt Time</div><div class="kpi-val green" id="smTime">-</div></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Input Material</th><th>Per Ingot</th><th>Batch Total</th></tr></thead><tbody id="smTable"></tbody></table></div>
+  </section>
+</main>
+<script>
+(function(){
+  const RECIPES = {
+    copper: { ore: "Copper Ore", orePer: 2, add: "None", addPer: 0, charPer: 2, secPer: 18 },
+    bronze: { ore: "Copper Ore", orePer: 2, add: "Tin Ore", addPer: 1, charPer: 3, secPer: 24 },
+    iron:   { ore: "Iron Ore",   orePer: 2, add: "None", addPer: 0, charPer: 3, secPer: 30 },
+    steel:  { ore: "Iron Ore",   orePer: 3, add: "Limestone / Flux", addPer: 2, charPer: 5, secPer: 40 }
+  };
+  function calc(){
+    const r = RECIPES[document.getElementById("smMetal").value];
+    const qty = Math.max(1, Number(document.getElementById("smQty").value)||1);
+    const furn = Math.max(1, Number(document.getElementById("smFurnaces").value)||1);
+    const prof = Math.min(120, Math.max(1, Number(document.getElementById("smProf").value)||60));
+    const speedMult = 1 + (prof / 120) * 0.65;
+    const totalMins = Math.ceil((qty * r.secPer) / (furn * speedMult * 60));
+
+    document.getElementById("smOre").textContent = `${(qty * r.orePer).toLocaleString()} ${r.ore}`;
+    document.getElementById("smAdd").textContent = r.addPer ? `${(qty * r.addPer).toLocaleString()} ${r.add}` : "None";
+    document.getElementById("smChar").textContent = `${(qty * r.charPer).toLocaleString()} (~${qty*r.charPer*2} wood)`;
+    document.getElementById("smTime").textContent = `${totalMins} mins`;
+
+    const rows = [
+      `<tr><td>${r.ore}</td><td class="mono">${r.orePer}</td><td class="mono"><strong>${(qty*r.orePer).toLocaleString()}</strong></td></tr>`,
+      r.addPer ? `<tr><td>${r.add}</td><td class="mono">${r.addPer}</td><td class="mono"><strong>${(qty*r.addPer).toLocaleString()}</strong></td></tr>` : "",
+      `<tr><td>Charcoal Fuel</td><td class="mono">${r.charPer}</td><td class="mono"><strong>${(qty*r.charPer).toLocaleString()}</strong></td></tr>`
+    ].join("");
+    document.getElementById("smTable").innerHTML = rows;
+  }
+  ["smMetal","smQty","smFurnaces","smProf"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  calc();
+})();
+</script>

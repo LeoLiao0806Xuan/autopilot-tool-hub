@@ -1,5 +1,65 @@
 [
   {
+    "slug": "palworld",
+    "name": "Palworld",
+    "platform": "Steam",
+    "genre": "Survival / Creature Breeding",
+    "calc_slug": "palworld-breeding",
+    "calc_title": "Palworld Cake & 4-Passive Breeding Calculator",
+    "codes_slug": "",
+    "guide_slug": "palworld-breeding-cake-efficiency",
+    "badge": "Steam Hit",
+    "summary": "Plan bulk Cake ingredients, egg incubation timers, and 4-passive inheritance odds for endgame base and combat Pals."
+  },
+  {
+    "slug": "valheim",
+    "name": "Valheim",
+    "platform": "Steam",
+    "genre": "Survival / Crafting RPG",
+    "calc_slug": "valheim-crafting",
+    "calc_title": "Valheim Ore, Coal & Upgrade Calculator",
+    "codes_slug": "",
+    "guide_slug": "valheim-biome-ore-upgrade-plan",
+    "badge": "Classic Indie",
+    "summary": "Compute exact bronze, iron, silver, black metal, and coal totals for full Lv1–Lv4 armor and weapon upgrades."
+  },
+  {
+    "slug": "enshrouded",
+    "name": "Enshrouded",
+    "platform": "Steam",
+    "genre": "Action RPG / Voxel Survival",
+    "calc_slug": "enshrouded-build",
+    "calc_title": "Enshrouded Skill Points, Food & Flame Altar Planner",
+    "codes_slug": "",
+    "guide_slug": "enshrouded-best-early-builds-guide",
+    "badge": "Popular RPG",
+    "summary": "Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and inspect Flame Altar upgrade keys."
+  },
+  {
+    "slug": "abiotic-factor",
+    "name": "Abiotic Factor",
+    "platform": "Steam",
+    "genre": "Co-op Sci-Fi Survival",
+    "calc_slug": "abiotic-power",
+    "calc_title": "Abiotic Factor Night Blackout Battery Calculator",
+    "codes_slug": "",
+    "guide_slug": "abiotic-factor-base-and-trait-guide",
+    "badge": "Overwhelmingly+",
+    "summary": "Size daisy-chained Makeshift and Industrial batteries to keep fridges and Tesla coils running through the 9 PM–6 AM blackout."
+  },
+  {
+    "slug": "soulmask",
+    "name": "Soulmask",
+    "platform": "Steam",
+    "genre": "Tribe Management / Survival",
+    "calc_slug": "soulmask-tribe",
+    "calc_title": "Soulmask Tribe Smelting & Charcoal Calculator",
+    "codes_slug": "",
+    "guide_slug": "soulmask-tribe-automation-guide",
+    "badge": "Deep Crafting",
+    "summary": "Calculate exact raw ore, tin/flux, charcoal wood, and smelting batch duration scaled by worker Kiln proficiency."
+  },
+  {
     "slug": "fisch",
     "name": "Fisch",
     "platform": "Roblox",
@@ -33,90 +93,30 @@
     "codes_slug": "blox-fruits",
     "guide_slug": "blox-fruits-trading-and-leveling-guide",
     "badge": "Top CCU",
-    "summary": "Check W/F/L fruit trades with 40% gap rules, allocate optimal stat points up to Level 2600, and grab active 2x EXP codes."
+    "summary": "Check W/F/L fruit trades with 40% gap rules, allocate optimal stat points up to Level 2600, and check 2x EXP boosts."
   },
   {
     "slug": "anime-vanguards",
     "name": "Anime Vanguards",
     "platform": "Roblox",
     "genre": "Tower Defense / Gacha",
-    "calc_slug": "gacha-rng-odds",
-    "calc_title": "Trait Reroll & RNG Odds Calculator",
+    "calc_slug": "anime-vanguards-traits",
+    "calc_title": "Anime Vanguards Trait Reroll Calculator",
     "codes_slug": "anime-vanguards",
     "guide_slug": "anime-vanguards-trait-reroll-math",
     "badge": "High Intent",
-    "summary": "Exact probability math for rolling Monarch, Ethereal, or Solar traits plus reroll token cost planning."
+    "summary": "Exact geometric probability math for Monarch, Ethereal, Deadeye, and Solar trait rerolls plus gem budget planning."
   },
   {
     "slug": "sols-rng",
     "name": "Sol's RNG",
     "platform": "Roblox",
     "genre": "RNG / Aura Hunting",
-    "calc_slug": "gacha-rng-odds",
-    "calc_title": "Sol's RNG Aura & Luck Odds Calculator",
+    "calc_slug": "sols-rng-odds",
+    "calc_title": "Sol's RNG Aura Luck & AFK Hours Calculator",
     "codes_slug": "sols-rng",
     "guide_slug": "sols-rng-luck-and-afk-odds",
     "badge": "Evergreen",
-    "summary": "Convert '1 in X' aura odds with your Luck Multiplier into 50%/90%/99% roll counts and estimated AFK hours."
-  },
-  {
-    "slug": "palworld",
-    "name": "Palworld",
-    "platform": "Steam",
-    "genre": "Survival / Creature Breeding",
-    "calc_slug": "palworld-breeding",
-    "calc_title": "Palworld Cake & Breeding Odds Calculator",
-    "codes_slug": "",
-    "guide_slug": "palworld-breeding-cake-efficiency",
-    "badge": "Steam Hit",
-    "summary": "Plan bulk Cake ingredients, egg incubation timers, and 4-passive inheritance odds for endgame base & combat Pals."
-  },
-  {
-    "slug": "valheim",
-    "name": "Valheim",
-    "platform": "Steam",
-    "genre": "Survival / Crafting RPG",
-    "calc_slug": "valheim-crafting",
-    "calc_title": "Valheim Ore, Coal & Upgrade Calculator",
-    "codes_slug": "",
-    "guide_slug": "valheim-biome-ore-upgrade-plan",
-    "badge": "Classic Indie",
-    "summary": "Compute exact bronze, iron, silver, black metal, and coal totals for full Lv1–Lv4 armor and weapon upgrades."
-  },
-  {
-    "slug": "enshrouded",
-    "name": "Enshrouded",
-    "platform": "Steam",
-    "genre": "Action RPG / Voxel Survival",
-    "calc_slug": "valheim-crafting",
-    "calc_title": "Survival Gear & Resource Planner",
-    "codes_slug": "",
-    "guide_slug": "enshrouded-best-early-builds-guide",
-    "badge": "Popular RPG",
-    "summary": "Action-RPG progression guide covering Mage, Ranger, and Barbarian skill paths and early crafting bottlenecks."
-  },
-  {
-    "slug": "abiotic-factor",
-    "name": "Abiotic Factor",
-    "platform": "Steam",
-    "genre": "Co-op Sci-Fi Survival",
-    "calc_slug": "valheim-crafting",
-    "calc_title": "Crafting Batch Material Planner",
-    "codes_slug": "",
-    "guide_slug": "abiotic-factor-base-and-trait-guide",
-    "badge": "Overwhelmingly+",
-    "summary": "Best starter traits, base power-grid tips, and mid-game lab sector survival checklist."
-  },
-  {
-    "slug": "soulmask",
-    "name": "Soulmask",
-    "platform": "Steam",
-    "genre": "Tribe Management / Survival",
-    "calc_slug": "valheim-crafting",
-    "calc_title": "Tribe Crafting & Gear Planner",
-    "codes_slug": "",
-    "guide_slug": "soulmask-tribe-automation-guide",
-    "badge": "Deep Crafting",
-    "summary": "Streamline tribe worker roles, furnace automation, and mask progression without micromanagement."
+    "summary": "Convert '1 in X' aura odds with your Luck Multiplier and biome bonus into 50%/90% confidence AFK hours."
   }
 ]

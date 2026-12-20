@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Vanguards Trait Reroll &amp; Gem Budget Calculator | LootMath</title>
+  <meta name="description" content="Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/anime-vanguards-traits/" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Anime Vanguards Trait Reroll & Gem Budget Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why isn't 1,000 rolls guaranteed to hit a 0.1% Monarch?", "acceptedAnswer": {"@type": "Answer", "text": "Independent Bernoulli trials give 1 − 0.999¹⁰⁰⁰ ≈ 63.2% success; ~36.8% of players need over 1,000 rolls."}}, {"@type": "Question", "name": "How many rerolls for a 90% chance at Monarch?", "acceptedAnswer": {"@type": "Answer", "text": "2,302 trait rerolls give a 90% probability of hitting Monarch at least once."}}]}</script>
+  <meta name="rating" content="general" />
+  <script>window.lootTrack=function(){};</script>
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html#steam-calcs">Steam Tools</a>
+      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
+      <a href="../../index.html#guides">Guides</a>
+      <a href="../../index.html#codes">Codes</a>
+      <a href="../../about/index.html">About</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/anime-vanguards/index.html">Anime Vanguards</a> / Trait Reroll Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Roblox · Anime Vanguards</span>
+    <h1>Anime Vanguards Trait Reroll &amp; Gem Budget Calculator</h1>
+    <p>Calculate exact geometric drop odds for Monarch, Ethereal, Solar, Deadeye, and Blitz traits—plus 50% / 90% / 99% confidence reroll budgets.</p>
+  </section>
+  
+  <section class="panel">
+    <div class="calc-grid">
+      <div class="field"><label for="avTrait">Target Trait</label>
+        <select id="avTrait">
+          <option value="0.1">Monarch (0.10% · 1 in 1,000)</option>
+          <option value="0.175">Ethereal (0.175% · 1 in 571)</option>
+          <option value="0.375">Deadeye (0.375% · 1 in 267)</option>
+          <option value="0.5">Solar (0.50% · 1 in 200)</option>
+          <option value="1.85">Blitz (1.85% · 1 in 54)</option>
+        </select>
+      </div>
+      <div class="field"><label for="avPct">Custom Chance (%)</label><input id="avPct" type="number" min="0.001" max="100" step="0.01" value="0.1" /></div>
+      <div class="field"><label for="avRolls">Reroll Tokens Available</label><input id="avRolls" type="number" min="1" value="500" /></div>
+      <div class="field"><label for="avCost">Token Cost (Gems / Unit)</label><input id="avCost" type="number" min="0" value="3" /></div>
+      <div class="field"><label for="avUnits">Units Rolling Simultaneously</label><input id="avUnits" type="number" min="1" max="10" value="1" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Chance to Hit</div><div class="kpi-val green" id="avHit">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">50% Rolls Needed</div><div class="kpi-val" id="av50">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">90% Rolls Needed</div><div class="kpi-val brand" id="av90">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">99% Rolls / Budget</div><div class="kpi-val" id="av99" style="font-size:17px;">-</div></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Trait</th><th>Single-Roll Rate</th><th>50% Shot</th><th>90% Shot</th><th>99% Shot</th></tr></thead><tbody id="avTable"></tbody></table></div>
+  </section>
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div><strong>Anime Vanguards Code Status</strong><div style="font-size:13px;color:#475569;">Checked daily—view expired archive and redemption steps.</div></div>
+    <a class="btn" href="../../codes/anime-vanguards/index.html">Check Code Status →</a>
+  </section>
+</main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:#334155;font-size:14px;">P(≥1 hit in n rolls) = 1 − (1 − p)ⁿ. Confidence rolls: n = ceil(ln(1 − C) / ln(1 − p)), where C = 0.50, 0.90, or 0.99.</p>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+  </section>
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why isn&#x27;t 1,000 rolls guaranteed to hit a 0.1% Monarch?</strong><div>Independent Bernoulli trials give 1 − 0.999¹⁰⁰⁰ ≈ 63.2% success; ~36.8% of players need over 1,000 rolls.</div></div><div class="faq-item"><strong>How many rerolls for a 90% chance at Monarch?</strong><div>2,302 trait rerolls give a 90% probability of hitting Monarch at least once.</div></div></section>
+</div>
+<script>
+(function(){
+  const TRAITS = [
+    ["Monarch", 0.1], ["Ethereal", 0.175], ["Deadeye", 0.375], ["Solar", 0.5], ["Blitz", 1.85]
+  ];
+  const sel = document.getElementById("avTrait");
+  const pct = document.getElementById("avPct");
+  sel.addEventListener("change", () => { pct.value = sel.value; calc(); });
+  function needed(p, conf){ return p >= 1 ? 1 : Math.ceil(Math.log(1 - conf) / Math.log(1 - p)); }
+  function calc(){
+    const p = Math.min(1, Math.max(0.00001, (Number(pct.value)||0.1) / 100));
+    const rolls = Math.max(1, Number(document.getElementById("avRolls").value)||1);
+    const cost = Math.max(0, Number(document.getElementById("avCost").value)||0);
+    const units = Math.max(1, Number(document.getElementById("avUnits").value)||1);
+    const perUnit = Math.max(1, Math.floor(rolls / units));
+    const hitOne = (1 - Math.exp(perUnit * Math.log(1 - p))) * 100;
+    const n50 = needed(p, 0.5), n90 = needed(p, 0.9), n99 = needed(p, 0.99);
+    document.getElementById("avHit").textContent = hitOne.toFixed(2) + "%";
+    document.getElementById("av50").textContent = (n50 * units).toLocaleString("en-US");
+    document.getElementById("av90").textContent = (n90 * units).toLocaleString("en-US");
+    document.getElementById("av99").textContent = `${(n99*units).toLocaleString("en-US")} (${(n99*units*cost).toLocaleString("en-US")})`;
+    document.getElementById("avTable").innerHTML = TRAITS.map(([name, rate]) => {
+      const rp = rate / 100;
+      return `<tr><td><strong>${name}</strong></td><td class="mono">${rate}%</td><td class="mono">${needed(rp,0.5).toLocaleString()}</td><td class="mono">${needed(rp,0.9).toLocaleString()}</td><td class="mono">${needed(rp,0.99).toLocaleString()}</td></tr>`;
+    }).join("");
+  }
+  ["avPct","avRolls","avCost","avUnits"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  calc();
+})();
+</script>
+
+  <footer class="footer">
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>

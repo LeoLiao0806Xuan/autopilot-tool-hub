@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soulmask Tribe Smelting &amp; Charcoal Calculator | LootMath</title>
+  <meta name="description" content="Calculate raw ore, alloy additives, charcoal wood, and smelting batch duration scaled by Kiln proficiency." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Soulmask Tribe Smelting & Charcoal Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Calculate raw ore, alloy additives, charcoal wood, and smelting batch duration scaled by Kiln proficiency.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a higher Kiln proficiency worker speed up furnaces?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Specialists with high proficiency noticeably cut batch completion times and reduce bottlenecks."}}, {"@type": "Question", "name": "Why include extra wood for charcoal?", "acceptedAnswer": {"@type": "Answer", "text": "Estimating 2 Wood per Charcoal prevents your kiln worker from stalling mid-run."}}]}</script>
+  <script>window.lootTrack=function(){};</script>
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html#steam-calcs">Steam Tools</a>
+      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
+      <a href="../../index.html#guides">Guides</a>
+      <a href="../../index.html#codes">Codes</a>
+      <a href="../../about/index.html">About</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/soulmask/index.html">Soulmask</a> / Tribe Production Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · Soulmask</span>
+    <h1>Soulmask Tribe Smelting, Charcoal &amp; Proficiency Calculator</h1>
+    <p>Keep your tribe furnaces running without jams. Compute exact raw ore, alloy additives, charcoal wood, and smelting batch duration based on worker Kiln proficiency.</p>
+  </section>
+  
+  <section class="panel">
+    <div class="calc-grid-4">
+      <div class="field"><label for="smMetal">Target Metal / Alloy</label>
+        <select id="smMetal">
+          <option value="copper">Copper Ingot</option>
+          <option value="bronze" selected>Bronze Ingot (Cu + Sn)</option>
+          <option value="iron">Iron Ingot</option>
+          <option value="steel">Steel Ingot (Fe + Coal + Flux)</option>
+        </select>
+      </div>
+      <div class="field"><label for="smQty">Target Ingot Count</label><input id="smQty" type="number" min="1" max="5000" value="120" /></div>
+      <div class="field"><label for="smFurnaces">Active Furnaces</label><input id="smFurnaces" type="number" min="1" max="12" value="2" /></div>
+      <div class="field"><label for="smProf">Worker Kiln Proficiency (1–120)</label><input id="smProf" type="number" min="1" max="120" value="60" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Primary Raw Ore</div><div class="kpi-val" id="smOre">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Alloy Additive</div><div class="kpi-val brand" id="smAdd" style="font-size:16px;">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Charcoal Needed</div><div class="kpi-val" id="smChar">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Smelt Time</div><div class="kpi-val green" id="smTime">-</div></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Input Material</th><th>Per Ingot</th><th>Batch Total</th></tr></thead><tbody id="smTable"></tbody></table></div>
+  </section>
+</main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:#334155;font-size:14px;">SpeedMultiplier = 1 + (WorkerProficiency / 120) × 0.65. TotalMinutes = (Ingots × BaseSecPerIngot) / (FurnaceCount × SpeedMultiplier × 60).</p>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+  </section>
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Does a higher Kiln proficiency worker speed up furnaces?</strong><div>Yes. Specialists with high proficiency noticeably cut batch completion times and reduce bottlenecks.</div></div><div class="faq-item"><strong>Why include extra wood for charcoal?</strong><div>Estimating 2 Wood per Charcoal prevents your kiln worker from stalling mid-run.</div></div></section>
+</div>
+<script>
+(function(){
+  const RECIPES = {
+    copper: { ore: "Copper Ore", orePer: 2, add: "None", addPer: 0, charPer: 2, secPer: 18 },
+    bronze: { ore: "Copper Ore", orePer: 2, add: "Tin Ore", addPer: 1, charPer: 3, secPer: 24 },
+    iron:   { ore: "Iron Ore",   orePer: 2, add: "None", addPer: 0, charPer: 3, secPer: 30 },
+    steel:  { ore: "Iron Ore",   orePer: 3, add: "Limestone / Flux", addPer: 2, charPer: 5, secPer: 40 }
+  };
+  function calc(){
+    const r = RECIPES[document.getElementById("smMetal").value];
+    const qty = Math.max(1, Number(document.getElementById("smQty").value)||1);
+    const furn = Math.max(1, Number(document.getElementById("smFurnaces").value)||1);
+    const prof = Math.min(120, Math.max(1, Number(document.getElementById("smProf").value)||60));
+    const speedMult = 1 + (prof / 120) * 0.65;
+    const totalMins = Math.ceil((qty * r.secPer) / (furn * speedMult * 60));
+
+    document.getElementById("smOre").textContent = `${(qty * r.orePer).toLocaleString()} ${r.ore}`;
+    document.getElementById("smAdd").textContent = r.addPer ? `${(qty * r.addPer).toLocaleString()} ${r.add}` : "None";
+    document.getElementById("smChar").textContent = `${(qty * r.charPer).toLocaleString()} (~${qty*r.charPer*2} wood)`;
+    document.getElementById("smTime").textContent = `${totalMins} mins`;
+
+    const rows = [
+      `<tr><td>${r.ore}</td><td class="mono">${r.orePer}</td><td class="mono"><strong>${(qty*r.orePer).toLocaleString()}</strong></td></tr>`,
+      r.addPer ? `<tr><td>${r.add}</td><td class="mono">${r.addPer}</td><td class="mono"><strong>${(qty*r.addPer).toLocaleString()}</strong></td></tr>` : "",
+      `<tr><td>Charcoal Fuel</td><td class="mono">${r.charPer}</td><td class="mono"><strong>${(qty*r.charPer).toLocaleString()}</strong></td></tr>`
+    ].join("");
+    document.getElementById("smTable").innerHTML = rows;
+  }
+  ["smMetal","smQty","smFurnaces","smProf"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  calc();
+})();
+</script>
+
+  <footer class="footer">
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>
