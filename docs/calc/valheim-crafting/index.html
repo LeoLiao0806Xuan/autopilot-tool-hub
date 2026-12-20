@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../../styles.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Valheim Ore, Coal & Upgrade Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the coal ratio always 2:1?", "acceptedAnswer": {"@type": "Answer", "text": "A standard Valheim Smelter consumes 2 pieces of Coal for every 1 Ore smelted into a metal ingot."}}, {"@type": "Question", "name": "How many Longship trips does a full Iron set take?", "acceptedAnswer": {"@type": "Answer", "text": "A Longship carries 18 stacks of 30 ore (540 total), easily hauling multiple full gear sets at once."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/"}, {"@type": "ListItem", "position": 2, "name": "Steam Tools", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/"}, {"@type": "ListItem", "position": 3, "name": "Valheim Ore, Coal & Upgrade Calculator", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/"}]}</script>
   <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e058286fc5754a51901e446936ee2971"}'></script>
   <script>window.lootTrack=function(){};</script>
@@ -29,10 +30,10 @@
   <div class="topbar-inner">
     <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../../index.html#steam-calcs">Steam Tools</a>
-      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
+      <a href="../../steam/index.html">Steam Tools</a>
+      <a href="../../roblox/index.html">Roblox Tools</a>
+      <a href="../../formulas/index.html">Formulas</a>
       <a href="../../index.html#guides">Guides</a>
-      <a href="../../index.html#codes">Codes</a>
       <a href="../../about/index.html">About</a>
     </nav>
   </div>
@@ -77,12 +78,23 @@
   </section>
 </main>
 <div class="wrap" style="padding-top:0;">
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:#475569;">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
+    </div>
+  </section>
+  
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
     <p style="margin:0;color:#334155;font-size:14px;">TotalIngots = BaseCraft + (UpgradePerLevel × (TargetLv − 1)). Smelting requires exactly 2 Coal (2 Wood in Charcoal Kiln) per 1 Ore at ~30s per ingot per Smelter.</p>
-    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
+  
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why is the coal ratio always 2:1?</strong><div>A standard Valheim Smelter consumes 2 pieces of Coal for every 1 Ore smelted into a metal ingot.</div></div><div class="faq-item"><strong>How many Longship trips does a full Iron set take?</strong><div>A Longship carries 18 stacks of 30 ore (540 total), easily hauling multiple full gear sets at once.</div></div></section>
+  
+  <section class="panel"><h2>Related Steam Calculators</h2><div class="grid-3"><a class="card" href="../palworld-breeding/index.html" style="text-decoration:none;"><div class="card-title">Palworld Cake &amp; 4-Passive Breeding Calculator</div><p class="card-desc">Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.</p></a><a class="card" href="../enshrouded-build/index.html" style="text-decoration:none;"><div class="card-title">Enshrouded Skill Points, Food &amp; Flame Altar Planner</div><p class="card-desc">Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.</p></a><a class="card" href="../abiotic-power/index.html" style="text-decoration:none;"><div class="card-title">Abiotic Factor Night Blackout Battery Calculator</div><p class="card-desc">Size daisy-chained Makeshift and Industrial batteries to survive the 9:00 PM – 6:00 AM blackout.</p></a></div></section>
 </div>
 <script>
 (function(){
@@ -120,6 +132,55 @@
 })();
 </script>
 
+<script>
+(function(){
+  const btn = document.getElementById('lmShareBtn');
+  const rst = document.getElementById('lmResetBtn');
+  const scope = document.querySelector('main') || document;
+  function collectState(){
+    const st = {};
+    scope.querySelectorAll('input[id], select[id]').forEach(el => {
+      if (el.type === 'checkbox' || el.type === 'radio') st[el.id] = !!el.checked;
+      else st[el.id] = el.value;
+    });
+    return st;
+  }
+  function applyState(st){
+    if (!st || typeof st !== 'object') return;
+    Object.keys(st).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!st[id];
+      else el.value = String(st[id]);
+      el.dispatchEvent(new Event('input', {bubbles: true}));
+      el.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+  }
+  try {
+    const raw = new URLSearchParams(window.location.search).get('s');
+    if (raw) applyState(JSON.parse(raw));
+  } catch (_) {}
+  if (btn) btn.addEventListener('click', () => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('s', JSON.stringify(collectState()));
+      window.history.replaceState(null, '', u.toString());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u.toString()).catch(() => {});
+      }
+      window.lootTrack('copy_share_link', {calc: 'valheim-crafting'});
+      const prev = btn.textContent;
+      btn.textContent = 'Link Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+  if (rst) rst.addEventListener('click', () => {
+    const u = new URL(window.location.href);
+    u.searchParams.delete('s');
+    window.location.href = u.toString();
+  });
+})();
+</script>
   <footer class="footer">
   <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
   <div style="margin-top:6px;">

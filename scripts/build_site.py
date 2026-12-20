@@ -181,15 +181,38 @@ def ad_slot(mon: dict, key: str) -> str:
     return f'<div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="{esc(cid)}" data-ad-slot="{esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script></div>'
 
 
+def server_affiliate_box(mon: dict, game_name: str, is_steam: bool) -> str:
+    url = (mon.get("server_host_affiliate_url") or "").strip()
+    if not (is_steam and url):
+        return ""
+    label = (mon.get("server_host_affiliate_label") or "Host a Dedicated Multiplayer Server").strip()
+    note = (mon.get("server_host_affiliate_note") or "Affiliate partner link — supports LootMath at no extra cost.").strip()
+    return f"""<section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-left:4px solid #4f46e5;">
+  <div><strong>Running a co-op world in {esc(game_name)}?</strong><div style="font-size:13px;color:#475569;">{esc(note)}</div></div>
+  <a class="btn btn-primary btn-sm" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
+</section>"""
+
+
+def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": url}
+            for i, (name, url) in enumerate(items)
+        ],
+    }
+
+
 def header_html(site: dict, rel: str) -> str:
     return f"""<header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="{rel}index.html"><span class="brand-mark">LM</span><span>{esc(site["site_name"])}</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="{rel}index.html#steam-calcs">Steam Tools</a>
-      <a href="{rel}index.html#roblox-calcs">Roblox Tools</a>
+      <a href="{rel}steam/index.html">Steam Tools</a>
+      <a href="{rel}roblox/index.html">Roblox Tools</a>
+      <a href="{rel}formulas/index.html">Formulas</a>
       <a href="{rel}index.html#guides">Guides</a>
-      <a href="{rel}index.html#codes">Codes</a>
       <a href="{rel}about/index.html">About</a>
     </nav>
   </div>
@@ -282,7 +305,7 @@ def main() -> None:
 
     if DOCS_DIR.exists():
         shutil.rmtree(DOCS_DIR)
-    for sub in ("", "calc", "codes", "games", "guides", "about", "privacy"):
+    for sub in ("", "calc", "codes", "games", "guides", "steam", "roblox", "formulas", "about", "privacy"):
         (DOCS_DIR / sub).mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
     if custom_domain:
@@ -298,33 +321,106 @@ def main() -> None:
     urls: list[dict] = []
     game_map = {g["slug"]: g for g in games}
 
-    # ---- 1. 10 Dedicated Calculators (with transparent formula + FAQPage Schema) ----
+    # ---- 1. Dedicated Calculators (shareable URL state + transparent formula + FAQPage + Related) ----
     for c_slug, meta in CALC_META.items():
         src = CALC_DIR / f"{c_slug}.html"
         assert src.exists(), f"Missing calculator source: {src}"
         out_dir = DOCS_DIR / "calc" / c_slug
         out_dir.mkdir(parents=True, exist_ok=True)
+        is_steam = meta["platform"] == "Steam"
+        g_obj = game_map.get(meta.get("game_slug", ""), {})
+        g_name = g_obj.get("name") or meta["title"].split()[0]
         raw_body = src.read_text(encoding="utf-8").replace("<!--AD_TOP-->", ad_slot(mon, "adsense_slot_top"))
         faq_items = "".join(f'<div class="faq-item"><strong>{esc(q)}</strong><div>{esc(a)}</div></div>' for q, a in meta["faqs"])
+        related = [(s, m) for s, m in CALC_META.items() if s != c_slug and m["platform"] == meta["platform"]][:3]
+        related_cards = "".join(
+            f'<a class="card" href="../{esc(rs)}/index.html" style="text-decoration:none;"><div class="card-title">{esc(rm["title"])}</div><p class="card-desc">{esc(rm["desc"])}</p></a>'
+            for rs, rm in related
+        )
+        mid_ad = ad_slot(mon, "adsense_slot_mid") if is_steam else ""
+        bot_ad = ad_slot(mon, "adsense_slot_bottom") if is_steam else ""
+        aff_box = server_affiliate_box(mon, g_name, is_steam=is_steam)
         extra_sections = f"""<div class="wrap" style="padding-top:0;">
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:#475569;">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
+    </div>
+  </section>
+  {mid_ad}
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
     <p style="margin:0;color:#334155;font-size:14px;">{esc(meta["formula"])}</p>
-    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
+  {aff_box}
   <section class="panel"><h2>Frequently Asked Questions</h2>{faq_items}</section>
+  {bot_ad}
+  <section class="panel"><h2>Related {esc(meta["platform"])} Calculators</h2><div class="grid-3">{related_cards}</div></section>
 </div>"""
-        # Insert extra sections before the first <script>
+        share_script = f"""<script>
+(function(){{
+  const btn = document.getElementById('lmShareBtn');
+  const rst = document.getElementById('lmResetBtn');
+  const scope = document.querySelector('main') || document;
+  function collectState(){{
+    const st = {{}};
+    scope.querySelectorAll('input[id], select[id]').forEach(el => {{
+      if (el.type === 'checkbox' || el.type === 'radio') st[el.id] = !!el.checked;
+      else st[el.id] = el.value;
+    }});
+    return st;
+  }}
+  function applyState(st){{
+    if (!st || typeof st !== 'object') return;
+    Object.keys(st).forEach(id => {{
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!st[id];
+      else el.value = String(st[id]);
+      el.dispatchEvent(new Event('input', {{bubbles: true}}));
+      el.dispatchEvent(new Event('change', {{bubbles: true}}));
+    }});
+  }}
+  try {{
+    const raw = new URLSearchParams(window.location.search).get('s');
+    if (raw) applyState(JSON.parse(raw));
+  }} catch (_) {{}}
+  if (btn) btn.addEventListener('click', () => {{
+    try {{
+      const u = new URL(window.location.href);
+      u.searchParams.set('s', JSON.stringify(collectState()));
+      window.history.replaceState(null, '', u.toString());
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(u.toString()).catch(() => {{}});
+      }}
+      window.lootTrack('copy_share_link', {{calc: '{esc(c_slug)}'}});
+      const prev = btn.textContent;
+      btn.textContent = 'Link Copied!';
+      setTimeout(() => {{ btn.textContent = prev; }}, 1400);
+    }} catch (_) {{}}
+  }});
+  if (rst) rst.addEventListener('click', () => {{
+    const u = new URL(window.location.href);
+    u.searchParams.delete('s');
+    window.location.href = u.toString();
+  }});
+}})();
+</script>"""
+        # Insert extra sections before the first <script>, and append share_script at the end (after calc listeners bind)
         if "<script>" in raw_body:
             parts = raw_body.split("<script>", 1)
-            body = parts[0] + extra_sections + "\n<script>" + parts[1]
+            body = parts[0] + extra_sections + "\n<script>" + parts[1] + "\n" + share_script
         else:
-            body = raw_body + extra_sections
+            body = raw_body + extra_sections + "\n" + share_script
 
         canon = f"{base_url}/calc/{c_slug}/"
+        plat_hub_url = f"{base_url}/{'steam' if is_steam else 'roblox'}/"
         lds = [
             {"@context": "https://schema.org", "@type": "WebApplication", "name": meta["title"], "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": meta["desc"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in meta["faqs"]]},
+            breadcrumb_ld([("Home", base_url + "/"), (f"{meta['platform']} Tools", plat_hub_url), (meta["title"], canon)]),
         ]
         page_title = f"{meta['title']} | {site['site_name']}"
         (out_dir / "index.html").write_text(
@@ -504,6 +600,90 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     lm, ch = resolve_lastmod(priv_canon, priv_title + "\n" + priv_desc + "\n" + priv_body)
     urls.append({"url": priv_canon, "lastmod": lm, "priority": "0.4", "title": "Privacy Policy", "content_hash": ch, "indexable": True})
 
+    # ---- 5.5 Auto-Synced Category & Formula Hubs (/steam/, /roblox/, /formulas/) ----
+    def make_sub_calc_card(slug: str, meta: dict) -> str:
+        plat = meta["platform"]
+        return f"""<article class="card">
+          <div class="card-head"><span class="badge {'steam' if plat=='Steam' else 'roblox'}">{plat}</span><span class="badge ok">Dedicated Tool</span></div>
+          <h3 class="card-title">{esc(meta['title'])}</h3>
+          <p class="card-desc">{esc(meta['desc'])}</p>
+          <a class="btn btn-primary btn-sm" href="../calc/{slug}/index.html">Open Calculator →</a>
+        </article>"""
+
+    steam_hub_cards = "\n".join(make_sub_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Steam")
+    steam_guides_html = "\n".join(
+        f'<a class="card" href="../guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
+        for gu in guides if game_map.get(gu.get("game_slug", ""), {}).get("platform") == "Steam"
+    )
+    steam_canon = f"{base_url}/steam/"
+    steam_title = f"Steam Indie & Survival Calculators | {site['site_name']}"
+    steam_desc = "Formula-transparent crafting, breeding, power-grid, and skill calculators for Steam survival and indie RPG games."
+    steam_body = f"""<main class="wrap">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / Steam Calculators</div>
+  <section class="hero">
+    <span class="hero-pill">Steam Indie &amp; Survival · Client-Side Math</span>
+    <h1>Steam Survival &amp; Crafting Calculators</h1>
+    <p>{esc(steam_desc)}</p>
+  </section>
+  {ad_slot(mon, "adsense_slot_top")}
+  <section><h2>Dedicated Steam Tools</h2><div class="grid-3">{steam_hub_cards}</div></section>
+  <section style="margin-top:28px;"><h2>Steam Formula &amp; Strategy Guides</h2><div class="grid-3">{steam_guides_html}</div></section>
+</main>"""
+    (DOCS_DIR / "steam" / "index.html").write_text(
+        shell(site, mon, steam_title, steam_desc, steam_canon, "../", steam_body, [breadcrumb_ld([("Home", base_url + "/"), ("Steam Tools", steam_canon)])], og_image_url=og_image_url),
+        encoding="utf-8",
+    )
+    lm, ch = resolve_lastmod(steam_canon, steam_title + "\n" + steam_desc + "\n" + steam_body)
+    urls.append({"url": steam_canon, "lastmod": lm, "priority": "0.9", "title": "Steam Calculators Hub", "content_hash": ch, "indexable": True})
+
+    roblox_hub_cards = "\n".join(make_sub_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Roblox")
+    roblox_guides_html = "\n".join(
+        f'<a class="card" href="../guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
+        for gu in guides if game_map.get(gu.get("game_slug", ""), {}).get("platform") == "Roblox"
+    )
+    roblox_canon = f"{base_url}/roblox/"
+    roblox_title = f"Roblox Economy, Trade & Odds Calculators | {site['site_name']}"
+    roblox_desc = "Exact probability, mutation stacking, and trade-value calculators for popular Roblox games. Zero pop-ups, zero fake generators."
+    roblox_body = f"""<main class="wrap">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / Roblox Calculators</div>
+  <section class="hero">
+    <span class="hero-pill">Roblox Math Tools · COPPA-Safe &amp; Ad-Light</span>
+    <h1>Roblox Economy &amp; Probability Calculators</h1>
+    <p>{esc(roblox_desc)}</p>
+  </section>
+  <section><h2>Dedicated Roblox Tools</h2><div class="grid-3">{roblox_hub_cards}</div></section>
+  <section style="margin-top:28px;"><h2>Roblox Formula Guides</h2><div class="grid-3">{roblox_guides_html}</div></section>
+</main>"""
+    (DOCS_DIR / "roblox" / "index.html").write_text(
+        shell(site, mon, roblox_title, roblox_desc, roblox_canon, "../", roblox_body, [breadcrumb_ld([("Home", base_url + "/"), ("Roblox Tools", roblox_canon)])], is_roblox=True, og_image_url=og_image_url),
+        encoding="utf-8",
+    )
+    lm, ch = resolve_lastmod(roblox_canon, roblox_title + "\n" + roblox_desc + "\n" + roblox_body)
+    urls.append({"url": roblox_canon, "lastmod": lm, "priority": "0.85", "title": "Roblox Calculators Hub", "content_hash": ch, "indexable": True})
+
+    formula_rows = "\n".join(
+        f'<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h2 style="margin:0;font-size:18px;">{esc(m["title"])}</h2><span class="badge {"steam" if m["platform"]=="Steam" else "roblox"}">{esc(m["platform"])}</span></div><p style="margin:10px 0 12px;color:#334155;font-size:14px;"><code>{esc(m["formula"])}</code></p><a class="btn btn-sm btn-primary" href="../calc/{esc(s)}/index.html">Open Calculator →</a></section>'
+        for s, m in CALC_META.items()
+    )
+    formulas_canon = f"{base_url}/formulas/"
+    formulas_title = f"Game Math Formula Cheat Sheet | {site['site_name']}"
+    formulas_desc = "Every published formula behind LootMath's Steam and Roblox calculators—breeding, smelting, power grids, mutation stacking, and RNG probability."
+    formulas_body = f"""<main class="wrap-narrow">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / Formulas</div>
+  <section class="hero">
+    <span class="hero-pill">Open Formulas · {len(CALC_META)} Calculators</span>
+    <h1>Game Math Formula Cheat Sheet</h1>
+    <p>{esc(formulas_desc)}</p>
+  </section>
+  {formula_rows}
+</main>"""
+    (DOCS_DIR / "formulas" / "index.html").write_text(
+        shell(site, mon, formulas_title, formulas_desc, formulas_canon, "../", formulas_body, [breadcrumb_ld([("Home", base_url + "/"), ("Formulas", formulas_canon)])], og_image_url=og_image_url),
+        encoding="utf-8",
+    )
+    lm, ch = resolve_lastmod(formulas_canon, formulas_title + "\n" + formulas_desc + "\n" + formulas_body)
+    urls.append({"url": formulas_canon, "lastmod": lm, "priority": "0.85", "title": "Game Math Formulas", "content_hash": ch, "indexable": True})
+
     # ---- 6. Homepage (Steam-First Calculators → Guides → Secondary Codes) ----
     def make_calc_card(slug: str, meta: dict) -> str:
         plat = meta["platform"]
@@ -598,7 +778,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         "urls": urls,
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[OK] Built LootMath: 1 home + {len(CALC_META)} dedicated calculators + {len(codes)} code pages + {len(games)} games + {len(guides)} guides + about + privacy = {len(urls)} HTML pages ({len(indexable_urls)} indexable in sitemap, 0 shared calculators)")
+    print(f"[OK] Built LootMath: 1 home + {len(CALC_META)} dedicated calculators + 3 category hubs + {len(codes)} code pages + {len(games)} games + {len(guides)} guides + about + privacy = {len(urls)} HTML pages ({len(indexable_urls)} indexable in sitemap, 0 shared calculators)")
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 HUB_DIR = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = HUB_DIR / "scripts"
@@ -50,6 +51,11 @@ def main() -> None:
         vcmd.append("--fast")
     run(vcmd)
 
+    # 2.5 刷新老板复盘看板（reports/weekly_review.md）
+    rev_script = SCRIPTS_DIR / "review_dashboard.py"
+    if rev_script.exists():
+        run([sys.executable, str(rev_script)], allow_fail=True)
+
     # 3. Git 初始化与自动提交
     if not (HUB_DIR / ".git").exists():
         run(["git", "init", "-b", "main"])
@@ -62,15 +68,23 @@ def main() -> None:
     else:
         print("[SKIP] 无新文件变更需要提交")
 
-    # 4. 检测是否已绑定远程 GitHub 仓库，绑定则自动推送 + 实时 IndexNow
+    # 4. 检测是否已绑定远程 GitHub 仓库，绑定则自动推送（含 3 次退避自愈重试）+ 实时 IndexNow
     remotes = run(["git", "remote"], allow_fail=True).stdout.strip().splitlines()
     if "origin" in remotes:
-        push_proc = run(["git", "push", "-u", "origin", "main"], allow_fail=True)
-        if push_proc.returncode == 0:
+        pushed = False
+        for attempt, delay in enumerate((5, 15, 0), start=1):
+            push_proc = run(["git", "push", "-u", "origin", "main"], allow_fail=True)
+            if push_proc.returncode == 0:
+                pushed = True
+                break
+            if delay:
+                print(f"[RETRY] Git 推送第 {attempt} 次失败，{delay}s 后自动重试...")
+                time.sleep(delay)
+        if pushed:
             print("[OK] 已自动推送至 GitHub，GitHub Pages 将自动上线部署！")
             run([sys.executable, str(SCRIPTS_DIR / "promote_ping.py"), "--live"], allow_fail=True)
         else:
-            print("[WARN] Git 推送未成功（请确认已登录 GitHub 授权），本地构建与提交已安全保留。")
+            print("[WARN] Git 推送连续 3 次未成功，本地构建与提交已安全保留。")
             run([sys.executable, str(SCRIPTS_DIR / "promote_ping.py")], allow_fail=True)
     else:
         print("[INFO] 尚未绑定远程仓库 origin（绑定一次 GitHub 空仓库后，后续每日将全自动发布上线）。")

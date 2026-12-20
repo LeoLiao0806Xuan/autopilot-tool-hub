@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../../styles.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Anime Vanguards Trait Reroll & Gem Budget Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why isn't 1,000 rolls guaranteed to hit a 0.1% Monarch?", "acceptedAnswer": {"@type": "Answer", "text": "Independent Bernoulli trials give 1 − 0.999¹⁰⁰⁰ ≈ 63.2% success; ~36.8% of players need over 1,000 rolls."}}, {"@type": "Question", "name": "How many rerolls for a 90% chance at Monarch?", "acceptedAnswer": {"@type": "Answer", "text": "2,302 trait rerolls give a 90% probability of hitting Monarch at least once."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/"}, {"@type": "ListItem", "position": 2, "name": "Roblox Tools", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/roblox/"}, {"@type": "ListItem", "position": 3, "name": "Anime Vanguards Trait Reroll & Gem Budget Calculator", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/anime-vanguards-traits/"}]}</script>
   <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
   <meta name="rating" content="general" />
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e058286fc5754a51901e446936ee2971"}'></script>
@@ -30,10 +31,10 @@
   <div class="topbar-inner">
     <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../../index.html#steam-calcs">Steam Tools</a>
-      <a href="../../index.html#roblox-calcs">Roblox Tools</a>
+      <a href="../../steam/index.html">Steam Tools</a>
+      <a href="../../roblox/index.html">Roblox Tools</a>
+      <a href="../../formulas/index.html">Formulas</a>
       <a href="../../index.html#guides">Guides</a>
-      <a href="../../index.html#codes">Codes</a>
       <a href="../../about/index.html">About</a>
     </nav>
   </div>
@@ -76,12 +77,23 @@
   </section>
 </main>
 <div class="wrap" style="padding-top:0;">
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:#475569;">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
+    </div>
+  </section>
+  
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
     <p style="margin:0;color:#334155;font-size:14px;">P(≥1 hit in n rolls) = 1 − (1 − p)ⁿ. Confidence rolls: n = ceil(ln(1 − C) / ln(1 − p)), where C = 0.50, 0.90, or 0.99.</p>
-    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a>. All math runs locally in your browser.</div>
+    <div style="margin-top:10px;font-size:12.5px;color:#64748b;">Spot a patch change? See our <a href="../../about/index.html">Methodology &amp; Verification Policy</a> or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
+  
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why isn&#x27;t 1,000 rolls guaranteed to hit a 0.1% Monarch?</strong><div>Independent Bernoulli trials give 1 − 0.999¹⁰⁰⁰ ≈ 63.2% success; ~36.8% of players need over 1,000 rolls.</div></div><div class="faq-item"><strong>How many rerolls for a 90% chance at Monarch?</strong><div>2,302 trait rerolls give a 90% probability of hitting Monarch at least once.</div></div></section>
+  
+  <section class="panel"><h2>Related Roblox Calculators</h2><div class="grid-3"><a class="card" href="../fisch-value/index.html" style="text-decoration:none;"><div class="card-title">Fisch Catch &amp; Mutation Value Calculator</div><p class="card-desc">Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls.</p></a><a class="card" href="../grow-a-garden/index.html" style="text-decoration:none;"><div class="card-title">Grow a Garden Mutation Stack Calculator</div><p class="card-desc">Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations.</p></a><a class="card" href="../blox-fruits-trade/index.html" style="text-decoration:none;"><div class="card-title">Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator</div><p class="card-desc">Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.</p></a></div></section>
 </div>
 <script>
 (function(){
@@ -114,6 +126,55 @@
 })();
 </script>
 
+<script>
+(function(){
+  const btn = document.getElementById('lmShareBtn');
+  const rst = document.getElementById('lmResetBtn');
+  const scope = document.querySelector('main') || document;
+  function collectState(){
+    const st = {};
+    scope.querySelectorAll('input[id], select[id]').forEach(el => {
+      if (el.type === 'checkbox' || el.type === 'radio') st[el.id] = !!el.checked;
+      else st[el.id] = el.value;
+    });
+    return st;
+  }
+  function applyState(st){
+    if (!st || typeof st !== 'object') return;
+    Object.keys(st).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!st[id];
+      else el.value = String(st[id]);
+      el.dispatchEvent(new Event('input', {bubbles: true}));
+      el.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+  }
+  try {
+    const raw = new URLSearchParams(window.location.search).get('s');
+    if (raw) applyState(JSON.parse(raw));
+  } catch (_) {}
+  if (btn) btn.addEventListener('click', () => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('s', JSON.stringify(collectState()));
+      window.history.replaceState(null, '', u.toString());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u.toString()).catch(() => {});
+      }
+      window.lootTrack('copy_share_link', {calc: 'anime-vanguards-traits'});
+      const prev = btn.textContent;
+      btn.textContent = 'Link Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+  if (rst) rst.addEventListener('click', () => {
+    const u = new URL(window.location.href);
+    u.searchParams.delete('s');
+    window.location.href = u.toString();
+  });
+})();
+</script>
   <footer class="footer">
   <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
   <div style="margin-top:6px;">

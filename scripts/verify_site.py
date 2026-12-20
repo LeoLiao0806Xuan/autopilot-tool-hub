@@ -156,7 +156,25 @@ def check_playwright() -> None:
                 assert not errs, f"{path} errors: {errs}"
                 pg.close()
 
+            # Verify URL-state Share Build Link round-trip on abiotic-power
+            pg, errs = visit("/calc/abiotic-power/index.html")
+            pg.fill("#abMk", "7")
+            pg.click("#lmShareBtn")
+            pg.wait_for_timeout(80)
+            shared_url = pg.url
+            assert "s=" in shared_url, f"Share button did not update URL query: {shared_url}"
+            pg.close()
+
+            pg2, errs2 = visit(shared_url.replace(base, ""))
+            assert pg2.input_value("#abMk") == "7", f"Expected restored #abMk=7, got {pg2.input_value('#abMk')}"
+            assert "NaN" not in pg2.inner_text("body")
+            assert not errs and not errs2, f"Share round-trip errors: {errs} {errs2}"
+            pg2.close()
+
             extra_paths = (
+                "/steam/index.html",
+                "/roblox/index.html",
+                "/formulas/index.html",
                 "/about/index.html",
                 "/privacy/index.html",
                 "/codes/fisch/index.html",
@@ -171,7 +189,7 @@ def check_playwright() -> None:
                 pg.close()
 
             browser.close()
-        print(f"[PASS] Playwright verified homepage + all {len(calc_pages)} dedicated calculators + about/privacy/codes/game/guide (0 errors)")
+        print(f"[PASS] Playwright verified homepage + all {len(calc_pages)} dedicated calculators + share-link round-trip + 3 hubs + about/privacy/codes/game/guide (0 errors)")
     finally:
         server.shutdown()
 

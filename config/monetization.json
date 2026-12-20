@@ -3,8 +3,11 @@
   "adsense_slot_top": "",
   "adsense_slot_mid": "",
   "adsense_slot_bottom": "",
-  "affiliate_url": "",
-  "affiliate_label": "Check Game Deals & Gift Cards",
+  "server_host_affiliate_url": "",
+  "server_host_affiliate_label": "Host a Dedicated Multiplayer Server",
+  "server_host_affiliate_note": "Affiliate partner link — supports LootMath at no extra cost.",
+  "game_deals_affiliate_url": "",
+  "game_deals_affiliate_label": "Compare Verified Steam Deals",
   "payout_method": "Google AdSense Wire Transfer → China Merchants Bank (SWIFT: CMBCCNBS)",
   "custom_domain_tip": "Bind a low-cost .com domain (~¥70/yr) via GitHub Pages CNAME before applying for Google AdSense."
 }

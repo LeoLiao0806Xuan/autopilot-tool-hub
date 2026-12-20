@@ -1,10 +1,10 @@
 {
-  "built_at": "2026-12-20 19:48:10",
+  "built_at": "2026-12-20 19:58:26",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 10,
   "guide_count": 10,
-  "total_urls": 38,
-  "indexable_urls": 36,
+  "total_urls": 41,
+  "indexable_urls": 39,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
@@ -19,7 +19,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "1cb06b7f75104d52",
+      "content_hash": "d3aa1ee6f8f96399",
       "indexable": true
     },
     {
@@ -27,7 +27,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Valheim Ore, Coal & Upgrade Calculator",
-      "content_hash": "60eccd940e413a02",
+      "content_hash": "3bd57c25841be55d",
       "indexable": true
     },
     {
@@ -35,7 +35,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Enshrouded Skill Points, Food & Flame Altar Planner",
-      "content_hash": "7079052cdd7120cd",
+      "content_hash": "b26246ab35c76045",
       "indexable": true
     },
     {
@@ -43,7 +43,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "0d5bf2334b1add9c",
+      "content_hash": "e12b1ddbf0b1c29e",
       "indexable": true
     },
     {
@@ -51,7 +51,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Soulmask Tribe Smelting & Charcoal Calculator",
-      "content_hash": "0761b3b4a9a5927f",
+      "content_hash": "79066d3c75f6c48b",
       "indexable": true
     },
     {
@@ -59,7 +59,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Fisch Catch & Mutation Value Calculator",
-      "content_hash": "849f1a6390ae5924",
+      "content_hash": "7dfba6e2b0efe53c",
       "indexable": true
     },
     {
@@ -67,7 +67,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Grow a Garden Mutation Stack Calculator",
-      "content_hash": "f53cfa046642b86d",
+      "content_hash": "e35a1c614c44e5f8",
       "indexable": true
     },
     {
@@ -75,7 +75,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Blox Fruits Trade Value (W/F/L) & Stat Calculator",
-      "content_hash": "b15bb11273fb1f77",
+      "content_hash": "9f1aa0356b30c2c1",
       "indexable": true
     },
     {
@@ -83,7 +83,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Anime Vanguards Trait Reroll & Gem Budget Calculator",
-      "content_hash": "d8a6b99217dd5e34",
+      "content_hash": "7224cdc2711d70ab",
       "indexable": true
     },
     {
@@ -91,7 +91,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Sol's RNG Aura Luck, Biome & AFK Hours Calculator",
-      "content_hash": "af35c495453b4826",
+      "content_hash": "cf4cd08aaf0e62df",
       "indexable": true
     },
     {
@@ -308,6 +308,30 @@
       "priority": "0.4",
       "title": "Privacy Policy",
       "content_hash": "805856eb272a57ff",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
+      "lastmod": "2026-12-20",
+      "priority": "0.9",
+      "title": "Steam Calculators Hub",
+      "content_hash": "2ac48a82068f6e13",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/roblox/",
+      "lastmod": "2026-12-20",
+      "priority": "0.85",
+      "title": "Roblox Calculators Hub",
+      "content_hash": "bc0d8b14601b6f1b",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/formulas/",
+      "lastmod": "2026-12-20",
+      "priority": "0.85",
+      "title": "Game Math Formulas",
+      "content_hash": "f414aa9c9fdc9439",
       "indexable": true
     }
   ]

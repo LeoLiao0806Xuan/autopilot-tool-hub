@@ -6,6 +6,7 @@ import argparse
 from datetime import datetime
 import json
 from pathlib import Path
+import time
 import urllib.parse
 import urllib.request
 
@@ -63,19 +64,25 @@ def main() -> None:
             "keyLocation": key_location,
             "urlList": urls,
         }).encode("utf-8")
-        try:
-            req = urllib.request.Request(
-                "https://api.indexnow.org/indexnow",
-                data=payload,
-                headers={"Content-Type": "application/json; charset=utf-8"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                result["indexnow"] = f"HTTP {resp.status}"
-                print(f"[OK] IndexNow 推送响应：HTTP {resp.status}")
-        except Exception as e:
-            result["indexnow"] = f"error: {e}"
-            print(f"[WARN] IndexNow 推送跳过/失败（站点上线后会自动生效）：{e}")
+        for attempt in (1, 2):
+            try:
+                req = urllib.request.Request(
+                    "https://api.indexnow.org/indexnow",
+                    data=payload,
+                    headers={"Content-Type": "application/json; charset=utf-8"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    result["indexnow"] = f"HTTP {resp.status}"
+                    print(f"[OK] IndexNow 推送响应：HTTP {resp.status}")
+                    break
+            except Exception as e:
+                result["indexnow"] = f"error: {e}"
+                if attempt == 1:
+                    print(f"[RETRY] IndexNow 首次推送超时/失败，5s 后重试：{e}")
+                    time.sleep(5)
+                else:
+                    print(f"[WARN] IndexNow 推送跳过/失败（站点上线后会自动生效）：{e}")
 
     b_site = (deploy.get("baidu_site") or "").strip()
     b_token = (deploy.get("baidu_token") or "").strip()

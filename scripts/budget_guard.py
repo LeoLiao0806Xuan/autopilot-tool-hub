@@ -1,4 +1,4 @@
-"""极简工具港 ClearTool Hub - 单日单次低额配额守卫（严控在 5 小时 20% 额度以内）。"""
+"""LootMath — 单日单次低额配额守卫（严控在 5 小时 20% 额度以内）。"""
 
 from __future__ import annotations
 

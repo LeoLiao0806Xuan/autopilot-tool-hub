@@ -1,0 +1,248 @@
+{
+  "fetched_at": "2026-12-20 19:58:26",
+  "sources_ok": [
+    "steam_featuredcategories",
+    "steam_search:survival crafting",
+    "steam_search:automation factory",
+    "steam_search:roguelike deckbuilder"
+  ],
+  "errors": [],
+  "total_scanned": 64,
+  "candidates": [
+    {
+      "appid": 3499430,
+      "name": "A Recipe for Survival - Cat Cooking Roguelike Deckbuilder",
+      "slug": "a-recipe-for-survival-cat-cooking-roguelike-deck",
+      "score": 78,
+      "price_usd": 0.0,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:survival",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck",
+        "free_to_play"
+      ],
+      "steam_url": "https://store.steampowered.com/app/3499430/",
+      "suggested_calc": "a-recipe-for-survival-cat-cooking-roguelike-deck-calc"
+    },
+    {
+      "appid": 5253740,
+      "name": "Frost 2 - Survival Roguelike Deckbuilder",
+      "slug": "frost-2-survival-roguelike-deckbuilder",
+      "score": 78,
+      "price_usd": 0.0,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:survival",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck",
+        "free_to_play"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5253740/",
+      "suggested_calc": "frost-2-survival-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 4039860,
+      "name": "S.T.A.R.V.E.: Farming Roguelike Deckbuilder",
+      "slug": "s-t-a-r-v-e-farming-roguelike-deckbuilder",
+      "score": 72,
+      "price_usd": 0.0,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:build",
+        "fit:farm",
+        "fit:roguelike",
+        "fit:deck",
+        "free_to_play"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4039860/",
+      "suggested_calc": "s-t-a-r-v-e-farming-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 4945620,
+      "name": "Walk-Off 199X - Baseball Roguelike Deckbuilder",
+      "slug": "walk-off-199x-baseball-roguelike-deckbuilder",
+      "score": 72,
+      "price_usd": 0.0,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck",
+        "fit:base",
+        "free_to_play"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4945620/",
+      "suggested_calc": "walk-off-199x-baseball-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 2303390,
+      "name": "Planetary Factory - An Idle Automation Game",
+      "slug": "planetary-factory-an-idle-automation-game",
+      "score": 70,
+      "price_usd": 0.0,
+      "reasons": [
+        "search:automation factory",
+        "fit:factory",
+        "fit:automat",
+        "fit:idle",
+        "free_to_play"
+      ],
+      "steam_url": "https://store.steampowered.com/app/2303390/",
+      "suggested_calc": "planetary-factory-an-idle-automation-game-calc"
+    },
+    {
+      "appid": 2846800,
+      "name": "Becoming Captain - The Roguelike Deckbuilder",
+      "slug": "becoming-captain-the-roguelike-deckbuilder",
+      "score": 68,
+      "price_usd": 7.99,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck",
+        "indie_price_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/2846800/",
+      "suggested_calc": "becoming-captain-the-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 1162480,
+      "name": "DIMENSION REIGN - ROGUELIKE DECKBUILDER",
+      "slug": "dimension-reign-roguelike-deckbuilder",
+      "score": 68,
+      "price_usd": 17.99,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck",
+        "indie_price_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/1162480/",
+      "suggested_calc": "dimension-reign-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 5021760,
+      "name": "Deck Breaker - A Roguelike Deckbuilder",
+      "slug": "deck-breaker-a-roguelike-deckbuilder",
+      "score": 68,
+      "price_usd": 14.99,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck",
+        "indie_price_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5021760/",
+      "suggested_calc": "deck-breaker-a-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 3129790,
+      "name": "Pocket Legend : Inventory Roguelike Deckbuilder",
+      "slug": "pocket-legend-inventory-roguelike-deckbuilder",
+      "score": 68,
+      "price_usd": 14.39,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck",
+        "indie_price_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/3129790/",
+      "suggested_calc": "pocket-legend-inventory-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 2779120,
+      "name": "Modulus: Factory Automation",
+      "slug": "modulus-factory-automation",
+      "score": 66,
+      "price_usd": 17.49,
+      "reasons": [
+        "search:automation factory",
+        "fit:factory",
+        "fit:automat",
+        "indie_price_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/2779120/",
+      "suggested_calc": "modulus-factory-automation-calc"
+    },
+    {
+      "appid": 3465000,
+      "name": "Modulus: Factory Automation Demo",
+      "slug": "modulus-factory-automation-demo",
+      "score": 58,
+      "price_usd": 0.0,
+      "reasons": [
+        "search:automation factory",
+        "fit:factory",
+        "fit:automat",
+        "free_to_play"
+      ],
+      "steam_url": "https://store.steampowered.com/app/3465000/",
+      "suggested_calc": "modulus-factory-automation-demo-calc"
+    },
+    {
+      "appid": 4458510,
+      "name": "The Bible Roguelike Deckbuilder",
+      "slug": "the-bible-roguelike-deckbuilder",
+      "score": 56,
+      "price_usd": 3.99,
+      "reasons": [
+        "search:roguelike deckbuilder",
+        "fit:build",
+        "fit:roguelike",
+        "fit:deck"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4458510/",
+      "suggested_calc": "the-bible-roguelike-deckbuilder-calc"
+    },
+    {
+      "appid": 3454660,
+      "name": "Color Factory: Automation Meets Canvas",
+      "slug": "color-factory-automation-meets-canvas",
+      "score": 54,
+      "price_usd": 2.99,
+      "reasons": [
+        "search:automation factory",
+        "fit:factory",
+        "fit:automat"
+      ],
+      "steam_url": "https://store.steampowered.com/app/3454660/",
+      "suggested_calc": "color-factory-automation-meets-canvas-calc"
+    },
+    {
+      "appid": 2468540,
+      "name": "SuperKraft: Open World Survival Crafting Game",
+      "slug": "superkraft-open-world-survival-crafting-game",
+      "score": 54,
+      "price_usd": 4.99,
+      "reasons": [
+        "search:survival crafting",
+        "fit:survival",
+        "fit:craft"
+      ],
+      "steam_url": "https://store.steampowered.com/app/2468540/",
+      "suggested_calc": "superkraft-open-world-survival-crafting-game-calc"
+    },
+    {
+      "appid": 4827670,
+      "name": "Text Factory: Automation",
+      "slug": "text-factory-automation",
+      "score": 54,
+      "price_usd": 2.09,
+      "reasons": [
+        "search:automation factory",
+        "fit:factory",
+        "fit:automat"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4827670/",
+      "suggested_calc": "text-factory-automation-calc"
+    }
+  ]
+}

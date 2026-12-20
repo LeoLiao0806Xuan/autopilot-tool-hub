@@ -1,4 +1,4 @@
-"""极简工具港 ClearTool Hub - 老板极简进账看板（只看进账金额与资产增长）。"""
+"""LootMath — 老板极简进账看板（只看进账金额与资产增长）。"""
 
 from __future__ import annotations
 
@@ -55,12 +55,12 @@ def cmd_status() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="极简工具港进账看板")
+    parser = argparse.ArgumentParser(description="LootMath 进账看板")
     sub = parser.add_subparsers(dest="cmd")
     sub.add_parser("status")
 
     p_add = sub.add_parser("add")
-    p_add.add_argument("--source", required=True, help="如 afdian / adsense / xhs")
+    p_add.add_argument("--source", required=True, help="如 adsense / server_affiliate / deals_affiliate")
     p_add.add_argument("--amount", type=float, required=True, help="净到手金额(元)")
     p_add.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"))
     p_add.add_argument("--note", default="")
