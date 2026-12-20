@@ -162,10 +162,11 @@ main h2 {
 }
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px; margin-bottom: 18px;
+  background: linear-gradient(180deg, #171e2b 0%, #121822 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 22px; margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .panel h2 { margin: 0 0 14px; font-size: 18px; }
 .panel h3 { margin: 0 0 8px; font-size: 15px; color: #f3f4f6; }
@@ -221,44 +222,97 @@ main h2 {
 .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .field label {
-  display: block; font-size: 11px; font-weight: 800; color: var(--subtle);
-  margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--mono);
+  display: block; font-size: 11px; font-weight: 700; color: #94a3b8;
+  margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.65px;
 }
 .field select, .field input[type="number"], .field input[type="text"] {
-  width: 100%; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 6px;
-  padding: 9px 11px; font-size: 13.5px;
-  background: #0c0f14; color: #f9fafb; outline: none;
-  font-family: var(--mono);
+  width: 100%; height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0 13px; font-size: 14px; font-weight: 600;
+  background: #0d121b; color: #f3f4f6; outline: none;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.field input[type="number"] {
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+}
+.field select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 36px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 15px 15px;
+}
+.field select option {
+  background: #141a26; color: #f3f4f6; font-weight: 500;
+}
+.field select:hover, .field input:hover {
+  border-color: rgba(245, 158, 11, 0.42);
+  background-color: #101723;
 }
 .field select:focus, .field input:focus {
   border-color: var(--brand);
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+  background-color: #101723;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18), inset 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-.check-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+.check-grid { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0 18px; }
 .check-chip {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 6px;
-  background: #0c0f14; color: var(--muted);
-  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px;
+  background: #0d121b; color: var(--muted);
+  font-size: 13px; font-weight: 600; cursor: pointer; user-select: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
-.check-chip:hover { border-color: var(--brand-light); color: #fff; }
+.check-chip input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 16px; height: 16px; margin: 0; flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.25); border-radius: 4px;
+  background: #151c29; cursor: pointer; position: relative;
+  transition: all 0.14s ease;
+}
+.check-chip input[type="checkbox"]:checked {
+  background: var(--brand); border-color: var(--brand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230c0f14' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center; background-size: 11px 11px;
+}
+.check-chip:hover { border-color: rgba(245, 158, 11, 0.45); color: #fff; background: #131a27; }
 .check-chip:has(input:checked) {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: var(--brand);
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.65);
   color: #fde68a;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 18px; }
 .kpi {
-  background: #0c0f14;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--brand);
-  border-radius: 8px; padding: 13px 14px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #111722 0%, #0b0f17 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px; padding: 15px 16px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.25);
 }
-.kpi-lbl { font-size: 11px; font-weight: 800; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--mono); }
-.kpi-val { font-size: 22px; font-weight: 900; color: #f9fafb; font-family: var(--mono); margin-top: 3px; }
-.kpi-val.green { color: var(--ok); }
+.kpi::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.75), rgba(245, 158, 11, 0.1));
+}
+.kpi:has(.kpi-val.green) {
+  border-color: rgba(34, 197, 94, 0.32);
+  background: linear-gradient(180deg, rgba(22, 46, 36, 0.42) 0%, #0b1117 100%);
+}
+.kpi:has(.kpi-val.green)::before {
+  background: linear-gradient(90deg, #22c55e, rgba(34, 197, 94, 0.15));
+}
+.kpi-lbl { font-size: 10.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.7px; }
+.kpi-val {
+  font-size: 24px; font-weight: 900; color: #f9fafb;
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+  margin-top: 6px; letter-spacing: -0.4px;
+}
+.kpi-val.green { color: #4ade80; text-shadow: 0 0 16px rgba(34, 197, 94, 0.25); }
 .kpi-val.brand { color: var(--brand-light); }
 
 .verdict-box {
