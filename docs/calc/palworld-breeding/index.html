@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palworld Cake &amp; 4-Passive Breeding Calculator | LootMath</title>
+  <meta name="description" content="Bulk Cake ingredients, egg incubation timers, and clean parent inheritance odds." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Palworld Cake & 4-Passive Breeding Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Bulk Cake ingredients, egg incubation timers, and clean parent inheritance odds.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html#calculators">Calculators</a>
+      <a href="../../index.html#codes">Active Codes</a>
+      <a href="../../index.html#games">Games</a>
+      <a href="../../index.html#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/palworld/index.html">Palworld</a> / Breeding &amp; Cake Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · Palworld</span>
+    <h1>Palworld Cake Ingredients &amp; 4-Passive Breeding Calculator</h1>
+    <p>Compute exact Ranch ingredients for bulk Cake crafting, egg incubation hours, and realistic odds for breeding clean 4-passive Pals.</p>
+  </section>
+  
+  <section class="panel">
+    <div class="calc-grid">
+      <div class="field"><label for="pwEggs">Target Eggs / Cakes</label><input id="pwEggs" type="number" min="1" max="500" value="25" /></div>
+      <div class="field"><label for="pwIncBase">Base Egg Time (mins)</label>
+        <select id="pwIncBase"><option value="10">Common Egg (10m)</option><option value="30">Large Egg (30m)</option><option value="120" selected>Huge Egg (120m)</option></select>
+      </div>
+      <div class="field"><label for="pwTemp">Temperature Comfort Bonus</label>
+        <select id="pwTemp"><option value="1">Normal (0%)</option><option value="1.5">Comfortable (+50%)</option><option value="2" selected>Very Comfortable (+100%)</option></select>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Flour (Wheat ×3)</div><div class="kpi-val" id="pwFlour">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Red Berries</div><div class="kpi-val" id="pwBerries">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Milk / Eggs</div><div class="kpi-val" id="pwMilkEgg" style="font-size:18px;">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Honey / Incubation</div><div class="kpi-val green" id="pwHoney" style="font-size:18px;">-</div></div>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Clean Parent Split</th><th>Est. Chance of Exact 4 Passives</th><th>90% Confidence Eggs</th></tr></thead>
+        <tbody>
+          <tr><td>(4 + 0) Zero Noise</td><td class="mono">~10.0%</td><td class="mono">~22 eggs</td></tr>
+          <tr><td>(3 + 1) Zero Noise</td><td class="mono">~10.0%</td><td class="mono">~22 eggs</td></tr>
+          <tr><td>(2 + 2) Zero Noise</td><td class="mono">~10.0%</td><td class="mono">~22 eggs</td></tr>
+          <tr><td>(2 + 2) + 1 Junk Trait</td><td class="mono">~4.0%</td><td class="mono">~57 eggs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  function calc(){
+    const n = Math.max(1, Number(document.getElementById("pwEggs").value)||1);
+    const inc = Number(document.getElementById("pwIncBase").value)||120;
+    const bonus = Number(document.getElementById("pwTemp").value)||1;
+    document.getElementById("pwFlour").textContent = (n*5).toLocaleString() + ` (${n*15} wheat)`;
+    document.getElementById("pwBerries").textContent = (n*8).toLocaleString();
+    document.getElementById("pwMilkEgg").textContent = `${n*7} / ${n*8}`;
+    document.getElementById("pwHoney").textContent = `${n*2} · ${Math.round(inc/bonus)}m/egg`;
+  }
+  ["pwEggs","pwIncBase","pwTemp"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  calc();
+})();
+</script>
+
+  <footer class="footer">
+  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>

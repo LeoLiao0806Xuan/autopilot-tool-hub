@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grow a Garden Mutation Stack Calculator | LootMath</title>
+  <meta name="description" content="Weight-squared scaling with Gold/Rainbow and stacked environmental mutations." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Grow a Garden Mutation Stack Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Weight-squared scaling with Gold/Rainbow and stacked environmental mutations.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html#calculators">Calculators</a>
+      <a href="../../index.html#codes">Active Codes</a>
+      <a href="../../index.html#games">Games</a>
+      <a href="../../index.html#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/grow-a-garden/index.html">Grow a Garden</a> / Mutation Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Roblox · Grow a Garden</span>
+    <h1>Grow a Garden Crop &amp; Mutation Stack Calculator</h1>
+    <p>Exact weight-squared scaling combined with Gold/Rainbow growth multipliers and stacked environmental weather mutations.</p>
+  </section>
+  
+  <section class="panel">
+    <div class="calc-grid-4">
+      <div class="field"><label for="cropSel">Crop</label><select id="cropSel"></select></div>
+      <div class="field"><label for="cropBase">Base Price</label><input id="cropBase" type="number" min="1" value="95000" /></div>
+      <div class="field"><label for="cropBaseW">Base Weight (kg)</label><input id="cropBaseW" type="number" min="0.1" step="0.1" value="3.0" /></div>
+      <div class="field"><label for="cropW">Actual Weight (kg)</label><input id="cropW" type="number" min="0.1" step="0.1" value="5.2" /></div>
+    </div>
+    <div class="field" style="max-width:300px;">
+      <label for="growthMut">Growth Mutation</label>
+      <select id="growthMut"><option value="1">Normal (1×)</option><option value="20" selected>Gold (20×)</option><option value="50">Rainbow (50×)</option></select>
+    </div>
+    <label style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;">Stack Environmental Mutations</label>
+    <div class="check-grid" id="envBox"></div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Weight Scale (W/W0)²</div><div class="kpi-val" id="kScale">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Env Stack Mult</div><div class="kpi-val" id="kEnv">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total Combined Mult</div><div class="kpi-val brand" id="kMult">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Estimated Sell Value</div><div class="kpi-val green" id="kTotal">-</div></div>
+    </div>
+    <p style="font-size:12.5px;color:#64748b;margin:0;">Formula: <code>BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1))</code></p>
+  </section>
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div><strong>Active Grow a Garden Codes</strong><div style="font-size:13px;color:#475569;">Free seeds, watering cans, and cosmetic rewards updated Dec 2026.</div></div>
+    <a class="btn btn-primary" href="../../codes/grow-a-garden/index.html">View Active Codes →</a>
+  </section>
+</main>
+<script>
+(function(){
+  const CROPS = [
+    { name: "Candy Blossom", base: 95000, w: 3.0 }, { name: "Moon Blossom", base: 66000, w: 3.0 },
+    { name: "Beanstalk", base: 28000, w: 10.0 }, { name: "Cacao", base: 10800, w: 8.0 },
+    { name: "Mango", base: 6500, w: 15.0 }, { name: "Dragon Fruit", base: 4750, w: 12.0 },
+    { name: "Coconut", base: 360, w: 14.0 }, { name: "Blueberry", base: 20, w: 0.2 },
+    { name: "Strawberry", base: 15, w: 0.3 }, { name: "Carrot", base: 20, w: 0.27 }
+  ];
+  const ENVS = [
+    { id:"wet", name:"Wet", m:2 }, { id:"chilled", name:"Chilled", m:2 }, { id:"moonlit", name:"Moonlit", m:2 },
+    { id:"bloodlit", name:"Bloodlit", m:4 }, { id:"frozen", name:"Frozen", m:10 },
+    { id:"zomb", name:"Zombified", m:25 }, { id:"shocked", name:"Shocked", m:100, on:true },
+    { id:"celestial", name:"Celestial", m:120 }, { id:"disco", name:"Disco", m:125 }
+  ];
+  const cSel = document.getElementById("cropSel");
+  cSel.innerHTML = CROPS.map((c,i)=>`<option value="${i}">${c.name}</option>`).join("");
+  document.getElementById("envBox").innerHTML = ENVS.map(e=>`<label class="check-chip"><input type="checkbox" class="env-chk" data-m="${e.m}" ${e.on?"checked":""}/> ${e.name} (${e.m}×)</label>`).join("");
+  cSel.addEventListener("change", () => {
+    const c = CROPS[Number(cSel.value)];
+    document.getElementById("cropBase").value = c.base;
+    document.getElementById("cropBaseW").value = c.w;
+    document.getElementById("cropW").value = (c.w * 1.6).toFixed(2);
+    calc();
+  });
+  function calc(){
+    const base = Math.max(1, Number(document.getElementById("cropBase").value)||1);
+    const bw = Math.max(0.01, Number(document.getElementById("cropBaseW").value)||1);
+    const w = Math.max(0.01, Number(document.getElementById("cropW").value)||1);
+    const g = Number(document.getElementById("growthMut").value)||1;
+    let envAdd = 0;
+    document.querySelectorAll(".env-chk:checked").forEach(el => envAdd += (Number(el.dataset.m) - 1));
+    const envMult = 1 + envAdd;
+    const wScale = Math.pow(w / bw, 2);
+    const totalMult = wScale * g * envMult;
+    const val = base * totalMult;
+    document.getElementById("kScale").textContent = wScale.toFixed(2) + "×";
+    document.getElementById("kEnv").textContent = envMult.toFixed(0) + "×";
+    document.getElementById("kMult").textContent = Math.round(totalMult).toLocaleString("en-US") + "×";
+    document.getElementById("kTotal").textContent = val >= 1e9 ? (val/1e9).toFixed(2)+"B" : val >= 1e6 ? (val/1e6).toFixed(2)+"M" : Math.round(val).toLocaleString("en-US");
+  }
+  ["cropBase","cropBaseW","cropW","growthMut"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  document.getElementById("envBox").addEventListener("change", calc);
+  calc();
+})();
+</script>
+
+  <footer class="footer">
+  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>

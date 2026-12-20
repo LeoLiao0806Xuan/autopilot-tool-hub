@@ -3,333 +3,253 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VRAMCalc — LLM VRAM, Local GPU Speed &amp; API Cost Calculator</title>
-  <meta name="description" content="Calculate exact GPU VRAM requirements, GQA/MLA KV-cache memory, estimated tokens/sec, and API vs self-hosted cloud break-even for 2025-2026 open-weight and frontier LLMs." />
+  <title>LootMath — Game Calculators, Verified Codes &amp; Build Guides</title>
+  <meta name="description" content="Fast, no-bloat value calculators, crafting material planners, gacha odds simulators, and verified active codes for trending Roblox and Steam indie games." />
   <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/" />
-  <link rel="alternate" type="application/rss+xml" title="VRAMCalc" href="./rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="./rss.xml" />
   <link rel="stylesheet" href="./styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VRAMCalc", "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web Browser", "description": "Calculate exact GPU VRAM requirements, GQA/MLA KV-cache memory, estimated tokens/sec, and API vs self-hosted cloud break-even for 2025-2026 open-weight and frontier LLMs.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  
   
 </head>
 <body>
   <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="./index.html">
-      <span class="brand-mark">VC</span>
-      <span>VRAMCalc</span>
-    </a>
+    <a class="brand" href="./index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="./index.html">VRAM Calculator</a>
-      <a href="./api-cost/index.html">API Cost vs Local</a>
-      <a href="./index.html#gpus">GPUs</a>
-      <a href="./index.html#models">Models</a>
+      <a href="./index.html#calculators">Calculators</a>
+      <a href="./index.html#codes">Active Codes</a>
+      <a href="./index.html#games">Games</a>
       <a href="./index.html#guides">Guides</a>
     </nav>
   </div>
 </header>
   <main class="wrap">
   <section class="hero">
-    <span class="hero-pill">2025–2026 Hardware & Model Database · 14 GPUs × 16 LLMs</span>
-    <h1>LLM VRAM, Local GPU Speed &amp; API Cost Calculator</h1>
-    <p>Calculate exact GPU VRAM requirements, GQA/MLA KV-cache memory, estimated tokens/sec, and API vs self-hosted cloud break-even for 2025-2026 open-weight and frontier LLMs.</p>
+    <span class="hero-pill">Updated 2026-12-20 · 6 Calculators · 6 Code Trackers · 10 Games</span>
+    <h1>Game Value Calculators, Verified Codes &amp; Patch Guides</h1>
+    <p>Fast, no-bloat value calculators, crafting material planners, gacha odds simulators, and verified active codes for trending Roblox and Steam indie games.</p>
+    <div class="search-row"><input id="hubSearch" type="search" placeholder="Search games, calculators, or codes (e.g. Fisch, Blox Fruits, Valheim)..." /></div>
   </section>
   
-  <section class="panel" aria-label="Interactive LLM VRAM Calculator">
-  <div class="calc-grid">
-    <div class="field"><label for="gpuSel">GPU / Apple Silicon</label><select id="gpuSel"></select></div>
-    <div class="field"><label for="cntSel">GPU Count</label><select id="cntSel"><option value="1">1× Single</option><option value="2">2× Dual</option><option value="4">4× Quad</option><option value="8">8× Node</option></select></div>
-    <div class="field"><label for="modelSel">LLM Model</label><select id="modelSel"></select></div>
-    <div class="field"><label for="quantSel">Quantization</label><select id="quantSel"></select></div>
-    <div class="field"><label for="ctxSel">Context Length</label><select id="ctxSel"><option value="4096">4K tokens</option><option value="8192" selected>8K tokens</option><option value="16384">16K tokens</option><option value="32768">32K tokens</option><option value="65536">64K tokens</option><option value="131072">128K tokens</option></select></div>
-    <div class="field"><label for="kvSel">KV-Cache Precision</label><select id="kvSel"><option value="fp16">FP16 KV (default)</option><option value="q8">Q8_0 KV (~50% less)</option><option value="q4">Q4_0 KV (~72% less)</option></select></div>
+  <div class="filter-bar" id="platBar">
+    <button class="filter-btn active" data-plat="All" type="button">All Platforms</button>
+    <button class="filter-btn" data-plat="Roblox" type="button">Roblox</button>
+    <button class="filter-btn" data-plat="Steam" type="button">Steam Indie</button>
   </div>
-  <div class="verdict-box ok" id="verdictBox">
-    <div>
-      <div class="verdict-title" id="verdictTitle">Calculating...</div>
-      <div class="verdict-sub" id="verdictSub"></div>
-    </div>
-    <span class="badge info">Exact GQA/MLA Formula</span>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-lbl">Total VRAM Needed</div><div class="kpi-val" id="kTotal">-</div></div>
-    <div class="kpi"><div class="kpi-lbl">Model Weights</div><div class="kpi-val" id="kWeights">-</div></div>
-    <div class="kpi"><div class="kpi-lbl">KV-Cache</div><div class="kpi-val" id="kKv">-</div></div>
-    <div class="kpi"><div class="kpi-lbl">Est. Decode Speed</div><div class="kpi-val" id="kSpeed">-</div></div>
-  </div>
-  <div class="vram-bar-wrap">
-    <div class="vram-bar-track">
-      <div class="seg-weights" id="segWeights"></div>
-      <div class="seg-kv" id="segKv"></div>
-      <div class="seg-over" id="segOver"></div>
-    </div>
-    <div class="bar-legend" id="barLegend"></div>
-  </div>
-  <div class="cmd-box"><code id="ollamaCmd">ollama run ...</code><button class="copy-btn" data-copy-target="ollamaCmd" type="button">Copy Ollama</button></div>
-  <div class="cmd-box"><code id="llamaCmd">llama-server ...</code><button class="copy-btn" data-copy-target="llamaCmd" type="button">Copy llama.cpp</button></div>
-</section>
-  <div class="cloud-cta">
-  <div>
-    <strong style="font-size:15px;color:#0f172a;">Need more VRAM or 24/7 production endpoints?</strong>
-    <div style="font-size:13px;color:#334155;">Compare serverless token APIs against hourly RTX 4090 / H100 rentals before buying hardware.</div>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-primary" href="./api-cost/index.html">Compare API vs Cloud Cost →</a></div>
-</div>
-  <section id="gpus" style="margin-top:28px;">
-    <h2>Hardware Compatibility Hubs (14 GPUs &amp; Apple Silicon)</h2>
-    <div class="grid-3"><a class="card" href="./gpu/rtx-5090/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 5090</div>
-          <div class="card-meta">32GB · 1792 GB/s · $1999</div>
-          <p class="card-desc">Flagship consumer GPU for local AI. 32GB GDDR7 and 1,792 GB/s bandwidth cleanly fits 32B Q6_K or 70B Q3/Q2.</p>
+  <section id="calculators"><h2>Interactive Value &amp; Odds Calculators (6)</h2><div class="grid-3"><article class="card filter-item" data-plat="Roblox" data-q="Fisch Catch &amp; Mutation Value Calculator Calculate exact C$ sell values with Shiny, Sparkling, and mutation multipliers.">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Interactive</span></div>
+          <h3 class="card-title">Fisch Catch &amp; Mutation Value Calculator</h3>
+          <p class="card-desc">Calculate exact C$ sell values with Shiny, Sparkling, and mutation multipliers.</p>
+          <a class="btn btn-primary btn-sm" href="./calc/fisch-value/index.html">Open Calculator →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Grow a Garden Mutation Stack Calculator Weight-squared scaling with Gold/Rainbow and stacked environmental mutations.">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Interactive</span></div>
+          <h3 class="card-title">Grow a Garden Mutation Stack Calculator</h3>
+          <p class="card-desc">Weight-squared scaling with Gold/Rainbow and stacked environmental mutations.</p>
+          <a class="btn btn-primary btn-sm" href="./calc/grow-a-garden/index.html">Open Calculator →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator Check fruit trade fairness, 40% Beli gap rules, and optimal Level 2600 stat splits.">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Interactive</span></div>
+          <h3 class="card-title">Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator</h3>
+          <p class="card-desc">Check fruit trade fairness, 40% Beli gap rules, and optimal Level 2600 stat splits.</p>
+          <a class="btn btn-primary btn-sm" href="./calc/blox-fruits-trade/index.html">Open Calculator →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Trait Reroll &amp; RNG Aura Odds Calculator Exact hit probability, 50%/90% rolls, and AFK hours for Anime Vanguards &amp; Sol&#x27;s RNG.">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Interactive</span></div>
+          <h3 class="card-title">Trait Reroll &amp; RNG Aura Odds Calculator</h3>
+          <p class="card-desc">Exact hit probability, 50%/90% rolls, and AFK hours for Anime Vanguards &amp; Sol&#x27;s RNG.</p>
+          <a class="btn btn-primary btn-sm" href="./calc/gacha-rng-odds/index.html">Open Calculator →</a>
+        </article>
+<article class="card filter-item" data-plat="Steam" data-q="Palworld Cake &amp; 4-Passive Breeding Calculator Bulk Cake ingredients, egg incubation timers, and clean parent inheritance odds.">
+          <div class="card-head"><span class="badge steam">Steam</span><span class="badge ok">Interactive</span></div>
+          <h3 class="card-title">Palworld Cake &amp; 4-Passive Breeding Calculator</h3>
+          <p class="card-desc">Bulk Cake ingredients, egg incubation timers, and clean parent inheritance odds.</p>
+          <a class="btn btn-primary btn-sm" href="./calc/palworld-breeding/index.html">Open Calculator →</a>
+        </article>
+<article class="card filter-item" data-plat="Steam" data-q="Valheim Ore, Coal &amp; Upgrade Calculator Exact ingot, coal (2:1 ratio), smelter time, and boat trip totals for Lv1-Lv4 gear.">
+          <div class="card-head"><span class="badge steam">Steam</span><span class="badge ok">Interactive</span></div>
+          <h3 class="card-title">Valheim Ore, Coal &amp; Upgrade Calculator</h3>
+          <p class="card-desc">Exact ingot, coal (2:1 ratio), smelter time, and boat trip totals for Lv1-Lv4 gear.</p>
+          <a class="btn btn-primary btn-sm" href="./calc/valheim-crafting/index.html">Open Calculator →</a>
+        </article></div></section>
+  <section id="codes" style="margin-top:28px;"><h2>Verified Roblox Active Codes (6)</h2><div class="grid-3"><article class="card filter-item" data-plat="Roblox" data-q="Blox Fruits codes">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">11 Active</span></div>
+          <h3 class="card-title">Blox Fruits Codes</h3>
+          <p class="card-desc">Verified 2026-12-20 · One-click copy + redemption guide.</p>
+          <a class="btn btn-sm" href="./codes/blox-fruits/index.html">View Codes →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Fisch codes">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">3 Active</span></div>
+          <h3 class="card-title">Fisch Codes</h3>
+          <p class="card-desc">Verified 2026-12-20 · One-click copy + redemption guide.</p>
+          <a class="btn btn-sm" href="./codes/fisch/index.html">View Codes →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Grow a Garden codes">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">7 Active</span></div>
+          <h3 class="card-title">Grow a Garden Codes</h3>
+          <p class="card-desc">Verified 2026-12-20 · One-click copy + redemption guide.</p>
+          <a class="btn btn-sm" href="./codes/grow-a-garden/index.html">View Codes →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Anime Vanguards codes">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge warn">0 Active</span></div>
+          <h3 class="card-title">Anime Vanguards Codes</h3>
+          <p class="card-desc">Verified 2026-12-20 · One-click copy + redemption guide.</p>
+          <a class="btn btn-sm" href="./codes/anime-vanguards/index.html">View Codes →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Sol&#x27;s RNG codes">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge warn">0 Active</span></div>
+          <h3 class="card-title">Sol&#x27;s RNG Codes</h3>
+          <p class="card-desc">Verified 2026-12-20 · One-click copy + redemption guide.</p>
+          <a class="btn btn-sm" href="./codes/sols-rng/index.html">View Codes →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Volleyball Legends codes">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge warn">0 Active</span></div>
+          <h3 class="card-title">Volleyball Legends Codes</h3>
+          <p class="card-desc">Verified 2026-12-20 · One-click copy + redemption guide.</p>
+          <a class="btn btn-sm" href="./codes/volleyball-legends/index.html">View Codes →</a>
+        </article></div></section>
+  <section id="games" style="margin-top:28px;"><h2>Trending Game Hubs (10)</h2><div class="grid-3"><article class="card filter-item" data-plat="Roblox" data-q="Fisch Fishing / Progression">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge info">Fischmas Event</span></div>
+          <h3 class="card-title">Fisch</h3>
+          <p class="card-desc">Calculate exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even tries.</p>
+          <a class="btn btn-sm" href="./games/fisch/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Grow a Garden Farming / Economy">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge info">Trending</span></div>
+          <h3 class="card-title">Grow a Garden</h3>
+          <p class="card-desc">Estimate exact crop sell prices using weight-squared scaling and stacked Growth × Environmental mutation combos.</p>
+          <a class="btn btn-sm" href="./games/grow-a-garden/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Blox Fruits Action RPG / Trading">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge info">Top CCU</span></div>
+          <h3 class="card-title">Blox Fruits</h3>
+          <p class="card-desc">Check W/F/L fruit trades with 40% gap rules, allocate optimal stat points up to Level 2600, and grab active 2x EXP codes.</p>
+          <a class="btn btn-sm" href="./games/blox-fruits/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Anime Vanguards Tower Defense / Gacha">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge info">High Intent</span></div>
+          <h3 class="card-title">Anime Vanguards</h3>
+          <p class="card-desc">Exact probability math for rolling Monarch, Ethereal, or Solar traits plus reroll token cost planning.</p>
+          <a class="btn btn-sm" href="./games/anime-vanguards/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Roblox" data-q="Sol&#x27;s RNG RNG / Aura Hunting">
+          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge info">Evergreen</span></div>
+          <h3 class="card-title">Sol&#x27;s RNG</h3>
+          <p class="card-desc">Convert &#x27;1 in X&#x27; aura odds with your Luck Multiplier into 50%/90%/99% roll counts and estimated AFK hours.</p>
+          <a class="btn btn-sm" href="./games/sols-rng/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Steam" data-q="Palworld Survival / Creature Breeding">
+          <div class="card-head"><span class="badge steam">Steam</span><span class="badge info">Steam Hit</span></div>
+          <h3 class="card-title">Palworld</h3>
+          <p class="card-desc">Plan bulk Cake ingredients, egg incubation timers, and 4-passive inheritance odds for endgame base &amp; combat Pals.</p>
+          <a class="btn btn-sm" href="./games/palworld/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Steam" data-q="Valheim Survival / Crafting RPG">
+          <div class="card-head"><span class="badge steam">Steam</span><span class="badge info">Classic Indie</span></div>
+          <h3 class="card-title">Valheim</h3>
+          <p class="card-desc">Compute exact bronze, iron, silver, black metal, and coal totals for full Lv1–Lv4 armor and weapon upgrades.</p>
+          <a class="btn btn-sm" href="./games/valheim/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Steam" data-q="Enshrouded Action RPG / Voxel Survival">
+          <div class="card-head"><span class="badge steam">Steam</span><span class="badge info">Popular RPG</span></div>
+          <h3 class="card-title">Enshrouded</h3>
+          <p class="card-desc">Action-RPG progression guide covering Mage, Ranger, and Barbarian skill paths and early crafting bottlenecks.</p>
+          <a class="btn btn-sm" href="./games/enshrouded/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Steam" data-q="Abiotic Factor Co-op Sci-Fi Survival">
+          <div class="card-head"><span class="badge steam">Steam</span><span class="badge info">Overwhelmingly+</span></div>
+          <h3 class="card-title">Abiotic Factor</h3>
+          <p class="card-desc">Best starter traits, base power-grid tips, and mid-game lab sector survival checklist.</p>
+          <a class="btn btn-sm" href="./games/abiotic-factor/index.html">Open Hub →</a>
+        </article>
+<article class="card filter-item" data-plat="Steam" data-q="Soulmask Tribe Management / Survival">
+          <div class="card-head"><span class="badge steam">Steam</span><span class="badge info">Deep Crafting</span></div>
+          <h3 class="card-title">Soulmask</h3>
+          <p class="card-desc">Streamline tribe worker roles, furnace automation, and mask progression without micromanagement.</p>
+          <a class="btn btn-sm" href="./games/soulmask/index.html">Open Hub →</a>
+        </article></div></section>
+  <section id="guides" style="margin-top:28px;"><h2>Strategy &amp; Math Guides (10)</h2><div class="grid-3"><a class="card" href="./guides/fisch-mutation-money-guide/index.html" style="text-decoration:none;">
+          <div class="card-title">Fisch Mutation Multipliers &amp; Appraise Profit Guide (2026)</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">How Shiny, Sparkling, and rare mutations stack in Fisch—plus when paying the Appraiser actually yields positive expected C$.</p>
         </a>
-<a class="card" href="./gpu/rtx-5080/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 5080</div>
-          <div class="card-meta">16GB · 960 GB/s · $999</div>
-          <p class="card-desc">Very fast token generation for 8B-14B models at Q8/Q6_K and tight 24B Q4_K_M setups.</p>
+<a class="card" href="./guides/grow-a-garden-mutation-stacking/index.html" style="text-decoration:none;">
+          <div class="card-title">Grow a Garden Mutation Stacking Formula: Reach Billions per Crop</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Why weight squared plus Gold/Rainbow growth mutations and stacked weather effects turn single fruits into massive payouts.</p>
         </a>
-<a class="card" href="./gpu/rtx-5070-ti/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 5070 Ti</div>
-          <div class="card-meta">16GB · 896 GB/s · $749</div>
-          <p class="card-desc">Sweet-spot 16GB GDDR7 card delivering nearly RTX 5080 local LLM decode speeds at lower wattage and cost.</p>
+<a class="card" href="./guides/blox-fruits-trading-and-leveling-guide/index.html" style="text-decoration:none;">
+          <div class="card-title">Blox Fruits Trading Value Rules (40% Gap) &amp; Fast Level 2600 Plan</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Avoid bad trades with W/F/L value checks and stretch every 20-minute 2x EXP code for maximum quest efficiency.</p>
         </a>
-<a class="card" href="./gpu/rtx-4090/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 4090</div>
-          <div class="card-meta">24GB · 1008 GB/s · $1599</div>
-          <p class="card-desc">Most widely deployed 24GB prosumer and cloud-rental GPU. Ideal for 32B Q4_K_M coding and reasoning models.</p>
+<a class="card" href="./guides/anime-vanguards-trait-reroll-math/index.html" style="text-decoration:none;">
+          <div class="card-title">Anime Vanguards Trait Reroll Odds: Expected Rolls for Monarch &amp; Ethereal</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Understand geometric drop math so you never run out of Trait Rerolls chasing a 0.1% Monarch roll.</p>
         </a>
-<a class="card" href="./gpu/rtx-4080-super/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 4080 Super</div>
-          <div class="card-meta">16GB · 736 GB/s · $999</div>
-          <p class="card-desc">Reliable 16GB desktop GPU handling 14B Q6_K and 24B Q4_K_M at snappy interactive speeds.</p>
+<a class="card" href="./guides/sols-rng-luck-and-afk-odds/index.html" style="text-decoration:none;">
+          <div class="card-title">Sol&#x27;s RNG Luck Multiplier &amp; AFK Aura Odds Explained</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Convert raw &#x27;1 in X&#x27; aura rarity into true effective odds, roll counts, and realistic overnight AFK hours.</p>
         </a>
-<a class="card" href="./gpu/rtx-4070-ti-super/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 4070 Ti Super</div>
-          <div class="card-meta">16GB · 672 GB/s · $799</div>
-          <p class="card-desc">Popular mid-high 16GB build option for local Ollama assistants and coding copilots.</p>
+<a class="card" href="./guides/palworld-breeding-cake-efficiency/index.html" style="text-decoration:none;">
+          <div class="card-title">Palworld Breeding Guide: Cake Automation &amp; 4-Passive Inheritance Math</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Set up a zero-bottleneck Cake farm and calculate realistic egg counts to breed perfect 4-passive combat or worker Pals.</p>
         </a>
-<a class="card" href="./gpu/rtx-4060-ti-16gb/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 4060 Ti 16GB</div>
-          <div class="card-meta">16GB · 288 GB/s · $449</div>
-          <p class="card-desc">Budget capacity champion. Slower bandwidth (288 GB/s), but fits 14B-24B quantized models at very low power.</p>
+<a class="card" href="./guides/valheim-biome-ore-upgrade-plan/index.html" style="text-decoration:none;">
+          <div class="card-title">Valheim Ore &amp; Coal Planning Guide: Stop Short-Shipping Iron &amp; Silver</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">How much raw ore, wood, and charcoal kiln time you need before sailing back from Swamps, Mountains, or Plains.</p>
         </a>
-<a class="card" href="./gpu/rtx-4060/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 4060</div>
-          <div class="card-meta">8GB · 272 GB/s · $299</div>
-          <p class="card-desc">Entry-level 8GB laptop/desktop GPU. Best suited for 4B-8B Q4_K_M models or 12B Q3_K_M.</p>
+<a class="card" href="./guides/enshrouded-best-early-builds-guide/index.html" style="text-decoration:none;">
+          <div class="card-title">Enshrouded Best Early Builds: Battlemage, Ranger &amp; Barbarian Paths</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Key early skill nodes, crafting benches, and resource loops to clear early Shroud zones smoothly.</p>
         </a>
-<a class="card" href="./gpu/rtx-3090/index.html" style="text-decoration:none;">
-          <div class="card-title">RTX 3090</div>
-          <div class="card-meta">24GB · 936 GB/s · $750</div>
-          <p class="card-desc">Value king on the used market. Dual RTX 3090 setups give 48GB VRAM and easily run 70B Q4_K_M models.</p>
+<a class="card" href="./guides/abiotic-factor-base-and-trait-guide/index.html" style="text-decoration:none;">
+          <div class="card-title">Abiotic Factor Survival Guide: Best Traits &amp; Base Power Grid Setup</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Practical starter perks, cafeteria/office base security tips, and battery setups to keep refrigerators running through blackouts.</p>
         </a>
-<a class="card" href="./gpu/apple-m4-pro-48gb/index.html" style="text-decoration:none;">
-          <div class="card-title">M4 Pro 48GB</div>
-          <div class="card-meta">48GB · 273 GB/s · $2399</div>
-          <p class="card-desc">macOS defaults to ~75% wired GPU memory allocation (36GB usable). Silent, low-wattage 32B Q6_K powerhouse.</p>
-        </a>
-<a class="card" href="./gpu/apple-m4-max-128gb/index.html" style="text-decoration:none;">
-          <div class="card-title">M4 Max 128GB</div>
-          <div class="card-meta">128GB · 546 GB/s · $4699</div>
-          <p class="card-desc">Portable workstation holding 70B Q8_0 or 235B MoE Q3_K_M locally with 546 GB/s unified memory bandwidth.</p>
-        </a>
-<a class="card" href="./gpu/apple-m3-ultra-256gb/index.html" style="text-decoration:none;">
-          <div class="card-title">M3 Ultra 256GB</div>
-          <div class="card-meta">256GB · 819 GB/s · $5599</div>
-          <p class="card-desc">Desktop MoE specialist. 192GB GPU-accessible memory easily runs Qwen3-235B-A22B Q4_K_M or DeepSeek-R1 Q2_K.</p>
-        </a>
-<a class="card" href="./gpu/nvidia-a100-80gb/index.html" style="text-decoration:none;">
-          <div class="card-title">A100 80GB</div>
-          <div class="card-meta">80GB · 2039 GB/s · $10000</div>
-          <p class="card-desc">Workhorse cloud inference GPU. Runs Llama 3.3 70B at Q6_K/Q8_0 with large context batches.</p>
-        </a>
-<a class="card" href="./gpu/nvidia-h100-80gb/index.html" style="text-decoration:none;">
-          <div class="card-title">H100 80GB</div>
-          <div class="card-meta">80GB · 3350 GB/s · $28000</div>
-          <p class="card-desc">Datacenter benchmark leader with 3,350 GB/s HBM3 bandwidth; multi-GPU nodes power frontier MoE serving.</p>
-        </a></div>
-  </section>
-  <section id="models" style="margin-top:28px;">
-    <h2>Open-Weight &amp; Reasoning Model Matrix (16 Models)</h2>
-    <div class="grid-3"><a class="card" href="./model/deepseek-r1-671b/index.html" style="text-decoration:none;">
-          <div class="card-title">DeepSeek-R1 671B</div>
-          <div class="card-meta">671.0B MoE (37.0B act) · $0.55/$2.19 /1M</div>
-          <p class="card-desc">Flagship 671B Mixture-of-Experts reasoning model (37B active per token) using Multi-head Latent Attention (MLA) to dramatically shrink KV-cache.</p>
-        </a>
-<a class="card" href="./model/deepseek-v3-671b/index.html" style="text-decoration:none;">
-          <div class="card-title">DeepSeek-V3 671B</div>
-          <div class="card-meta">671.0B MoE (37.0B act) · $0.27/$1.1 /1M</div>
-          <p class="card-desc">General-purpose 671B MoE flagship with 37B active parameters and ultra-compact MLA KV-cache.</p>
-        </a>
-<a class="card" href="./model/deepseek-r1-distill-32b/index.html" style="text-decoration:none;">
-          <div class="card-title">DeepSeek-R1-Distill 32B</div>
-          <div class="card-meta">32.8B · $0.18/$0.36 /1M</div>
-          <p class="card-desc">Most popular single-GPU reasoning distill. Fits cleanly on 24GB GPUs at Q4_K_M and shines on RTX 5090 / 4090.</p>
-        </a>
-<a class="card" href="./model/deepseek-r1-distill-14b/index.html" style="text-decoration:none;">
-          <div class="card-title">DeepSeek-R1-Distill 14B</div>
-          <div class="card-meta">14.8B · $0.09/$0.22 /1M</div>
-          <p class="card-desc">Sweet-spot reasoning distill for 16GB GPUs (RTX 5080, RTX 5070 Ti, RTX 4060 Ti 16GB) with headroom for long context.</p>
-        </a>
-<a class="card" href="./model/deepseek-r1-distill-8b/index.html" style="text-decoration:none;">
-          <div class="card-title">DeepSeek-R1-Distill 8B</div>
-          <div class="card-meta">8.0B · $0.05/$0.12 /1M</div>
-          <p class="card-desc">Fast entry reasoning model engineered to fit comfortably inside 8GB laptop and desktop GPUs such as the RTX 4060.</p>
-        </a>
-<a class="card" href="./model/qwen3-235b-a22b/index.html" style="text-decoration:none;">
-          <div class="card-title">Qwen3 235B-A22B</div>
-          <div class="card-meta">235.0B MoE (22.0B act) · $0.2/$0.6 /1M</div>
-          <p class="card-desc">Open-weight MoE powerhouse activating only 22B parameters per token. Requires high memory capacity (M3 Ultra / multi-GPU) but decodes rapidly.</p>
-        </a>
-<a class="card" href="./model/qwen3-32b/index.html" style="text-decoration:none;">
-          <div class="card-title">Qwen3 32B</div>
-          <div class="card-meta">32.8B · $0.14/$0.42 /1M</div>
-          <p class="card-desc">Leading dense 32B bilingual &amp; thinking model. Top recommendation for 24GB-32GB VRAM workstations.</p>
-        </a>
-<a class="card" href="./model/qwen3-14b/index.html" style="text-decoration:none;">
-          <div class="card-title">Qwen3 14B</div>
-          <div class="card-meta">14.8B · $0.07/$0.24 /1M</div>
-          <p class="card-desc">Balanced 14B dense model offering strong reasoning and coding on 16GB cards with ample KV-cache margin.</p>
-        </a>
-<a class="card" href="./model/qwen3-8b/index.html" style="text-decoration:none;">
-          <div class="card-title">Qwen3 8B</div>
-          <div class="card-meta">8.2B · $0.04/$0.12 /1M</div>
-          <p class="card-desc">High-efficiency 8B generalist built for 8GB GPUs, local RAG pipelines, and fast interactive agents.</p>
-        </a>
-<a class="card" href="./model/qwen2-5-coder-32b/index.html" style="text-decoration:none;">
-          <div class="card-title">Qwen2.5-Coder 32B</div>
-          <div class="card-meta">32.8B · $0.15/$0.3 /1M</div>
-          <p class="card-desc">Benchmark-favorite local coding assistant for IDE autocomplete and refactoring on RTX 4090 / RTX 5090 / M4 Pro.</p>
-        </a>
-<a class="card" href="./model/llama-3-3-70b/index.html" style="text-decoration:none;">
-          <div class="card-title">Llama 3.3 70B Instruct</div>
-          <div class="card-meta">70.6B · $0.13/$0.38 /1M</div>
-          <p class="card-desc">Proven 70B workhorse delivering flagship instruction quality on dual 24GB GPUs, A100/H100, or 128GB Apple Silicon.</p>
-        </a>
-<a class="card" href="./model/gemma-3-27b/index.html" style="text-decoration:none;">
-          <div class="card-title">Gemma 3 27B IT</div>
-          <div class="card-meta">27.4B · $0.1/$0.45 /1M</div>
-          <p class="card-desc">Strong open-weight multimodal 27B model fitting cleanly in 24GB VRAM at Q4_K_M or 32GB at Q6_K.</p>
-        </a>
-<a class="card" href="./model/gemma-3-12b/index.html" style="text-decoration:none;">
-          <div class="card-title">Gemma 3 12B IT</div>
-          <div class="card-meta">12.2B · $0.06/$0.25 /1M</div>
-          <p class="card-desc">Mid-sized vision+text model well-matched to 16GB consumer GPUs.</p>
-        </a>
-<a class="card" href="./model/gemma-3-4b/index.html" style="text-decoration:none;">
-          <div class="card-title">Gemma 3 4B IT</div>
-          <div class="card-meta">4.3B · $0.04/$0.1 /1M</div>
-          <p class="card-desc">Ultra-light multimodal model running effortlessly on 8GB GPUs, laptops, and edge devices.</p>
-        </a>
-<a class="card" href="./model/mistral-small-3-24b/index.html" style="text-decoration:none;">
-          <div class="card-title">Mistral Small 3 24B</div>
-          <div class="card-meta">24.0B · $0.1/$0.3 /1M</div>
-          <p class="card-desc">Latency-tuned 24B model built specifically for fast single-GPU 24GB VRAM deployment.</p>
-        </a>
-<a class="card" href="./model/phi-4-14b/index.html" style="text-decoration:none;">
-          <div class="card-title">Microsoft Phi-4 14B</div>
-          <div class="card-meta">14.7B · $0.07/$0.14 /1M</div>
-          <p class="card-desc">Synthetic-data-trained 14B reasoning model punching well above its weight class on 16GB cards.</p>
-        </a></div>
-  </section>
-  
-  <section id="guides" style="margin-top:28px;">
-    <h2>Engineering Guides &amp; Benchmarks (6)</h2>
-    <div class="grid-3"><a class="card" href="./guides/gguf-quantization-vram-guide/index.html" style="text-decoration:none;">
-          <div class="card-title">GGUF Quantization Explained: Q2_K vs Q4_K_M vs Q6_K vs Q8_0 VRAM &amp; Quality</div>
-          <div class="card-meta">Technical Reference · 2026-12-20</div>
-          <p class="card-desc">Exact bits-per-weight math and practical selection rules for running local LLMs in Ollama and llama.cpp without degrading reasoning accuracy.</p>
-        </a>
-<a class="card" href="./guides/llm-kv-cache-memory-formula/index.html" style="text-decoration:none;">
-          <div class="card-title">Exact LLM KV-Cache VRAM Formula (GQA vs DeepSeek MLA)</div>
-          <div class="card-meta">Technical Reference · 2026-12-20</div>
-          <p class="card-desc">How context length quietly eats gigabytes of GPU VRAM—and how Grouped-Query Attention (GQA) and Multi-head Latent Attention (MLA) shrink it.</p>
-        </a>
-<a class="card" href="./guides/moe-vs-dense-local-llm-speed/index.html" style="text-decoration:none;">
-          <div class="card-title">MoE vs Dense LLMs: Why 235B MoE Decodes Faster Than 70B Dense</div>
-          <div class="card-meta">Technical Reference · 2026-12-20</div>
-          <p class="card-desc">Understand the split between total VRAM footprint (all experts) and active memory bandwidth per token (routed experts only).</p>
-        </a>
-<a class="card" href="./guides/apple-silicon-vs-nvidia-rtx-local-ai/index.html" style="text-decoration:none;">
-          <div class="card-title">Apple Silicon (M4 Max / M3 Ultra) vs NVIDIA RTX 5090 / 4090 for Local LLMs</div>
-          <div class="card-meta">Technical Reference · 2026-12-20</div>
-          <p class="card-desc">A bandwidth, VRAM capacity, wattage, and price breakdown to help you pick the right hardware for running open-weight models in 2026.</p>
-        </a>
-<a class="card" href="./guides/self-host-gpu-vs-api-cost-breakeven/index.html" style="text-decoration:none;">
-          <div class="card-title">Self-Hosted Cloud GPU vs Serverless LLM API: Exact Break-Even Math</div>
-          <div class="card-meta">Technical Reference · 2026-12-20</div>
-          <p class="card-desc">Stop guessing whether to rent an H100/RTX 4090 or pay per million tokens. Compare monthly traffic against utilization curves.</p>
-        </a>
-<a class="card" href="./guides/best-16gb-vram-models-2026/index.html" style="text-decoration:none;">
-          <div class="card-title">Best Local LLMs for 16GB VRAM GPUs (RTX 5080, 5070 Ti, 4060 Ti 16GB)</div>
-          <div class="card-meta">Technical Reference · 2026-12-20</div>
-          <p class="card-desc">Practical recommendations across coding, reasoning, vision, and general chat that fit comfortably inside 15.2 GB usable VRAM.</p>
-        </a></div>
-  </section>
+<a class="card" href="./guides/soulmask-tribe-automation-guide/index.html" style="text-decoration:none;">
+          <div class="card-title">Soulmask Tribe Management Guide: Automate Farming &amp; Smelting Fast</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:6px;">2026-12-20</div>
+          <p class="card-desc">Assign work schedules, prioritize high-proficiency tribesmen, and build a self-sustaining base early.</p>
+        </a></div></section>
 </main>
+<script>
+(function(){
+  const s = document.getElementById('hubSearch');
+  const items = Array.from(document.querySelectorAll('.filter-item'));
+  let plat = 'All';
+  function run(){
+    const q = (s.value||'').trim().toLowerCase();
+    items.forEach(el => {
+      const okP = plat === 'All' || el.dataset.plat === plat;
+      const okQ = !q || (el.dataset.q||'').toLowerCase().includes(q);
+      el.style.display = (okP && okQ) ? 'flex' : 'none';
+    });
+  }
+  s.addEventListener('input', run);
+  document.getElementById('platBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-plat]');
+    if (!b) return;
+    plat = b.dataset.plat;
+    document.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('active', x === b));
+    run();
+  });
+})();
+</script>
   <footer class="footer">
-  <div>© 2026 VRAMCalc — Client-side LLM memory & cost math using published hardware bandwidth & GQA/MLA architecture specs.</div>
+  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
   <div style="margin-top:6px;">
-    <a href="./index.html">Calculator</a>·
-    <a href="./api-cost/index.html">API Cost</a>·
+    <a href="./index.html">Home</a>·
     <a href="./sitemap.xml">Sitemap</a>·
     <a href="./rss.xml">RSS</a>·
     <a href="./llms.txt">llms.txt</a>
   </div>
 </footer>
-  <script src="./calc.js"></script>
-<script>
-(function(){
-  const BOOT = {"gpus": [{"slug": "rtx-5090", "name": "NVIDIA GeForce RTX 5090", "short_name": "RTX 5090", "vendor": "NVIDIA", "arch": "Blackwell (GB202)", "vram_gb": 32, "usable_vram_gb": 30.8, "mem_type": "GDDR7 (512-bit)", "bandwidth_gbs": 1792, "tdp_w": 575, "msrp_usd": 1999, "cloud_hr_usd": 0.85, "unified": false, "category": "consumer", "notes": "Flagship consumer GPU for local AI. 32GB GDDR7 and 1,792 GB/s bandwidth cleanly fits 32B Q6_K or 70B Q3/Q2."}, {"slug": "rtx-5080", "name": "NVIDIA GeForce RTX 5080", "short_name": "RTX 5080", "vendor": "NVIDIA", "arch": "Blackwell (GB203)", "vram_gb": 16, "usable_vram_gb": 15.2, "mem_type": "GDDR7 (256-bit)", "bandwidth_gbs": 960, "tdp_w": 360, "msrp_usd": 999, "cloud_hr_usd": 0.45, "unified": false, "category": "consumer", "notes": "Very fast token generation for 8B-14B models at Q8/Q6_K and tight 24B Q4_K_M setups."}, {"slug": "rtx-5070-ti", "name": "NVIDIA GeForce RTX 5070 Ti", "short_name": "RTX 5070 Ti", "vendor": "NVIDIA", "arch": "Blackwell (GB203)", "vram_gb": 16, "usable_vram_gb": 15.2, "mem_type": "GDDR7 (256-bit)", "bandwidth_gbs": 896, "tdp_w": 300, "msrp_usd": 749, "cloud_hr_usd": 0.38, "unified": false, "category": "consumer", "notes": "Sweet-spot 16GB GDDR7 card delivering nearly RTX 5080 local LLM decode speeds at lower wattage and cost."}, {"slug": "rtx-4090", "name": "NVIDIA GeForce RTX 4090", "short_name": "RTX 4090", "vendor": "NVIDIA", "arch": "Ada Lovelace (AD102)", "vram_gb": 24, "usable_vram_gb": 23.0, "mem_type": "GDDR6X (384-bit)", "bandwidth_gbs": 1008, "tdp_w": 450, "msrp_usd": 1599, "cloud_hr_usd": 0.55, "unified": false, "category": "consumer", "notes": "Most widely deployed 24GB prosumer and cloud-rental GPU. Ideal for 32B Q4_K_M coding and reasoning models."}, {"slug": "rtx-4080-super", "name": "NVIDIA GeForce RTX 4080 Super", "short_name": "RTX 4080 Super", "vendor": "NVIDIA", "arch": "Ada Lovelace (AD103)", "vram_gb": 16, "usable_vram_gb": 15.2, "mem_type": "GDDR6X (256-bit)", "bandwidth_gbs": 736, "tdp_w": 320, "msrp_usd": 999, "cloud_hr_usd": 0.35, "unified": false, "category": "consumer", "notes": "Reliable 16GB desktop GPU handling 14B Q6_K and 24B Q4_K_M at snappy interactive speeds."}, {"slug": "rtx-4070-ti-super", "name": "NVIDIA GeForce RTX 4070 Ti Super", "short_name": "RTX 4070 Ti Super", "vendor": "NVIDIA", "arch": "Ada Lovelace (AD103)", "vram_gb": 16, "usable_vram_gb": 15.2, "mem_type": "GDDR6X (256-bit)", "bandwidth_gbs": 672, "tdp_w": 285, "msrp_usd": 799, "cloud_hr_usd": 0.3, "unified": false, "category": "consumer", "notes": "Popular mid-high 16GB build option for local Ollama assistants and coding copilots."}, {"slug": "rtx-4060-ti-16gb", "name": "NVIDIA GeForce RTX 4060 Ti 16GB", "short_name": "RTX 4060 Ti 16GB", "vendor": "NVIDIA", "arch": "Ada Lovelace (AD106)", "vram_gb": 16, "usable_vram_gb": 15.2, "mem_type": "GDDR6 (128-bit)", "bandwidth_gbs": 288, "tdp_w": 165, "msrp_usd": 449, "cloud_hr_usd": 0.2, "unified": false, "category": "consumer", "notes": "Budget capacity champion. Slower bandwidth (288 GB/s), but fits 14B-24B quantized models at very low power."}, {"slug": "rtx-4060", "name": "NVIDIA GeForce RTX 4060", "short_name": "RTX 4060", "vendor": "NVIDIA", "arch": "Ada Lovelace (AD107)", "vram_gb": 8, "usable_vram_gb": 7.4, "mem_type": "GDDR6 (128-bit)", "bandwidth_gbs": 272, "tdp_w": 115, "msrp_usd": 299, "cloud_hr_usd": 0.15, "unified": false, "category": "consumer", "notes": "Entry-level 8GB laptop/desktop GPU. Best suited for 4B-8B Q4_K_M models or 12B Q3_K_M."}, {"slug": "rtx-3090", "name": "NVIDIA GeForce RTX 3090", "short_name": "RTX 3090", "vendor": "NVIDIA", "arch": "Ampere (GA102)", "vram_gb": 24, "usable_vram_gb": 23.0, "mem_type": "GDDR6X (384-bit)", "bandwidth_gbs": 936, "tdp_w": 350, "msrp_usd": 750, "cloud_hr_usd": 0.28, "unified": false, "category": "consumer", "notes": "Value king on the used market. Dual RTX 3090 setups give 48GB VRAM and easily run 70B Q4_K_M models."}, {"slug": "apple-m4-pro-48gb", "name": "Apple M4 Pro (48GB Unified)", "short_name": "M4 Pro 48GB", "vendor": "Apple", "arch": "Apple Silicon (M4 Pro)", "vram_gb": 48, "usable_vram_gb": 36.0, "mem_type": "LPDDR5X Unified", "bandwidth_gbs": 273, "tdp_w": 75, "msrp_usd": 2399, "cloud_hr_usd": 0.6, "unified": true, "category": "apple", "notes": "macOS defaults to ~75% wired GPU memory allocation (36GB usable). Silent, low-wattage 32B Q6_K powerhouse."}, {"slug": "apple-m4-max-128gb", "name": "Apple M4 Max (128GB Unified)", "short_name": "M4 Max 128GB", "vendor": "Apple", "arch": "Apple Silicon (M4 Max)", "vram_gb": 128, "usable_vram_gb": 96.0, "mem_type": "LPDDR5X Unified", "bandwidth_gbs": 546, "tdp_w": 110, "msrp_usd": 4699, "cloud_hr_usd": 1.15, "unified": true, "category": "apple", "notes": "Portable workstation holding 70B Q8_0 or 235B MoE Q3_K_M locally with 546 GB/s unified memory bandwidth."}, {"slug": "apple-m3-ultra-256gb", "name": "Apple M3 Ultra (256GB Unified)", "short_name": "M3 Ultra 256GB", "vendor": "Apple", "arch": "Apple Silicon (UltraFusion)", "vram_gb": 256, "usable_vram_gb": 192.0, "mem_type": "LPDDR5 Unified", "bandwidth_gbs": 819, "tdp_w": 220, "msrp_usd": 5599, "cloud_hr_usd": 1.85, "unified": true, "category": "apple", "notes": "Desktop MoE specialist. 192GB GPU-accessible memory easily runs Qwen3-235B-A22B Q4_K_M or DeepSeek-R1 Q2_K."}, {"slug": "nvidia-a100-80gb", "name": "NVIDIA A100 80GB SXM/PCIe", "short_name": "A100 80GB", "vendor": "NVIDIA", "arch": "Ampere (GA100)", "vram_gb": 80, "usable_vram_gb": 77.5, "mem_type": "HBM2e (5120-bit)", "bandwidth_gbs": 2039, "tdp_w": 400, "msrp_usd": 10000, "cloud_hr_usd": 1.35, "unified": false, "category": "datacenter", "notes": "Workhorse cloud inference GPU. Runs Llama 3.3 70B at Q6_K/Q8_0 with large context batches."}, {"slug": "nvidia-h100-80gb", "name": "NVIDIA H100 80GB SXM5", "short_name": "H100 80GB", "vendor": "NVIDIA", "arch": "Hopper (GH100)", "vram_gb": 80, "usable_vram_gb": 77.5, "mem_type": "HBM3 (5120-bit)", "bandwidth_gbs": 3350, "tdp_w": 700, "msrp_usd": 28000, "cloud_hr_usd": 2.25, "unified": false, "category": "datacenter", "notes": "Datacenter benchmark leader with 3,350 GB/s HBM3 bandwidth; multi-GPU nodes power frontier MoE serving."}], "models": [{"slug": "deepseek-r1-671b", "name": "DeepSeek-R1 671B", "family": "DeepSeek", "category": "Reasoning MoE", "total_b": 671.0, "active_b": 37.0, "is_moe": true, "mla_kv": true, "layers": 61, "kv_heads": 8, "head_dim": 128, "max_ctx": 128000, "ollama_tag": "deepseek-r1:671b", "api_input_per_m": 0.55, "api_output_per_m": 2.19, "api_cache_per_m": 0.14, "summary": "Flagship 671B Mixture-of-Experts reasoning model (37B active per token) using Multi-head Latent Attention (MLA) to dramatically shrink KV-cache."}, {"slug": "deepseek-v3-671b", "name": "DeepSeek-V3 671B", "family": "DeepSeek", "category": "General MoE", "total_b": 671.0, "active_b": 37.0, "is_moe": true, "mla_kv": true, "layers": 61, "kv_heads": 8, "head_dim": 128, "max_ctx": 128000, "ollama_tag": "deepseek-v3:671b", "api_input_per_m": 0.27, "api_output_per_m": 1.1, "api_cache_per_m": 0.07, "summary": "General-purpose 671B MoE flagship with 37B active parameters and ultra-compact MLA KV-cache."}, {"slug": "deepseek-r1-distill-32b", "name": "DeepSeek-R1-Distill 32B", "family": "DeepSeek", "category": "Reasoning Dense", "total_b": 32.8, "active_b": 32.8, "is_moe": false, "mla_kv": false, "layers": 64, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "deepseek-r1:32b", "api_input_per_m": 0.18, "api_output_per_m": 0.36, "api_cache_per_m": 0.05, "summary": "Most popular single-GPU reasoning distill. Fits cleanly on 24GB GPUs at Q4_K_M and shines on RTX 5090 / 4090."}, {"slug": "deepseek-r1-distill-14b", "name": "DeepSeek-R1-Distill 14B", "family": "DeepSeek", "category": "Reasoning Dense", "total_b": 14.8, "active_b": 14.8, "is_moe": false, "mla_kv": false, "layers": 48, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "deepseek-r1:14b", "api_input_per_m": 0.09, "api_output_per_m": 0.22, "api_cache_per_m": 0.03, "summary": "Sweet-spot reasoning distill for 16GB GPUs (RTX 5080, RTX 5070 Ti, RTX 4060 Ti 16GB) with headroom for long context."}, {"slug": "deepseek-r1-distill-8b", "name": "DeepSeek-R1-Distill 8B", "family": "DeepSeek", "category": "Reasoning Dense", "total_b": 8.0, "active_b": 8.0, "is_moe": false, "mla_kv": false, "layers": 32, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "deepseek-r1:8b", "api_input_per_m": 0.05, "api_output_per_m": 0.12, "api_cache_per_m": 0.02, "summary": "Fast entry reasoning model engineered to fit comfortably inside 8GB laptop and desktop GPUs such as the RTX 4060."}, {"slug": "qwen3-235b-a22b", "name": "Qwen3 235B-A22B", "family": "Qwen", "category": "Flagship MoE", "total_b": 235.0, "active_b": 22.0, "is_moe": true, "mla_kv": false, "layers": 94, "kv_heads": 4, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "qwen3:235b", "api_input_per_m": 0.2, "api_output_per_m": 0.6, "api_cache_per_m": 0.05, "summary": "Open-weight MoE powerhouse activating only 22B parameters per token. Requires high memory capacity (M3 Ultra / multi-GPU) but decodes rapidly."}, {"slug": "qwen3-32b", "name": "Qwen3 32B", "family": "Qwen", "category": "General Dense", "total_b": 32.8, "active_b": 32.8, "is_moe": false, "mla_kv": false, "layers": 64, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "qwen3:32b", "api_input_per_m": 0.14, "api_output_per_m": 0.42, "api_cache_per_m": 0.04, "summary": "Leading dense 32B bilingual & thinking model. Top recommendation for 24GB-32GB VRAM workstations."}, {"slug": "qwen3-14b", "name": "Qwen3 14B", "family": "Qwen", "category": "General Dense", "total_b": 14.8, "active_b": 14.8, "is_moe": false, "mla_kv": false, "layers": 40, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "qwen3:14b", "api_input_per_m": 0.07, "api_output_per_m": 0.24, "api_cache_per_m": 0.02, "summary": "Balanced 14B dense model offering strong reasoning and coding on 16GB cards with ample KV-cache margin."}, {"slug": "qwen3-8b", "name": "Qwen3 8B", "family": "Qwen", "category": "General Dense", "total_b": 8.2, "active_b": 8.2, "is_moe": false, "mla_kv": false, "layers": 36, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "qwen3:8b", "api_input_per_m": 0.04, "api_output_per_m": 0.12, "api_cache_per_m": 0.01, "summary": "High-efficiency 8B generalist built for 8GB GPUs, local RAG pipelines, and fast interactive agents."}, {"slug": "qwen2-5-coder-32b", "name": "Qwen2.5-Coder 32B", "family": "Qwen", "category": "Coding Dense", "total_b": 32.8, "active_b": 32.8, "is_moe": false, "mla_kv": false, "layers": 64, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "qwen2.5-coder:32b", "api_input_per_m": 0.15, "api_output_per_m": 0.3, "api_cache_per_m": 0.04, "summary": "Benchmark-favorite local coding assistant for IDE autocomplete and refactoring on RTX 4090 / RTX 5090 / M4 Pro."}, {"slug": "llama-3-3-70b", "name": "Llama 3.3 70B Instruct", "family": "Meta Llama", "category": "General Dense", "total_b": 70.6, "active_b": 70.6, "is_moe": false, "mla_kv": false, "layers": 80, "kv_heads": 8, "head_dim": 128, "max_ctx": 131072, "ollama_tag": "llama3.3:70b", "api_input_per_m": 0.13, "api_output_per_m": 0.38, "api_cache_per_m": 0.05, "summary": "Proven 70B workhorse delivering flagship instruction quality on dual 24GB GPUs, A100/H100, or 128GB Apple Silicon."}, {"slug": "gemma-3-27b", "name": "Gemma 3 27B IT", "family": "Google Gemma", "category": "Multimodal Dense", "total_b": 27.4, "active_b": 27.4, "is_moe": false, "mla_kv": false, "layers": 62, "kv_heads": 16, "head_dim": 128, "max_ctx": 128000, "ollama_tag": "gemma3:27b", "api_input_per_m": 0.1, "api_output_per_m": 0.45, "api_cache_per_m": 0.03, "summary": "Strong open-weight multimodal 27B model fitting cleanly in 24GB VRAM at Q4_K_M or 32GB at Q6_K."}, {"slug": "gemma-3-12b", "name": "Gemma 3 12B IT", "family": "Google Gemma", "category": "Multimodal Dense", "total_b": 12.2, "active_b": 12.2, "is_moe": false, "mla_kv": false, "layers": 48, "kv_heads": 8, "head_dim": 256, "max_ctx": 128000, "ollama_tag": "gemma3:12b", "api_input_per_m": 0.06, "api_output_per_m": 0.25, "api_cache_per_m": 0.02, "summary": "Mid-sized vision+text model well-matched to 16GB consumer GPUs."}, {"slug": "gemma-3-4b", "name": "Gemma 3 4B IT", "family": "Google Gemma", "category": "Lightweight", "total_b": 4.3, "active_b": 4.3, "is_moe": false, "mla_kv": false, "layers": 34, "kv_heads": 4, "head_dim": 256, "max_ctx": 128000, "ollama_tag": "gemma3:4b", "api_input_per_m": 0.04, "api_output_per_m": 0.1, "api_cache_per_m": 0.01, "summary": "Ultra-light multimodal model running effortlessly on 8GB GPUs, laptops, and edge devices."}, {"slug": "mistral-small-3-24b", "name": "Mistral Small 3 24B", "family": "Mistral", "category": "General Dense", "total_b": 24.0, "active_b": 24.0, "is_moe": false, "mla_kv": false, "layers": 40, "kv_heads": 8, "head_dim": 128, "max_ctx": 32768, "ollama_tag": "mistral-small3.1:24b", "api_input_per_m": 0.1, "api_output_per_m": 0.3, "api_cache_per_m": 0.03, "summary": "Latency-tuned 24B model built specifically for fast single-GPU 24GB VRAM deployment."}, {"slug": "phi-4-14b", "name": "Microsoft Phi-4 14B", "family": "Microsoft Phi", "category": "STEM Dense", "total_b": 14.7, "active_b": 14.7, "is_moe": false, "mla_kv": false, "layers": 40, "kv_heads": 10, "head_dim": 128, "max_ctx": 16384, "ollama_tag": "phi4:14b", "api_input_per_m": 0.07, "api_output_per_m": 0.14, "api_cache_per_m": 0.02, "summary": "Synthetic-data-trained 14B reasoning model punching well above its weight class on 16GB cards."}], "dg": "rtx-4090", "dm": "qwen3-32b", "dq": "Q4_K_M", "dc": 8192};
-  const E = window.VRAMCalcEngine;
-  const gSel = document.getElementById('gpuSel');
-  const mSel = document.getElementById('modelSel');
-  const qSel = document.getElementById('quantSel');
-  const cSel = document.getElementById('ctxSel');
-  const kvSel = document.getElementById('kvSel');
-  const cntSel = document.getElementById('cntSel');
-
-  if (gSel) gSel.innerHTML = BOOT.gpus.map(g => `<option value="${g.slug}" ${g.slug===BOOT.dg?'selected':''}>${g.short_name} (${g.vram_gb}GB)</option>`).join('');
-  if (mSel) mSel.innerHTML = BOOT.models.map(m => `<option value="${m.slug}" ${m.slug===BOOT.dm?'selected':''}>${m.name} (${m.is_moe?m.total_b+'B MoE':m.total_b+'B'})</option>`).join('');
-  if (qSel) qSel.innerHTML = E.QUANTS.map(q => `<option value="${q.key}" ${q.key===BOOT.dq?'selected':''}>${q.label}</option>`).join('');
-  if (cSel) cSel.value = String(BOOT.dc);
-
-  function render() {
-    const gpu = BOOT.gpus.find(g => g.slug === gSel.value) || BOOT.gpus[0];
-    const model = BOOT.models.find(m => m.slug === mSel.value) || BOOT.models[0];
-    const q = qSel.value;
-    const ctx = Number(cSel.value) || 8192;
-    const kv = kvSel.value;
-    const cnt = Number(cntSel.value) || 1;
-    const r = E.evaluateRun(gpu, cnt, model, q, ctx, kv, 1);
-
-    const vbox = document.getElementById('verdictBox');
-    vbox.className = 'verdict-box ' + r.badgeClass;
-    document.getElementById('verdictTitle').textContent = `${r.statusLabel} — ${r.totalGB.toFixed(1)} GB / ${r.usableGB.toFixed(1)} GB usable`;
-    document.getElementById('verdictSub').textContent = r.verdictText;
-    document.getElementById('kTotal').textContent = r.totalGB.toFixed(1) + ' GB';
-    document.getElementById('kWeights').textContent = r.weightsGB.toFixed(1) + ' GB';
-    document.getElementById('kKv').textContent = r.kvGB.toFixed(2) + ' GB';
-    document.getElementById('kSpeed').textContent = r.tokPerSec > 0 ? `~${r.tokPerSec.toFixed(1)} tok/s` : 'N/A';
-
-    const denom = Math.max(r.usableGB, r.totalGB, 1);
-    document.getElementById('segWeights').style.width = Math.min(100, (r.weightsGB / denom) * 100).toFixed(1) + '%';
-    document.getElementById('segKv').style.width = Math.min(100, (r.kvGB / denom) * 100).toFixed(1) + '%';
-    document.getElementById('segOver').style.width = Math.min(100, (r.overheadGB / denom) * 100).toFixed(1) + '%';
-    document.getElementById('barLegend').textContent = `Weights ${r.weightsGB.toFixed(1)} GB · KV-Cache ${r.kvGB.toFixed(2)} GB · Runtime Overhead ${r.overheadGB.toFixed(1)} GB · Capacity ${r.usableGB.toFixed(1)} GB (${cnt}× ${gpu.short_name})`;
-    document.getElementById('ollamaCmd').textContent = r.ollamaCmd;
-    document.getElementById('llamaCmd').textContent = r.llamaCmd;
-  }
-
-  [gSel, mSel, qSel, cSel, kvSel, cntSel].forEach(el => el && el.addEventListener('change', render));
-  document.querySelectorAll('[data-copy-target]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const txt = document.getElementById(btn.dataset.copyTarget).textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-      const prev = btn.textContent; btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = prev, 1200);
-    });
-  });
-  render();
-})();
-</script>
 </body>
 </html>

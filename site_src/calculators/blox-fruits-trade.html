@@ -1,0 +1,116 @@
+<main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/blox-fruits/index.html">Blox Fruits</a> / Trade &amp; Stat Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Roblox · Blox Fruits</span>
+    <h1>Blox Fruits Trade Value (W/F/L) &amp; Stat Allocator</h1>
+    <p>Sanity-check community fruit trades with the 40% in-game value gap rule, or auto-allocate optimal stats up to Level 2600.</p>
+  </section>
+  <!--AD_TOP-->
+  <div class="tabs">
+    <button class="tab-btn active" id="tabTrade" type="button">W/F/L Trade Checker</button>
+    <button class="tab-btn" id="tabStats" type="button">Stat Allocator &amp; 2x EXP</button>
+  </div>
+  <section class="panel" id="panelTrade">
+    <div class="grid-2">
+      <div>
+        <h3>Your Offer (up to 4 slots)</h3>
+        <div id="yourSlots" style="display:grid;gap:8px;margin-bottom:10px;"></div>
+        <div class="kpi"><div class="kpi-lbl">Your Community Value</div><div class="kpi-val" id="yourVal">0</div></div>
+      </div>
+      <div>
+        <h3>Their Offer (up to 4 slots)</h3>
+        <div id="theirSlots" style="display:grid;gap:8px;margin-bottom:10px;"></div>
+        <div class="kpi"><div class="kpi-lbl">Their Community Value</div><div class="kpi-val" id="theirVal">0</div></div>
+      </div>
+    </div>
+    <div class="verdict-box ok" id="tradeVerdict" style="margin-top:16px;">
+      <div><strong id="tradeTitle" style="font-size:19px;">Fair Trade</strong><div id="tradeSub" style="font-size:13px;"></div></div>
+      <span class="badge info" id="gapBadge">Gap check</span>
+    </div>
+    <p style="font-size:12px;color:#64748b;margin:0;">Community trading values are approximate reference benchmarks for common physical fruits; market demand fluctuates after updates.</p>
+  </section>
+  <section class="panel" id="panelStats" style="display:none;">
+    <div class="calc-grid">
+      <div class="field"><label for="bfLvl">Current Level (1–2600)</label><input id="bfLvl" type="number" min="1" max="2600" value="1500" /></div>
+      <div class="field"><label for="bfBuild">Build Type</label><select id="bfBuild"><option value="fruit">Blox Fruit Main (Grinding)</option><option value="sword">Sword / Buddha Grind</option><option value="pvp">Balanced Hybrid</option></select></div>
+      <div class="field"><label for="expCodes">20-Min 2x EXP Codes Ready</label><input id="expCodes" type="number" min="0" max="10" value="3" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Melee</div><div class="kpi-val" id="sMelee">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Defense</div><div class="kpi-val" id="sDef">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Blox Fruit / Sword</div><div class="kpi-val brand" id="sMain">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Stacked 2x EXP Time</div><div class="kpi-val green" id="sExpTime">-</div></div>
+    </div>
+  </section>
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div><strong>Active Blox Fruits 2x EXP &amp; Reset Codes</strong><div style="font-size:13px;color:#475569;">11 verified working codes including KITT_RESET &amp; 20-minute EXP boosts.</div></div>
+    <a class="btn btn-primary" href="../../codes/blox-fruits/index.html">Copy Active Codes →</a>
+  </section>
+</main>
+<script>
+(function(){
+  const FRUITS = [
+    { name: "— Empty —", val: 0, beli: 0 },
+    { name: "Dragon (West)", val: 650, beli: 15000000 }, { name: "Dragon (East)", val: 580, beli: 15000000 },
+    { name: "Kitsune", val: 215, beli: 8000000 }, { name: "Yeti", val: 140, beli: 5000000 },
+    { name: "Gas", val: 85, beli: 3200000 }, { name: "Leopard", val: 55, beli: 5000000 },
+    { name: "Dough", val: 30, beli: 2800000 }, { name: "T-Rex", val: 20, beli: 2700000 },
+    { name: "Portal", val: 11, beli: 1900000 }, { name: "Buddha", val: 10, beli: 1200000 },
+    { name: "Spirit", val: 10, beli: 3400000 }, { name: "Venom", val: 9, beli: 3000000 },
+    { name: "Rumble", val: 7, beli: 2100000 }, { name: "Control", val: 8, beli: 3200000 }
+  ];
+  function buildSlots(elId, defaults){
+    const box = document.getElementById(elId);
+    box.innerHTML = [0,1,2,3].map(i=>`<select class="tr-sel" data-side="${elId}">${FRUITS.map((f,fi)=>`<option value="${fi}" ${defaults[i]===fi?"selected":""}>${f.name}${f.val?` (${f.val}M)`:""}</option>`).join("")}</select>`).join("");
+  }
+  buildSlots("yourSlots", [6, 9, 0, 0]);
+  buildSlots("theirSlots", [4, 0, 0, 0]);
+  function calcTrade(){
+    const sum = (side) => {
+      let v = 0, b = 0;
+      document.querySelectorAll(`.tr-sel[data-side="${side}"]`).forEach(s => { const f = FRUITS[Number(s.value)]; v += f.val; b += f.beli; });
+      return { v, b };
+    };
+    const y = sum("yourSlots"), t = sum("theirSlots");
+    document.getElementById("yourVal").textContent = y.v + "M";
+    document.getElementById("theirVal").textContent = t.v + "M";
+    const diff = t.v - y.v;
+    const vb = document.getElementById("tradeVerdict");
+    if (y.v === 0 && t.v === 0) { vb.className = "verdict-box warn"; document.getElementById("tradeTitle").textContent = "Add fruits to compare"; document.getElementById("tradeSub").textContent = ""; return; }
+    if (diff > Math.max(4, y.v * 0.08)) { vb.className = "verdict-box ok"; document.getElementById("tradeTitle").textContent = `WIN (+${diff}M value)`; }
+    else if (diff < -Math.max(4, y.v * 0.08)) { vb.className = "verdict-box err"; document.getElementById("tradeTitle").textContent = `LOSS (${diff}M value)`; }
+    else { vb.className = "verdict-box warn"; document.getElementById("tradeTitle").textContent = `FAIR (${diff>=0?"+":""}${diff}M)`; }
+    const maxB = Math.max(y.b, t.b, 1), minB = Math.min(y.b, t.b);
+    const gapOk = minB >= maxB * 0.6;
+    document.getElementById("gapBadge").textContent = gapOk ? "✓ 40% Beli Gap OK" : "⚠ Exceeds 40% Beli Gap";
+    document.getElementById("tradeSub").textContent = `In-game Beli: Yours ${(y.b/1e6).toFixed(2)}M vs Theirs ${(t.b/1e6).toFixed(2)}M`;
+  }
+  document.getElementById("panelTrade").addEventListener("change", calcTrade);
+  calcTrade();
+
+  function calcStats(){
+    const lvl = Math.min(2600, Math.max(1, Number(document.getElementById("bfLvl").value)||1));
+    const pts = (lvl - 1) * 3;
+    const b = document.getElementById("bfBuild").value;
+    let m, d, main;
+    if (b === "fruit") { m = Math.round(pts*0.28); d = Math.round(pts*0.30); main = pts - m - d; }
+    else if (b === "sword") { m = Math.round(pts*0.34); d = Math.round(pts*0.33); main = pts - m - d; }
+    else { m = Math.round(pts*0.33); d = Math.round(pts*0.33); main = pts - m - d; }
+    document.getElementById("sMelee").textContent = Math.min(2600, m + 1);
+    document.getElementById("sDef").textContent = Math.min(2600, d + 1);
+    document.getElementById("sMain").textContent = Math.min(2600, main + 1);
+    document.getElementById("sExpTime").textContent = ((Number(document.getElementById("expCodes").value)||0) * 20) + " mins";
+  }
+  ["bfLvl","bfBuild","expCodes"].forEach(id=>document.getElementById(id).addEventListener("input", calcStats));
+  calcStats();
+
+  document.getElementById("tabTrade").addEventListener("click", () => {
+    document.getElementById("tabTrade").classList.add("active"); document.getElementById("tabStats").classList.remove("active");
+    document.getElementById("panelTrade").style.display = "block"; document.getElementById("panelStats").style.display = "none";
+  });
+  document.getElementById("tabStats").addEventListener("click", () => {
+    document.getElementById("tabStats").classList.add("active"); document.getElementById("tabTrade").classList.remove("active");
+    document.getElementById("panelStats").style.display = "block"; document.getElementById("panelTrade").style.display = "none";
+  });
+})();
+</script>

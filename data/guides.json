@@ -1,125 +1,146 @@
 [
   {
-    "slug": "gguf-quantization-vram-guide",
-    "title": "GGUF Quantization Explained: Q2_K vs Q4_K_M vs Q6_K vs Q8_0 VRAM & Quality",
-    "description": "Exact bits-per-weight math and practical selection rules for running local LLMs in Ollama and llama.cpp without degrading reasoning accuracy.",
+    "slug": "fisch-mutation-money-guide",
+    "title": "Fisch Mutation Multipliers & Appraise Profit Guide (2026)",
+    "description": "How Shiny, Sparkling, and rare mutations stack in Fisch—plus when paying the Appraiser actually yields positive expected C$.",
+    "game_slug": "fisch",
     "published_at": "2026-12-20",
     "sections": [
-      {
-        "heading": "Why Q4_K_M is the Default Sweet Spot",
-        "body": "Modern K-quantization allocates extra precision to sensitive attention and output projection tensors while compressing less critical feed-forward weights. Q4_K_M averages ~4.85 bits per weight, cutting FP16 memory requirements by ~70% while keeping perplexity close to the unquantized baseline."
-      },
-      {
-        "heading": "When to Step Up to Q6_K or Q8_0",
-        "body": "For code generation, math reasoning, or strict JSON tool-calling on models under 32B parameters, Q6_K (~6.56 bpw) and Q8_0 (~8.5 bpw) noticeably reduce subtle syntax errors when you have spare VRAM headroom. Avoid dropping below Q4_K_M on small 7B–8B models."
-      },
-      {
-        "heading": "When Q2_K / Q3_K_M Actually Makes Sense",
-        "body": "Aggressive 2–3 bit quants are best reserved for massive Mixture-of-Experts models (like Qwen3-235B-A22B or DeepSeek-R1) or 70B dense models where even heavy quantization often outperforms a much smaller Q8 model."
-      }
+      { "heading": "How Sell Value Scales", "body": "Every catch starts with base C$ derived from fish rarity and weight. Shiny (1.85×) and Sparkling (1.85×) stack multiplicatively with a single mutation (e.g., Aurora 6.5×, Mythical 4.5×, or Abyssal 3.5×)." },
+      { "heading": "When to Appraise vs Sell Immediately", "body": "Appraising makes mathematical sense on high-base-value Mythical/Exotic catches during Mutation Surge events where rerolling into Shiny, Sparkling, or a 3.5×–6.5× mutation dramatically outpaces the flat fee." },
+      { "heading": "Fischmas Event Prep", "body": "Redeem active winter codes for free Peppermints and holiday bait before targeting event-limited species to maximize C$ per hour." }
     ],
     "faqs": [
-      { "q": "Does lower quantization always make token generation faster?", "a": "On memory-bandwidth-bound consumer GPUs and Apple Silicon, fewer bytes per weight directly raises theoretical tokens/sec—assuming the model stays fully in VRAM without CPU offloading." },
-      { "q": "Should I quantize KV-cache to Q8_0 as well?", "a": "Yes for long contexts (16K–128K tokens). Q8 KV-cache nearly halves context memory growth with negligible quality loss in llama.cpp and vLLM." }
+      { "q": "Do Shiny and Sparkling stack in Fisch?", "a": "Yes. Both apply separate 1.85× multipliers, giving ~3.42× combined before any mutation multiplier." },
+      { "q": "Can a fish hold two mutations at once?", "a": "No—only one primary mutation applies at a time alongside Shiny/Sparkling." }
     ]
   },
   {
-    "slug": "llm-kv-cache-memory-formula",
-    "title": "Exact LLM KV-Cache VRAM Formula (GQA vs DeepSeek MLA)",
-    "description": "How context length quietly eats gigabytes of GPU VRAM—and how Grouped-Query Attention (GQA) and Multi-head Latent Attention (MLA) shrink it.",
+    "slug": "grow-a-garden-mutation-stacking",
+    "title": "Grow a Garden Mutation Stacking Formula: Reach Billions per Crop",
+    "description": "Why weight squared plus Gold/Rainbow growth mutations and stacked weather effects turn single fruits into massive payouts.",
+    "game_slug": "grow-a-garden",
     "published_at": "2026-12-20",
     "sections": [
-      {
-        "heading": "The Standard GQA KV-Cache Equation",
-        "body": "For standard GQA transformers, KV-cache memory in bytes equals 2 (K and V) × num_layers × num_kv_heads × head_dim × context_tokens × batch_size × bytes_per_element (2 for FP16, ~1.05 for Q8_0). Doubling context length doubles KV memory linearly."
-      },
-      {
-        "heading": "Why DeepSeek MLA Cuts KV-Cache by ~85%",
-        "body": "DeepSeek-V3 and DeepSeek-R1 project keys and values into a compact low-rank latent vector before caching. Even at 64K–128K context windows, MLA consumes a fraction of the VRAM required by naive multi-head attention models."
-      },
-      {
-        "heading": "Practical Margin Rule",
-        "body": "Always reserve 0.8–2.0 GB of CUDA/Metal runtime overhead on top of weights + KV-cache so your GPU never hits out-of-memory errors mid-conversation or falls back to slow system RAM."
-      }
+      { "heading": "The Core Stack Formula", "body": "Crop value scales roughly with BasePrice × (Weight / BaseWeight)² × GrowthMutation × (1 + sum(EnvMutation − 1)). Notice environmental mutations add their bonus multipliers together while Gold (20×) and Rainbow (50×) multiply the entire total." },
+      { "heading": "Prioritize Heavy Rare Crops", "body": "Because weight is squared, a single 2× heavier Mango, Beanstalk, or Candy Blossom sells for 4× more before mutations even roll." },
+      { "heading": "Save Harvests Through Weather Events", "body": "Avoid harvesting giant Gold/Rainbow fruits early—letting Wet, Chilled/Frozen, Shocked (100×), or Celestial (120×) stack multiplies final payout dramatically." }
     ],
     "faqs": [
-      { "q": "Why does my 24GB GPU run out of memory on a 19GB model?", "a": "Model weight size alone excludes the KV-cache and CUDA workspace buffers. Increasing context from 4K to 32K tokens can easily push a 19GB weight load past 24GB." }
+      { "q": "Is Rainbow always better than Gold?", "a": "Yes. Rainbow provides a 50× growth multiplier compared to 20× for Gold." }
     ]
   },
   {
-    "slug": "moe-vs-dense-local-llm-speed",
-    "title": "MoE vs Dense LLMs: Why 235B MoE Decodes Faster Than 70B Dense",
-    "description": "Understand the split between total VRAM footprint (all experts) and active memory bandwidth per token (routed experts only).",
+    "slug": "blox-fruits-trading-and-leveling-guide",
+    "title": "Blox Fruits Trading Value Rules (40% Gap) & Fast Level 2600 Plan",
+    "description": "Avoid bad trades with W/F/L value checks and stretch every 20-minute 2x EXP code for maximum quest efficiency.",
+    "game_slug": "blox-fruits",
     "published_at": "2026-12-20",
     "sections": [
-      {
-        "heading": "Total Parameters Determine VRAM Capacity",
-        "body": "Every expert weight in a Mixture-of-Experts model must still be resident in memory (VRAM or Unified Memory) to avoid crippling disk/PCIe swaps. That is why Qwen3-235B-A22B needs over 120 GB even at Q4_K_M."
-      },
-      {
-        "heading": "Active Parameters Determine Tokens per Second",
-        "body": "During single-user autoregressive decoding, only the routed active experts (e.g., 22B for Qwen3-235B or 37B for DeepSeek-R1) are read from memory per generated token. On an Apple M3 Ultra or multi-GPU node, MoE models often deliver 2×–3× the speed of a smaller dense 70B model."
-      }
+      { "heading": "Understanding the 40% Value Gap Rule", "body": "Blox Fruits blocks trades when in-game Beli price difference exceeds 40%. High-demand fruits like Buddha and Portal often carry much higher community trading value than their NPC Beli tag." },
+      { "heading": "Best Grinding Build (First to Third Sea)", "body": "Put roughly 1/3 of stat points into Melee (energy + damage), 1/3 into Defense (HP), and the rest into Blox Fruit or Sword. Reset for free with code KITT_RESET when pivoting to PvP." },
+      { "heading": "Stacking 2x EXP Codes Smartly", "body": "Group quests cleanly with an elemental/Buddha fruit before redeeming a 20-minute EXP code so zero minutes are wasted traveling between islands." }
     ],
     "faqs": [
-      { "q": "Can I offload inactive MoE experts to system RAM?", "a": "Yes—tools like llama.cpp and ktransformers support CPU/GPU hybrid MoE routing, making large reasoning MoEs usable at 5–15 tok/s on high-channel DDR5 workstations." }
+      { "q": "Can I redeem all 2x EXP codes at once?", "a": "Yes, their durations stack safely, and the timer pauses when you log out." }
     ]
   },
   {
-    "slug": "apple-silicon-vs-nvidia-rtx-local-ai",
-    "title": "Apple Silicon (M4 Max / M3 Ultra) vs NVIDIA RTX 5090 / 4090 for Local LLMs",
-    "description": "A bandwidth, VRAM capacity, wattage, and price breakdown to help you pick the right hardware for running open-weight models in 2026.",
+    "slug": "anime-vanguards-trait-reroll-math",
+    "title": "Anime Vanguards Trait Reroll Odds: Expected Rolls for Monarch & Ethereal",
+    "description": "Understand geometric drop math so you never run out of Trait Rerolls chasing a 0.1% Monarch roll.",
+    "game_slug": "anime-vanguards",
     "published_at": "2026-12-20",
     "sections": [
-      {
-        "heading": "RTX Wins Speed per Dollar Under 32GB",
-        "body": "An RTX 5090 (1,792 GB/s) or RTX 4090 (1,008 GB/s) crushes any laptop or Mac mini for prompt processing (prefill) and models that fit inside 24GB–32GB VRAM. Coding autocomplete feels instantaneous."
-      },
-      {
-        "heading": "Apple Silicon Wins Capacity & Silence Above 48GB",
-        "body": "To match 96GB–192GB of GPU-addressable unified memory with NVIDIA cards, you would need 4×–8× used RTX 3090s or enterprise HBM accelerators drawing over 1,500W. A 128GB M4 Max or 256GB M3 Ultra runs silently on a desk under 220W."
-      }
+      { "heading": "Why 1,000 Rolls Is NOT a Guarantee", "body": "At a 0.1% (1 in 1,000) rate, the probability of hitting Monarch in exactly 1,000 rolls is only 63.2%. Nearly 37% of players need more—use the 90% confidence threshold (~2,302 rolls) to plan realistically." },
+      { "heading": "Roll Only on Endgame Carry Units", "body": "Save scarce rerolls for top-tier banner units with strong late-wave DPS scaling rather than temporary starter epics." }
     ],
     "faqs": [
-      { "q": "How much unified memory can macOS allocate to the GPU?", "a": "By default macOS caps Metal wired memory at roughly 75% of total RAM (e.g., ~96GB on a 128GB Mac or ~192GB on a 256GB M3 Ultra), though power users can raise the sysctl limit cautiously." }
+      { "q": "How many rerolls for a 50% chance at Monarch?", "a": "About 693 rerolls give a 50/50 shot at a 0.1% trait." }
     ]
   },
   {
-    "slug": "self-host-gpu-vs-api-cost-breakeven",
-    "title": "Self-Hosted Cloud GPU vs Serverless LLM API: Exact Break-Even Math",
-    "description": "Stop guessing whether to rent an H100/RTX 4090 or pay per million tokens. Compare monthly traffic against utilization curves.",
+    "slug": "sols-rng-luck-and-afk-odds",
+    "title": "Sol's RNG Luck Multiplier & AFK Aura Odds Explained",
+    "description": "Convert raw '1 in X' aura rarity into true effective odds, roll counts, and realistic overnight AFK hours.",
+    "game_slug": "sols-rng",
     "published_at": "2026-12-20",
     "sections": [
-      {
-        "heading": "Per-Token APIs Dominate Bursty Workloads",
-        "body": "Because serverless providers batch thousands of users together onto H100/B200 clusters, renting a dedicated GPU for fewer than ~150M output tokens per month usually costs more than calling DeepSeek-V4 Flash or Qwen3 APIs directly—especially when prompt caching hits 50%+."
-      },
-      {
-        "heading": "When Dedicated Cloud GPUs Win",
-        "body": "Dedicated rentals pay off once you run steady high-concurrency batch pipelines, require strict zero-retention data residency, or serve fine-tuned LoRA adapters unavailable on public serverless endpoints."
-      }
+      { "heading": "How Luck Scales Drop Probability", "body": "When rolling with Luck Multiplier L, your effective single-roll odds move from 1/X toward L/X (capped at 1). Pair high-tier gauntlets with Heavenly/Oblivion potions strictly during optimal biomes." },
+      { "heading": "Planning Overnight AFK Sessions", "body": "At ~1 roll every 1.2–1.5 seconds (or faster with quick-roll settings), 8 hours overnight yields roughly 19,000–24,000 rolls—use our calculator to benchmark your target aura." }
     ],
     "faqs": [
-      { "q": "Does prompt caching significantly change API break-even?", "a": "Yes. Cached input tokens are often 75%–95% cheaper than uncached tokens, pushing the self-hosting break-even point significantly higher for RAG and agent loops." }
+      { "q": "Does biome timing matter more than raw luck?", "a": "For biome-native auras, native biome odds provide a huge multiplier that far outweighs small glove upgrades." }
     ]
   },
   {
-    "slug": "best-16gb-vram-models-2026",
-    "title": "Best Local LLMs for 16GB VRAM GPUs (RTX 5080, 5070 Ti, 4060 Ti 16GB)",
-    "description": "Practical recommendations across coding, reasoning, vision, and general chat that fit comfortably inside 15.2 GB usable VRAM.",
+    "slug": "palworld-breeding-cake-efficiency",
+    "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
+    "description": "Set up a zero-bottleneck Cake farm and calculate realistic egg counts to breed perfect 4-passive combat or worker Pals.",
+    "game_slug": "palworld",
     "published_at": "2026-12-20",
     "sections": [
-      {
-        "heading": "Top All-Rounder & Reasoning Picks",
-        "body": "Qwen3 14B and DeepSeek-R1-Distill 14B at Q6_K or Q4_K_M leave generous KV-cache headroom for 16K–32K context windows while running rapidly across every 16GB Blackwell and Ada Lovelace card."
-      },
-      {
-        "heading": "STEM & Vision Specialists",
-        "body": "Microsoft Phi-4 14B delivers standout math and code reasoning for its footprint, while Gemma 3 12B IT brings sharp multimodal image understanding under 11 GB at Q6_K."
-      }
+      { "heading": "The 5-Ingredient Cake Pipeline", "body": "Each Cake requires 5 Flour, 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey. Dedicated Ranch Pals (Mozzarina, Chikipi, Beegarde) eliminate manual gathering completely." },
+      { "heading": "Zero Noise Parent Strategy", "body": "To maximize 4-passive inheritance odds, keep parents completely free of unwanted extra traits—aim for a clean (2 + 2) or (3 + 1) split across the pair." }
     ],
     "faqs": [
-      { "q": "Can a 16GB GPU run a 32B model?", "a": "Only aggressively quantized (Q2_K / Q3_K_S) with short context, or via partial CPU offload at slower decode speeds (typically 4–12 tok/s)." }
+      { "q": "How many eggs should I budget for a perfect 4-passive Pal?", "a": "With clean parents carrying only the 4 desired traits and zero junk passives, budget roughly 10–25 eggs depending on RNG variance." }
+    ]
+  },
+  {
+    "slug": "valheim-biome-ore-upgrade-plan",
+    "title": "Valheim Ore & Coal Planning Guide: Stop Short-Shipping Iron & Silver",
+    "description": "How much raw ore, wood, and charcoal kiln time you need before sailing back from Swamps, Mountains, or Plains.",
+    "game_slug": "valheim",
+    "published_at": "2026-12-20",
+    "sections": [
+      { "heading": "Every Ingot Costs 2 Coal", "body": "Smelters consume 2 Coal per 1 Ore (1:2 ratio). Planning a 120-Iron crafting run means prepping 240 Wood in your Charcoal Kilns before filling the ship." },
+      { "heading": "Upgrade Priority Per Biome", "body": "Upgrade your primary weapon, shield, and chest armor first—skip maxing transitional Bronze armor when moving quickly into Iron." }
+    ],
+    "faqs": [
+      { "q": "Is Level 4 Iron Armor worth the extra iron?", "a": "Usually Level 2–3 Iron armor plus a Level 3 shield is plenty to transition into Silver/Mountain gear." }
+    ]
+  },
+  {
+    "slug": "enshrouded-best-early-builds-guide",
+    "title": "Enshrouded Best Early Builds: Battlemage, Ranger & Barbarian Paths",
+    "description": "Key early skill nodes, crafting benches, and resource loops to clear early Shroud zones smoothly.",
+    "game_slug": "enshrouded",
+    "published_at": "2026-12-20",
+    "sections": [
+      { "heading": "Prioritize Mobility Nodes First", "body": "Double Jump and Updraft from the Survivor/Ranger branch drastically speed up exploration, Shroud escapes, and boss kiting across every build." },
+      { "heading": "Unlock All Five Craftspeople Early", "body": "The Blacksmith, Alchemist, Hunter, Farmer, and Carpenter unlock foundational armor tiers and food buffs far more impactful than grinding extra levels." }
+    ],
+    "faqs": [
+      { "q": "Can I respec my Enshrouded skill tree?", "a": "Yes—resetting all points costs only 10 Runes at your Flame Altar." }
+    ]
+  },
+  {
+    "slug": "abiotic-factor-base-and-trait-guide",
+    "title": "Abiotic Factor Survival Guide: Best Traits & Base Power Grid Setup",
+    "description": "Practical starter perks, cafeteria/office base security tips, and battery setups to keep refrigerators running through blackouts.",
+    "game_slug": "abiotic-factor",
+    "published_at": "2026-12-20",
+    "sections": [
+      { "heading": "Plug-in Batteries Beat Night Blackouts", "body": "Chain a Makeshift Battery between wall sockets and critical appliances (fridges, repair benches, Tesla coils) so power never dies when the facility lights cut out." },
+      { "heading": "Smart Starter Traits", "body": "Positive picks like Wrinkly Brainmeat (XP boost) and Buff Brainiac offset easily with manageable negatives such as Weak Bladder or Dry Skin." }
+    ],
+    "faqs": [
+      { "q": "Where is the best early base location?", "a": "The Office Sector security office and mezzanine overlook offer built-in shutters, water proximity, and central portal access." }
+    ]
+  },
+  {
+    "slug": "soulmask-tribe-automation-guide",
+    "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast",
+    "description": "Assign work schedules, prioritize high-proficiency tribesmen, and build a self-sustaining base early.",
+    "game_slug": "soulmask",
+    "published_at": "2026-12-20",
+    "sections": [
+      { "heading": "Recruit Specialists Over Combat Only", "body": "Inspect tribesmen proficiency caps before keeping them—workers with 120+ cap in Weaponcraft, Kiln, or Farming massively boost base throughput and output quality." },
+      { "heading": "Prevent Storage Jamming", "body": "Designate clear intake chests and fuel upkeep quotas so your kiln and loom workers never stall waiting for charcoal or raw ore." }
+    ],
+    "faqs": [
+      { "q": "How many tribesmen should run crafting full time?", "a": "Two to three dedicated logistics/crafting workers comfortably sustain a mid-game solo or duo tribe." }
     ]
   }
 ]

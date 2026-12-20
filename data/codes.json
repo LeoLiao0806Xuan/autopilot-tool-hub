@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "blox-fruits",
+    "game_name": "Blox Fruits",
+    "last_verified": "2026-12-20",
+    "calc_slug": "blox-fruits-trade",
+    "guide_slug": "blox-fruits-trading-and-leveling-guide",
+    "active": [
+      { "code": "EASTEREXP", "reward": "2x EXP for 20 minutes" },
+      { "code": "KITT_RESET", "reward": "Free Stat Reset" },
+      { "code": "SUB2OFFICIALNOOBIE", "reward": "2x EXP for 20 minutes" },
+      { "code": "AXIORE", "reward": "2x EXP for 20 minutes" },
+      { "code": "BIGNEWS", "reward": "In-game title 'BIGNEWS'" },
+      { "code": "BLUXXY", "reward": "2x EXP for 20 minutes" },
+      { "code": "ENYU_IS_PRO", "reward": "2x EXP for 20 minutes" },
+      { "code": "JCWK", "reward": "2x EXP for 20 minutes" },
+      { "code": "FUDD10", "reward": "1 Beli" },
+      { "code": "FUDD10_V2", "reward": "2 Beli" },
+      { "code": "CHANDLER", "reward": "$0 Beli (meme code)" }
+    ],
+    "expired": ["SECRET_ADMIN", "CODESLIDE", "STARCODEHEO", "ADMINDARES"],
+    "redeem_steps": [
+      "Launch Blox Fruits on Roblox and join a server.",
+      "Click the small blue Gift Box icon on the left side of the screen.",
+      "Paste an active code exactly as shown (codes are case-sensitive).",
+      "Click Redeem to claim your 2x EXP boost or stat reset immediately."
+    ],
+    "note": "Save your 20-minute 2x EXP codes for when you are actively grinding NPC quests in Second or Third Sea—timers pause only while logged out."
+  },
+  {
+    "slug": "fisch",
+    "game_name": "Fisch",
+    "last_verified": "2026-12-20",
+    "calc_slug": "fisch-value",
+    "guide_slug": "fisch-mutation-money-guide",
+    "active": [
+      { "code": "MerryFischmas3", "reward": "250 Peppermints, 15x Northstar Bait, 25x Gingerbread Grub, 25x Mistletoe Cluster, 25x Candy Cane Cluster & Snowman Title" },
+      { "code": "SaintNick", "reward": "250 Peppermints, 30x Northstar Bait, 30x Gingerbread Grub, 30x Mistletoe Cluster, 30x Candy Cane Cluster, Bag of Gifts Bobber & Saint Nick Title" },
+      { "code": "CARBON", "reward": "Carbon Bobber (permanent cosmetic)" }
+    ],
+    "expired": ["FISCHMAS2024", "SORRYFORDELAY", "THANKYOU"],
+    "redeem_steps": [
+      "Open Fisch and wait for your character to spawn in.",
+      "Click Menu at the top center, then select Settings.",
+      "Scroll down to the Codes input box near the bottom.",
+      "Enter a verified code and press Enter to claim rewards."
+    ],
+    "note": "Holiday Fischmas codes are time-limited and can expire shortly after the winter event ends—claim them right away."
+  },
+  {
+    "slug": "grow-a-garden",
+    "game_name": "Grow a Garden",
+    "last_verified": "2026-12-20",
+    "calc_slug": "grow-a-garden",
+    "guide_slug": "grow-a-garden-mutation-stacking",
+    "active": [
+      { "code": "FREESEED", "reward": "3x Uncommon Seed Packs (version/invite conditions may apply)" },
+      { "code": "REMEMBERTODRINKWATER", "reward": "1x Common Watering Can" },
+      { "code": "TEAMGREENBEAN", "reward": "3x Green Bean Seeds" },
+      { "code": "WATERYOPLANTS", "reward": "10x Common Watering Cans" },
+      { "code": "RDCAward", "reward": "1x RDC Award cosmetic decoration" },
+      { "code": "BEANORLEAVE10", "reward": "1x Green Bean Chamber cosmetic decoration" },
+      { "code": "torigate", "reward": "Whispering Torii cosmetic decoration" }
+    ],
+    "expired": ["LUNARGLOW10", "SUMMERHARVEST"],
+    "redeem_steps": [
+      "Enter Grow a Garden in Roblox.",
+      "Click the Settings (gear/cog) icon in the top-left corner.",
+      "Scroll down to the Redeem Codes box.",
+      "Paste the code and press Claim."
+    ],
+    "note": "Use our Mutation Stack Calculator to decide which crops to hold through weather events for Shocked/Frozen/Celestial combos."
+  },
+  {
+    "slug": "anime-vanguards",
+    "game_name": "Anime Vanguards",
+    "last_verified": "2026-12-20",
+    "calc_slug": "gacha-rng-odds",
+    "guide_slug": "anime-vanguards-trait-reroll-math",
+    "active": [],
+    "expired": ["YouSayRun", "Union", "EternalPuppet"],
+    "redeem_steps": [
+      "Open Anime Vanguards and reach Level 10 (most update codes enforce a level requirement).",
+      "Click the Profile button on the right-hand menu.",
+      "Open the Codes tab, type the active code, and hit Redeem Code."
+    ],
+    "note": "No newly verified active codes right now—the previous mid-December batch (YouSayRun, Union, EternalPuppet) has expired. We re-check daily when the next content patch drops."
+  },
+  {
+    "slug": "sols-rng",
+    "game_name": "Sol's RNG",
+    "last_verified": "2026-12-20",
+    "calc_slug": "gacha-rng-odds",
+    "guide_slug": "sols-rng-luck-and-afk-odds",
+    "active": [],
+    "expired": ["ERA9SOON", "GIFTEDFROMABOVE", "HALLOWEEN2024"],
+    "redeem_steps": [
+      "Launch Sol's RNG and open the Menu button on the left side.",
+      "Click Settings -> Miscellaneous -> Redeem Code.",
+      "Paste an active patch code to receive potion chests or vouchers."
+    ],
+    "note": "Check back after major Era updates for fresh Potion Chest drops. Meanwhile, use our Sol's RNG Odds Calculator to compute exact AFK hours for your target aura."
+  },
+  {
+    "slug": "volleyball-legends",
+    "game_name": "Volleyball Legends",
+    "last_verified": "2026-12-20",
+    "calc_slug": "gacha-rng-odds",
+    "guide_slug": "anime-vanguards-trait-reroll-math",
+    "active": [],
+    "expired": ["UPDATE_SPINS", "RELEASE"],
+    "redeem_steps": [
+      "Open Volleyball Legends on Roblox and join the main lobby.",
+      "Click the Shop button, then select the Codes tab.",
+      "Enter a fresh update code to claim free Lucky Style Spins."
+    ],
+    "note": "This page tracks upcoming verified Lucky Spin code drops automatically on our daily refresh cycle."
+  }
+]

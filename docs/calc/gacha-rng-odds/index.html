@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trait Reroll &amp; RNG Aura Odds Calculator | LootMath</title>
+  <meta name="description" content="Exact hit probability, 50%/90% rolls, and AFK hours for Anime Vanguards &amp; Sol&#x27;s RNG." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/gacha-rng-odds/" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Trait Reroll & RNG Aura Odds Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Exact hit probability, 50%/90% rolls, and AFK hours for Anime Vanguards & Sol's RNG.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html#calculators">Calculators</a>
+      <a href="../../index.html#codes">Active Codes</a>
+      <a href="../../index.html#games">Games</a>
+      <a href="../../index.html#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / Gacha &amp; RNG Odds Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Roblox · Anime Vanguards &amp; Sol's RNG</span>
+    <h1>Trait Reroll &amp; RNG Aura Odds Calculator</h1>
+    <p>Exact geometric probability math: compute your real hit chance across N rolls, 50% / 90% / 99% confidence thresholds, and estimated AFK hours.</p>
+  </section>
+  
+  <section class="panel">
+    <div class="calc-grid">
+      <div class="field"><label for="rngPreset">Preset</label>
+        <select id="rngPreset">
+          <option value="1000|1">Anime Vanguards — Monarch (0.1% / 1 in 1,000)</option>
+          <option value="571|1">Anime Vanguards — Ethereal (0.175% / 1 in 571)</option>
+          <option value="200|1">Anime Vanguards — Solar (0.5% / 1 in 200)</option>
+          <option value="1000000|10">Sol's RNG — 1 in 1M Aura (10× Luck)</option>
+          <option value="10000000|20">Sol's RNG — 1 in 10M Aura (20× Luck)</option>
+          <option value="99999999|30">Sol's RNG — 1 in 100M Aura (30× Luck)</option>
+        </select>
+      </div>
+      <div class="field"><label for="baseDenom">Base Odds (1 in X)</label><input id="baseDenom" type="number" min="1" value="1000" /></div>
+      <div class="field"><label for="luckMult">Luck Multiplier</label><input id="luckMult" type="number" min="1" step="0.5" value="1" /></div>
+      <div class="field"><label for="numRolls">Number of Rolls You Plan</label><input id="numRolls" type="number" min="1" value="1000" /></div>
+      <div class="field"><label for="secPerRoll">Seconds per Roll (AFK)</label><input id="secPerRoll" type="number" min="0.1" step="0.1" value="1.5" /></div>
+      <div class="field"><label for="costPerRoll">Cost per Roll (Gems/Tokens)</label><input id="costPerRoll" type="number" min="0" value="3" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Hit Chance in N Rolls</div><div class="kpi-val green" id="kChance">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">50% Confidence Rolls</div><div class="kpi-val" id="k50">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">90% Confidence Rolls</div><div class="kpi-val brand" id="k90">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">AFK Time / Token Cost</div><div class="kpi-val" id="kTime" style="font-size:17px;">-</div></div>
+    </div>
+    <p style="font-size:12.5px;color:#64748b;margin:0;">Formula: <code>P(≥1 hit) = 1 − (1 − p)ⁿ</code> where <code>p = min(1, Luck / BaseDenom)</code>.</p>
+  </section>
+</main>
+<script>
+(function(){
+  const preset = document.getElementById("rngPreset");
+  preset.addEventListener("change", () => {
+    const [d, l] = preset.value.split("|");
+    document.getElementById("baseDenom").value = d;
+    document.getElementById("luckMult").value = l;
+    document.getElementById("numRolls").value = Math.max(100, Math.round(Number(d)/Number(l)));
+    calc();
+  });
+  function calc(){
+    const d = Math.max(1, Number(document.getElementById("baseDenom").value)||1);
+    const l = Math.max(0.1, Number(document.getElementById("luckMult").value)||1);
+    const n = Math.max(1, Number(document.getElementById("numRolls").value)||1);
+    const spr = Math.max(0.05, Number(document.getElementById("secPerRoll").value)||1);
+    const cpr = Math.max(0, Number(document.getElementById("costPerRoll").value)||0);
+    const p = Math.min(1, l / d);
+    const hit = p >= 1 ? 100 : (1 - Math.exp(n * Math.log(1 - p))) * 100;
+    const r50 = p >= 1 ? 1 : Math.ceil(Math.log(0.5) / Math.log(1 - p));
+    const r90 = p >= 1 ? 1 : Math.ceil(Math.log(0.1) / Math.log(1 - p));
+    const hrs = (n * spr) / 3600;
+    document.getElementById("kChance").textContent = hit.toFixed(2) + "%";
+    document.getElementById("k50").textContent = r50.toLocaleString("en-US");
+    document.getElementById("k90").textContent = r90.toLocaleString("en-US");
+    document.getElementById("kTime").textContent = `${hrs.toFixed(1)}h · ${(n*cpr).toLocaleString("en-US")}`;
+  }
+  ["baseDenom","luckMult","numRolls","secPerRoll","costPerRoll"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  calc();
+})();
+</script>
+
+  <footer class="footer">
+  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""VRAMCalc — Automated QA Verifier (XML + Internal Links + JSON-LD + Playwright Interactive E2E)."""
+"""LootMath — Automated QA Verifier (XML + Internal Links + Playwright E2E on all 6 game calculators)."""
 
 from __future__ import annotations
 
@@ -17,17 +17,14 @@ LINK_RE = re.compile(r'(?:href|src)="([^"]+)"')
 
 def check_xml() -> None:
     for name in ("sitemap.xml", "rss.xml"):
-        p = DOCS_DIR / name
-        assert p.exists(), f"Missing {p}"
-        ET.parse(p)
-    assert (DOCS_DIR / "robots.txt").exists()
-    assert (DOCS_DIR / "llms.txt").exists()
+        ET.parse(DOCS_DIR / name)
+    assert (DOCS_DIR / "robots.txt").exists() and (DOCS_DIR / "llms.txt").exists()
     print("[PASS] sitemap.xml / rss.xml / robots.txt / llms.txt valid")
 
 
 def check_links() -> None:
     html_files = sorted(DOCS_DIR.rglob("*.html"))
-    assert len(html_files) >= 50, f"Expected >=50 HTML pages, got {len(html_files)}"
+    assert len(html_files) >= 30, f"Expected >=30 HTML pages, got {len(html_files)}"
     broken = []
     for hf in html_files:
         cleaned = re.sub(r"<script[\s\S]*?</script>", "", hf.read_text(encoding="utf-8"), flags=re.IGNORECASE)
@@ -36,9 +33,7 @@ def check_links() -> None:
             if not ref or ref.startswith(("http://", "https://", "mailto:", "tel:", "data:", "blob:", "#", "javascript:")):
                 continue
             ref_path = ref.split("#", 1)[0].split("?", 1)[0]
-            if not ref_path:
-                continue
-            if not (hf.parent / ref_path).resolve().exists():
+            if ref_path and not (hf.parent / ref_path).resolve().exists():
                 broken.append((str(hf.relative_to(DOCS_DIR)), ref))
     assert not broken, f"Broken internal links: {broken[:10]}"
     print(f"[PASS] All {len(html_files)} HTML pages have zero broken internal links")
@@ -71,40 +66,40 @@ def check_playwright() -> None:
                 page.wait_for_timeout(150)
                 return page, errs
 
-            # 1. Homepage interactive calculator updates cleanly
+            # Homepage search & filter
             pg, errs = visit("/index.html")
-            before = pg.inner_text("#kTotal")
-            assert "GB" in before and "NaN" not in before
-            pg.select_option("#modelSel", "llama-3-3-70b")
-            pg.wait_for_timeout(100)
-            after = pg.inner_text("#kTotal")
-            assert before != after and "NaN" not in after, f"Calc did not update: {before} -> {after}"
-            assert not errs, f"Home errors: {errs}"
+            pg.fill("#hubSearch", "Fisch")
+            assert pg.locator(".filter-item:visible").count() >= 2
+            assert not errs, errs
             pg.close()
 
-            # 2. API Cost break-even calculator
-            pg, errs = visit("/api-cost/index.html")
-            pg.fill("#apiOut", "150")
-            pg.wait_for_timeout(100)
-            assert "$" in pg.inner_text("#apiBestCost") and "NaN" not in pg.inner_text("#apiCloudCost")
-            assert not errs, f"API cost errors: {errs}"
-            pg.close()
-
-            # 3. GPU hub, Model hub, Can-It-Run pair, Guide
-            for path in (
-                "/gpu/rtx-5090/index.html",
-                "/model/qwen3-32b/index.html",
-                "/can-it-run/rtx-4090-qwen3-32b/index.html",
-                "/guides/gguf-quantization-vram-guide/index.html",
-            ):
+            # All 6 interactive calculators
+            checks = [
+                ("/calc/fisch-value/index.html", "C$", lambda p: p.click("#chkShiny")),
+                ("/calc/grow-a-garden/index.html", "×", lambda p: p.select_option("#growthMut", "50")),
+                ("/calc/blox-fruits-trade/index.html", "M", lambda p: p.click("#tabStats")),
+                ("/calc/gacha-rng-odds/index.html", "%", lambda p: p.fill("#numRolls", "2300")),
+                ("/calc/palworld-breeding/index.html", "wheat", lambda p: p.fill("#pwEggs", "50")),
+                ("/calc/valheim-crafting/index.html", "Iron", lambda p: p.select_option("#vhLvl", "4")),
+            ]
+            for path, must_contain, action in checks:
                 pg, errs = visit(path)
-                assert pg.locator("h1").count() == 1
-                assert "NaN" not in pg.inner_text("body")
+                action(pg)
+                pg.wait_for_timeout(100)
+                body = pg.inner_text("body")
+                assert must_contain in body and "NaN" not in body, f"{path} failed check"
+                assert not errs, f"{path} errors: {errs}"
+                pg.close()
+
+            # Codes, Game hub, Guide
+            for path in ("/codes/fisch/index.html", "/games/blox-fruits/index.html", "/guides/fisch-mutation-money-guide/index.html"):
+                pg, errs = visit(path)
+                assert pg.locator("h1").count() == 1 and "NaN" not in pg.inner_text("body")
                 assert not errs, f"{path} errors: {errs}"
                 pg.close()
 
             browser.close()
-        print("[PASS] Playwright E2E verified all 6 VRAMCalc page types with zero console errors")
+        print("[PASS] Playwright verified homepage + all 6 calculators + codes + game hub + guide (zero console errors)")
     finally:
         server.shutdown()
 

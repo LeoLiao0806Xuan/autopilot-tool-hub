@@ -43,7 +43,7 @@ def main() -> None:
     run(["git", "add", "-A"])
     status = run(["git", "status", "--porcelain"], allow_fail=True)
     if status.stdout.strip():
-        msg = f"auto: update ClearTool Hub ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
+        msg = f"auto: update LootMath ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
         run(["git", "commit", "-m", msg])
         print(f"[OK] Git 已提交：{msg}")
     else:

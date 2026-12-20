@@ -1,40 +1,19 @@
-# VRAMCalc
+# LootMath
 
-> Calculate exact GPU VRAM requirements, GQA/MLA KV-cache memory, estimated tokens/sec, and API vs self-hosted cloud break-even for 2025-2026 open-weight and frontier LLMs.
+> Fast, no-bloat value calculators, crafting material planners, gacha odds simulators, and verified active codes for trending Roblox and Steam indie games.
 
-- [Master VRAM Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/)
-- [API Cost vs Local Break-Even](https://leoliao0806xuan.github.io/autopilot-tool-hub/api-cost/)
+## Calculators
+- [Fisch Catch & Mutation Value Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/): Calculate exact C$ sell values with Shiny, Sparkling, and mutation multipliers.
+- [Grow a Garden Mutation Stack Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/): Weight-squared scaling with Gold/Rainbow and stacked environmental mutations.
+- [Blox Fruits Trade Value (W/F/L) & Stat Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/): Check fruit trade fairness, 40% Beli gap rules, and optimal Level 2600 stat splits.
+- [Trait Reroll & RNG Aura Odds Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/gacha-rng-odds/): Exact hit probability, 50%/90% rolls, and AFK hours for Anime Vanguards & Sol's RNG.
+- [Palworld Cake & 4-Passive Breeding Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/): Bulk Cake ingredients, egg incubation timers, and clean parent inheritance odds.
+- [Valheim Ore, Coal & Upgrade Calculator](https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/): Exact ingot, coal (2:1 ratio), smelter time, and boat trip totals for Lv1-Lv4 gear.
 
-## GPUs
-- [NVIDIA GeForce RTX 5090](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-5090/): 32GB, 1792 GB/s
-- [NVIDIA GeForce RTX 5080](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-5080/): 16GB, 960 GB/s
-- [NVIDIA GeForce RTX 5070 Ti](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-5070-ti/): 16GB, 896 GB/s
-- [NVIDIA GeForce RTX 4090](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4090/): 24GB, 1008 GB/s
-- [NVIDIA GeForce RTX 4080 Super](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4080-super/): 16GB, 736 GB/s
-- [NVIDIA GeForce RTX 4070 Ti Super](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4070-ti-super/): 16GB, 672 GB/s
-- [NVIDIA GeForce RTX 4060 Ti 16GB](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4060-ti-16gb/): 16GB, 288 GB/s
-- [NVIDIA GeForce RTX 4060](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4060/): 8GB, 272 GB/s
-- [NVIDIA GeForce RTX 3090](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-3090/): 24GB, 936 GB/s
-- [Apple M4 Pro (48GB Unified)](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/apple-m4-pro-48gb/): 48GB, 273 GB/s
-- [Apple M4 Max (128GB Unified)](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/apple-m4-max-128gb/): 128GB, 546 GB/s
-- [Apple M3 Ultra (256GB Unified)](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/apple-m3-ultra-256gb/): 256GB, 819 GB/s
-- [NVIDIA A100 80GB SXM/PCIe](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/nvidia-a100-80gb/): 80GB, 2039 GB/s
-- [NVIDIA H100 80GB SXM5](https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/nvidia-h100-80gb/): 80GB, 3350 GB/s
-
-## Models
-- [DeepSeek-R1 671B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-671b/): 671.0B (Reasoning MoE)
-- [DeepSeek-V3 671B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-v3-671b/): 671.0B (General MoE)
-- [DeepSeek-R1-Distill 32B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-distill-32b/): 32.8B (Reasoning Dense)
-- [DeepSeek-R1-Distill 14B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-distill-14b/): 14.8B (Reasoning Dense)
-- [DeepSeek-R1-Distill 8B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-distill-8b/): 8.0B (Reasoning Dense)
-- [Qwen3 235B-A22B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-235b-a22b/): 235.0B (Flagship MoE)
-- [Qwen3 32B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-32b/): 32.8B (General Dense)
-- [Qwen3 14B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-14b/): 14.8B (General Dense)
-- [Qwen3 8B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-8b/): 8.2B (General Dense)
-- [Qwen2.5-Coder 32B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen2-5-coder-32b/): 32.8B (Coding Dense)
-- [Llama 3.3 70B Instruct](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/llama-3-3-70b/): 70.6B (General Dense)
-- [Gemma 3 27B IT](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/gemma-3-27b/): 27.4B (Multimodal Dense)
-- [Gemma 3 12B IT](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/gemma-3-12b/): 12.2B (Multimodal Dense)
-- [Gemma 3 4B IT](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/gemma-3-4b/): 4.3B (Lightweight)
-- [Mistral Small 3 24B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/mistral-small-3-24b/): 24.0B (General Dense)
-- [Microsoft Phi-4 14B](https://leoliao0806xuan.github.io/autopilot-tool-hub/model/phi-4-14b/): 14.7B (STEM Dense)
+## Active Codes
+- [Blox Fruits Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/blox-fruits/): Verified 2026-12-20
+- [Fisch Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/fisch/): Verified 2026-12-20
+- [Grow a Garden Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/grow-a-garden/): Verified 2026-12-20
+- [Anime Vanguards Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/anime-vanguards/): Verified 2026-12-20
+- [Sol's RNG Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/sols-rng/): Verified 2026-12-20
+- [Volleyball Legends Codes](https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/volleyball-legends/): Verified 2026-12-20

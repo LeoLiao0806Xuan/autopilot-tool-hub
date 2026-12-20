@@ -1,31 +1,10 @@
 {
-  "site_name": "VRAMCalc",
-  "site_tagline": "LLM VRAM, Local GPU Speed & API Cost Calculator",
-  "site_description": "Calculate exact GPU VRAM requirements, GQA/MLA KV-cache memory, estimated tokens/sec, and API vs self-hosted cloud break-even for 2025-2026 open-weight and frontier LLMs.",
+  "site_name": "LootMath",
+  "site_tagline": "Game Calculators, Verified Codes & Build Guides",
+  "site_description": "Fast, no-bloat value calculators, crafting material planners, gacha odds simulators, and verified active codes for trending Roblox and Steam indie games.",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "author": "VRAMCalc Engineering",
+  "author": "LootMath Editorial",
   "language": "en",
   "indexnow_key": "8f4c2e19b7d64a539c1e80f2a3b4c5d6",
-  "featured_pair_gpus": [
-    "rtx-5090",
-    "rtx-5080",
-    "rtx-5070-ti",
-    "rtx-4090",
-    "rtx-4060",
-    "rtx-3090",
-    "apple-m4-pro-48gb",
-    "apple-m4-max-128gb",
-    "apple-m3-ultra-256gb",
-    "nvidia-h100-80gb"
-  ],
-  "featured_pair_models": [
-    "deepseek-r1-671b",
-    "deepseek-r1-distill-32b",
-    "deepseek-r1-distill-14b",
-    "deepseek-r1-distill-8b",
-    "qwen3-235b-a22b",
-    "qwen3-32b",
-    "qwen2-5-coder-32b",
-    "llama-3-3-70b"
-  ]
+  "last_updated": "2026-12-20"
 }

@@ -3,10 +3,8 @@
   "adsense_slot_top": "",
   "adsense_slot_mid": "",
   "adsense_slot_bottom": "",
-  "cloud_gpu_affiliate_url": "",
-  "cloud_gpu_affiliate_label": "Compare Cloud GPU Pricing (RunPod / Vast.ai)",
-  "api_affiliate_url": "",
-  "api_affiliate_label": "Compare Serverless LLM APIs (OpenRouter)",
+  "affiliate_url": "",
+  "affiliate_label": "Check Game Deals & Gift Cards",
   "payout_method": "Google AdSense Wire Transfer → China Merchants Bank (SWIFT: CMBCCNBS)",
-  "custom_domain_tip": "Bind a low-cost .com domain (~¥70/yr) via GitHub Pages CNAME once Search Console impressions ramp up to apply for Google AdSense."
+  "custom_domain_tip": "Bind a low-cost .com domain (~¥70/yr) via GitHub Pages CNAME before applying for Google AdSense."
 }

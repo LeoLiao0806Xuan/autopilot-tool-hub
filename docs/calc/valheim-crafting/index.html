@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valheim Ore, Coal &amp; Upgrade Calculator | LootMath</title>
+  <meta name="description" content="Exact ingot, coal (2:1 ratio), smelter time, and boat trip totals for Lv1-Lv4 gear." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Valheim Ore, Coal & Upgrade Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Exact ingot, coal (2:1 ratio), smelter time, and boat trip totals for Lv1-Lv4 gear.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html#calculators">Calculators</a>
+      <a href="../../index.html#codes">Active Codes</a>
+      <a href="../../index.html#games">Games</a>
+      <a href="../../index.html#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/valheim/index.html">Valheim</a> / Ore &amp; Upgrade Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · Valheim</span>
+    <h1>Valheim Biome Ore, Coal &amp; Gear Upgrade Calculator</h1>
+    <p>Never sail back short on iron or silver again. Compute exact ingot, coal (2:1 smelter ratio), and charcoal wood needs for Lv1–Lv4 gear.</p>
+  </section>
+  
+  <section class="panel">
+    <div class="calc-grid">
+      <div class="field"><label for="vhBiome">Metal Tier</label>
+        <select id="vhBiome">
+          <option value="bronze">Bronze Age (Black Forest)</option>
+          <option value="iron" selected>Iron Age (Swamp)</option>
+          <option value="silver">Silver Age (Mountain)</option>
+          <option value="blackmetal">Black Metal / Padded (Plains)</option>
+        </select>
+      </div>
+      <div class="field"><label for="vhLvl">Target Upgrade Level</label>
+        <select id="vhLvl"><option value="1">Lv 1 (Craft Only)</option><option value="2">Lv 2</option><option value="3" selected>Lv 3</option><option value="4">Lv 4 (Max)</option></select>
+      </div>
+      <div class="field"><label>Select Gear Pieces</label>
+        <div class="check-grid" style="margin:2px 0 0;">
+          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="armor" checked /> Full Armor (3 pcs)</label>
+          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="shield" checked /> Shield</label>
+          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="weapon" checked /> Primary Weapon</label>
+          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="pick" /> Pickaxe</label>
+        </div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Total Ingots Needed</div><div class="kpi-val brand" id="kIngots">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Coal / Wood for Kiln</div><div class="kpi-val" id="kCoal">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Smelter Time (1 unit)</div><div class="kpi-val" id="kTime">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Boat Trips (Longship)</div><div class="kpi-val green" id="kTrips">-</div></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Gear Slot</th><th>Base Cost</th><th>Upgrade Cost</th><th>Subtotal Ingots</th></tr></thead><tbody id="vhTable"></tbody></table></div>
+  </section>
+</main>
+<script>
+(function(){
+  const DATA = {
+    bronze:     { label: "Bronze",      armor: [15, 6],  shield: [8, 4],  weapon: [8, 4],  pick: [10, 5] },
+    iron:       { label: "Iron",        armor: [60, 24], shield: [8, 4],  weapon: [20, 10], pick: [20, 10] },
+    silver:     { label: "Silver",      armor: [60, 20], shield: [8, 4],  weapon: [40, 20], pick: [0, 0] },
+    blackmetal: { label: "Black Metal", armor: [30, 15], shield: [8, 4],  weapon: [20, 10], pick: [0, 0] }
+  };
+  const LABELS = { armor:"Armor Set (Helm/Chest/Legs)", shield:"Shield", weapon:"Primary Weapon", pick:"Pickaxe" };
+  function calc(){
+    const tier = DATA[document.getElementById("vhBiome").value];
+    const lvl = Number(document.getElementById("vhLvl").value)||1;
+    let total = 0, rows = [];
+    document.querySelectorAll(".vh-item:checked").forEach(el => {
+      const slot = el.dataset.slot;
+      const [base, perUp] = tier[slot];
+      const up = base > 0 ? perUp * (lvl - 1) : 0;
+      const sub = base + up;
+      total += sub;
+      rows.push(`<tr><td>${LABELS[slot]}</td><td class="mono">${base}</td><td class="mono">${up}</td><td class="mono"><strong>${sub} ${tier.label}</strong></td></tr>`);
+    });
+    const coal = total * 2;
+    const mins = Math.round((total * 30) / 60);
+    document.getElementById("kIngots").textContent = `${total} ${tier.label}`;
+    document.getElementById("kCoal").textContent = `${coal}`;
+    document.getElementById("kTime").textContent = `${mins} mins`;
+    document.getElementById("kTrips").textContent = `${Math.max(1, Math.ceil(total / 180))} trip(s)`;
+    document.getElementById("vhTable").innerHTML = rows.join("");
+  }
+  document.getElementById("vhBiome").addEventListener("change", calc);
+  document.getElementById("vhLvl").addEventListener("change", calc);
+  document.querySelectorAll(".vh-item").forEach(el=>el.addEventListener("change", calc));
+  calc();
+})();
+</script>
+
+  <footer class="footer">
+  <div>© 2026 LootMath — Independent fan-made gaming calculators & verified code tracker. Not affiliated with Roblox Corporation or Valve.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>

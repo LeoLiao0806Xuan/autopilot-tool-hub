@@ -1,19 +1,19 @@
 {
   "roadmap": [
-    { "id": "vc-01", "kind": "gpu", "slug": "rtx-5070-12gb", "title": "Add NVIDIA RTX 5070 (12GB GDDR7, 672 GB/s)", "status": "queued" },
-    { "id": "vc-02", "kind": "model", "slug": "qwq-32b", "title": "Add Qwen QwQ-32B Reasoning Model", "status": "queued" },
-    { "id": "vc-03", "kind": "gpu", "slug": "amd-rx-7900-xtx", "title": "Add AMD Radeon RX 7900 XTX (24GB GDDR6, 960 GB/s)", "status": "queued" },
-    { "id": "vc-04", "kind": "model", "slug": "qwen2-5-72b", "title": "Add Qwen2.5 72B Instruct", "status": "queued" },
-    { "id": "vc-05", "kind": "guide", "slug": "best-8gb-vram-models-2026", "title": "Best Local LLMs for 8GB VRAM GPUs (RTX 4060 & Laptops)", "status": "queued" },
-    { "id": "vc-06", "kind": "gpu", "slug": "rtx-5060-ti-16gb", "title": "Add NVIDIA RTX 5060 Ti 16GB (GDDR7)", "status": "queued" },
-    { "id": "vc-07", "kind": "model", "slug": "codestral-22b", "title": "Add Mistral Codestral 22B", "status": "queued" },
-    { "id": "vc-08", "kind": "guide", "slug": "dual-rtx-3090-vs-single-rtx-5090", "title": "Dual RTX 3090 (48GB) vs Single RTX 5090 (32GB) for Local LLMs", "status": "queued" },
-    { "id": "vc-09", "kind": "gpu", "slug": "nvidia-l40s-48gb", "title": "Add NVIDIA L40S 48GB (864 GB/s)", "status": "queued" },
-    { "id": "vc-10", "kind": "model", "slug": "gemma-3-1b", "title": "Add Google Gemma 3 1B Edge Model", "status": "queued" },
-    { "id": "vc-11", "kind": "guide", "slug": "ollama-vs-llamacpp-vs-vllm-memory", "title": "Ollama vs llama.cpp vs vLLM: Memory Overhead & Throughput", "status": "queued" },
-    { "id": "vc-12", "kind": "gpu", "slug": "nvidia-rtx-6000-ada", "title": "Add NVIDIA RTX 6000 Ada 48GB (960 GB/s)", "status": "queued" },
-    { "id": "vc-13", "kind": "model", "slug": "deepseek-r1-distill-70b", "title": "Add DeepSeek-R1-Distill-Llama 70B", "status": "queued" },
-    { "id": "vc-14", "kind": "guide", "slug": "best-24gb-vram-coding-models", "title": "Best 24GB VRAM Local Coding LLMs for RTX 4090 & 3090", "status": "queued" },
-    { "id": "vc-15", "kind": "gpu", "slug": "nvidia-h200-141gb", "title": "Add NVIDIA H200 141GB HBM3e (4800 GB/s)", "status": "queued" }
+    { "id": "lm-01", "kind": "codes_refresh", "slug": "anime-vanguards", "title": "Refresh active December/January codes for Anime Vanguards via web search", "status": "queued" },
+    { "id": "lm-02", "kind": "game_guide", "slug": "steal-an-egg", "title": "Add Steal An Egg value/profit guide & verified codes page", "status": "queued" },
+    { "id": "lm-03", "kind": "codes_refresh", "slug": "fisch", "title": "Verify Fisch active codes & update Fischmas event status", "status": "queued" },
+    { "id": "lm-04", "kind": "game_guide", "slug": "anime-crusaders-x", "title": "Add Anime Crusaders X tier/value guide & codes page", "status": "queued" },
+    { "id": "lm-05", "kind": "codes_refresh", "slug": "grow-a-garden", "title": "Refresh Grow a Garden active codes & new weather mutations", "status": "queued" },
+    { "id": "lm-06", "kind": "codes_refresh", "slug": "blox-fruits", "title": "Verify Blox Fruits 2x EXP & Stat Reset codes", "status": "queued" },
+    { "id": "lm-07", "kind": "game_guide", "slug": "pet-simulator-99", "title": "Add Pet Simulator 99 mastery/diamonds guide & codes page", "status": "queued" },
+    { "id": "lm-08", "kind": "codes_refresh", "slug": "sols-rng", "title": "Check Sol's RNG for newly dropped Era patch codes", "status": "queued" },
+    { "id": "lm-09", "kind": "calculator", "slug": "abiotic-power-calc", "title": "Build Abiotic Factor Base Battery & Night Blackout Calculator", "status": "queued" },
+    { "id": "lm-10", "kind": "codes_refresh", "slug": "volleyball-legends", "title": "Verify fresh Volleyball Legends Lucky Style Spin codes", "status": "queued" },
+    { "id": "lm-11", "kind": "game_guide", "slug": "dress-to-impress", "title": "Add Dress To Impress active outfit codes & theme guide", "status": "queued" },
+    { "id": "lm-12", "kind": "game_guide", "slug": "jujutsu-shenanigans", "title": "Add Jujutsu Shenanigans combo & update guide", "status": "queued" },
+    { "id": "lm-13", "kind": "game_guide", "slug": "murder-mystery-2", "title": "Add Murder Mystery 2 trading value tiers guide", "status": "queued" },
+    { "id": "lm-14", "kind": "calculator", "slug": "enshrouded-food-buffs", "title": "Build Enshrouded Food Buff & Stamina/Mana Stack Planner", "status": "queued" },
+    { "id": "lm-15", "kind": "game_guide", "slug": "anime-adventures", "title": "Add Anime Adventures gem codes & banner odds guide", "status": "queued" }
   ]
 }

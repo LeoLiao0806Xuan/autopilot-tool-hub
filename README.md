@@ -1,15 +1,15 @@
-# VRAMCalc — Automated Global AI Hardware & LLM Cost Matrix
+# LootMath — Automated Roblox & Steam Game Calculators + Verified Codes
 
-High-authority English programmatic reference site built for **Google AdSense** (direct USD wire to China Merchants Bank `CMBCCNBS`) + optional **Cloud GPU / API affiliate links**.
+Zero-server, zero-CDN English gaming hub built around **fast-rising Roblox & Steam indie games** (calculators + verified active codes + patch guides), monetized via **Google AdSense → China Merchants Bank (`CMBCCNBS`)**.
 
 - **Live URL**: `https://leoliao0806xuan.github.io/autopilot-tool-hub/`
-- **Current Scale**: 14 GPUs/Apple Silicon × 16 Models + API Cost Break-Even Calculator + 80 `Can-It-Run` pages + 6 technical guides = **118 indexed pages**
-- **Automation**: **`Autopilot Tool Hub Daily`** runs every day at `09:00 Asia/Shanghai` (strictly 1 queued GPU/model/guide per run, guarded by `budget_guard.py` to stay well under 20% of a 5-hour quota window).
+- **Launch Assets (2026-12-20)**:
+  - **6 Interactive Calculators**: Fisch Catch/Mutation Value, Grow a Garden Mutation Stack, Blox Fruits W/F/L Trade & Stat Allocator, Anime Vanguards / Sol's RNG Odds, Palworld Cake & 4-Passive Breeding, Valheim Ore/Coal/Upgrade
+  - **6 Verified Roblox Code Pages** (`last_verified: 2026-12-20`, zero fabricated codes)
+  - **10 Game Hubs & 10 Strategy/Math Guides**
+- **Daily Automation**: **`Autopilot Tool Hub Daily`** runs at `09:00 Asia/Shanghai` (1 queued item/day guarded by `budget_guard.py`, well under 20% of a 5-hour quota window).
 
-## One-Time Monetization Setup (When Ready)
-1. **Custom Domain for AdSense**: Once Google Search Console shows steady impressions, buy a cheap `.com` domain (~¥70/yr) and add it in GitHub Pages Settings (`Custom domain`).
-2. **AdSense + CMB Wire**: Edit `config/monetization.json` with your `adsense_client` (`ca-pub-xxxx`) and optional `cloud_gpu_affiliate_url` / `api_affiliate_url`. AdSense wires USD monthly to China Merchants Bank (`SWIFT: CMBCCNBS`, W-8BEN 0% US tax withholding).
-3. **Check Revenue Anytime**:
-   ```powershell
-   python scripts/revenue.py status
-   ```
+## Check Revenue Anytime
+```powershell
+python scripts/revenue.py status
+```

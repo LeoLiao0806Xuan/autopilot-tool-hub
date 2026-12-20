@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "fisch",
+    "name": "Fisch",
+    "platform": "Roblox",
+    "genre": "Fishing / Progression",
+    "calc_slug": "fisch-value",
+    "calc_title": "Fisch Catch & Mutation Value Calculator",
+    "codes_slug": "fisch",
+    "guide_slug": "fisch-mutation-money-guide",
+    "badge": "Fischmas Event",
+    "summary": "Calculate exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even tries."
+  },
+  {
+    "slug": "grow-a-garden",
+    "name": "Grow a Garden",
+    "platform": "Roblox",
+    "genre": "Farming / Economy",
+    "calc_slug": "grow-a-garden",
+    "calc_title": "Grow a Garden Mutation Stack Calculator",
+    "codes_slug": "grow-a-garden",
+    "guide_slug": "grow-a-garden-mutation-stacking",
+    "badge": "Trending",
+    "summary": "Estimate exact crop sell prices using weight-squared scaling and stacked Growth × Environmental mutation combos."
+  },
+  {
+    "slug": "blox-fruits",
+    "name": "Blox Fruits",
+    "platform": "Roblox",
+    "genre": "Action RPG / Trading",
+    "calc_slug": "blox-fruits-trade",
+    "calc_title": "Blox Fruits W/F/L Trade & Stat Calculator",
+    "codes_slug": "blox-fruits",
+    "guide_slug": "blox-fruits-trading-and-leveling-guide",
+    "badge": "Top CCU",
+    "summary": "Check W/F/L fruit trades with 40% gap rules, allocate optimal stat points up to Level 2600, and grab active 2x EXP codes."
+  },
+  {
+    "slug": "anime-vanguards",
+    "name": "Anime Vanguards",
+    "platform": "Roblox",
+    "genre": "Tower Defense / Gacha",
+    "calc_slug": "gacha-rng-odds",
+    "calc_title": "Trait Reroll & RNG Odds Calculator",
+    "codes_slug": "anime-vanguards",
+    "guide_slug": "anime-vanguards-trait-reroll-math",
+    "badge": "High Intent",
+    "summary": "Exact probability math for rolling Monarch, Ethereal, or Solar traits plus reroll token cost planning."
+  },
+  {
+    "slug": "sols-rng",
+    "name": "Sol's RNG",
+    "platform": "Roblox",
+    "genre": "RNG / Aura Hunting",
+    "calc_slug": "gacha-rng-odds",
+    "calc_title": "Sol's RNG Aura & Luck Odds Calculator",
+    "codes_slug": "sols-rng",
+    "guide_slug": "sols-rng-luck-and-afk-odds",
+    "badge": "Evergreen",
+    "summary": "Convert '1 in X' aura odds with your Luck Multiplier into 50%/90%/99% roll counts and estimated AFK hours."
+  },
+  {
+    "slug": "palworld",
+    "name": "Palworld",
+    "platform": "Steam",
+    "genre": "Survival / Creature Breeding",
+    "calc_slug": "palworld-breeding",
+    "calc_title": "Palworld Cake & Breeding Odds Calculator",
+    "codes_slug": "",
+    "guide_slug": "palworld-breeding-cake-efficiency",
+    "badge": "Steam Hit",
+    "summary": "Plan bulk Cake ingredients, egg incubation timers, and 4-passive inheritance odds for endgame base & combat Pals."
+  },
+  {
+    "slug": "valheim",
+    "name": "Valheim",
+    "platform": "Steam",
+    "genre": "Survival / Crafting RPG",
+    "calc_slug": "valheim-crafting",
+    "calc_title": "Valheim Ore, Coal & Upgrade Calculator",
+    "codes_slug": "",
+    "guide_slug": "valheim-biome-ore-upgrade-plan",
+    "badge": "Classic Indie",
+    "summary": "Compute exact bronze, iron, silver, black metal, and coal totals for full Lv1–Lv4 armor and weapon upgrades."
+  },
+  {
+    "slug": "enshrouded",
+    "name": "Enshrouded",
+    "platform": "Steam",
+    "genre": "Action RPG / Voxel Survival",
+    "calc_slug": "valheim-crafting",
+    "calc_title": "Survival Gear & Resource Planner",
+    "codes_slug": "",
+    "guide_slug": "enshrouded-best-early-builds-guide",
+    "badge": "Popular RPG",
+    "summary": "Action-RPG progression guide covering Mage, Ranger, and Barbarian skill paths and early crafting bottlenecks."
+  },
+  {
+    "slug": "abiotic-factor",
+    "name": "Abiotic Factor",
+    "platform": "Steam",
+    "genre": "Co-op Sci-Fi Survival",
+    "calc_slug": "valheim-crafting",
+    "calc_title": "Crafting Batch Material Planner",
+    "codes_slug": "",
+    "guide_slug": "abiotic-factor-base-and-trait-guide",
+    "badge": "Overwhelmingly+",
+    "summary": "Best starter traits, base power-grid tips, and mid-game lab sector survival checklist."
+  },
+  {
+    "slug": "soulmask",
+    "name": "Soulmask",
+    "platform": "Steam",
+    "genre": "Tribe Management / Survival",
+    "calc_slug": "valheim-crafting",
+    "calc_title": "Tribe Crafting & Gear Planner",
+    "codes_slug": "",
+    "guide_slug": "soulmask-tribe-automation-guide",
+    "badge": "Deep Crafting",
+    "summary": "Streamline tribe worker roles, furnace automation, and mask progression without micromanagement."
+  }
+]
