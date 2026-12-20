@@ -1,12 +1,12 @@
 {
-  "store_name": "简页工坊 / 极简工具港",
-  "checkout_url_basic": "",
-  "checkout_url_pro": "",
-  "fallback_notice": "如需解锁「简页工坊」永久无水印与旗舰版全部 10 套模板，请点击站内自动发卡购买页（支持微信/支付宝，付款秒发永久激活码）。",
   "adsense_client": "",
   "adsense_slot_top": "",
+  "adsense_slot_mid": "",
   "adsense_slot_bottom": "",
-  "pro_price_basic": 19.9,
-  "pro_price_flagship": 39.9,
-  "payout_account": "招商银行储蓄卡"
+  "cloud_gpu_affiliate_url": "",
+  "cloud_gpu_affiliate_label": "Compare Cloud GPU Pricing (RunPod / Vast.ai)",
+  "api_affiliate_url": "",
+  "api_affiliate_label": "Compare Serverless LLM APIs (OpenRouter)",
+  "payout_method": "Google AdSense Wire Transfer → China Merchants Bank (SWIFT: CMBCCNBS)",
+  "custom_domain_tip": "Bind a low-cost .com domain (~¥70/yr) via GitHub Pages CNAME once Search Console impressions ramp up to apply for Google AdSense."
 }

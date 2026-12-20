@@ -1,0 +1,125 @@
+[
+  {
+    "slug": "gguf-quantization-vram-guide",
+    "title": "GGUF Quantization Explained: Q2_K vs Q4_K_M vs Q6_K vs Q8_0 VRAM & Quality",
+    "description": "Exact bits-per-weight math and practical selection rules for running local LLMs in Ollama and llama.cpp without degrading reasoning accuracy.",
+    "published_at": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Why Q4_K_M is the Default Sweet Spot",
+        "body": "Modern K-quantization allocates extra precision to sensitive attention and output projection tensors while compressing less critical feed-forward weights. Q4_K_M averages ~4.85 bits per weight, cutting FP16 memory requirements by ~70% while keeping perplexity close to the unquantized baseline."
+      },
+      {
+        "heading": "When to Step Up to Q6_K or Q8_0",
+        "body": "For code generation, math reasoning, or strict JSON tool-calling on models under 32B parameters, Q6_K (~6.56 bpw) and Q8_0 (~8.5 bpw) noticeably reduce subtle syntax errors when you have spare VRAM headroom. Avoid dropping below Q4_K_M on small 7B–8B models."
+      },
+      {
+        "heading": "When Q2_K / Q3_K_M Actually Makes Sense",
+        "body": "Aggressive 2–3 bit quants are best reserved for massive Mixture-of-Experts models (like Qwen3-235B-A22B or DeepSeek-R1) or 70B dense models where even heavy quantization often outperforms a much smaller Q8 model."
+      }
+    ],
+    "faqs": [
+      { "q": "Does lower quantization always make token generation faster?", "a": "On memory-bandwidth-bound consumer GPUs and Apple Silicon, fewer bytes per weight directly raises theoretical tokens/sec—assuming the model stays fully in VRAM without CPU offloading." },
+      { "q": "Should I quantize KV-cache to Q8_0 as well?", "a": "Yes for long contexts (16K–128K tokens). Q8 KV-cache nearly halves context memory growth with negligible quality loss in llama.cpp and vLLM." }
+    ]
+  },
+  {
+    "slug": "llm-kv-cache-memory-formula",
+    "title": "Exact LLM KV-Cache VRAM Formula (GQA vs DeepSeek MLA)",
+    "description": "How context length quietly eats gigabytes of GPU VRAM—and how Grouped-Query Attention (GQA) and Multi-head Latent Attention (MLA) shrink it.",
+    "published_at": "2026-12-20",
+    "sections": [
+      {
+        "heading": "The Standard GQA KV-Cache Equation",
+        "body": "For standard GQA transformers, KV-cache memory in bytes equals 2 (K and V) × num_layers × num_kv_heads × head_dim × context_tokens × batch_size × bytes_per_element (2 for FP16, ~1.05 for Q8_0). Doubling context length doubles KV memory linearly."
+      },
+      {
+        "heading": "Why DeepSeek MLA Cuts KV-Cache by ~85%",
+        "body": "DeepSeek-V3 and DeepSeek-R1 project keys and values into a compact low-rank latent vector before caching. Even at 64K–128K context windows, MLA consumes a fraction of the VRAM required by naive multi-head attention models."
+      },
+      {
+        "heading": "Practical Margin Rule",
+        "body": "Always reserve 0.8–2.0 GB of CUDA/Metal runtime overhead on top of weights + KV-cache so your GPU never hits out-of-memory errors mid-conversation or falls back to slow system RAM."
+      }
+    ],
+    "faqs": [
+      { "q": "Why does my 24GB GPU run out of memory on a 19GB model?", "a": "Model weight size alone excludes the KV-cache and CUDA workspace buffers. Increasing context from 4K to 32K tokens can easily push a 19GB weight load past 24GB." }
+    ]
+  },
+  {
+    "slug": "moe-vs-dense-local-llm-speed",
+    "title": "MoE vs Dense LLMs: Why 235B MoE Decodes Faster Than 70B Dense",
+    "description": "Understand the split between total VRAM footprint (all experts) and active memory bandwidth per token (routed experts only).",
+    "published_at": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Total Parameters Determine VRAM Capacity",
+        "body": "Every expert weight in a Mixture-of-Experts model must still be resident in memory (VRAM or Unified Memory) to avoid crippling disk/PCIe swaps. That is why Qwen3-235B-A22B needs over 120 GB even at Q4_K_M."
+      },
+      {
+        "heading": "Active Parameters Determine Tokens per Second",
+        "body": "During single-user autoregressive decoding, only the routed active experts (e.g., 22B for Qwen3-235B or 37B for DeepSeek-R1) are read from memory per generated token. On an Apple M3 Ultra or multi-GPU node, MoE models often deliver 2×–3× the speed of a smaller dense 70B model."
+      }
+    ],
+    "faqs": [
+      { "q": "Can I offload inactive MoE experts to system RAM?", "a": "Yes—tools like llama.cpp and ktransformers support CPU/GPU hybrid MoE routing, making large reasoning MoEs usable at 5–15 tok/s on high-channel DDR5 workstations." }
+    ]
+  },
+  {
+    "slug": "apple-silicon-vs-nvidia-rtx-local-ai",
+    "title": "Apple Silicon (M4 Max / M3 Ultra) vs NVIDIA RTX 5090 / 4090 for Local LLMs",
+    "description": "A bandwidth, VRAM capacity, wattage, and price breakdown to help you pick the right hardware for running open-weight models in 2026.",
+    "published_at": "2026-12-20",
+    "sections": [
+      {
+        "heading": "RTX Wins Speed per Dollar Under 32GB",
+        "body": "An RTX 5090 (1,792 GB/s) or RTX 4090 (1,008 GB/s) crushes any laptop or Mac mini for prompt processing (prefill) and models that fit inside 24GB–32GB VRAM. Coding autocomplete feels instantaneous."
+      },
+      {
+        "heading": "Apple Silicon Wins Capacity & Silence Above 48GB",
+        "body": "To match 96GB–192GB of GPU-addressable unified memory with NVIDIA cards, you would need 4×–8× used RTX 3090s or enterprise HBM accelerators drawing over 1,500W. A 128GB M4 Max or 256GB M3 Ultra runs silently on a desk under 220W."
+      }
+    ],
+    "faqs": [
+      { "q": "How much unified memory can macOS allocate to the GPU?", "a": "By default macOS caps Metal wired memory at roughly 75% of total RAM (e.g., ~96GB on a 128GB Mac or ~192GB on a 256GB M3 Ultra), though power users can raise the sysctl limit cautiously." }
+    ]
+  },
+  {
+    "slug": "self-host-gpu-vs-api-cost-breakeven",
+    "title": "Self-Hosted Cloud GPU vs Serverless LLM API: Exact Break-Even Math",
+    "description": "Stop guessing whether to rent an H100/RTX 4090 or pay per million tokens. Compare monthly traffic against utilization curves.",
+    "published_at": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Per-Token APIs Dominate Bursty Workloads",
+        "body": "Because serverless providers batch thousands of users together onto H100/B200 clusters, renting a dedicated GPU for fewer than ~150M output tokens per month usually costs more than calling DeepSeek-V4 Flash or Qwen3 APIs directly—especially when prompt caching hits 50%+."
+      },
+      {
+        "heading": "When Dedicated Cloud GPUs Win",
+        "body": "Dedicated rentals pay off once you run steady high-concurrency batch pipelines, require strict zero-retention data residency, or serve fine-tuned LoRA adapters unavailable on public serverless endpoints."
+      }
+    ],
+    "faqs": [
+      { "q": "Does prompt caching significantly change API break-even?", "a": "Yes. Cached input tokens are often 75%–95% cheaper than uncached tokens, pushing the self-hosting break-even point significantly higher for RAG and agent loops." }
+    ]
+  },
+  {
+    "slug": "best-16gb-vram-models-2026",
+    "title": "Best Local LLMs for 16GB VRAM GPUs (RTX 5080, 5070 Ti, 4060 Ti 16GB)",
+    "description": "Practical recommendations across coding, reasoning, vision, and general chat that fit comfortably inside 15.2 GB usable VRAM.",
+    "published_at": "2026-12-20",
+    "sections": [
+      {
+        "heading": "Top All-Rounder & Reasoning Picks",
+        "body": "Qwen3 14B and DeepSeek-R1-Distill 14B at Q6_K or Q4_K_M leave generous KV-cache headroom for 16K–32K context windows while running rapidly across every 16GB Blackwell and Ada Lovelace card."
+      },
+      {
+        "heading": "STEM & Vision Specialists",
+        "body": "Microsoft Phi-4 14B delivers standout math and code reasoning for its footprint, while Gemma 3 12B IT brings sharp multimodal image understanding under 11 GB at Q6_K."
+      }
+    ],
+    "faqs": [
+      { "q": "Can a 16GB GPU run a 32B model?", "a": "Only aggressively quantized (Q2_K / Q3_K_S) with short context, or via partial CPU offload at slower decode speeds (typically 4–12 tok/s)." }
+    ]
+  }
+]

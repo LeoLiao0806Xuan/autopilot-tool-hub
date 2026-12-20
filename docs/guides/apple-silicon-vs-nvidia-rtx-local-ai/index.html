@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Silicon (M4 Max / M3 Ultra) vs NVIDIA RTX 5090 / 4090 for Local LLMs | VRAMCalc</title>
+  <meta name="description" content="A bandwidth, VRAM capacity, wattage, and price breakdown to help you pick the right hardware for running open-weight models in 2026." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/apple-silicon-vs-nvidia-rtx-local-ai/" />
+  <link rel="alternate" type="application/rss+xml" title="VRAMCalc" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Apple Silicon (M4 Max / M3 Ultra) vs NVIDIA RTX 5090 / 4090 for Local LLMs", "description": "A bandwidth, VRAM capacity, wattage, and price breakdown to help you pick the right hardware for running open-weight models in 2026.", "datePublished": "2026-12-20", "author": {"@type": "Organization", "name": "VRAMCalc"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much unified memory can macOS allocate to the GPU?", "acceptedAnswer": {"@type": "Answer", "text": "By default macOS caps Metal wired memory at roughly 75% of total RAM (e.g., ~96GB on a 128GB Mac or ~192GB on a 256GB M3 Ultra), though power users can raise the sysctl limit cautiously."}}]}</script>
+  
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark">VC</span>
+      <span>VRAMCalc</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html">VRAM Calculator</a>
+      <a href="../../api-cost/index.html">API Cost vs Local</a>
+      <a href="../../index.html#gpus">GPUs</a>
+      <a href="../../index.html#models">Models</a>
+      <a href="../../index.html#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap-narrow">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / Guides</div>
+  
+  <article class="panel" style="padding:30px 32px;">
+    <h1 style="margin:0 0 8px;font-size:28px;line-height:1.25;">Apple Silicon (M4 Max / M3 Ultra) vs NVIDIA RTX 5090 / 4090 for Local LLMs</h1>
+    <div style="font-size:12.5px;color:#64748b;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">Published 2026-12-20 · VRAMCalc Engineering</div>
+    <p style="font-weight:600;color:#1e293b;">A bandwidth, VRAM capacity, wattage, and price breakdown to help you pick the right hardware for running open-weight models in 2026.</p>
+    <h2>RTX Wins Speed per Dollar Under 32GB</h2><p>An RTX 5090 (1,792 GB/s) or RTX 4090 (1,008 GB/s) crushes any laptop or Mac mini for prompt processing (prefill) and models that fit inside 24GB–32GB VRAM. Coding autocomplete feels instantaneous.</p><h2>Apple Silicon Wins Capacity &amp; Silence Above 48GB</h2><p>To match 96GB–192GB of GPU-addressable unified memory with NVIDIA cards, you would need 4×–8× used RTX 3090s or enterprise HBM accelerators drawing over 1,500W. A 128GB M4 Max or 256GB M3 Ultra runs silently on a desk under 220W.</p>
+    <h2>FAQ</h2>
+    <div class="faq-item"><strong>How much unified memory can macOS allocate to the GPU?</strong><div>By default macOS caps Metal wired memory at roughly 75% of total RAM (e.g., ~96GB on a 128GB Mac or ~192GB on a 256GB M3 Ultra), though power users can raise the sysctl limit cautiously.</div></div>
+  </article>
+  <div class="cloud-cta">
+  <div>
+    <strong style="font-size:15px;color:#0f172a;">Need more VRAM or 24/7 production endpoints?</strong>
+    <div style="font-size:13px;color:#334155;">Run interactive GPU VRAM &amp; API cost simulations back on the calculator.</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-primary" href="../../api-cost/index.html">Compare API vs Cloud Cost →</a></div>
+</div>
+</main>
+  <footer class="footer">
+  <div>© 2026 VRAMCalc — Client-side LLM memory & cost math using published hardware bandwidth & GQA/MLA architecture specs.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Calculator</a>·
+    <a href="../../api-cost/index.html">API Cost</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+  
+</body>
+</html>

@@ -1,142 +1,718 @@
 {
-  "built_at": "2026-12-20 18:41:01",
+  "built_at": "2026-12-20 18:52:56",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 6,
-  "guide_count": 12,
-  "total_urls": 19,
+  "tool_count": 30,
+  "guide_count": 6,
+  "pair_count": 80,
+  "total_urls": 118,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
       "lastmod": "2026-12-20",
       "priority": "1.0",
-      "kind": "home",
-      "title": "极简工具港 ClearTool Hub"
+      "title": "VRAMCalc — LLM VRAM, Local GPU Speed & API Cost Calculator"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/resume-craft/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/api-cost/",
       "lastmod": "2026-12-20",
       "priority": "0.9",
-      "kind": "tool",
-      "title": "简页工坊 · 简历与作品集排版"
+      "title": "LLM API Cost vs Cloud GPU Break-Even Calculator"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/image-compress/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-5090/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "kind": "tool",
-      "title": "本地图片批量压缩与水印"
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 5090 (32GB)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/pdf-poster-studio/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-5080/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "kind": "tool",
-      "title": "Markdown 知识卡片与 PDF 工坊"
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 5080 (16GB)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/csv-cleaner/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-5070-ti/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "kind": "tool",
-      "title": "CSV 乱码修复与表格清洗"
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 5070 Ti (16GB)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/profit-tax-calc/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4090/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "kind": "tool",
-      "title": "电商定价利润 & 个税年终奖计算器"
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 4090 (24GB)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/qr-card-studio/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4080-super/",
       "lastmod": "2026-12-20",
-      "priority": "0.9",
-      "kind": "tool",
-      "title": "离线二维码与个人名片生成器"
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 4080 Super (16GB)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/how-to-fit-resume-on-one-page/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4070-ti-super/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 4070 Ti Super (16GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4060-ti-16gb/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 4060 Ti 16GB (16GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-4060/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 4060 (8GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/rtx-3090/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for RTX 3090 (24GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/apple-m4-pro-48gb/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for M4 Pro 48GB (48GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/apple-m4-max-128gb/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for M4 Max 128GB (128GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/apple-m3-ultra-256gb/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for M3 Ultra 256GB (256GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/nvidia-a100-80gb/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for A100 80GB (80GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/gpu/nvidia-h100-80gb/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Local LLM Compatibility for H100 80GB (80GB)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "DeepSeek-R1 671B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-v3-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "DeepSeek-V3 671B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "DeepSeek-R1-Distill 32B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "DeepSeek-R1-Distill 14B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "DeepSeek-R1-Distill 8B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Qwen3 235B-A22B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Qwen3 32B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Qwen3 14B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen3-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Qwen3 8B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Qwen2.5-Coder 32B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Llama 3.3 70B Instruct VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/gemma-3-27b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Gemma 3 27B IT VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/gemma-3-12b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Gemma 3 12B IT VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/gemma-3-4b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Gemma 3 4B IT VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/mistral-small-3-24b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Mistral Small 3 24B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/model/phi-4-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.8",
+      "title": "Microsoft Phi-4 14B VRAM Requirements"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-deepseek-r1-671b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "简历写出一页半怎么办？3 分钟优雅压成完美 A4 一页"
+      "title": "Can RTX 5090 Run DeepSeek-R1 671B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/avoid-monthly-resume-subscription/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-deepseek-r1-distill-32b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "警惕导出简历自动续费陷阱：零上传本地隐私工具怎么选"
+      "title": "Can RTX 5090 Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/baoyan-academic-cv-structure/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-deepseek-r1-distill-14b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "保研夏令营与考研复试简历怎么排？导师 5 秒只看这 4 块"
+      "title": "Can RTX 5090 Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/latex-style-cv-without-overleaf/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-deepseek-r1-distill-8b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "不会 LaTeX 也能做出经典学术 CV：免装环境网页直出方案"
+      "title": "Can RTX 5090 Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/batch-compress-images-locally-webp/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-qwen3-235b-a22b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "如何不上传云端批量压缩图片并转为 WebP（保护原图隐私）"
+      "title": "Can RTX 5090 Run Qwen3 235B-A22B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/add-watermark-protect-original-images/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-qwen3-32b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "自媒体与电商原创配图防盗：批量叠加半透明中文水印指南"
+      "title": "Can RTX 5090 Run Qwen3 32B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/markdown-to-xiaohongshu-knowledge-cards/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-qwen2-5-coder-32b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "如何把文字笔记快速排成 3:4 高清知识卡片（零 PS 门槛）"
+      "title": "Can RTX 5090 Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/clean-markdown-to-vector-pdf-notes/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5090-llama-3-3-70b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "复习笔记与面试复盘怎么导出美观干净的 PDF 文档"
+      "title": "Can RTX 5090 Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/fix-csv-chinese-garbled-encoding-excel/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-deepseek-r1-671b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "Excel 打开 CSV 变乱码？一键 GBK / UTF-8-BOM 互转彻底修复"
+      "title": "Can RTX 5080 Run DeepSeek-R1 671B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/csv-deduplicate-and-clean-tips/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-deepseek-r1-distill-32b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "几千行客户/订单明细如何 10 秒去空行、按手机号去重"
+      "title": "Can RTX 5080 Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/ecommerce-digital-product-profit-margin/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-deepseek-r1-distill-14b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "副业与电商定价公式：算清平台抽成与每天赚 100 块需要几单"
+      "title": "Can RTX 5080 Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
     },
     {
-      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/year-end-bonus-tax-comparison-2026/",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-deepseek-r1-distill-8b/",
       "lastmod": "2026-12-20",
       "priority": "0.7",
-      "kind": "guide",
-      "title": "年终奖单独计税还是并入综合所得？一张表算出省钱方案"
+      "title": "Can RTX 5080 Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5080 Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5080 Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5080 Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5080-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5080 Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-5070-ti-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 5070 Ti Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4090-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4090 Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-4060-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 4060 Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/rtx-3090-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can RTX 3090 Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-pro-48gb-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Pro 48GB Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m4-max-128gb-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M4 Max 128GB Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/apple-m3-ultra-256gb-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can M3 Ultra 256GB Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-deepseek-r1-671b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run DeepSeek-R1 671B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-deepseek-r1-distill-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run DeepSeek-R1-Distill 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-deepseek-r1-distill-14b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run DeepSeek-R1-Distill 14B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-deepseek-r1-distill-8b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run DeepSeek-R1-Distill 8B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-qwen3-235b-a22b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run Qwen3 235B-A22B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-qwen3-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run Qwen3 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-qwen2-5-coder-32b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run Qwen2.5-Coder 32B? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/can-it-run/nvidia-h100-80gb-llama-3-3-70b/",
+      "lastmod": "2026-12-20",
+      "priority": "0.7",
+      "title": "Can H100 80GB Run Llama 3.3 70B Instruct? VRAM & Speed (2026)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/gguf-quantization-vram-guide/",
+      "lastmod": "2026-12-20",
+      "priority": "0.75",
+      "title": "GGUF Quantization Explained: Q2_K vs Q4_K_M vs Q6_K vs Q8_0 VRAM & Quality"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/llm-kv-cache-memory-formula/",
+      "lastmod": "2026-12-20",
+      "priority": "0.75",
+      "title": "Exact LLM KV-Cache VRAM Formula (GQA vs DeepSeek MLA)"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/moe-vs-dense-local-llm-speed/",
+      "lastmod": "2026-12-20",
+      "priority": "0.75",
+      "title": "MoE vs Dense LLMs: Why 235B MoE Decodes Faster Than 70B Dense"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/apple-silicon-vs-nvidia-rtx-local-ai/",
+      "lastmod": "2026-12-20",
+      "priority": "0.75",
+      "title": "Apple Silicon (M4 Max / M3 Ultra) vs NVIDIA RTX 5090 / 4090 for Local LLMs"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/self-host-gpu-vs-api-cost-breakeven/",
+      "lastmod": "2026-12-20",
+      "priority": "0.75",
+      "title": "Self-Hosted Cloud GPU vs Serverless LLM API: Exact Break-Even Math"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/best-16gb-vram-models-2026/",
+      "lastmod": "2026-12-20",
+      "priority": "0.75",
+      "title": "Best Local LLMs for 16GB VRAM GPUs (RTX 5080, 5070 Ti, 4060 Ti 16GB)"
     }
   ]
 }
