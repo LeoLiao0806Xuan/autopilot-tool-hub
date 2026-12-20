@@ -37,79 +37,109 @@
   </div>
 </header>
   <main class="wrap">
-  <section class="hero">
-    <span class="hero-pill">The Math Behind the Loot · 10 Dedicated Calculators · Zero Pop-ups</span>
+  <section class="hero hero-art" style="background-image:linear-gradient(95deg,rgba(12,15,20,0.94) 0%,rgba(12,15,20,0.78) 55%,rgba(12,15,20,0.38) 100%),url('./assets/games/valheim.jpg');">
+    <span class="hero-pill">The Math Behind the Loot · 10 Game Calculators · Zero Pop-ups</span>
     <h1>Formula-Transparent Game Calculators</h1>
     <p>Formula-transparent value calculators, crafting planners, power-grid sizers, and gacha odds simulators for Steam indie and Roblox games. Zero bloat, zero pop-ups.</p>
-    <div class="search-row"><input id="hubSearch" type="search" placeholder="Search tools or games (e.g. Palworld, Abiotic, Enshrouded, Fisch)..." /></div>
+    <div class="search-row"><input id="hubSearch" type="search" placeholder="Search tools or games (e.g. Palworld, Valheim, Abiotic, Fisch)..." /></div>
   </section>
+  <nav class="game-dock" aria-label="Quick Game Jump"><a class="dock-item" href="./calc/palworld-breeding/index.html"><img class="dock-thumb" src="./assets/games/palworld.jpg" alt="Palworld" /><div class="dock-meta"><div class="dock-name">Palworld</div><div class="dock-plat">Steam</div></div></a>
+<a class="dock-item" href="./calc/valheim-crafting/index.html"><img class="dock-thumb" src="./assets/games/valheim.jpg" alt="Valheim" /><div class="dock-meta"><div class="dock-name">Valheim</div><div class="dock-plat">Steam</div></div></a>
+<a class="dock-item" href="./calc/enshrouded-build/index.html"><img class="dock-thumb" src="./assets/games/enshrouded.jpg" alt="Enshrouded" /><div class="dock-meta"><div class="dock-name">Enshrouded</div><div class="dock-plat">Steam</div></div></a>
+<a class="dock-item" href="./calc/abiotic-power/index.html"><img class="dock-thumb" src="./assets/games/abiotic-factor.jpg" alt="Abiotic Factor" /><div class="dock-meta"><div class="dock-name">Abiotic Factor</div><div class="dock-plat">Steam</div></div></a>
+<a class="dock-item" href="./calc/soulmask-tribe/index.html"><img class="dock-thumb" src="./assets/games/soulmask.jpg" alt="Soulmask" /><div class="dock-meta"><div class="dock-name">Soulmask</div><div class="dock-plat">Steam</div></div></a>
+<a class="dock-item" href="./calc/fisch-value/index.html"><img class="dock-thumb" src="./assets/games/fisch.jpg" alt="Fisch" /><div class="dock-meta"><div class="dock-name">Fisch</div><div class="dock-plat">Roblox</div></div></a>
+<a class="dock-item" href="./calc/grow-a-garden/index.html"><img class="dock-thumb" src="./assets/games/grow-a-garden.jpg" alt="Grow a Garden" /><div class="dock-meta"><div class="dock-name">Grow a Garden</div><div class="dock-plat">Roblox</div></div></a>
+<a class="dock-item" href="./calc/blox-fruits-trade/index.html"><img class="dock-thumb" src="./assets/games/blox-fruits.jpg" alt="Blox Fruits" /><div class="dock-meta"><div class="dock-name">Blox Fruits</div><div class="dock-plat">Roblox</div></div></a>
+<a class="dock-item" href="./calc/anime-vanguards-traits/index.html"><img class="dock-thumb" src="./assets/games/anime-vanguards.jpg" alt="Anime Vanguards" /><div class="dock-meta"><div class="dock-name">Anime Vanguards</div><div class="dock-plat">Roblox</div></div></a>
+<a class="dock-item" href="./calc/sols-rng-odds/index.html"><img class="dock-thumb" src="./assets/games/sols-rng.jpg" alt="Sol&#x27;s RNG" /><div class="dock-meta"><div class="dock-name">Sol&#x27;s RNG</div><div class="dock-plat">Roblox</div></div></a></nav>
   
   <div class="filter-bar" id="platBar">
     <button class="filter-btn active" data-plat="All" type="button">All (10 Tools)</button>
     <button class="filter-btn" data-plat="Steam" type="button">Steam Indie (5)</button>
     <button class="filter-btn" data-plat="Roblox" type="button">Roblox (5)</button>
   </div>
-  <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators (5)</h2><div class="grid-3"><article class="card filter-item" data-plat="Steam" data-q="Palworld Cake &amp; 4-Passive Breeding Calculator Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.">
-          <div class="card-head"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Palworld Cake &amp; 4-Passive Breeding Calculator</h3>
-          <p class="card-desc">Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/palworld-breeding/index.html">Open Calculator →</a>
+  <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators</h2><div class="grid-3"><article class="card game-card filter-item" data-plat="Steam" data-q="Palworld Cake &amp; 4-Passive Breeding Calculator Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.">
+          <div class="card-media"><img src="./assets/games/palworld.jpg" alt="Palworld Cake &amp; 4-Passive Breeding Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Palworld Cake &amp; 4-Passive Breeding Calculator</h3>
+            <p class="card-desc">Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/palworld-breeding/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Steam" data-q="Valheim Ore, Coal &amp; Upgrade Calculator Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.">
-          <div class="card-head"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Valheim Ore, Coal &amp; Upgrade Calculator</h3>
-          <p class="card-desc">Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/valheim-crafting/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Steam" data-q="Valheim Ore, Coal &amp; Upgrade Calculator Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.">
+          <div class="card-media"><img src="./assets/games/valheim.jpg" alt="Valheim Ore, Coal &amp; Upgrade Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Valheim Ore, Coal &amp; Upgrade Calculator</h3>
+            <p class="card-desc">Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/valheim-crafting/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Steam" data-q="Enshrouded Skill Points, Food &amp; Flame Altar Planner Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.">
-          <div class="card-head"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Enshrouded Skill Points, Food &amp; Flame Altar Planner</h3>
-          <p class="card-desc">Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/enshrouded-build/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Steam" data-q="Enshrouded Skill Points, Food &amp; Flame Altar Planner Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.">
+          <div class="card-media"><img src="./assets/games/enshrouded.jpg" alt="Enshrouded Skill Points, Food &amp; Flame Altar Planner" loading="lazy" /><div class="card-media-badges"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Enshrouded Skill Points, Food &amp; Flame Altar Planner</h3>
+            <p class="card-desc">Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/enshrouded-build/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Steam" data-q="Abiotic Factor Night Blackout Battery Calculator Size daisy-chained Makeshift and Industrial batteries to survive the 9:00 PM – 6:00 AM blackout.">
-          <div class="card-head"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Abiotic Factor Night Blackout Battery Calculator</h3>
-          <p class="card-desc">Size daisy-chained Makeshift and Industrial batteries to survive the 9:00 PM – 6:00 AM blackout.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/abiotic-power/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Steam" data-q="Abiotic Factor Night Blackout Battery Calculator Size daisy-chained Makeshift and Industrial batteries to survive the 9:00 PM – 6:00 AM blackout.">
+          <div class="card-media"><img src="./assets/games/abiotic-factor.jpg" alt="Abiotic Factor Night Blackout Battery Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Abiotic Factor Night Blackout Battery Calculator</h3>
+            <p class="card-desc">Size daisy-chained Makeshift and Industrial batteries to survive the 9:00 PM – 6:00 AM blackout.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/abiotic-power/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Steam" data-q="Soulmask Tribe Smelting &amp; Charcoal Calculator Calculate raw ore, alloy additives, charcoal wood, and smelting batch duration scaled by Kiln proficiency.">
-          <div class="card-head"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Soulmask Tribe Smelting &amp; Charcoal Calculator</h3>
-          <p class="card-desc">Calculate raw ore, alloy additives, charcoal wood, and smelting batch duration scaled by Kiln proficiency.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/soulmask-tribe/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Steam" data-q="Soulmask Tribe Smelting &amp; Charcoal Calculator Calculate raw ore, alloy additives, charcoal wood, and smelting batch duration scaled by Kiln proficiency.">
+          <div class="card-media"><img src="./assets/games/soulmask.jpg" alt="Soulmask Tribe Smelting &amp; Charcoal Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Soulmask Tribe Smelting &amp; Charcoal Calculator</h3>
+            <p class="card-desc">Calculate raw ore, alloy additives, charcoal wood, and smelting batch duration scaled by Kiln proficiency.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/soulmask-tribe/index.html">Open Calculator →</a>
+          </div>
         </article></div></section>
-  <section id="roblox-calcs" style="margin-top:28px;"><h2>Roblox Economy &amp; Probability Calculators (5)</h2><div class="grid-3"><article class="card filter-item" data-plat="Roblox" data-q="Fisch Catch &amp; Mutation Value Calculator Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls.">
-          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Fisch Catch &amp; Mutation Value Calculator</h3>
-          <p class="card-desc">Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/fisch-value/index.html">Open Calculator →</a>
+  <section id="roblox-calcs" style="margin-top:30px;"><h2>Roblox Economy &amp; Probability Calculators</h2><div class="grid-3"><article class="card game-card filter-item" data-plat="Roblox" data-q="Fisch Catch &amp; Mutation Value Calculator Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls.">
+          <div class="card-media"><img src="./assets/games/fisch.jpg" alt="Fisch Catch &amp; Mutation Value Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Fisch Catch &amp; Mutation Value Calculator</h3>
+            <p class="card-desc">Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/fisch-value/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Roblox" data-q="Grow a Garden Mutation Stack Calculator Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations.">
-          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Grow a Garden Mutation Stack Calculator</h3>
-          <p class="card-desc">Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/grow-a-garden/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Grow a Garden Mutation Stack Calculator Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations.">
+          <div class="card-media"><img src="./assets/games/grow-a-garden.jpg" alt="Grow a Garden Mutation Stack Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Grow a Garden Mutation Stack Calculator</h3>
+            <p class="card-desc">Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/grow-a-garden/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Roblox" data-q="Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.">
-          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator</h3>
-          <p class="card-desc">Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/blox-fruits-trade/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.">
+          <div class="card-media"><img src="./assets/games/blox-fruits.jpg" alt="Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator</h3>
+            <p class="card-desc">Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/blox-fruits-trade/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Roblox" data-q="Anime Vanguards Trait Reroll &amp; Gem Budget Calculator Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits.">
-          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Anime Vanguards Trait Reroll &amp; Gem Budget Calculator</h3>
-          <p class="card-desc">Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/anime-vanguards-traits/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Anime Vanguards Trait Reroll &amp; Gem Budget Calculator Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits.">
+          <div class="card-media"><img src="./assets/games/anime-vanguards.jpg" alt="Anime Vanguards Trait Reroll &amp; Gem Budget Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Anime Vanguards Trait Reroll &amp; Gem Budget Calculator</h3>
+            <p class="card-desc">Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/anime-vanguards-traits/index.html">Open Calculator →</a>
+          </div>
         </article>
-<article class="card filter-item" data-plat="Roblox" data-q="Sol&#x27;s RNG Aura Luck, Biome &amp; AFK Hours Calculator Convert &#x27;1 in X&#x27; aura rarities with Luck Multipliers and biome bonuses into real AFK hours.">
-          <div class="card-head"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">Sol&#x27;s RNG Aura Luck, Biome &amp; AFK Hours Calculator</h3>
-          <p class="card-desc">Convert &#x27;1 in X&#x27; aura rarities with Luck Multipliers and biome bonuses into real AFK hours.</p>
-          <a class="btn btn-primary btn-sm" href="./calc/sols-rng-odds/index.html">Open Calculator →</a>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Sol&#x27;s RNG Aura Luck, Biome &amp; AFK Hours Calculator Convert &#x27;1 in X&#x27; aura rarities with Luck Multipliers and biome bonuses into real AFK hours.">
+          <div class="card-media"><img src="./assets/games/sols-rng.jpg" alt="Sol&#x27;s RNG Aura Luck, Biome &amp; AFK Hours Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Roblox</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-body">
+            <h3 class="card-title">Sol&#x27;s RNG Aura Luck, Biome &amp; AFK Hours Calculator</h3>
+            <p class="card-desc">Convert &#x27;1 in X&#x27; aura rarities with Luck Multipliers and biome bonuses into real AFK hours.</p>
+            <a class="btn btn-primary btn-sm" href="./calc/sols-rng-odds/index.html">Open Calculator →</a>
+          </div>
         </article></div></section>
-  <section id="guides" style="margin-top:28px;"><h2>Formula &amp; Strategy Guides (10)</h2><div class="grid-3"><a class="card" href="./guides/fisch-mutation-money-guide/index.html" style="text-decoration:none;"><div class="card-title">Fisch Mutation Multipliers &amp; Appraise Profit Guide (2026)</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">How Shiny, Sparkling, and rare mutations stack in Fisch—plus when paying the Appraiser actually yields positive expected C$.</p></a>
+  <section id="guides" style="margin-top:30px;"><h2>Formula &amp; Strategy Guides (10)</h2><div class="grid-3"><a class="card" href="./guides/fisch-mutation-money-guide/index.html" style="text-decoration:none;"><div class="card-title">Fisch Mutation Multipliers &amp; Appraise Profit Guide (2026)</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">How Shiny, Sparkling, and rare mutations stack in Fisch—plus when paying the Appraiser actually yields positive expected C$.</p></a>
 <a class="card" href="./guides/grow-a-garden-mutation-stacking/index.html" style="text-decoration:none;"><div class="card-title">Grow a Garden Mutation Stacking Formula: Reach Billions per Crop</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">Why weight squared plus Gold/Rainbow growth mutations and stacked weather effects turn single fruits into massive payouts.</p></a>
 <a class="card" href="./guides/blox-fruits-trading-and-leveling-guide/index.html" style="text-decoration:none;"><div class="card-title">Blox Fruits Trading Value Rules (40% Gap) &amp; Fast Level 2600 Plan</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">Avoid bad trades with W/F/L value checks and stretch every 20-minute 2x EXP code for maximum quest efficiency.</p></a>
 <a class="card" href="./guides/anime-vanguards-trait-reroll-math/index.html" style="text-decoration:none;"><div class="card-title">Anime Vanguards Trait Reroll Odds: Expected Rolls for Monarch &amp; Ethereal</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">Understand geometric drop math so you never run out of Trait Rerolls chasing a 0.1% Monarch roll.</p></a>
@@ -119,11 +149,11 @@
 <a class="card" href="./guides/enshrouded-best-early-builds-guide/index.html" style="text-decoration:none;"><div class="card-title">Enshrouded Best Early Builds: Battlemage, Ranger &amp; Barbarian Paths</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">Key early skill nodes, crafting benches, and resource loops to clear early Shroud zones smoothly.</p></a>
 <a class="card" href="./guides/abiotic-factor-base-and-trait-guide/index.html" style="text-decoration:none;"><div class="card-title">Abiotic Factor Survival Guide: Best Traits &amp; Base Power Grid Setup</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">Practical starter perks, cafeteria/office base security tips, and battery setups to keep refrigerators running through blackouts.</p></a>
 <a class="card" href="./guides/soulmask-tribe-automation-guide/index.html" style="text-decoration:none;"><div class="card-title">Soulmask Tribe Management Guide: Automate Farming &amp; Smelting Fast</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">2026-12-20</div><p class="card-desc">Assign work schedules, prioritize high-proficiency tribesmen, and build a self-sustaining base early.</p></a></div></section>
-  <section id="codes" style="margin-top:28px;"><h2>Companion Roblox Code Archive (5)</h2><p style="margin:-6px 0 12px;font-size:13px;color:var(--subtle);">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3"><article class="card filter-item" data-plat="Roblox" data-q="Blox Fruits codes"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge ok">7 Active</span></div><h3 class="card-title">Blox Fruits Codes</h3><p class="card-desc">Checked 2026-12-20 · Sourced</p><a class="btn btn-sm" href="./codes/blox-fruits/index.html">View Codes →</a></article>
-<article class="card filter-item" data-plat="Roblox" data-q="Fisch codes"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge ok">3 Active</span></div><h3 class="card-title">Fisch Codes</h3><p class="card-desc">Checked 2026-12-20 · Sourced</p><a class="btn btn-sm" href="./codes/fisch/index.html">View Codes →</a></article>
-<article class="card filter-item" data-plat="Roblox" data-q="Grow a Garden codes"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge ok">2 Active</span></div><h3 class="card-title">Grow a Garden Codes</h3><p class="card-desc">Checked 2026-12-20 · Sourced</p><a class="btn btn-sm" href="./codes/grow-a-garden/index.html">View Codes →</a></article>
-<article class="card filter-item" data-plat="Roblox" data-q="Anime Vanguards codes"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge warn">0 Active</span></div><h3 class="card-title">Anime Vanguards Codes</h3><p class="card-desc">Last checked 2026-12-20</p><a class="btn btn-sm" href="./codes/anime-vanguards/index.html">View Codes →</a></article>
-<article class="card filter-item" data-plat="Roblox" data-q="Sol&#x27;s RNG codes"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge warn">0 Active</span></div><h3 class="card-title">Sol&#x27;s RNG Codes</h3><p class="card-desc">Last checked 2026-12-20</p><a class="btn btn-sm" href="./codes/sols-rng/index.html">View Codes →</a></article></div></section>
+  <section id="codes" style="margin-top:30px;"><h2>Companion Roblox Code Archive (5)</h2><p style="margin:-6px 0 12px;font-size:13px;color:var(--subtle);">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3"><article class="card game-card filter-item" data-plat="Roblox" data-q="Blox Fruits codes"><div class="card-media"><img src="./assets/games/blox-fruits.jpg" alt="Blox Fruits Codes" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Codes</span><span class="badge ok">7 Active</span></div></div><div class="card-body"><h3 class="card-title">Blox Fruits Codes</h3><p class="card-desc">Checked 2026-12-20 · Sourced</p><a class="btn btn-sm" href="./codes/blox-fruits/index.html">View Codes →</a></div></article>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Fisch codes"><div class="card-media"><img src="./assets/games/fisch.jpg" alt="Fisch Codes" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Codes</span><span class="badge ok">3 Active</span></div></div><div class="card-body"><h3 class="card-title">Fisch Codes</h3><p class="card-desc">Checked 2026-12-20 · Sourced</p><a class="btn btn-sm" href="./codes/fisch/index.html">View Codes →</a></div></article>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Grow a Garden codes"><div class="card-media"><img src="./assets/games/grow-a-garden.jpg" alt="Grow a Garden Codes" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Codes</span><span class="badge ok">2 Active</span></div></div><div class="card-body"><h3 class="card-title">Grow a Garden Codes</h3><p class="card-desc">Checked 2026-12-20 · Sourced</p><a class="btn btn-sm" href="./codes/grow-a-garden/index.html">View Codes →</a></div></article>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Anime Vanguards codes"><div class="card-media"><img src="./assets/games/anime-vanguards.jpg" alt="Anime Vanguards Codes" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Codes</span><span class="badge warn">0 Active</span></div></div><div class="card-body"><h3 class="card-title">Anime Vanguards Codes</h3><p class="card-desc">Last checked 2026-12-20</p><a class="btn btn-sm" href="./codes/anime-vanguards/index.html">View Codes →</a></div></article>
+<article class="card game-card filter-item" data-plat="Roblox" data-q="Sol&#x27;s RNG codes"><div class="card-media"><img src="./assets/games/sols-rng.jpg" alt="Sol&#x27;s RNG Codes" loading="lazy" /><div class="card-media-badges"><span class="badge roblox">Codes</span><span class="badge warn">0 Active</span></div></div><div class="card-body"><h3 class="card-title">Sol&#x27;s RNG Codes</h3><p class="card-desc">Last checked 2026-12-20</p><a class="btn btn-sm" href="./codes/sols-rng/index.html">View Codes →</a></div></article></div></section>
 </main>
 <script>
 (function(){

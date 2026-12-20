@@ -315,8 +315,24 @@ def main() -> None:
     og_src = SRC_DIR / "og-card.png"
     if og_src.exists():
         shutil.copy2(og_src, DOCS_DIR / "og-card.png")
+    assets_src = SRC_DIR / "assets"
+    if assets_src.exists():
+        shutil.copytree(assets_src, DOCS_DIR / "assets", dirs_exist_ok=True)
     idx_key = site["indexnow_key"]
     (DOCS_DIR / f"{idx_key}.txt").write_text(idx_key, encoding="utf-8")
+
+    def game_img_rel(g_slug: str, rel: str) -> str:
+        if (SRC_DIR / "assets" / "games" / f"{g_slug}.jpg").exists():
+            return f"{rel}assets/games/{g_slug}.jpg"
+        return ""
+
+    def hero_bg_style(img_path: str) -> str:
+        if not img_path:
+            return ""
+        return (
+            f"background-image:linear-gradient(95deg,rgba(12,15,20,0.94) 0%,rgba(12,15,20,0.78) 55%,rgba(12,15,20,0.38) 100%),"
+            f"url('{img_path}');"
+        )
 
     urls: list[dict] = []
     game_map = {g["slug"]: g for g in games}
@@ -328,13 +344,23 @@ def main() -> None:
         out_dir = DOCS_DIR / "calc" / c_slug
         out_dir.mkdir(parents=True, exist_ok=True)
         is_steam = meta["platform"] == "Steam"
-        g_obj = game_map.get(meta.get("game_slug", ""), {})
+        g_slug = meta.get("game_slug", "")
+        g_obj = game_map.get(g_slug, {})
         g_name = g_obj.get("name") or meta["title"].split()[0]
         raw_body = src.read_text(encoding="utf-8").replace("<!--AD_TOP-->", ad_slot(mon, "adsense_slot_top"))
+        c_hero_img = game_img_rel(g_slug, "../../")
+        if c_hero_img and '<section class="hero">' in raw_body:
+            raw_body = raw_body.replace(
+                '<section class="hero">',
+                f'<section class="hero hero-art" style="{hero_bg_style(c_hero_img)}">',
+                1,
+            )
         faq_items = "".join(f'<div class="faq-item"><strong>{esc(q)}</strong><div>{esc(a)}</div></div>' for q, a in meta["faqs"])
         related = [(s, m) for s, m in CALC_META.items() if s != c_slug and m["platform"] == meta["platform"]][:3]
         related_cards = "".join(
-            f'<a class="card" href="../{esc(rs)}/index.html" style="text-decoration:none;"><div class="card-title">{esc(rm["title"])}</div><p class="card-desc">{esc(rm["desc"])}</p></a>'
+            f'<a class="card game-card" href="../{esc(rs)}/index.html" style="text-decoration:none;">'
+            f'<div class="card-media"><img src="{game_img_rel(rm.get("game_slug",""), "../../")}" alt="{esc(rm["title"])}" loading="lazy" /></div>'
+            f'<div class="card-body"><div class="card-title">{esc(rm["title"])}</div><p class="card-desc">{esc(rm["desc"])}</p></div></a>'
             for rs, rm in related
         )
         mid_ad = ad_slot(mon, "adsense_slot_mid") if is_steam else ""
@@ -465,9 +491,11 @@ def main() -> None:
             title = f"{c['game_name']} Codes (Checked {c['last_verified']}) | {site['site_name']}"
             desc = f"Checked {c['last_verified']}: {len(active_list)} sourced active {c['game_name']} codes, redemption steps, and companion calculator."
             hero_pill = f"Last Checked: {esc(c['last_verified'])} · {len(active_list)} Active"
+        code_hero_img = game_img_rel(c["slug"], "../../")
+        code_hero_attr = f'class="hero hero-art" style="{hero_bg_style(code_hero_img)}"' if code_hero_img else 'class="hero"'
         body = f"""<main class="wrap-narrow">
   <div class="breadcrumb"><a href="../../index.html">Home</a> / Codes / {esc(c['game_name'])}</div>
-  <section class="hero">
+  <section {code_hero_attr}>
     <span class="hero-pill">{hero_pill}</span>
     <h1>{esc(c['game_name'])} Codes</h1>
     <p>{esc(c['note'])}</p>
@@ -507,9 +535,11 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         canon = f"{base_url}/games/{g['slug']}/"
         codes_btn = f'<a class="btn" href="../../codes/{esc(g["codes_slug"])}/index.html">Active Codes →</a>' if g.get("codes_slug") else ""
         plat_cls = "roblox" if g["platform"] == "Roblox" else "steam"
+        g_hero_img = game_img_rel(g["slug"], "../../")
+        g_hero_attr = f'class="hero hero-art" style="{hero_bg_style(g_hero_img)}"' if g_hero_img else 'class="hero"'
         body = f"""<main class="wrap-narrow">
   <div class="breadcrumb"><a href="../../index.html">Home</a> / Games / {esc(g['name'])}</div>
-  <section class="hero">
+  <section {g_hero_attr}>
     <span class="hero-pill">{esc(g['platform'])} · {esc(g['genre'])}</span>
     <h1>{esc(g['name'])} Calculator &amp; Strategy Hub</h1>
     <p>{esc(g['summary'])}</p>
@@ -603,11 +633,18 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     # ---- 5.5 Auto-Synced Category & Formula Hubs (/steam/, /roblox/, /formulas/) ----
     def make_sub_calc_card(slug: str, meta: dict) -> str:
         plat = meta["platform"]
-        return f"""<article class="card">
-          <div class="card-head"><span class="badge {'steam' if plat=='Steam' else 'roblox'}">{plat}</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">{esc(meta['title'])}</h3>
-          <p class="card-desc">{esc(meta['desc'])}</p>
-          <a class="btn btn-primary btn-sm" href="../calc/{slug}/index.html">Open Calculator →</a>
+        img = game_img_rel(meta.get("game_slug", ""), "../")
+        media = (
+            f'<div class="card-media"><img src="{img}" alt="{esc(meta["title"])}" loading="lazy" />'
+            f'<div class="card-media-badges"><span class="badge {"steam" if plat=="Steam" else "roblox"}">{plat}</span><span class="badge ok">Calculator</span></div></div>'
+        ) if img else ""
+        return f"""<article class="card game-card">
+          {media}
+          <div class="card-body">
+            <h3 class="card-title">{esc(meta['title'])}</h3>
+            <p class="card-desc">{esc(meta['desc'])}</p>
+            <a class="btn btn-primary btn-sm" href="../calc/{slug}/index.html">Open Calculator →</a>
+          </div>
         </article>"""
 
     steam_hub_cards = "\n".join(make_sub_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Steam")
@@ -684,16 +721,29 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     lm, ch = resolve_lastmod(formulas_canon, formulas_title + "\n" + formulas_desc + "\n" + formulas_body)
     urls.append({"url": formulas_canon, "lastmod": lm, "priority": "0.85", "title": "Game Math Formulas", "content_hash": ch, "indexable": True})
 
-    # ---- 6. Homepage (Steam-First Calculators → Guides → Secondary Codes) ----
+    # ---- 6. Homepage (Visual Game Dock + Cover-Art Cards → Guides → Companion Codes) ----
     def make_calc_card(slug: str, meta: dict) -> str:
         plat = meta["platform"]
-        return f"""<article class="card filter-item" data-plat="{plat}" data-q="{esc(meta['title'] + ' ' + meta['desc'])}">
-          <div class="card-head"><span class="badge {'steam' if plat=='Steam' else 'roblox'}">{plat}</span><span class="badge ok">Dedicated Tool</span></div>
-          <h3 class="card-title">{esc(meta['title'])}</h3>
-          <p class="card-desc">{esc(meta['desc'])}</p>
-          <a class="btn btn-primary btn-sm" href="./calc/{slug}/index.html">Open Calculator →</a>
+        img = game_img_rel(meta.get("game_slug", ""), "./")
+        media = (
+            f'<div class="card-media"><img src="{img}" alt="{esc(meta["title"])}" loading="lazy" />'
+            f'<div class="card-media-badges"><span class="badge {"steam" if plat=="Steam" else "roblox"}">{plat}</span><span class="badge ok">Dedicated Tool</span></div></div>'
+        ) if img else ""
+        return f"""<article class="card game-card filter-item" data-plat="{plat}" data-q="{esc(meta['title'] + ' ' + meta['desc'])}">
+          {media}
+          <div class="card-body">
+            <h3 class="card-title">{esc(meta['title'])}</h3>
+            <p class="card-desc">{esc(meta['desc'])}</p>
+            <a class="btn btn-primary btn-sm" href="./calc/{slug}/index.html">Open Calculator →</a>
+          </div>
         </article>"""
 
+    dock_items = "\n".join(
+        f'<a class="dock-item" href="./calc/{esc(g["calc_slug"])}/index.html">'
+        f'<img class="dock-thumb" src="{game_img_rel(g["slug"], "./")}" alt="{esc(g["name"])}" />'
+        f'<div class="dock-meta"><div class="dock-name">{esc(g["name"])}</div><div class="dock-plat">{esc(g["platform"])}</div></div></a>'
+        for g in games
+    )
     steam_cards = "\n".join(make_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Steam")
     roblox_cards = "\n".join(make_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Roblox")
     guide_cards = "\n".join(
@@ -701,27 +751,33 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         for gu in guides
     )
     code_cards = "\n".join(
-        f'<article class="card filter-item" data-plat="Roblox" data-q="{esc(c["game_name"] + " codes")}"><div class="card-head"><span class="badge roblox">Utility</span><span class="badge {"ok" if c["active"] else "warn"}">{len(c["active"])} Active</span></div><h3 class="card-title">{esc(c["game_name"])} Codes</h3><p class="card-desc">{esc(("Checked " + c["last_verified"] + " · Sourced") if c["active"] else ("Last checked " + c["last_verified"]))}</p><a class="btn btn-sm" href="./codes/{esc(c["slug"])}/index.html">View Codes →</a></article>'
+        f'<article class="card game-card filter-item" data-plat="Roblox" data-q="{esc(c["game_name"] + " codes")}">'
+        f'<div class="card-media"><img src="{game_img_rel(c["slug"], "./")}" alt="{esc(c["game_name"])} Codes" loading="lazy" />'
+        f'<div class="card-media-badges"><span class="badge roblox">Codes</span><span class="badge {"ok" if c["active"] else "warn"}">{len(c["active"])} Active</span></div></div>'
+        f'<div class="card-body"><h3 class="card-title">{esc(c["game_name"])} Codes</h3><p class="card-desc">{esc(("Checked " + c["last_verified"] + " · Sourced") if c["active"] else ("Last checked " + c["last_verified"]))}</p><a class="btn btn-sm" href="./codes/{esc(c["slug"])}/index.html">View Codes →</a></div></article>'
         for c in codes
     )
 
+    home_hero_img = game_img_rel("valheim", "./")
+    home_hero_attr = f'class="hero hero-art" style="{hero_bg_style(home_hero_img)}"' if home_hero_img else 'class="hero"'
     home_body = f"""<main class="wrap">
-  <section class="hero">
-    <span class="hero-pill">The Math Behind the Loot · 10 Dedicated Calculators · Zero Pop-ups</span>
+  <section {home_hero_attr}>
+    <span class="hero-pill">The Math Behind the Loot · 10 Game Calculators · Zero Pop-ups</span>
     <h1>Formula-Transparent Game Calculators</h1>
     <p>{esc(site['site_description'])}</p>
-    <div class="search-row"><input id="hubSearch" type="search" placeholder="Search tools or games (e.g. Palworld, Abiotic, Enshrouded, Fisch)..." /></div>
+    <div class="search-row"><input id="hubSearch" type="search" placeholder="Search tools or games (e.g. Palworld, Valheim, Abiotic, Fisch)..." /></div>
   </section>
+  <nav class="game-dock" aria-label="Quick Game Jump">{dock_items}</nav>
   {ad_slot(mon, "adsense_slot_top")}
   <div class="filter-bar" id="platBar">
     <button class="filter-btn active" data-plat="All" type="button">All ({len(CALC_META)} Tools)</button>
-    <button class="filter-btn" data-plat="Steam" type="button">Steam Indie (5)</button>
-    <button class="filter-btn" data-plat="Roblox" type="button">Roblox (5)</button>
+    <button class="filter-btn" data-plat="Steam" type="button">Steam Indie ({sum(1 for m in CALC_META.values() if m['platform']=='Steam')})</button>
+    <button class="filter-btn" data-plat="Roblox" type="button">Roblox ({sum(1 for m in CALC_META.values() if m['platform']=='Roblox')})</button>
   </div>
-  <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators (5)</h2><div class="grid-3">{steam_cards}</div></section>
-  <section id="roblox-calcs" style="margin-top:28px;"><h2>Roblox Economy &amp; Probability Calculators (5)</h2><div class="grid-3">{roblox_cards}</div></section>
-  <section id="guides" style="margin-top:28px;"><h2>Formula &amp; Strategy Guides ({len(guides)})</h2><div class="grid-3">{guide_cards}</div></section>
-  <section id="codes" style="margin-top:28px;"><h2>Companion Roblox Code Archive ({len(codes)})</h2><p style="margin:-6px 0 12px;font-size:13px;color:var(--subtle);">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3">{code_cards}</div></section>
+  <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators</h2><div class="grid-3">{steam_cards}</div></section>
+  <section id="roblox-calcs" style="margin-top:30px;"><h2>Roblox Economy &amp; Probability Calculators</h2><div class="grid-3">{roblox_cards}</div></section>
+  <section id="guides" style="margin-top:30px;"><h2>Formula &amp; Strategy Guides ({len(guides)})</h2><div class="grid-3">{guide_cards}</div></section>
+  <section id="codes" style="margin-top:30px;"><h2>Companion Roblox Code Archive ({len(codes)})</h2><p style="margin:-6px 0 12px;font-size:13px;color:var(--subtle);">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3">{code_cards}</div></section>
 </main>
 <script>
 (function(){{
