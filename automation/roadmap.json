@@ -1,6 +1,6 @@
 {
   "roadmap": [
-    { "id": "ap-01", "kind": "tool", "slug": "qr-card-studio", "title": "离线二维码与个人名片生成器", "status": "queued", "summary": "纯前端生成网址/文本/vCard名片二维码并导出高清PNG/SVG。" },
+    { "id": "ap-01", "kind": "tool", "slug": "qr-card-studio", "title": "离线二维码与个人名片生成器", "status": "shipped", "summary": "纯前端生成网址/文本/vCard名片二维码并导出高清PNG/SVG。" },
     { "id": "ap-02", "kind": "guide", "slug": "pdf-vector-vs-image", "title": "为什么网申简历一定要用原生矢量 PDF 而不是截图导出", "status": "queued", "summary": "解析 ATS 识别原理、字体嵌入与打印勾选背景图形避坑。" },
     { "id": "ap-03", "kind": "tool", "slug": "json-diff-formatter", "title": "JSON 格式化校验与字段差异对比工具", "status": "queued", "summary": "纯本地格式化、压缩、语法错误定位与左右双栏文本 Diff。" },
     { "id": "ap-04", "kind": "guide", "slug": "csv-garbled-excel-fix", "title": "Windows Excel 打开 CSV 中文乱码的 3 种彻底解决方法", "status": "queued", "summary": "GBK 与 UTF-8-BOM 区别与零上传批量转换教程。" },

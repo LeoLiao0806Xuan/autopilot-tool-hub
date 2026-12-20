@@ -1,9 +1,9 @@
 {
-  "built_at": "2026-12-20 18:25:23",
+  "built_at": "2026-12-20 18:41:01",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 5,
+  "tool_count": 6,
   "guide_count": 12,
-  "total_urls": 18,
+  "total_urls": 19,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
@@ -46,6 +46,13 @@
       "priority": "0.9",
       "kind": "tool",
       "title": "电商定价利润 & 个税年终奖计算器"
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/qr-card-studio/",
+      "lastmod": "2026-12-20",
+      "priority": "0.9",
+      "kind": "tool",
+      "title": "离线二维码与个人名片生成器"
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/how-to-fit-resume-on-one-page/",

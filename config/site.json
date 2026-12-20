@@ -61,6 +61,17 @@
       "badge": "实用精算",
       "icon": "🧮",
       "source_type": "local"
+    },
+    {
+      "slug": "qr-card-studio",
+      "name": "离线二维码与个人名片生成器",
+      "short_desc": "纯前端生成网址/文本/vCard 电子名片二维码，支持配色自定义与高清 PNG/矢量 SVG 导出。",
+      "category": "办公效率",
+      "keywords": ["二维码生成器", "vCard电子名片", "离线二维码", "SVG二维码"],
+      "featured": false,
+      "badge": "隐私工具",
+      "icon": "📱",
+      "source_type": "local"
     }
   ]
 }

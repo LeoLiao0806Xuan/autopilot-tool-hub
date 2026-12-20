@@ -162,11 +162,24 @@ def main() -> None:
             )
             html = html.replace("</head>", meta_inject + "</head>", 1)
             html = html.replace("</body>", back_pill + "\n</body>", 1)
-            # 若配置了外部自动发卡链接，在激活弹窗提示中附加购买按钮
+            # 替换为独立站纯网页自动发卡文案，彻底去除旧平台字样
+            html = html.replace(
+                "粘贴小红书自动发货给你的激活码...",
+                "粘贴自动发卡系统发送给你的永久激活码...",
+            )
             pro_url = (mon.get("checkout_url_pro") or "").strip()
             if pro_url:
-                buy_link = f'<a href="{esc(pro_url)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:800;color:#1e40af;">点此直达自动发卡购买页 →</a>'
-                html = html.replace("零等待、永久买断不自动续费。", "零等待、永久买断不自动续费。<br>" + buy_link, 1)
+                new_tip = (
+                    f'支持微信/支付宝在线购买，系统 24h 自动秒发永久激活码，零等待、一次买断不自动续费。<br>'
+                    f'<a href="{esc(pro_url)}" target="_blank" rel="noopener" '
+                    f'style="display:inline-block;margin-top:6px;font-weight:800;color:#1e40af;">点此直达自动发卡购买页 →</a>'
+                )
+            else:
+                new_tip = "支持微信/支付宝在线购买永久激活码（爱发电 / 面包多自动发卡通道接入中），一次买断不自动续费。"
+            html = html.replace(
+                "请在小红书搜索「简页工坊」或在对应笔记左下角商品卡拍下，系统自动秒发激活码 + 离线备用包，零等待、永久买断不自动续费。",
+                new_tip,
+            )
             out_file.write_text(html, encoding="utf-8")
         else:
             src_file = SRC_DIR / "tools" / slug / "index.html"

@@ -8,6 +8,7 @@
 - [Markdown 知识卡片与 PDF 工坊](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/pdf-poster-studio/): 把文字笔记一键排版为干净的 A4 矢量 PDF 或 1080×1440 (3:4) 高清知识卡片 PNG。
 - [CSV 乱码修复与表格清洗](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/csv-cleaner/): 一键识别 GBK/UTF-8 解决 Excel 打开 CSV 乱码，支持去重、去空行、筛选与导出 UTF-8-BOM。
 - [电商定价利润 & 个税年终奖计算器](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/profit-tax-calc/): 实时测算单笔净利润、回本单数与日百目标，同步对比工资个税与年终奖最优计税方案。
+- [离线二维码与个人名片生成器](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/qr-card-studio/): 纯前端生成网址/文本/vCard 电子名片二维码，支持配色自定义与高清 PNG/矢量 SVG 导出。
 
 ## Guides
 - [简历写出一页半怎么办？3 分钟优雅压成完美 A4 一页](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/how-to-fit-resume-on-one-page/): 无需把页边距调到 0.5cm，通过结构精简、版式参数微调与本地一键压一页工具，让校招与保研简历干净耐看。
