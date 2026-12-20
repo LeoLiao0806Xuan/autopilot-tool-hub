@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-20 20:39:44",
+  "built_at": "2026-12-20 21:08:15",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 10,
   "guide_count": 10,
@@ -19,7 +19,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "425ba1ffd472d771",
+      "content_hash": "bc67ef827c11613e",
       "indexable": true
     },
     {
@@ -27,7 +27,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Valheim Ore, Coal & Upgrade Calculator",
-      "content_hash": "bb362cd4e43cd8dd",
+      "content_hash": "61d09edbab479234",
       "indexable": true
     },
     {
@@ -35,7 +35,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Enshrouded Skill Points, Food & Flame Altar Planner",
-      "content_hash": "ccb47e79c7921bb8",
+      "content_hash": "368de0f2c7a584c1",
       "indexable": true
     },
     {
@@ -43,7 +43,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "96c45547391a4ec8",
+      "content_hash": "92495bd689bddb2c",
       "indexable": true
     },
     {
@@ -51,7 +51,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Soulmask Tribe Smelting & Charcoal Calculator",
-      "content_hash": "dbb6b69dad256ed2",
+      "content_hash": "ad68fbc4eade1507",
       "indexable": true
     },
     {
@@ -139,7 +139,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "df869b56ad35ee7a",
+      "content_hash": "12f23ebd7af02e2e",
       "indexable": true
     },
     {
@@ -147,7 +147,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Valheim Hub",
-      "content_hash": "2b7e026b9c0137ad",
+      "content_hash": "76ddd10290dc7019",
       "indexable": true
     },
     {
@@ -155,7 +155,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Enshrouded Hub",
-      "content_hash": "f0081b08364eb637",
+      "content_hash": "4db985b1b5de54a8",
       "indexable": true
     },
     {
@@ -163,7 +163,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Abiotic Factor Hub",
-      "content_hash": "170e80cbac3578aa",
+      "content_hash": "021bfbf9c5527059",
       "indexable": true
     },
     {
@@ -171,7 +171,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Soulmask Hub",
-      "content_hash": "19033a33d36d1b93",
+      "content_hash": "3cd03309c7833dd4",
       "indexable": true
     },
     {
@@ -179,7 +179,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Fisch Hub",
-      "content_hash": "ff234c625fb89bfb",
+      "content_hash": "a98333658c97c1e9",
       "indexable": true
     },
     {
@@ -187,7 +187,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Grow a Garden Hub",
-      "content_hash": "fce332f372df6441",
+      "content_hash": "e0533432ef60a502",
       "indexable": true
     },
     {
@@ -195,7 +195,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Blox Fruits Hub",
-      "content_hash": "12856a25b7001fab",
+      "content_hash": "8b8bd43604f79e64",
       "indexable": true
     },
     {
@@ -203,7 +203,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Anime Vanguards Hub",
-      "content_hash": "f862c7d2dc271391",
+      "content_hash": "500540d1d54f22e8",
       "indexable": true
     },
     {
@@ -211,7 +211,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Sol's RNG Hub",
-      "content_hash": "37ec1023b17a4ad4",
+      "content_hash": "96f2b8e2ea5a363a",
       "indexable": true
     },
     {
@@ -219,7 +219,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Fisch Mutation Multipliers & Appraise Profit Guide (2026)",
-      "content_hash": "872d9e5c2f48dc9b",
+      "content_hash": "15f68ca1dc5da2bd",
       "indexable": true
     },
     {
@@ -227,7 +227,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Grow a Garden Mutation Stacking Formula: Reach Billions per Crop",
-      "content_hash": "466e1cef948ae011",
+      "content_hash": "99d7e322da363ef0",
       "indexable": true
     },
     {
@@ -235,7 +235,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Blox Fruits Trading Value Rules (40% Gap) & Fast Level 2600 Plan",
-      "content_hash": "ffda0d2926dbffe3",
+      "content_hash": "1fbec52d4ebc632e",
       "indexable": true
     },
     {
@@ -243,7 +243,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Anime Vanguards Trait Reroll Odds: Expected Rolls for Monarch & Ethereal",
-      "content_hash": "f9d186bdcfebbf68",
+      "content_hash": "473ef4b822d9917a",
       "indexable": true
     },
     {
@@ -251,7 +251,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Sol's RNG Luck Multiplier & AFK Aura Odds Explained",
-      "content_hash": "1033c4d217664b92",
+      "content_hash": "8d5aa43a98555838",
       "indexable": true
     },
     {
@@ -259,7 +259,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
-      "content_hash": "c71535c2ff36d00a",
+      "content_hash": "feeb866daae012ad",
       "indexable": true
     },
     {
@@ -267,7 +267,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Valheim Ore & Coal Planning Guide: Stop Short-Shipping Iron & Silver",
-      "content_hash": "ccf9677050f78519",
+      "content_hash": "0ee9b26181eaf94e",
       "indexable": true
     },
     {
@@ -275,7 +275,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Enshrouded Best Early Builds: Battlemage, Ranger & Barbarian Paths",
-      "content_hash": "be813e5769f0aa97",
+      "content_hash": "6c30819f9f1d0e42",
       "indexable": true
     },
     {
@@ -283,7 +283,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Abiotic Factor Survival Guide: Best Traits & Base Power Grid Setup",
-      "content_hash": "7441e9c353daf342",
+      "content_hash": "8449ac76a51d597e",
       "indexable": true
     },
     {
@@ -291,7 +291,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast",
-      "content_hash": "bbc896c3f0e84fac",
+      "content_hash": "a8fbc45a8370b33f",
       "indexable": true
     },
     {

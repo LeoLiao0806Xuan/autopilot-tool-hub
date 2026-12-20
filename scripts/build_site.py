@@ -187,9 +187,13 @@ def server_affiliate_box(mon: dict, game_name: str, is_steam: bool) -> str:
         return ""
     label = (mon.get("server_host_affiliate_label") or "Host a Dedicated Multiplayer Server").strip()
     note = (mon.get("server_host_affiliate_note") or "Affiliate partner link — supports LootMath at no extra cost.").strip()
-    return f"""<section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-left:4px solid #4f46e5;">
-  <div><strong>Running a co-op world in {esc(game_name)}?</strong><div style="font-size:13px;color:var(--subtle);">{esc(note)}</div></div>
-  <a class="btn btn-primary btn-sm" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
+    return f"""<section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--brand);background:linear-gradient(135deg, rgba(245,158,11,0.08), var(--card));">
+  <div>
+    <span class="badge steam" style="margin-bottom:6px;">Dedicated Co-op Hosting</span>
+    <div><strong>Running a multiplayer world in {esc(game_name)}?</strong></div>
+    <div style="font-size:13px;color:var(--subtle);margin-top:2px;">{esc(note)}</div>
+  </div>
+  <a class="btn btn-primary btn-sm" href="{esc(url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
 </section>"""
 
 
@@ -566,6 +570,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     </div>
   </section>
   <section class="panel"><span class="badge {plat_cls}">{esc(g['platform'])}</span><span class="badge info" style="margin-left:6px;">{esc(g['badge'])}</span><p style="margin:12px 0 0;color:var(--muted);">100% dedicated calculator with published formulas—no generic clones.</p></section>
+  {server_affiliate_box(mon, g['name'], is_steam=(g['platform'] == 'Steam'))}
 </main>"""
         page_title = f"{g['name']} Calculator & Guide | {site['site_name']}"
         (out_dir / "index.html").write_text(shell(site, mon, page_title, g["summary"], canon, "../../", body, is_roblox=(g["platform"] == "Roblox"), og_image_url=og_image_url), encoding="utf-8")
@@ -598,6 +603,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     <div><strong>Run the numbers interactively</strong><div style="font-size:13px;color:var(--subtle);">Open {esc(g['calc_title'])}.</div></div>
     <a class="btn btn-primary" href="../../calc/{esc(g['calc_slug'])}/index.html">Launch Calculator →</a>
   </section>
+  {server_affiliate_box(mon, g['name'], is_steam=(g['platform'] == 'Steam'))}
 </main>"""
         page_title = f"{gu['title']} | {site['site_name']}"
         (out_dir / "index.html").write_text(shell(site, mon, page_title, gu["description"], canon, "../../", body, lds, is_roblox=(g["platform"] == "Roblox"), og_image_url=og_image_url), encoding="utf-8")

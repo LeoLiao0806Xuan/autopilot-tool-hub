@@ -3,11 +3,11 @@
   "adsense_slot_top": "",
   "adsense_slot_mid": "",
   "adsense_slot_bottom": "",
-  "server_host_affiliate_url": "",
-  "server_host_affiliate_label": "Host a Dedicated Multiplayer Server",
-  "server_host_affiliate_note": "Affiliate partner link — supports LootMath at no extra cost.",
+  "server_host_affiliate_url": "https://shockbyte.com/billing/aff.php?aff=11834",
+  "server_host_affiliate_label": "Host a Dedicated Server on Shockbyte",
+  "server_host_affiliate_note": "Affiliate partner link (Shockbyte) — supports LootMath at no extra cost to you.",
   "game_deals_affiliate_url": "",
   "game_deals_affiliate_label": "Compare Verified Steam Deals",
-  "payout_method": "Google AdSense Wire Transfer → China Merchants Bank (SWIFT: CMBCCNBS)",
+  "payout_method": "Shockbyte Affiliate (PayPal → .com seed) + Google AdSense Wire Transfer → China Merchants Bank (SWIFT: CMBCCNBS)",
   "custom_domain_tip": "Bind a low-cost .com domain (~¥70/yr) via GitHub Pages CNAME before applying for Google AdSense."
 }
