@@ -3,17 +3,50 @@
   <section class="hero">
     <span class="hero-pill">Steam · Palworld</span>
     <h1>Palworld Cake Ingredients &amp; 4-Passive Breeding Calculator</h1>
-    <p>Compute exact Ranch ingredients for bulk Cake crafting, egg incubation hours, and realistic odds for breeding clean 4-passive Pals.</p>
+    <p>Compute exact Ranch ingredients for bulk Cake crafting, incubation hours, and realistic geometric odds for breeding clean 4-passive base workers, mounts, and raid Pals.</p>
   </section>
   <!--AD_TOP-->
   <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <strong>Quick Breeding Presets</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-pw-preset="worker">Anubis Worker (25 Cakes)</button>
+        <button class="btn btn-sm" type="button" data-pw-preset="mount">Jetragon Mount (40 Huge Eggs)</button>
+        <button class="btn btn-sm" type="button" data-pw-preset="raid">Raid Army ×15 (120 Cakes)</button>
+      </div>
+    </div>
     <div class="calc-grid">
-      <div class="field"><label for="pwEggs">Target Eggs / Cakes</label><input id="pwEggs" type="number" min="1" max="500" value="25" /></div>
+      <div class="field"><label for="pwEggs">Target Eggs / Cakes</label><input id="pwEggs" type="number" min="1" max="1000" value="25" /></div>
       <div class="field"><label for="pwIncBase">Base Egg Time (mins)</label>
-        <select id="pwIncBase"><option value="10">Common Egg (10m)</option><option value="30">Large Egg (30m)</option><option value="120" selected>Huge Egg (120m)</option></select>
+        <select id="pwIncBase">
+          <option value="10">Common Egg (10m)</option>
+          <option value="30">Large Egg (30m)</option>
+          <option value="120" selected>Huge Egg (120m)</option>
+        </select>
       </div>
       <div class="field"><label for="pwTemp">Temperature Comfort Bonus</label>
-        <select id="pwTemp"><option value="1">Normal (0%)</option><option value="1.5">Comfortable (+50%)</option><option value="2" selected>Very Comfortable (+100%)</option></select>
+        <select id="pwTemp">
+          <option value="1">Normal (0%)</option>
+          <option value="1.5">Comfortable (+50%)</option>
+          <option value="2" selected>Very Comfortable (+100%)</option>
+        </select>
+      </div>
+      <div class="field"><label for="pwSplit">Parent Passive Split</label>
+        <select id="pwSplit">
+          <option value="0.10" selected>(2+2) / (3+1) / (4+0) Zero Noise (~10%)</option>
+          <option value="0.04">(2+2) + 1 Junk Trait (~4%)</option>
+          <option value="0.015">(2+2) + 2 Junk Traits (~1.5%)</option>
+          <option value="0.06">(3+0) Zero Noise (~6%)</option>
+        </select>
+      </div>
+      <div class="field"><label for="pwIncubators">Incubators Running</label><input id="pwIncubators" type="number" min="1" max="50" value="4" /></div>
+      <div class="field"><label for="pwKindling">Cooking Pal Kindling Speed</label>
+        <select id="pwKindling">
+          <option value="1">Lv 2 Kindling (~1× base)</option>
+          <option value="2.5">Lv 3 Kindling (~2.5×)</option>
+          <option value="5" selected>Lv 4 Jormuntide Ignis (~5×)</option>
+          <option value="8">Lv 5 + Artisan/Work Slave (~8×)</option>
+        </select>
       </div>
     </div>
     <div class="kpi-row">
@@ -22,13 +55,41 @@
       <div class="kpi"><div class="kpi-lbl">Milk / Eggs</div><div class="kpi-val" id="pwMilkEgg" style="font-size:18px;">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Honey / Incubation</div><div class="kpi-val green" id="pwHoney" style="font-size:18px;">-</div></div>
     </div>
+    <div class="kpi-row" style="margin-top:10px;">
+      <div class="kpi"><div class="kpi-lbl">Chance of ≥1 Exact 4-Passive</div><div class="kpi-val brand" id="pwOdds">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">90% Confidence Budget</div><div class="kpi-val" id="pwConf90">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total Hatch Wall-Time</div><div class="kpi-val" id="pwWallTime">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Cake Bake Time</div><div class="kpi-val" id="pwBakeTime">-</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Clean 4-Passive Inheritance Odds Reference</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Any extra unwanted ("junk") passive on either parent dilutes the shared trait pool. Always isolate zero-noise parents first before bulk baking Cakes.</p>
     <div class="table-wrap">
-      <table><thead><tr><th>Clean Parent Split</th><th>Est. Chance of Exact 4 Passives</th><th>90% Confidence Eggs</th></tr></thead>
+      <table>
+        <thead><tr><th>Parent Passive Split</th><th>Est. Exact 4-Passive Chance</th><th>50% Conf. Eggs</th><th>90% Conf. Eggs</th><th>99% Conf. Eggs</th></tr></thead>
         <tbody>
-          <tr><td>(4 + 0) Zero Noise</td><td class="mono">~10.0%</td><td class="mono">~22 eggs</td></tr>
-          <tr><td>(3 + 1) Zero Noise</td><td class="mono">~10.0%</td><td class="mono">~22 eggs</td></tr>
-          <tr><td>(2 + 2) Zero Noise</td><td class="mono">~10.0%</td><td class="mono">~22 eggs</td></tr>
-          <tr><td>(2 + 2) + 1 Junk Trait</td><td class="mono">~4.0%</td><td class="mono">~57 eggs</td></tr>
+          <tr><td><strong>(4 + 0)</strong> Zero Noise</td><td class="mono">~10.0%</td><td class="mono">7 eggs</td><td class="mono">22 eggs</td><td class="mono">44 eggs</td></tr>
+          <tr><td><strong>(3 + 1)</strong> Zero Noise</td><td class="mono">~10.0%</td><td class="mono">7 eggs</td><td class="mono">22 eggs</td><td class="mono">44 eggs</td></tr>
+          <tr><td><strong>(2 + 2)</strong> Zero Noise</td><td class="mono">~10.0%</td><td class="mono">7 eggs</td><td class="mono">22 eggs</td><td class="mono">44 eggs</td></tr>
+          <tr><td><strong>(2 + 2) + 1 Junk</strong></td><td class="mono">~4.0%</td><td class="mono">17 eggs</td><td class="mono">57 eggs</td><td class="mono">113 eggs</td></tr>
+          <tr><td><strong>(2 + 2) + 2 Junk</strong></td><td class="mono">~1.5%</td><td class="mono">46 eggs</td><td class="mono">153 eggs</td><td class="mono">305 eggs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Meta 4-Passive Loadouts &amp; Ranch Staffing Reference</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Role</th><th>Top 4-Passive Combo</th><th>Primary Stat Gain</th><th>Recommended Base / Ranch Pal</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Base Crafter / Miner</strong></td><td>Artisan + Work Slave + Serious + Nocturnal</td><td class="mono">+100% Work Speed (24/7)</td><td>Anubis, Astegon, Jormuntide Ignis</td></tr>
+          <tr><td><strong>Fast Flying Mount</strong></td><td>Swift + Runner + Nimble + Infinite Stamina</td><td class="mono">+60% Move Speed +50% Stamina</td><td>Jetragon, Frostallion, Faleris</td></tr>
+          <tr><td><strong>Endgame Raid DPS</strong></td><td>Legend + Musclehead + Ferocious + Serenity</td><td class="mono">+70% ATK −30% Cooldown</td><td>Bellanoir Libero, Blazamut Ryu, Knocklem</td></tr>
+          <tr><td><strong>Cake Ranch Engine</strong></td><td>Artisan + Serious + Diet Lover + Nocturnal</td><td class="mono">Continuous Milk / Eggs / Honey</td><td>Mozzarina, Chikipi, Beegarde</td></tr>
         </tbody>
       </table>
     </div>
@@ -36,16 +97,50 @@
 </main>
 <script>
 (function(){
+  const PRESETS = {
+    worker: { pwEggs: 25, pwIncBase: "30",  pwTemp: "2", pwSplit: "0.10", pwIncubators: 4,  pwKindling: "5" },
+    mount:  { pwEggs: 40, pwIncBase: "120", pwTemp: "2", pwSplit: "0.10", pwIncubators: 6,  pwKindling: "5" },
+    raid:   { pwEggs: 120,pwIncBase: "120", pwTemp: "2", pwSplit: "0.10", pwIncubators: 12, pwKindling: "8" }
+  };
   function calc(){
-    const n = Math.max(1, Number(document.getElementById("pwEggs").value)||1);
-    const inc = Number(document.getElementById("pwIncBase").value)||120;
-    const bonus = Number(document.getElementById("pwTemp").value)||1;
-    document.getElementById("pwFlour").textContent = (n*5).toLocaleString() + ` (${n*15} wheat)`;
-    document.getElementById("pwBerries").textContent = (n*8).toLocaleString();
-    document.getElementById("pwMilkEgg").textContent = `${n*7} / ${n*8}`;
-    document.getElementById("pwHoney").textContent = `${n*2} · ${Math.round(inc/bonus)}m/egg`;
+    const n = Math.max(1, Number(document.getElementById("pwEggs").value) || 1);
+    const inc = Number(document.getElementById("pwIncBase").value) || 120;
+    const bonus = Number(document.getElementById("pwTemp").value) || 1;
+    const p = Number(document.getElementById("pwSplit").value) || 0.10;
+    const incubs = Math.max(1, Number(document.getElementById("pwIncubators").value) || 1);
+    const kindling = Math.max(0.5, Number(document.getElementById("pwKindling").value) || 5);
+
+    const perEggMin = Math.round(inc / bonus);
+    const batches = Math.ceil(n / incubs);
+    const wallHours = (batches * perEggMin) / 60;
+    const hitChance = (1 - Math.pow(1 - p, n)) * 100;
+    const eggs90 = Math.ceil(Math.log(1 - 0.90) / Math.log(1 - p));
+    const bakeMins = Math.round((n * 3.5) / kindling);
+
+    document.getElementById("pwFlour").textContent = (n * 5).toLocaleString() + ` (${(n * 15).toLocaleString()} wheat)`;
+    document.getElementById("pwBerries").textContent = (n * 8).toLocaleString();
+    document.getElementById("pwMilkEgg").textContent = `${(n * 7).toLocaleString()} / ${(n * 8).toLocaleString()}`;
+    document.getElementById("pwHoney").textContent = `${(n * 2).toLocaleString()} · ${perEggMin}m/egg`;
+    document.getElementById("pwOdds").textContent = `${hitChance.toFixed(1)}%`;
+    document.getElementById("pwConf90").textContent = `${eggs90} cakes`;
+    document.getElementById("pwWallTime").textContent = wallHours >= 1 ? `${wallHours.toFixed(1)} hrs` : `${Math.round(wallHours * 60)} mins`;
+    document.getElementById("pwBakeTime").textContent = bakeMins >= 60 ? `${(bakeMins / 60).toFixed(1)} hrs` : `${bakeMins} mins`;
   }
-  ["pwEggs","pwIncBase","pwTemp"].forEach(id=>document.getElementById(id).addEventListener("input", calc));
+  document.querySelectorAll("[data-pw-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = PRESETS[btn.dataset.pwPreset];
+      if (!cfg) return;
+      Object.keys(cfg).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(cfg[id]);
+      });
+      calc();
+    });
+  });
+  ["pwEggs","pwIncBase","pwTemp","pwSplit","pwIncubators","pwKindling"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); }
+  });
   calc();
 })();
 </script>

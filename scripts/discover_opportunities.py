@@ -28,10 +28,14 @@ SATURATED_KEYWORDS = (
     "nba 2k", "warframe", "destiny", "sims 4", "rust", "ark:", "dayz",
     "world of warcraft", "final fantasy xiv", "path of exile", "diablo",
     "steam deck", "soundtrack", "dlc", "season pass", "upgrade pack",
+    "demo", "prologue", "playtest", "dedicated server", "dedicated tool",
 )
 
 CALC_FIT_KEYWORDS = {
-    "survival": 18,
+    "co-op": 24,
+    "coop": 22,
+    "multiplayer": 20,
+    "survival": 20,
     "craft": 18,
     "build": 14,
     "factory": 18,
@@ -41,9 +45,9 @@ CALC_FIT_KEYWORDS = {
     "tycoon": 15,
     "farm": 12,
     "breed": 15,
-    "roguelike": 14,
-    "roguelite": 14,
-    "deck": 14,
+    "sandbox": 14,
+    "base": 14,
+    "server": 14,
     "dungeon": 12,
     "rpg": 10,
     "tactics": 12,
@@ -54,12 +58,7 @@ CALC_FIT_KEYWORDS = {
     "mining": 14,
     "forge": 12,
     "alchemy": 12,
-    "idle": 12,
-    "incremental": 14,
     "management": 14,
-    "sandbox": 12,
-    "co-op": 10,
-    "base": 12,
 }
 
 
@@ -130,11 +129,11 @@ def main() -> None:
     except Exception as e:
         errors.append(f"featuredcategories: {e}")
 
-    # 2. Steam Store Search for high-calculator-fit genres
+    # 2. Steam Store Search for high-calculator-fit & co-op server-hosting genres
     search_terms = [
-        ("survival crafting", 18),
+        ("co-op survival crafting", 24),
+        ("multiplayer survival", 22),
         ("automation factory", 18),
-        ("roguelike deckbuilder", 14),
     ]
     for term, bonus in search_terms:
         try:
@@ -179,14 +178,16 @@ def main() -> None:
                 score += pts
                 reasons.append(f"fit:{kw}")
 
-        # Sweet-spot Steam indie price band ($5 - $40) tends to have high adult RPM & fewer entrenched tools
+        # Sweet-spot Steam paid indie price band ($5 - $45) — filter out $0 unreleased demos / unmonetizable freeware
         p = rec["price_usd"]
-        if 5.0 <= p <= 40.0:
-            score += 12
-            reasons.append("indie_price_band")
-        elif p == 0.0:
-            score += 4
-            reasons.append("free_to_play")
+        if p <= 0.0 and "top_sellers" not in rec["buckets"]:
+            continue
+        if 5.0 <= p <= 45.0:
+            score += 14
+            reasons.append("indie_paid_band")
+        elif p > 45.0:
+            score += 6
+            reasons.append("premium_title")
 
         # Multi-source appearances boost confidence
         if len(set(rec["buckets"])) >= 2:

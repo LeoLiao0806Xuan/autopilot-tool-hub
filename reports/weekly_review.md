@@ -1,20 +1,20 @@
 # LootMath 自动化副业复盘看板
 
-> 生成时间：`2026-12-20 21:08` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
+> 生成时间：`2026-12-20 21:16` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
 
 ## 1. 站点资产与计算器深度
 | 指标 | 数值 | 说明 |
 | :--- | :---: | :--- |
-| 总页面数 / 可索引数 | `41` / `39` | 空兑换码页（2 页）已自动 `noindex` |
+| 总页面数 / 可索引数 | `42` / `40` | 空兑换码页（2 页）已自动 `noindex` |
 | Steam 高单价工具 | `5` | 欧美成年玩家，主力变现层 |
 | Roblox 流量工具 | `5` | 搜索引流层（COPPA 友好） |
 | 有效兑换码页 | `3` / `5` | 全部强制带 `https://` 来源链接 |
-| 待加深计算器（< 6 KB） | `6` | `anime-vanguards-traits` (4.6 KB), `fisch-value` (5.5 KB), `grow-a-garden` (5.3 KB), `palworld-breeding` (3.1 KB), `sols-rng-odds` (4.0 KB), `valheim-crafting` (4.4 KB) |
+| 待加深计算器（< 6 KB） | `4` | `anime-vanguards-traits` (4.6 KB), `fisch-value` (5.5 KB), `grow-a-garden` (5.3 KB), `sols-rng-odds` (4.0 KB) |
 
 ## 2. 无人化运行与推送健康度
-- **每日 09:00 自动任务**：已运行 `0` 次（路线图已完成 `3` 项 / 队列剩余 `9` 项）
+- **每日 09:00 自动任务**：已运行 `0` 次（路线图已完成 `5` 项 / 队列剩余 `7` 项）
 - **最近一次自动产出**：尚未触发（等待明早 09:00 首次运行）
-- **最近一次 IndexNow 推送**：`2026-12-20 20:39:59 · live · HTTP 200 (39 URLs)`
+- **最近一次 IndexNow 推送**：`2026-12-20 21:08:28 · live · HTTP 200 (39 URLs)`
 
 ## 3. 变现与招行收款就绪清单
 | 模块 | 状态 | 下一步触发条件 |
@@ -23,20 +23,20 @@
 | Google Search Console | ✅ 已验证 | 观察收录页数与排名 8–20 位的长尾词 |
 | 独立 `.com` 域名 | ⏳ 待绑定 | GSC 出现稳定曝光/点击后花约 ¥70/年绑定 |
 | Google AdSense（电汇招行 `CMBCCNBS`） | ⏳ 待申请 | 绑定 `.com` 后申请，Steam 页自动开启 3 广告位 |
-| 游戏服务器高佣联盟（Bisect/Shockbyte） | ✅ 已接入 | 0 流量即可申请，单笔佣金 \$15–\$40，远高于展示广告 |
+| 游戏服务器高佣联盟（Shockbyte） | ✅ 已接入 (aff=11834) | 覆盖全部 Steam 联机页 + 内存估算器；满 \$25 提现 PayPal 买 `.com` |
 
 - **本地账本**：累计净进账 `¥0.00` · 已提现招行 `¥0.00` · 待提现 `¥0.00`
 
 ## 4. Steam 蓝海自动选题雷达（Top 5）
-上次扫描：`2026-12-20 19:58:26`（共扫描 64 款 Steam 游戏，自动剔除红海与已覆盖游戏）：
+上次扫描：`2026-12-20 21:15:27`（共扫描 55 款 Steam 游戏，自动剔除红海与已覆盖游戏）：
 
 | 评分 | 游戏名 | 价格 | 命中信号 | Steam 链接 |
 | :---: | :--- | :---: | :--- | :--- |
-| `78` | A Recipe for Survival - Cat Cooking Roguelike Deckbuilder | \$0.00 | search:roguelike deckbuilder, fit:survival, fit:build | [Store](https://store.steampowered.com/app/3499430/) |
-| `78` | Frost 2 - Survival Roguelike Deckbuilder | \$0.00 | search:roguelike deckbuilder, fit:survival, fit:build | [Store](https://store.steampowered.com/app/5253740/) |
-| `72` | S.T.A.R.V.E.: Farming Roguelike Deckbuilder | \$0.00 | search:roguelike deckbuilder, fit:build, fit:farm | [Store](https://store.steampowered.com/app/4039860/) |
-| `72` | Walk-Off 199X - Baseball Roguelike Deckbuilder | \$0.00 | search:roguelike deckbuilder, fit:build, fit:roguelike | [Store](https://store.steampowered.com/app/4945620/) |
-| `70` | Planetary Factory - An Idle Automation Game | \$0.00 | search:automation factory, fit:factory, fit:automat | [Store](https://store.steampowered.com/app/2303390/) |
+| `68` | Modulus: Factory Automation | \$17.49 | search:automation factory, fit:factory, fit:automat | [Store](https://store.steampowered.com/app/2779120/) |
+| `54` | Color Factory: Automation Meets Canvas | \$2.99 | search:automation factory, fit:factory, fit:automat | [Store](https://store.steampowered.com/app/3454660/) |
+| `54` | Text Factory: Automation | \$2.09 | search:automation factory, fit:factory, fit:automat | [Store](https://store.steampowered.com/app/4827670/) |
+| `38` | 1,000,000 Zombies | \$5.94 | new_releases, indie_paid_band | [Store](https://store.steampowered.com/app/5673600/) |
+| `38` | Everlamp | \$7.99 | new_releases, indie_paid_band | [Store](https://store.steampowered.com/app/5482030/) |
 
 ## 5. 老板每周 5 分钟复盘动作
 1. 打开 **Cloudflare Web Analytics**，看哪几个计算器页访问最多、跳出率最低。

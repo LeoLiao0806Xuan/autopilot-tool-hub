@@ -122,6 +122,7 @@ def check_playwright() -> None:
                 "enshrouded-build": ("HP", lambda p: p.fill("#enLvl", "30")),
                 "abiotic-power": ("cap", lambda p: p.fill("#abMk", "5")),
                 "soulmask-tribe": ("Charcoal", lambda p: p.fill("#smQty", "200")),
+                "server-ram-calc": ("GB RAM", lambda p: p.fill("#srPlayers", "12")),
                 "fisch-value": ("C$", lambda p: p.click("#chkShiny")),
                 "grow-a-garden": ("×", lambda p: p.select_option("#growthMut", "50")),
                 "blox-fruits-trade": ("M", lambda p: p.click("#tabStats")),

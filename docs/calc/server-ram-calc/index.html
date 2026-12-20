@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Co-op Server RAM &amp; Spec Calculator | LootMath</title>
+  <meta name="description" content="Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/" />
+  <meta property="og:site_name" content="LootMath" />
+  <meta property="og:title" content="Steam Co-op Server RAM &amp; Spec Calculator | LootMath" />
+  <meta property="og:description" content="Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/" />
+  <meta property="og:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Steam Co-op Server RAM &amp; Spec Calculator | LootMath" />
+  <meta name="twitter:description" content="Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask." />
+  <meta name="twitter:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Steam Co-op Server RAM & Spec Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much RAM does an 8-player Palworld dedicated server need?", "acceptedAnswer": {"@type": "Answer", "text": "An 8-player mid-game Palworld world peaks near 18–21 GB RAM; a 24 GB plan with daily auto-restarts prevents UE5 out-of-memory crashes."}}, {"@type": "Question", "name": "Why does Valheim need much less RAM than Palworld or Enshrouded?", "acceptedAnswer": {"@type": "Answer", "text": "Valheim runs a lightweight Unity dedicated server (~3 GB base + 0.25 GB/player), whereas UE5 and voxel worlds hold far more world state in RAM."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/"}, {"@type": "ListItem", "position": 2, "name": "Steam Tools", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/"}, {"@type": "ListItem", "position": 3, "name": "Steam Co-op Server RAM & Spec Calculator", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/"}]}</script>
+  <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e058286fc5754a51901e446936ee2971"}'></script>
+  <script>window.lootTrack=function(){};</script>
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../steam/index.html">Steam Tools</a>
+      <a href="../../roblox/index.html">Roblox Tools</a>
+      <a href="../../calc/server-ram-calc/index.html">Server RAM</a>
+      <a href="../../formulas/index.html">Formulas</a>
+      <a href="../../about/index.html">About</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../steam/index.html">Steam Tools</a> / Dedicated Server RAM Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · Co-op Server Sizing</span>
+    <h1>Steam Co-op Dedicated Server RAM &amp; Spec Calculator</h1>
+    <p>Stop overpaying for oversized hosting or crashing mid-boss fight. Calculate exact dedicated server RAM (GB), vCPU cores, and headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.</p>
+  </section>
+  
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <strong>Quick Co-op Server Presets</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-sr-preset="palworld">Palworld 8-Player</button>
+        <button class="btn btn-sm" type="button" data-sr-preset="valheim">Valheim 6-Player Modded</button>
+        <button class="btn btn-sm" type="button" data-sr-preset="enshrouded">Enshrouded 10-Player</button>
+        <button class="btn btn-sm" type="button" data-sr-preset="abiotic">Abiotic Factor 6-Player</button>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="srGame">Steam Co-op Game</label>
+        <select id="srGame">
+          <option value="palworld" selected>Palworld (UE5 — High RAM)</option>
+          <option value="enshrouded">Enshrouded (Voxel World)</option>
+          <option value="valheim">Valheim (Lightweight Unity)</option>
+          <option value="abiotic">Abiotic Factor (Facility Co-op)</option>
+          <option value="soulmask">Soulmask (Large Tribe AI)</option>
+        </select>
+      </div>
+      <div class="field"><label for="srPlayers">Concurrent Players Online</label><input id="srPlayers" type="number" min="2" max="32" value="8" /></div>
+      <div class="field"><label for="srMods">Mod / Plugin Overhead</label>
+        <select id="srMods">
+          <option value="1.0" selected>Vanilla (0% extra)</option>
+          <option value="1.15">Light QoL Mods (+15%)</option>
+          <option value="1.35">Heavy Modpack / BepInEx (+35%)</option>
+        </select>
+      </div>
+      <div class="field"><label for="srWorld">World Age &amp; Base Density</label>
+        <select id="srWorld">
+          <option value="1.0">Fresh World (+0%)</option>
+          <option value="1.15" selected>Mid-Game Bases (+15%)</option>
+          <option value="1.30">Late-Game Mega Bases (+30%)</option>
+        </select>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Recommended Plan RAM</div><div class="kpi-val brand" id="srPlanRam">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Peak RAM Usage</div><div class="kpi-val" id="srPeakRam">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Recommended vCPU</div><div class="kpi-val" id="srCpu">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Restart / Ops Tip</div><div class="kpi-val green" id="srTip" style="font-size:15px;">-</div></div>
+    </div>
+    <div class="verdict-box ok" id="srAdvice" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong id="srAdviceTitle">Recommended Hosting Tier</strong>
+        <div id="srAdviceBody" style="font-size:13px;color:var(--muted);margin-top:2px;">-</div>
+      </div>
+      <a class="btn btn-primary btn-sm" id="srShockbyteBtn" href="https://shockbyte.com/billing/aff.php?aff=11834" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'server_ram_calc',game:document.getElementById('srGame').value})">Deploy on Shockbyte →</a>
+    </div>
+    <div style="font-size:12px;color:var(--subtle);margin-top:8px;">Disclosure: Shockbyte link is an affiliate partner link that supports LootMath at no extra cost to you.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Baseline RAM &amp; Scaling Comparison (All 5 Steam Survival Games)</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Formula: <code>PeakGB = (BaseOS_WorldGB + Players × PerPlayerGB) × ModFactor × WorldAgeFactor</code>, then rounded up to the next standard hosting tier (4, 6, 8, 12, 16, 24, or 32 GB) with crash headroom.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Game</th><th>Base World RAM</th><th>Per Online Player</th><th>4-Player Rec.</th><th>8-Player Rec.</th><th>Key Server Bottleneck</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Palworld</strong></td><td class="mono">10.0 GB</td><td class="mono">+1.10 GB</td><td class="mono">16 GB</td><td class="mono">24 GB</td><td>UE5 memory growth; schedule daily auto-restarts</td></tr>
+          <tr><td><strong>Enshrouded</strong></td><td class="mono">6.0 GB</td><td class="mono">+0.55 GB</td><td class="mono">12 GB</td><td class="mono">16 GB</td><td>Voxel terrain edits + fast CPU single-thread</td></tr>
+          <tr><td><strong>Soulmask</strong></td><td class="mono">6.0 GB</td><td class="mono">+0.50 GB</td><td class="mono">12 GB</td><td class="mono">16 GB</td><td>Tribesman AI &amp; large automated base tick rate</td></tr>
+          <tr><td><strong>Abiotic Factor</strong></td><td class="mono">4.0 GB</td><td class="mono">+0.35 GB</td><td class="mono">6 GB</td><td class="mono">8 GB</td><td>Turret/power grid updates across sectors</td></tr>
+          <tr><td><strong>Valheim</strong></td><td class="mono">3.0 GB</td><td class="mono">+0.25 GB</td><td class="mono">4 GB</td><td class="mono">6 GB</td><td>Heavy terrain terraforming &amp; BepInEx modpacks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
+    </div>
+  </section>
+  
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:var(--muted);font-size:14px;">PeakGB = (BaseWorldGB + Players × PerPlayerGB) × ModFactor × WorldAgeFactor. Recommended plan rounds up PeakGB × 1.10 to standard hosting tiers (4–64 GB).</p>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+  </section>
+  
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>How much RAM does an 8-player Palworld dedicated server need?</strong><div>An 8-player mid-game Palworld world peaks near 18–21 GB RAM; a 24 GB plan with daily auto-restarts prevents UE5 out-of-memory crashes.</div></div><div class="faq-item"><strong>Why does Valheim need much less RAM than Palworld or Enshrouded?</strong><div>Valheim runs a lightweight Unity dedicated server (~3 GB base + 0.25 GB/player), whereas UE5 and voxel worlds hold far more world state in RAM.</div></div></section>
+  
+  <section class="panel"><h2>Related Steam Calculators</h2><div class="grid-3"><a class="card game-card" href="../palworld-breeding/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/palworld.jpg" alt="Palworld Cake &amp; 4-Passive Breeding Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Palworld Cake &amp; 4-Passive Breeding Calculator</div><p class="card-desc">Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.</p></div></a><a class="card game-card" href="../valheim-crafting/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/valheim.jpg" alt="Valheim Ore, Coal &amp; Upgrade Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Valheim Ore, Coal &amp; Upgrade Calculator</div><p class="card-desc">Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.</p></div></a><a class="card game-card" href="../enshrouded-build/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/enshrouded.jpg" alt="Enshrouded Skill Points, Food &amp; Flame Altar Planner" loading="lazy" /></div><div class="card-body"><div class="card-title">Enshrouded Skill Points, Food &amp; Flame Altar Planner</div><p class="card-desc">Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.</p></div></a></div></section>
+</div>
+<script>
+(function(){
+  const GAMES = {
+    palworld:   { name: "Palworld",       base: 10.0, perPlayer: 1.10, cpuBase: 4, tip: "Auto-restart every 24h" },
+    enshrouded: { name: "Enshrouded",     base: 6.0,  perPlayer: 0.55, cpuBase: 4, tip: "High single-core clock" },
+    soulmask:   { name: "Soulmask",       base: 6.0,  perPlayer: 0.50, cpuBase: 4, tip: "Cap idle tribesman AI" },
+    abiotic:    { name: "Abiotic Factor", base: 4.0,  perPlayer: 0.35, cpuBase: 2, tip: "Fast NVMe save writes" },
+    valheim:    { name: "Valheim",        base: 3.0,  perPlayer: 0.25, cpuBase: 2, tip: "Limit heavy terraforming" }
+  };
+  const TIERS = [4, 6, 8, 12, 16, 24, 32, 48, 64];
+  const PRESETS = {
+    palworld:   { srGame: "palworld",   srPlayers: 8,  srMods: "1.0",  srWorld: "1.15" },
+    valheim:    { srGame: "valheim",    srPlayers: 6,  srMods: "1.35", srWorld: "1.15" },
+    enshrouded: { srGame: "enshrouded", srPlayers: 10, srMods: "1.0",  srWorld: "1.15" },
+    abiotic:    { srGame: "abiotic",    srPlayers: 6,  srMods: "1.0",  srWorld: "1.15" }
+  };
+  function calc(){
+    const gKey = document.getElementById("srGame").value;
+    const g = GAMES[gKey] || GAMES.palworld;
+    const players = Math.max(2, Math.min(64, Number(document.getElementById("srPlayers").value) || 8));
+    const modF = Number(document.getElementById("srMods").value) || 1.0;
+    const worldF = Number(document.getElementById("srWorld").value) || 1.0;
+
+    const peak = (g.base + players * g.perPlayer) * modF * worldF;
+    const plan = TIERS.find(t => t >= peak * 1.10) || 64;
+    const cpu = g.cpuBase + (players > 12 ? 2 : 0) + (modF > 1.2 ? 1 : 0);
+
+    document.getElementById("srPlanRam").textContent = `${plan} GB RAM`;
+    document.getElementById("srPeakRam").textContent = `${peak.toFixed(1)} GB`;
+    document.getElementById("srCpu").textContent = `${cpu}+ vCPU`;
+    document.getElementById("srTip").textContent = g.tip;
+    document.getElementById("srAdviceTitle").textContent = `${g.name} (${players} players) → Target ${plan} GB Dedicated Server`;
+    document.getElementById("srAdviceBody").textContent = `Estimated peak load is ${peak.toFixed(1)} GB; a ${plan} GB plan gives safe GC & autosave headroom without out-of-memory crashes.`;
+  }
+  document.querySelectorAll("[data-sr-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = PRESETS[btn.dataset.srPreset];
+      if (!cfg) return;
+      Object.keys(cfg).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(cfg[id]);
+      });
+      calc();
+    });
+  });
+  ["srGame","srPlayers","srMods","srWorld"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); }
+  });
+  calc();
+})();
+</script>
+
+<script>
+(function(){
+  const btn = document.getElementById('lmShareBtn');
+  const rst = document.getElementById('lmResetBtn');
+  const scope = document.querySelector('main') || document;
+  const storeKey = 'lootmath_state_server-ram-calc';
+  function collectState(){
+    const st = {};
+    scope.querySelectorAll('input[id], select[id]').forEach(el => {
+      if (el.type === 'checkbox' || el.type === 'radio') st[el.id] = !!el.checked;
+      else st[el.id] = el.value;
+    });
+    return st;
+  }
+  function applyState(st){
+    if (!st || typeof st !== 'object') return;
+    Object.keys(st).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!st[id];
+      else el.value = String(st[id]);
+      el.dispatchEvent(new Event('input', {bubbles: true}));
+      el.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+  }
+  function saveLocal(){
+    try { localStorage.setItem(storeKey, JSON.stringify(collectState())); } catch (_) {}
+  }
+  try {
+    const raw = new URLSearchParams(window.location.search).get('s');
+    if (raw) {
+      applyState(JSON.parse(raw));
+    } else {
+      const saved = localStorage.getItem(storeKey);
+      if (saved) applyState(JSON.parse(saved));
+    }
+  } catch (_) {}
+  scope.addEventListener('input', saveLocal);
+  scope.addEventListener('change', saveLocal);
+  if (btn) btn.addEventListener('click', () => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('s', JSON.stringify(collectState()));
+      window.history.replaceState(null, '', u.toString());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u.toString()).catch(() => {});
+      }
+      window.lootTrack('copy_share_link', {calc: 'server-ram-calc'});
+      const prev = btn.textContent;
+      btn.textContent = 'Link Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+  if (rst) rst.addEventListener('click', () => {
+    try { localStorage.removeItem(storeKey); } catch (_) {}
+    const u = new URL(window.location.href);
+    u.searchParams.delete('s');
+    window.location.href = u.toString();
+  });
+})();
+</script>
+  <footer class="footer">
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>·
+    <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report Formula / Request Game</a>
+  </div>
+</footer>
+</body>
+</html>

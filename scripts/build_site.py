@@ -81,6 +81,17 @@ CALC_META = {
             ("Why include extra wood for charcoal?", "Estimating 2 Wood per Charcoal prevents your kiln worker from stalling mid-run."),
         ],
     },
+    "server-ram-calc": {
+        "title": "Steam Co-op Server RAM & Spec Calculator",
+        "platform": "Steam",
+        "game_slug": "",
+        "desc": "Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.",
+        "formula": "PeakGB = (BaseWorldGB + Players × PerPlayerGB) × ModFactor × WorldAgeFactor. Recommended plan rounds up PeakGB × 1.10 to standard hosting tiers (4–64 GB).",
+        "faqs": [
+            ("How much RAM does an 8-player Palworld dedicated server need?", "An 8-player mid-game Palworld world peaks near 18–21 GB RAM; a 24 GB plan with daily auto-restarts prevents UE5 out-of-memory crashes."),
+            ("Why does Valheim need much less RAM than Palworld or Enshrouded?", "Valheim runs a lightweight Unity dedicated server (~3 GB base + 0.25 GB/player), whereas UE5 and voxel worlds hold far more world state in RAM."),
+        ],
+    },
     "fisch-value": {
         "title": "Fisch Catch & Mutation Value Calculator",
         "platform": "Roblox",
@@ -181,19 +192,33 @@ def ad_slot(mon: dict, key: str) -> str:
     return f'<div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="{esc(cid)}" data-ad-slot="{esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script></div>'
 
 
-def server_affiliate_box(mon: dict, game_name: str, is_steam: bool) -> str:
+GAME_SERVER_RAM_HINTS = {
+    "Palworld": "Typical 4–8 player Palworld co-op worlds need 16–24 GB RAM for smooth UE5 performance.",
+    "Valheim": "A 4–6 GB dedicated server comfortably hosts 6–10 Vikings with zero tether lag.",
+    "Enshrouded": "Voxel bases scale fast—plan 12–16 GB RAM for 4–10 Flameborn exploring together.",
+    "Abiotic Factor": "6–8 GB RAM keeps 4–8 scientists, turrets, and facility sectors running 24/7.",
+    "Soulmask": "12–16 GB RAM prevents tick-rate drops once your tribe automates multiple bases.",
+}
+
+
+def server_affiliate_box(mon: dict, game_name: str, is_steam: bool, rel: str = "../../") -> str:
     url = (mon.get("server_host_affiliate_url") or "").strip()
     if not (is_steam and url):
         return ""
     label = (mon.get("server_host_affiliate_label") or "Host a Dedicated Multiplayer Server").strip()
     note = (mon.get("server_host_affiliate_note") or "Affiliate partner link — supports LootMath at no extra cost.").strip()
+    ram_hint = GAME_SERVER_RAM_HINTS.get(game_name, f"Keep your {game_name} co-op world online 24/7 with dedicated hardware.")
     return f"""<section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--brand);background:linear-gradient(135deg, rgba(245,158,11,0.08), var(--card));">
   <div>
     <span class="badge steam" style="margin-bottom:6px;">Dedicated Co-op Hosting</span>
     <div><strong>Running a multiplayer world in {esc(game_name)}?</strong></div>
-    <div style="font-size:13px;color:var(--subtle);margin-top:2px;">{esc(note)}</div>
+    <div style="font-size:13.5px;color:var(--muted);margin-top:3px;">{esc(ram_hint)}</div>
+    <div style="font-size:12px;color:var(--subtle);margin-top:4px;">{esc(note)}</div>
   </div>
-  <a class="btn btn-primary btn-sm" href="{esc(url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn btn-sm" href="{rel}calc/server-ram-calc/index.html">Size Your RAM</a>
+    <a class="btn btn-primary btn-sm" href="{esc(url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
+  </div>
 </section>"""
 
 
@@ -215,8 +240,8 @@ def header_html(site: dict, rel: str) -> str:
     <nav class="nav" aria-label="Primary">
       <a href="{rel}steam/index.html">Steam Tools</a>
       <a href="{rel}roblox/index.html">Roblox Tools</a>
+      <a href="{rel}calc/server-ram-calc/index.html">Server RAM</a>
       <a href="{rel}formulas/index.html">Formulas</a>
-      <a href="{rel}index.html#guides">Guides</a>
       <a href="{rel}about/index.html">About</a>
     </nav>
   </div>
@@ -361,7 +386,7 @@ def main() -> None:
                 1,
             )
         faq_items = "".join(f'<div class="faq-item"><strong>{esc(q)}</strong><div>{esc(a)}</div></div>' for q, a in meta["faqs"])
-        related = [(s, m) for s, m in CALC_META.items() if s != c_slug and m["platform"] == meta["platform"]][:3]
+        related = [(s, m) for s, m in CALC_META.items() if s != c_slug and m["platform"] == meta["platform"] and m.get("game_slug")][:3]
         related_cards = "".join(
             f'<a class="card game-card" href="../{esc(rs)}/index.html" style="text-decoration:none;">'
             f'<div class="card-media"><img src="{game_img_rel(rm.get("game_slug",""), "../../")}" alt="{esc(rm["title"])}" loading="lazy" /></div>'
@@ -370,7 +395,7 @@ def main() -> None:
         )
         mid_ad = ad_slot(mon, "adsense_slot_mid") if is_steam else ""
         bot_ad = ad_slot(mon, "adsense_slot_bottom") if is_steam else ""
-        aff_box = server_affiliate_box(mon, g_name, is_steam=is_steam)
+        aff_box = "" if c_slug == "server-ram-calc" else server_affiliate_box(mon, g_name, is_steam=is_steam, rel="../../")
         extra_sections = f"""<div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
     <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>

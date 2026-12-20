@@ -1,17 +1,17 @@
 {
-  "built_at": "2026-12-20 21:08:15",
+  "built_at": "2026-12-20 21:15:50",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 10,
+  "tool_count": 11,
   "guide_count": 10,
-  "total_urls": 41,
-  "indexable_urls": 39,
+  "total_urls": 42,
+  "indexable_urls": 40,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
       "lastmod": "2026-12-20",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "8925da809174da91",
+      "content_hash": "df285fd1ce8a3efb",
       "indexable": true
     },
     {
@@ -19,7 +19,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "bc67ef827c11613e",
+      "content_hash": "00d6380f8e6ebedd",
       "indexable": true
     },
     {
@@ -27,7 +27,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Valheim Ore, Coal & Upgrade Calculator",
-      "content_hash": "61d09edbab479234",
+      "content_hash": "e5d35bc277d56a65",
       "indexable": true
     },
     {
@@ -35,7 +35,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Enshrouded Skill Points, Food & Flame Altar Planner",
-      "content_hash": "368de0f2c7a584c1",
+      "content_hash": "a3bd578a10c4bb04",
       "indexable": true
     },
     {
@@ -43,7 +43,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "92495bd689bddb2c",
+      "content_hash": "fb600e743ddd495c",
       "indexable": true
     },
     {
@@ -51,7 +51,15 @@
       "lastmod": "2026-12-20",
       "priority": "0.95",
       "title": "Soulmask Tribe Smelting & Charcoal Calculator",
-      "content_hash": "ad68fbc4eade1507",
+      "content_hash": "17d2e772bc2c561d",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/",
+      "lastmod": "2026-12-20",
+      "priority": "0.95",
+      "title": "Steam Co-op Server RAM & Spec Calculator",
+      "content_hash": "c4a22f12d08df65b",
       "indexable": true
     },
     {
@@ -139,7 +147,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "12f23ebd7af02e2e",
+      "content_hash": "31b21fb6b4397a0c",
       "indexable": true
     },
     {
@@ -147,7 +155,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Valheim Hub",
-      "content_hash": "76ddd10290dc7019",
+      "content_hash": "b03f8294efef13c1",
       "indexable": true
     },
     {
@@ -155,7 +163,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Enshrouded Hub",
-      "content_hash": "4db985b1b5de54a8",
+      "content_hash": "ac18b695bae5550e",
       "indexable": true
     },
     {
@@ -163,7 +171,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Abiotic Factor Hub",
-      "content_hash": "021bfbf9c5527059",
+      "content_hash": "e968b96af570ac7c",
       "indexable": true
     },
     {
@@ -171,7 +179,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Soulmask Hub",
-      "content_hash": "3cd03309c7833dd4",
+      "content_hash": "3926df3802386f29",
       "indexable": true
     },
     {
@@ -259,7 +267,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
-      "content_hash": "feeb866daae012ad",
+      "content_hash": "7ea139fedfd89a12",
       "indexable": true
     },
     {
@@ -267,7 +275,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Valheim Ore & Coal Planning Guide: Stop Short-Shipping Iron & Silver",
-      "content_hash": "0ee9b26181eaf94e",
+      "content_hash": "980855e2cb72a148",
       "indexable": true
     },
     {
@@ -275,7 +283,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Enshrouded Best Early Builds: Battlemage, Ranger & Barbarian Paths",
-      "content_hash": "6c30819f9f1d0e42",
+      "content_hash": "ba4b5e37692ed9b5",
       "indexable": true
     },
     {
@@ -283,7 +291,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Abiotic Factor Survival Guide: Best Traits & Base Power Grid Setup",
-      "content_hash": "8449ac76a51d597e",
+      "content_hash": "1341a417c85f9475",
       "indexable": true
     },
     {
@@ -291,7 +299,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.8",
       "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast",
-      "content_hash": "a8fbc45a8370b33f",
+      "content_hash": "4d81e2215c310080",
       "indexable": true
     },
     {
@@ -315,7 +323,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "0eae865f4fd32ce9",
+      "content_hash": "7f24792148509acf",
       "indexable": true
     },
     {
@@ -331,7 +339,7 @@
       "lastmod": "2026-12-20",
       "priority": "0.85",
       "title": "Game Math Formulas",
-      "content_hash": "4d71754025087f7d",
+      "content_hash": "95ba52e7dd6278c7",
       "indexable": true
     }
   ]

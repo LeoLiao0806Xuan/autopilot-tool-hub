@@ -32,8 +32,8 @@
     <nav class="nav" aria-label="Primary">
       <a href="../../steam/index.html">Steam Tools</a>
       <a href="../../roblox/index.html">Roblox Tools</a>
+      <a href="../../calc/server-ram-calc/index.html">Server RAM</a>
       <a href="../../formulas/index.html">Formulas</a>
-      <a href="../../index.html#guides">Guides</a>
       <a href="../../about/index.html">About</a>
     </nav>
   </div>
@@ -43,38 +43,85 @@
   <section class="hero hero-art" style="background-image:linear-gradient(95deg,rgba(12,15,20,0.94) 0%,rgba(12,15,20,0.78) 55%,rgba(12,15,20,0.38) 100%),url('../../assets/games/valheim.jpg');">
     <span class="hero-pill">Steam · Valheim</span>
     <h1>Valheim Biome Ore, Coal &amp; Gear Upgrade Calculator</h1>
-    <p>Never sail back short on iron or silver again. Compute exact ingot, coal (2:1 smelter ratio), and charcoal wood needs for Lv1–Lv4 gear.</p>
+    <p>Never sail back short on iron, silver, or flametal again. Compute exact ingot, coal (2:1 smelter ratio), smelter wall-time, and Longship / Drakkar cargo trips for solo or co-op squads from Bronze through Ashlands.</p>
   </section>
   
   <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <strong>Quick Co-op Expedition Presets</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-vh-preset="solo_iron">Solo Swamp Iron (Lv 3)</button>
+        <button class="btn btn-sm" type="button" data-vh-preset="squad_iron">4-Player Iron Squad (Lv 3)</button>
+        <button class="btn btn-sm" type="button" data-vh-preset="ashlands">Ashlands Endgame (Lv 4)</button>
+      </div>
+    </div>
     <div class="calc-grid">
-      <div class="field"><label for="vhBiome">Metal Tier</label>
+      <div class="field"><label for="vhBiome">Metal Tier / Biome</label>
         <select id="vhBiome">
           <option value="bronze">Bronze Age (Black Forest)</option>
           <option value="iron" selected>Iron Age (Swamp)</option>
           <option value="silver">Silver Age (Mountain)</option>
           <option value="blackmetal">Black Metal / Padded (Plains)</option>
+          <option value="carapace">Carapace &amp; Black Forge (Mistlands)</option>
+          <option value="flametal">Flametal Endgame (Ashlands)</option>
         </select>
       </div>
       <div class="field"><label for="vhLvl">Target Upgrade Level</label>
-        <select id="vhLvl"><option value="1">Lv 1 (Craft Only)</option><option value="2">Lv 2</option><option value="3" selected>Lv 3</option><option value="4">Lv 4 (Max)</option></select>
+        <select id="vhLvl">
+          <option value="1">Lv 1 (Craft Only)</option>
+          <option value="2">Lv 2</option>
+          <option value="3" selected>Lv 3</option>
+          <option value="4">Lv 4 (Max)</option>
+        </select>
+      </div>
+      <div class="field"><label for="vhPlayers">Co-op Players to Gear</label><input id="vhPlayers" type="number" min="1" max="10" value="1" /></div>
+      <div class="field"><label for="vhSmelters">Active Smelters / Blast Furnaces</label><input id="vhSmelters" type="number" min="1" max="12" value="2" /></div>
+      <div class="field"><label for="vhShip">Cargo Vessel</label>
+        <select id="vhShip">
+          <option value="120">Karve (4 slots = 120 ore)</option>
+          <option value="540" selected>Longship (18 slots = 540 ore)</option>
+          <option value="960">Drakkar (32 slots = 960 ore)</option>
+        </select>
       </div>
       <div class="field"><label>Select Gear Pieces</label>
         <div class="check-grid" style="margin:2px 0 0;">
-          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="armor" checked /> Full Armor (3 pcs)</label>
-          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="shield" checked /> Shield</label>
-          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="weapon" checked /> Primary Weapon</label>
-          <label class="check-chip"><input type="checkbox" class="vh-item" data-slot="pick" /> Pickaxe</label>
+          <label class="check-chip"><input type="checkbox" id="vhArmor" class="vh-item" data-slot="armor" checked /> Full Armor (3 pcs)</label>
+          <label class="check-chip"><input type="checkbox" id="vhShield" class="vh-item" data-slot="shield" checked /> Shield</label>
+          <label class="check-chip"><input type="checkbox" id="vhWeapon" class="vh-item" data-slot="weapon" checked /> Primary Weapon</label>
+          <label class="check-chip"><input type="checkbox" id="vhPick" class="vh-item" data-slot="pick" /> Pickaxe / Tool</label>
         </div>
       </div>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-lbl">Total Ingots Needed</div><div class="kpi-val brand" id="kIngots">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total Metal Needed</div><div class="kpi-val brand" id="kIngots">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Coal / Wood for Kiln</div><div class="kpi-val" id="kCoal">-</div></div>
-      <div class="kpi"><div class="kpi-lbl">Smelter Time (1 unit)</div><div class="kpi-val" id="kTime">-</div></div>
-      <div class="kpi"><div class="kpi-lbl">Est. Boat Trips (Longship)</div><div class="kpi-val green" id="kTrips">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Smelter Wall-Time</div><div class="kpi-val" id="kTime">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Boat Trips</div><div class="kpi-val green" id="kTrips">-</div></div>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>Gear Slot</th><th>Base Cost</th><th>Upgrade Cost</th><th>Subtotal Ingots</th></tr></thead><tbody id="vhTable"></tbody></table></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Gear Slot</th><th>Base / Player</th><th>Upgrade / Player</th><th>Squad Subtotal</th></tr></thead>
+        <tbody id="vhTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Full Biome Metal &amp; Upgrade Reference (Bronze → Ashlands)</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Standard Valheim Smelters and Blast Furnaces both consume <strong>2 Coal per 1 Ore</strong> (~30 seconds per ingot). Bronze requires 2 Copper + 1 Tin per Bronze bar (3× raw ore weight).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Biome Tier</th><th>Primary Metal</th><th>Full Armor Lv1 → Lv4</th><th>Weapon Lv1 → Lv4</th><th>Smelting Station</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Black Forest</strong></td><td>Bronze</td><td class="mono">15 → 33 bars (99 raw ore)</td><td class="mono">8 → 20 bars</td><td>Smelter (Copper + Tin)</td></tr>
+          <tr><td><strong>Swamp</strong></td><td>Iron</td><td class="mono">60 → 132 ingots</td><td class="mono">20 → 50 ingots</td><td>Smelter (Scrap Iron)</td></tr>
+          <tr><td><strong>Mountain</strong></td><td>Silver</td><td class="mono">60 → 120 ingots</td><td class="mono">40 → 100 ingots</td><td>Smelter (Silver Ore)</td></tr>
+          <tr><td><strong>Plains</strong></td><td>Black Metal / Iron (Padded)</td><td class="mono">30 → 75 ingots</td><td class="mono">20 → 50 ingots</td><td>Blast Furnace</td></tr>
+          <tr><td><strong>Mistlands</strong></td><td>Carapace / Refined Eitr</td><td class="mono">56 → 146 carapace</td><td class="mono">20 → 50 black metal</td><td>Black Forge + Eitr Refinery</td></tr>
+          <tr><td><strong>Ashlands</strong></td><td>Flametal</td><td class="mono">36 → 90 ingots</td><td class="mono">24 → 60 ingots</td><td>Blast Furnace (Flametal Ore)</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </main>
 <div class="wrap" style="padding-top:0;">
@@ -95,9 +142,13 @@
   <div>
     <span class="badge steam" style="margin-bottom:6px;">Dedicated Co-op Hosting</span>
     <div><strong>Running a multiplayer world in Valheim?</strong></div>
-    <div style="font-size:13px;color:var(--subtle);margin-top:2px;">Affiliate partner link (Shockbyte) — supports LootMath at no extra cost to you.</div>
+    <div style="font-size:13.5px;color:var(--muted);margin-top:3px;">A 4–6 GB dedicated server comfortably hosts 6–10 Vikings with zero tether lag.</div>
+    <div style="font-size:12px;color:var(--subtle);margin-top:4px;">Affiliate partner link (Shockbyte) — supports LootMath at no extra cost to you.</div>
   </div>
-  <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'server_host',game:'Valheim'})">Host a Dedicated Server on Shockbyte →</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn btn-sm" href="../../calc/server-ram-calc/index.html">Size Your RAM</a>
+    <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'server_host',game:'Valheim'})">Host a Dedicated Server on Shockbyte →</a>
+  </div>
 </section>
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why is the coal ratio always 2:1?</strong><div>A standard Valheim Smelter consumes 2 pieces of Coal for every 1 Ore smelted into a metal ingot.</div></div><div class="faq-item"><strong>How many Longship trips does a full Iron set take?</strong><div>A Longship carries 18 stacks of 30 ore (540 total), easily hauling multiple full gear sets at once.</div></div></section>
   
@@ -106,39 +157,62 @@
 <script>
 (function(){
   const DATA = {
-    bronze:     { label: "Bronze",      armor: [15, 6],  shield: [8, 4],  weapon: [8, 4],  pick: [10, 5] },
-    iron:       { label: "Iron",        armor: [60, 24], shield: [8, 4],  weapon: [20, 10], pick: [20, 10] },
-    silver:     { label: "Silver",      armor: [60, 20], shield: [8, 4],  weapon: [40, 20], pick: [0, 0] },
-    blackmetal: { label: "Black Metal", armor: [30, 15], shield: [8, 4],  weapon: [20, 10], pick: [0, 0] }
+    bronze:     { label: "Bronze",      armor: [15, 6],  shield: [8, 4],  weapon: [8, 4],  pick: [10, 5],  coalMult: 6 },
+    iron:       { label: "Iron",        armor: [60, 24], shield: [8, 4],  weapon: [20, 10],pick: [20, 10], coalMult: 2 },
+    silver:     { label: "Silver",      armor: [60, 20], shield: [8, 4],  weapon: [40, 20],pick: [0, 0],   coalMult: 2 },
+    blackmetal: { label: "Black Metal", armor: [30, 15], shield: [8, 4],  weapon: [20, 10],pick: [0, 0],   coalMult: 2 },
+    carapace:   { label: "Carapace",    armor: [56, 30], shield: [20, 10],weapon: [20, 10],pick: [10, 5],  coalMult: 1 },
+    flametal:   { label: "Flametal",    armor: [36, 18], shield: [12, 6], weapon: [24, 12],pick: [10, 5],  coalMult: 2 }
   };
-  const LABELS = { armor:"Armor Set (Helm/Chest/Legs)", shield:"Shield", weapon:"Primary Weapon", pick:"Pickaxe" };
+  const LABELS = { armor:"Armor Set (Helm/Chest/Legs)", shield:"Shield", weapon:"Primary Weapon", pick:"Pickaxe / Tool" };
+  const PRESETS = {
+    solo_iron:  { vhBiome: "iron",     vhLvl: "3", vhPlayers: 1, vhSmelters: 2, vhShip: "540" },
+    squad_iron: { vhBiome: "iron",     vhLvl: "3", vhPlayers: 4, vhSmelters: 4, vhShip: "540" },
+    ashlands:   { vhBiome: "flametal", vhLvl: "4", vhPlayers: 2, vhSmelters: 4, vhShip: "960" }
+  };
   function calc(){
-    const tier = DATA[document.getElementById("vhBiome").value];
-    const lvl = Number(document.getElementById("vhLvl").value)||1;
+    const tier = DATA[document.getElementById("vhBiome").value] || DATA.iron;
+    const lvl = Number(document.getElementById("vhLvl").value) || 1;
+    const players = Math.max(1, Number(document.getElementById("vhPlayers").value) || 1);
+    const smelters = Math.max(1, Number(document.getElementById("vhSmelters").value) || 1);
+    const shipCap = Math.max(120, Number(document.getElementById("vhShip").value) || 540);
     let total = 0, rows = [];
     document.querySelectorAll(".vh-item:checked").forEach(el => {
       const slot = el.dataset.slot;
       const [base, perUp] = tier[slot];
       const up = base > 0 ? perUp * (lvl - 1) : 0;
-      const sub = base + up;
+      const sub = (base + up) * players;
       total += sub;
       rows.push(`<tr><td>${LABELS[slot]}</td><td class="mono">${base}</td><td class="mono">${up}</td><td class="mono"><strong>${sub} ${tier.label}</strong></td></tr>`);
     });
-    const coal = total * 2;
-    const mins = Math.round((total * 30) / 60);
-    document.getElementById("kIngots").textContent = `${total} ${tier.label}`;
-    document.getElementById("kCoal").textContent = `${coal}`;
-    document.getElementById("kTime").textContent = `${mins} mins`;
-    document.getElementById("kTrips").textContent = `${Math.max(1, Math.ceil(total / 180))} trip(s)`;
+    const coal = total * tier.coalMult;
+    const mins = Math.round((total * 30) / (60 * smelters));
+    const oreCount = tier.label === "Bronze" ? total * 3 : total;
+    document.getElementById("kIngots").textContent = `${total.toLocaleString()} ${tier.label}`;
+    document.getElementById("kCoal").textContent = `${coal.toLocaleString()}`;
+    document.getElementById("kTime").textContent = mins >= 60 ? `${(mins / 60).toFixed(1)} hrs` : `${mins} mins`;
+    document.getElementById("kTrips").textContent = `${Math.max(1, Math.ceil(oreCount / shipCap))} trip(s)`;
     document.getElementById("vhTable").innerHTML = rows.join("");
   }
-  document.getElementById("vhBiome").addEventListener("change", calc);
-  document.getElementById("vhLvl").addEventListener("change", calc);
-  document.querySelectorAll(".vh-item").forEach(el=>el.addEventListener("change", calc));
+  document.querySelectorAll("[data-vh-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = PRESETS[btn.dataset.vhPreset];
+      if (!cfg) return;
+      Object.keys(cfg).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(cfg[id]);
+      });
+      calc();
+    });
+  });
+  ["vhBiome","vhLvl","vhPlayers","vhSmelters","vhShip"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); }
+  });
+  document.querySelectorAll(".vh-item").forEach(el => el.addEventListener("change", calc));
   calc();
 })();
 </script>
-
 <script>
 (function(){
   const btn = document.getElementById('lmShareBtn');

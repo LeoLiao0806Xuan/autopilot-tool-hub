@@ -105,7 +105,7 @@ def main() -> None:
         f"| Google Search Console | {'✅ 已验证' if gsc_ok else '❌ 未配置'} | 观察收录页数与排名 8–20 位的长尾词 |",
         f"| 独立 `.com` 域名 | {'✅ 已绑定 (' + site.get('custom_domain', '') + ')' if domain_ok else '⏳ 待绑定'} | GSC 出现稳定曝光/点击后花约 ¥70/年绑定 |",
         f"| Google AdSense（电汇招行 `CMBCCNBS`） | {'✅ 已接入' if adsense_ok else '⏳ 待申请'} | 绑定 `.com` 后申请，Steam 页自动开启 3 广告位 |",
-        f"| 游戏服务器高佣联盟（Bisect/Shockbyte） | {'✅ 已接入' if server_aff_ok else '⏳ 可选接入'} | 0 流量即可申请，单笔佣金 \$15–\$40，远高于展示广告 |",
+        f"| 游戏服务器高佣联盟（Shockbyte） | {'✅ 已接入 (aff=11834)' if server_aff_ok else '⏳ 可选接入'} | 覆盖全部 Steam 联机页 + 内存估算器；满 \$25 提现 PayPal 买 `.com` |",
         f"",
         f"- **本地账本**：累计净进账 `¥{total_net:.2f}` · 已提现招行 `¥{withdrawn:.2f}` · 待提现 `¥{pending:.2f}`",
         f"",
