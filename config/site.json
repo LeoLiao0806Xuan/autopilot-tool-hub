@@ -1,0 +1,66 @@
+{
+  "site_name": "极简工具港 ClearTool Hub",
+  "short_name": "极简工具港",
+  "tagline": "纯浏览器本地运行的免费效率微工具站 · 零上传隐私保护 · 即开即用",
+  "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
+  "author": "极简工具港",
+  "language": "zh-CN",
+  "indexnow_key": "8f4c2e19b7d64a539c1e80f2a3b4c5d6",
+  "tools": [
+    {
+      "slug": "resume-craft",
+      "name": "简页工坊 · 简历与作品集排版",
+      "short_desc": "校招/实习/保研/考研复试 10 套 A4 模板，一键压成完美一页，纯本地导出原生矢量 PDF。",
+      "category": "求职学术",
+      "keywords": ["在线简历", "保研简历", "考研复试简历", "矢量PDF", "类LaTeX简历"],
+      "featured": true,
+      "badge": "旗舰推荐",
+      "icon": "📄",
+      "source_type": "sync_resume_craft"
+    },
+    {
+      "slug": "image-compress",
+      "name": "本地图片批量压缩与水印",
+      "short_desc": "浏览器端离线批量压缩 JPG/PNG/WebP、限制宽度、叠加半透明文字水印，零上传不泄密。",
+      "category": "图像设计",
+      "keywords": ["图片压缩", "WebP转换", "图片加水印", "本地图片处理"],
+      "featured": true,
+      "badge": "高频刚需",
+      "icon": "🖼️",
+      "source_type": "local"
+    },
+    {
+      "slug": "pdf-poster-studio",
+      "name": "Markdown 知识卡片与 PDF 工坊",
+      "short_desc": "把文字笔记一键排版为干净的 A4 矢量 PDF 或 1080×1440 (3:4) 高清知识卡片 PNG。",
+      "category": "内容写作",
+      "keywords": ["知识卡片生成", "Markdown转PDF", "3比4配图", "排版工具"],
+      "featured": true,
+      "badge": "博主必备",
+      "icon": "📝",
+      "source_type": "local"
+    },
+    {
+      "slug": "csv-cleaner",
+      "name": "CSV 乱码修复与表格清洗",
+      "short_desc": "一键识别 GBK/UTF-8 解决 Excel 打开 CSV 乱码，支持去重、去空行、筛选与导出 UTF-8-BOM。",
+      "category": "办公效率",
+      "keywords": ["CSV乱码修复", "GBK转UTF8", "表格去重", "本地CSV清洗"],
+      "featured": false,
+      "badge": "办公神器",
+      "icon": "📊",
+      "source_type": "local"
+    },
+    {
+      "slug": "profit-tax-calc",
+      "name": "电商定价利润 & 个税年终奖计算器",
+      "short_desc": "实时测算单笔净利润、回本单数与日百目标，同步对比工资个税与年终奖最优计税方案。",
+      "category": "财务精算",
+      "keywords": ["利润计算器", "电商定价", "年终奖个税", "副业回本测算"],
+      "featured": false,
+      "badge": "实用精算",
+      "icon": "🧮",
+      "source_type": "local"
+    }
+  ]
+}

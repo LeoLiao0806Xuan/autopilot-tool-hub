@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV 乱码修复与表格清洗 - 免费零上传 - 极简工具港</title>
+  <meta name="description" content="一键切换 GBK/UTF-8 彻底修复 Excel 打开 CSV 乱码，支持去空行、按指定列去重并导出 UTF-8-BOM CSV 或 JSON。" />
+  <link rel="stylesheet" href="../../common.css" />
+  <style>
+    .ctrl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    .table-wrap { overflow: auto; max-height: 420px; border: 1px solid var(--border); border-radius: 10px; margin-top: 12px; }
+    @media (max-width: 820px) { .ctrl-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <!--HUB_NAV-->
+  <main class="wrap">
+    <div class="tool-header">
+      <span class="privacy-pill">● 全程本地内存解析 · 财务/名单表格零上传</span>
+      <h1>CSV 乱码修复与表格清洗</h1>
+      <p>解决 Windows Excel 打开 CSV 中文乱码问题，同时完成去空格、删空行、按列去重与格式转换。</p>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn btn-primary btn-sm" id="btnPick" type="button">选择本地 CSV 文件</button>
+        <button class="btn btn-sm" id="btnSample" type="button">加载示例脏数据体验</button>
+        <button class="btn btn-success btn-sm" id="btnExportCsv" type="button" disabled>导出 UTF-8-BOM CSV（Excel 不乱码）</button>
+        <button class="btn btn-sm" id="btnExportJson" type="button" disabled>导出 JSON</button>
+        <input type="file" id="csvInput" accept=".csv,.tsv,.txt" hidden />
+      </div>
+
+      <div class="ctrl-grid">
+        <div class="field">
+          <label for="encSel">读取编码</label>
+          <select id="encSel">
+            <option value="utf-8">UTF-8</option>
+            <option value="gbk">GBK / GB18030（修复中文乱码）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dedupCol">按哪一列去重</label>
+          <select id="dedupCol">
+            <option value="">不去重</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="chkTrim" checked /> 去除首尾空格</label>
+          <label><input type="checkbox" id="chkDropEmpty" checked /> 删除全空行</label>
+        </div>
+        <div class="field">
+          <button class="btn btn-primary btn-sm" id="btnClean" type="button" style="width:100%;">应用清洗规则</button>
+        </div>
+      </div>
+
+      <div id="statBar" style="margin-top:12px;font-size:13px;font-weight:700;color:#1e40af;"></div>
+      <div class="table-wrap" id="tableWrap"></div>
+    </div>
+
+    <!--HUB_CTA-->
+  </main>
+  <!--HUB_FOOTER-->
+
+  <script>
+    (function () {
+      let rawBytes = null;
+      let headers = [];
+      let rows = [];
+      let cleanedRows = [];
+      let fileBase = "cleaned_data";
+
+      const encSel = document.getElementById("encSel");
+      const dedupCol = document.getElementById("dedupCol");
+      const chkTrim = document.getElementById("chkTrim");
+      const chkDropEmpty = document.getElementById("chkDropEmpty");
+      const statBar = document.getElementById("statBar");
+      const tableWrap = document.getElementById("tableWrap");
+      const btnCsv = document.getElementById("btnExportCsv");
+      const btnJson = document.getElementById("btnExportJson");
+
+      document.getElementById("btnPick").addEventListener("click", () => document.getElementById("csvInput").click());
+      document.getElementById("csvInput").addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        fileBase = f.name.replace(/\.[^.]+$/, "");
+        f.arrayBuffer().then((buf) => {
+          rawBytes = new Uint8Array(buf);
+          decodeAndParse();
+        });
+      });
+      encSel.addEventListener("change", () => { if (rawBytes) decodeAndParse(); });
+      document.getElementById("btnClean").addEventListener("click", applyClean);
+
+      document.getElementById("btnSample").addEventListener("click", () => {
+        const sample = "\uFEFF订单号,客户姓名,手机号,金额,城市\nORD-101, 林致远 ,13800138824,39.9,上海\n,,,,\nORD-102,苏晚晴,13900214510,19.9,南京\nORD-101,林致远,13800138824,39.9,上海\nORD-103, 陆景行,13900885102,39.9, 西安 ";
+        rawBytes = new TextEncoder().encode(sample);
+        encSel.value = "utf-8";
+        fileBase = "demo_orders";
+        decodeAndParse();
+      });
+
+      function parseCsv(text) {
+        const cleanText = text.replace(/^\uFEFF/, "");
+        const lines = [];
+        let cur = [], field = "", inQ = false;
+        for (let i = 0; i < cleanText.length; i++) {
+          const ch = cleanText[i];
+          if (inQ) {
+            if (ch === '"' && cleanText[i + 1] === '"') { field += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else field += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ",") { cur.push(field); field = ""; }
+            else if (ch === "\n") { cur.push(field.replace(/\r$/, "")); lines.push(cur); cur = []; field = ""; }
+            else field += ch;
+          }
+        }
+        if (field.length || cur.length) { cur.push(field.replace(/\r$/, "")); lines.push(cur); }
+        return lines;
+      }
+
+      function decodeAndParse() {
+        const dec = new TextDecoder(encSel.value, { fatal: false });
+        const txt = dec.decode(rawBytes);
+        const parsed = parseCsv(txt);
+        headers = parsed[0] || [];
+        rows = parsed.slice(1);
+        dedupCol.innerHTML = `<option value="">不去重</option>` + headers.map((h, i) => `<option value="${i}">${esc(h || "列" + (i + 1))}</option>`).join("");
+        applyClean();
+      }
+
+      function applyClean() {
+        if (!headers.length) return;
+        let out = rows.map(r => headers.map((_, i) => {
+          const val = String(r[i] ?? "");
+          return chkTrim.checked ? val.trim() : val;
+        }));
+        const before = out.length;
+        if (chkDropEmpty.checked) {
+          out = out.filter(r => r.some(cell => cell.trim() !== ""));
+        }
+        let dedupRemoved = 0;
+        if (dedupCol.value !== "") {
+          const ci = Number(dedupCol.value);
+          const seen = new Set();
+          const next = [];
+          for (const r of out) {
+            const key = r[ci] ?? "";
+            if (!seen.has(key)) { seen.add(key); next.push(r); }
+            else dedupRemoved++;
+          }
+          out = next;
+        }
+        cleanedRows = out;
+        statBar.textContent = `原始 ${before} 行 → 清洗后 ${cleanedRows.length} 行（共剔除 ${before - cleanedRows.length} 行，其中重复 ${dedupRemoved} 行 · ${headers.length} 列）`;
+        btnCsv.disabled = false;
+        btnJson.disabled = false;
+        renderTable();
+      }
+
+      function renderTable() {
+        const preview = cleanedRows.slice(0, 100);
+        const ths = headers.map(h => `<th>${esc(h)}</th>`).join("");
+        const trs = preview.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+        tableWrap.innerHTML = `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      }
+
+      function csvCell(v) {
+        const s = String(v ?? "");
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }
+
+      function download(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 250);
+      }
+
+      btnCsv.addEventListener("click", () => {
+        const lines = [headers.map(csvCell).join(",")].concat(cleanedRows.map(r => r.map(csvCell).join(",")));
+        download(`${fileBase}_utf8_bom.csv`, "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+      });
+      btnJson.addEventListener("click", () => {
+        const objs = cleanedRows.map(r => Object.fromEntries(headers.map((h, i) => [h || `col_${i+1}`, r[i] ?? ""])));
+        download(`${fileBase}.json`, JSON.stringify(objs, null, 2), "application/json");
+      });
+
+      function esc(s) {
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      }
+    })();
+  </script>
+</body>
+</html>

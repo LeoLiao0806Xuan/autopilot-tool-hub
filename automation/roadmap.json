@@ -1,0 +1,16 @@
+{
+  "roadmap": [
+    { "id": "ap-01", "kind": "tool", "slug": "qr-card-studio", "title": "离线二维码与个人名片生成器", "status": "queued", "summary": "纯前端生成网址/文本/vCard名片二维码并导出高清PNG/SVG。" },
+    { "id": "ap-02", "kind": "guide", "slug": "pdf-vector-vs-image", "title": "为什么网申简历一定要用原生矢量 PDF 而不是截图导出", "status": "queued", "summary": "解析 ATS 识别原理、字体嵌入与打印勾选背景图形避坑。" },
+    { "id": "ap-03", "kind": "tool", "slug": "json-diff-formatter", "title": "JSON 格式化校验与字段差异对比工具", "status": "queued", "summary": "纯本地格式化、压缩、语法错误定位与左右双栏文本 Diff。" },
+    { "id": "ap-04", "kind": "guide", "slug": "csv-garbled-excel-fix", "title": "Windows Excel 打开 CSV 中文乱码的 3 种彻底解决方法", "status": "queued", "summary": "GBK 与 UTF-8-BOM 区别与零上传批量转换教程。" },
+    { "id": "ap-05", "kind": "tool", "slug": "rmb-upper-converter", "title": "财务人民币大写与发票税额一键换算", "status": "queued", "summary": "支持 1%/3%/6%/9%/13% 价税分离、不含税价与标准大写复制。" },
+    { "id": "ap-06", "kind": "guide", "slug": "baoyan-cv-layout-tips", "title": "保研夏令营简历 5 秒审阅法则与避坑清单", "status": "queued", "summary": "导师真正关注的 4 项信息与类 LaTeX 学术排版要点。" },
+    { "id": "ap-07", "kind": "tool", "slug": "kaoyan-countdown-board", "title": "考研/春招倒计时与每日专注番茄钟", "status": "queued", "summary": "浏览器 localStorage 保存目标日、任务清单与每日专注统计。" },
+    { "id": "ap-08", "kind": "guide", "slug": "local-image-compress-webp", "title": "不上传云端怎么批量压缩图片并转 WebP 提速网页", "status": "queued", "summary": "Canvas 本地压缩原理、清晰度阈值与电商/博客配图规范。" },
+    { "id": "ap-09", "kind": "tool", "slug": "word-count-cleaner", "title": "论文与文案排版清洗及字数统计器", "status": "queued", "summary": "一键去多余空行、中英文空格修正、标点规范与字符/阅读时长统计。" },
+    { "id": "ap-10", "kind": "guide", "slug": "digital-product-pricing-guide", "title": "零库存数字工具与模板怎么定价才能快速破百", "status": "queued", "summary": "双档阶梯定价、平台抽成核算与回本单量计算模型。" },
+    { "id": "ap-11", "kind": "tool", "slug": "color-contrast-kit", "title": "UI 配色方案与 WCAG 对比度检测工具", "status": "queued", "summary": "实时计算前景/背景对比度、AA/AAA 评级与简历高级配色推荐。" },
+    { "id": "ap-12", "kind": "guide", "slug": "free-portfolio-hosting-guide", "title": "零成本搭建个人简历作品集主页并免费托管上线", "status": "queued", "summary": "单文件响应式 HTML + GitHub Pages / EdgeOne Pages 完整步骤。" }
+  ]
+}

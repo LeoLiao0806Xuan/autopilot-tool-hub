@@ -1,0 +1,4716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简页工坊 ResumeCraft · 本地隐私高颜值简历与作品集排版工坊</title>
+  <style>
+/* === styles.css === */
+/* 简页工坊 ResumeCraft - 工作台 UI 样式（清爽现代、零外网依赖） */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== 顶部导航栏 ==================== */
+.studio-topbar {
+  height: 58px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 40;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1e40af, #0284c7);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 15px;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.brand-en {
+  font-weight: 600;
+  color: #64748b;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: #059669;
+  font-weight: 600;
+}
+
+.tier-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+body[data-tier="basic"] .tier-badge {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+body[data-tier="pro"] .tier-badge {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+}
+
+.version-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f8fafc;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.version-bar select {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: #1e293b;
+  font-weight: 600;
+  max-width: 140px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* 按钮体系 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: #1e40af;
+  color: #ffffff;
+  border: 1px solid #1e40af;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.btn-ghost:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.btn-ghost.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.btn-accent-soft {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.btn-accent-soft:hover {
+  background: #dbeafe;
+}
+
+.btn-magic {
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.btn-magic:hover {
+  filter: brightness(1.06);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-xs {
+  padding: 3px 7px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.btn-danger {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ==================== 三栏工作区 ==================== */
+.studio-workspace {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr) 318px;
+  height: calc(100vh - 58px);
+  overflow: hidden;
+}
+
+/* 左栏：编辑区 */
+.editor-panel {
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.editor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.ed-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ed-tab:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.ed-tab.active {
+  background: #1e40af;
+  color: #ffffff;
+}
+
+.editor-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.ed-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.ed-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.ed-group-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 12.5px;
+}
+
+.ed-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field {
+  margin-bottom: 8px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  resize: vertical;
+}
+
+.field input[type="text"]:focus,
+.field textarea:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.12);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.avatar-uploader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-thumb {
+  width: 48px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.sec-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+}
+
+.sec-order-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* 中栏：预览舞台 */
+.preview-stage {
+  display: flex;
+  flex-direction: column;
+  background: #e2e8f0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.preview-toolbar {
+  height: 44px;
+  background: #f8fafc;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fit-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.fit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.fit-dot.warn {
+  background: #f59e0b;
+}
+
+.fit-dot.over {
+  background: #ef4444;
+}
+
+.preview-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.lock-preview-banner {
+  background: #fffbeb;
+  border-bottom: 1px solid #fcd34d;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #92400e;
+  flex-shrink: 0;
+}
+
+.lock-banner-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.paper-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 18px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.paper-scaler {
+  transform-origin: top center;
+}
+
+.page-break-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1123px;
+  border-top: 2px dashed #ef4444;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.page-break-line span {
+  position: absolute;
+  right: 8px;
+  top: -20px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* 右栏：工具抽屉 */
+.toolkit-panel {
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.toolkit-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.tk-tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 10px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tk-tab.active {
+  color: #1e40af;
+  border-bottom-color: #1e40af;
+  background: #ffffff;
+}
+
+.toolkit-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.tk-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 4px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tpl-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.tpl-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tpl-card:hover {
+  border-color: #94a3b8;
+}
+
+.tpl-card.active {
+  border-color: #1e40af;
+  background: #eff6ff;
+}
+
+.tpl-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.tpl-card-name {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.tpl-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.tpl-pill.free { background: #dcfce7; color: #166534; }
+.tpl-pill.basic { background: #e0f2fe; color: #0369a1; }
+.tpl-pill.pro { background: #fef3c7; color: #92400e; }
+
+.tpl-card-desc {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.swatch.active {
+  border-color: #0f172a;
+  transform: scale(1.1);
+}
+
+.slider-row {
+  margin-bottom: 10px;
+}
+
+.slider-row label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: #1e40af;
+}
+
+/* 范文卡片 */
+.sample-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+}
+
+.sample-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.sample-card-name {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.sample-card p {
+  margin: 0 0 8px;
+  font-size: 11.2px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* ATS 评分卡 */
+.ats-hero {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ats-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ats-num {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ats-grade {
+  font-size: 10px;
+  color: #bae6fd;
+  font-weight: 700;
+}
+
+.ats-dim {
+  margin-bottom: 8px;
+}
+
+.ats-dim-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.ats-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.ats-bar > div {
+  height: 100%;
+  background: #1e40af;
+  border-radius: 999px;
+}
+
+.ats-tips {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0 12px;
+}
+
+.ats-tips li {
+  font-size: 11.5px;
+  color: #334155;
+  margin-bottom: 5px;
+  line-height: 1.45;
+}
+
+.kw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.kw-chip {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.portfolio-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.portfolio-box h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #0369a1;
+}
+
+.portfolio-box p {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* ==================== 弹窗 ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 16px;
+  width: min(600px, 100%);
+  padding: 22px;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+}
+
+.modal-sm {
+  width: min(460px, 100%);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.modal-close {
+  border: none;
+  background: #f1f5f9;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #475569;
+}
+
+.modal-sub {
+  margin: 6px 0 14px;
+  color: #475569;
+  font-size: 12.5px;
+}
+
+.tier-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tc-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  position: relative;
+}
+
+.tc-pro {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.tc-badge {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.tc-name {
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+.tc-price {
+  color: #1e40af;
+  margin-left: 4px;
+}
+
+.tc-coupon {
+  font-size: 11px;
+  font-weight: 700;
+  color: #dc2626;
+  margin: 2px 0 6px;
+}
+
+.tc-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.activate-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.activate-input-row input {
+  flex: 1;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.activate-input-row input:focus {
+  border-color: #1e40af;
+}
+
+.activate-msg {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 18px;
+}
+
+.activate-msg.err { color: #dc2626; }
+.activate-msg.ok { color: #059669; }
+
+.activate-tip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.55;
+  border: 1px solid #e2e8f0;
+}
+
+.print-notice {
+  margin: 10px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.print-notice.free {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.print-notice.paid {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.print-steps {
+  margin: 8px 0 16px;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.7;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+}
+
+/* 小屏自适应 */
+@media (max-width: 1180px) {
+  .studio-workspace {
+    grid-template-columns: 330px minmax(0, 1fr) 280px;
+  }
+}
+
+@media (max-width: 960px) {
+  .studio-workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  .editor-panel, .toolkit-panel {
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .paper-scroll {
+    max-height: 75vh;
+  }
+}
+
+/* === templates.css === */
+/* 简页工坊 ResumeCraft - 10 套出版级 A4 简历模板 + @media print 精确矢量 PDF 导出 */
+
+:root {
+  --accent: #1e40af;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, #ffffff);
+  --accent-border: color-mix(in srgb, var(--accent) 28%, #e2e8f0);
+  --r-font-size: 10.6px;
+  --r-line-height: 1.48;
+  --r-sec-gap: 11px;
+  --r-pad-y: 26px;
+  --r-pad-x: 32px;
+}
+
+.resume-sheet {
+  width: 794px;
+  min-height: 1123px;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  font-size: var(--r-font-size);
+  line-height: var(--r-line-height);
+  padding: var(--r-pad-y) var(--r-pad-x);
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+  border-radius: 2px;
+  overflow: visible;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 免费体验版水印（仅在 data-tier="free" 时显示与打印） */
+.resume-watermark {
+  display: none;
+  position: absolute;
+  bottom: 10px;
+  right: 18px;
+  font-size: 9.5px;
+  color: rgba(100, 116, 139, 0.62);
+  letter-spacing: 0.4px;
+  pointer-events: none;
+  z-index: 20;
+  font-weight: 500;
+}
+
+.resume-watermark-diagonal {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+}
+
+.resume-watermark-diagonal span {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: rgba(148, 163, 184, 0.14);
+  white-space: nowrap;
+}
+
+body[data-tier="free"] .resume-watermark,
+body[data-tier="free"] .resume-watermark-diagonal {
+  display: block;
+}
+
+/* 通用内部元素 */
+.r-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: calc(var(--r-sec-gap) + 2px);
+}
+
+.r-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.r-name {
+  font-size: 2.05em;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #0f172a;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.r-title {
+  font-size: 1.06em;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 4px 0 6px;
+}
+
+.r-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.92em;
+  color: #475569;
+}
+
+.r-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.r-meta-item::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.r-meta-item:first-child::before {
+  display: none;
+}
+
+.r-tagline {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.88em;
+  font-weight: 600;
+  border: 1px solid var(--accent-border);
+}
+
+.r-avatar {
+  width: 74px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.r-summary {
+  margin-top: 7px;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border-left: 3px solid var(--accent);
+  color: #334155;
+  font-size: 0.95em;
+  line-height: 1.48;
+  border-radius: 0 4px 4px 0;
+}
+
+.r-section {
+  margin-top: var(--r-sec-gap);
+  break-inside: avoid;
+}
+
+.r-sec-title {
+  font-size: 1.12em;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1.6px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.4px;
+}
+
+.r-sec-en {
+  font-size: 0.72em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.55;
+}
+
+.r-item {
+  margin-bottom: 7px;
+}
+
+.r-item:last-child {
+  margin-bottom: 0;
+}
+
+.r-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.r-item-primary {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.03em;
+}
+
+.r-item-secondary {
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.95em;
+  margin-left: 6px;
+}
+
+.r-item-date {
+  color: #475569;
+  font-size: 0.9em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-item-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.92em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.r-item-tech {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 0.88em;
+}
+
+.r-text-block {
+  margin: 2px 0 0;
+  color: #334155;
+  font-size: 0.95em;
+  white-space: pre-line;
+}
+
+.r-bullets {
+  margin: 3px 0 0;
+  padding-left: 16px;
+  color: #334155;
+}
+
+.r-bullets li {
+  margin-bottom: 2.5px;
+}
+
+.r-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.r-award-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.r-award-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.r-award-title {
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.r-award-detail {
+  color: #475569;
+  font-weight: 400;
+  margin-left: 6px;
+  font-size: 0.92em;
+}
+
+.r-skill-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.r-skill-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.r-skill-label {
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 78px;
+  flex-shrink: 0;
+  font-size: 0.94em;
+}
+
+.r-skill-content {
+  color: #334155;
+  font-size: 0.94em;
+  flex: 1;
+}
+
+/* ==================== 模板 1: classic-campus (Free) ==================== */
+.tpl-classic-campus .r-header {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+}
+
+/* ==================== 模板 2: fresh-accent (Free) ==================== */
+.tpl-fresh-accent .r-header {
+  background: var(--accent-soft);
+  margin: calc(-1 * var(--r-pad-y)) calc(-1 * var(--r-pad-x)) var(--r-sec-gap);
+  padding: calc(var(--r-pad-y) - 4px) var(--r-pad-x) 14px;
+  border-bottom: 3px solid var(--accent);
+}
+.tpl-fresh-accent .r-summary {
+  background: #ffffff;
+  border-left: none;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+}
+.tpl-fresh-accent .r-sec-title {
+  border-bottom: 1px dashed var(--accent-border);
+  padding-left: 8px;
+  border-left: 4px solid var(--accent);
+}
+
+/* ==================== 模板 3: tech-elite (Basic) ==================== */
+.tpl-tech-elite .r-header {
+  border-top: 5px solid var(--accent);
+  margin-top: calc(-1 * var(--r-pad-y));
+  padding-top: calc(var(--r-pad-y) - 4px);
+  padding-bottom: 8px;
+  border-bottom: 1px solid #cbd5e1;
+}
+.tpl-tech-elite .r-name {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: 0.3px;
+}
+.tpl-tech-elite .r-sec-title {
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-bottom: none;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+.tpl-tech-elite .r-item-tech {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: Consolas, "JetBrains Mono", monospace;
+  font-size: 0.84em;
+}
+
+/* ==================== 模板 4: modern-sidebar (Basic) ==================== */
+.tpl-modern-sidebar {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 238px 1fr;
+}
+.tpl-modern-sidebar .r-sidebar {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: var(--r-pad-y) 20px;
+  min-height: 1123px;
+  box-sizing: border-box;
+}
+.tpl-modern-sidebar .r-sidebar .r-name {
+  color: #ffffff;
+  font-size: 1.85em;
+}
+.tpl-modern-sidebar .r-sidebar .r-title {
+  color: #c4b5fd;
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+.tpl-modern-sidebar .r-sidebar .r-avatar {
+  width: 82px;
+  height: 102px;
+  border-color: rgba(255, 255, 255, 0.25);
+  margin-bottom: 12px;
+}
+.tpl-modern-sidebar .r-sidebar .r-meta {
+  flex-direction: column;
+  gap: 5px;
+  color: #cbd5e1;
+  font-size: 0.88em;
+  margin-top: 10px;
+}
+.tpl-modern-sidebar .r-sidebar .r-meta-item::before {
+  display: none;
+}
+.tpl-modern-sidebar .r-sidebar .r-tagline {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e7ff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.tpl-modern-sidebar .r-sidebar .r-sec-title {
+  color: #f8fafc;
+  border-bottom-color: var(--accent);
+  font-size: 1em;
+  margin-top: 16px;
+}
+.tpl-modern-sidebar .r-sidebar .r-skill-label {
+  color: #a5b4fc;
+  min-width: 0;
+  display: block;
+}
+.tpl-modern-sidebar .r-sidebar .r-skill-row {
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 5px;
+}
+.tpl-modern-sidebar .r-sidebar .r-skill-content,
+.tpl-modern-sidebar .r-sidebar .r-award-title,
+.tpl-modern-sidebar .r-sidebar .r-award-detail,
+.tpl-modern-sidebar .r-sidebar .r-item-date {
+  color: #cbd5e1;
+}
+.tpl-modern-sidebar .r-main-col {
+  padding: var(--r-pad-y) 24px var(--r-pad-y) 22px;
+  box-sizing: border-box;
+}
+.tpl-modern-sidebar .r-main-col .r-summary {
+  margin-top: 0;
+}
+
+/* ==================== 模板 5: product-ops (Basic) ==================== */
+.tpl-product-ops .r-header {
+  background: linear-gradient(125deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 72%, #1e293b) 100%);
+  color: #ffffff;
+  margin: calc(-1 * var(--r-pad-y)) calc(-1 * var(--r-pad-x)) var(--r-sec-gap);
+  padding: 22px var(--r-pad-x) 18px;
+}
+.tpl-product-ops .r-name,
+.tpl-product-ops .r-title,
+.tpl-product-ops .r-meta {
+  color: #ffffff;
+}
+.tpl-product-ops .r-title {
+  opacity: 0.94;
+}
+.tpl-product-ops .r-meta-item::before {
+  background: rgba(255, 255, 255, 0.7);
+}
+.tpl-product-ops .r-tagline {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.tpl-product-ops .r-sec-title {
+  border-bottom: 1.5px solid #e2e8f0;
+  position: relative;
+}
+.tpl-product-ops .r-sec-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 56px;
+  height: 2.5px;
+  background: var(--accent);
+}
+
+/* ==================== 模板 6: finance-consulting (Basic) ==================== */
+.tpl-finance-consulting {
+  font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", "Microsoft YaHei", serif;
+}
+.tpl-finance-consulting .r-header {
+  display: block;
+  text-align: center;
+  border-bottom: 2px double #0f172a;
+  padding-bottom: 10px;
+}
+.tpl-finance-consulting .r-meta {
+  justify-content: center;
+}
+.tpl-finance-consulting .r-avatar {
+  position: absolute;
+  top: var(--r-pad-y);
+  right: var(--r-pad-x);
+  width: 66px;
+  height: 84px;
+}
+.tpl-finance-consulting .r-summary {
+  background: transparent;
+  border-left: none;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 5px 4px 8px;
+  text-align: left;
+  border-radius: 0;
+}
+.tpl-finance-consulting .r-sec-title {
+  color: #0f172a;
+  border-bottom: 1.4px solid #0f172a;
+  text-transform: uppercase;
+  font-size: 1.05em;
+  letter-spacing: 0.9px;
+}
+.tpl-finance-consulting .r-item-sub {
+  color: #334155;
+  font-style: italic;
+}
+
+/* ==================== 模板 7: baoyan-academic (Pro) ==================== */
+.tpl-baoyan-academic {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+.tpl-baoyan-academic .r-header {
+  border-top: 6px solid var(--accent);
+  margin-top: calc(-1 * var(--r-pad-y));
+  padding-top: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--accent);
+}
+.tpl-baoyan-academic .r-name {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 2.15em;
+  color: var(--accent);
+}
+.tpl-baoyan-academic .r-sec-title {
+  border-bottom: 1.4px solid var(--accent);
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Microsoft YaHei", serif;
+  font-size: 1.15em;
+  letter-spacing: 0.8px;
+}
+.tpl-baoyan-academic .r-highlight-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-left: 3.5px solid var(--accent);
+  padding: 3px 8px;
+  margin-top: 3px;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.94em;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ==================== 模板 8: latex-cv-en (Pro) ==================== */
+.tpl-latex-cv-en {
+  font-family: "Times New Roman", Georgia, "Cambria", "Songti SC", "STSong", "Noto Serif SC", serif;
+  color: #111827;
+}
+.tpl-latex-cv-en .r-header {
+  display: block;
+  text-align: center;
+  border-bottom: 1.2px solid #111827;
+  padding-bottom: 8px;
+}
+.tpl-latex-cv-en .r-name {
+  font-size: 2.25em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #111827;
+}
+.tpl-latex-cv-en .r-title {
+  color: #374151;
+  font-weight: 400;
+  font-style: italic;
+}
+.tpl-latex-cv-en .r-meta {
+  justify-content: center;
+  color: #1f2937;
+}
+.tpl-latex-cv-en .r-meta-item::before {
+  background: #6b7280;
+}
+.tpl-latex-cv-en .r-tagline {
+  background: transparent;
+  border: none;
+  color: #111827;
+  font-style: italic;
+  font-weight: 600;
+  padding: 0;
+}
+.tpl-latex-cv-en .r-summary {
+  background: transparent;
+  border: none;
+  padding: 2px 0 0;
+  text-align: justify;
+}
+.tpl-latex-cv-en .r-sec-title {
+  color: #111827;
+  border-bottom: 1px solid #111827;
+  font-variant: small-caps;
+  font-size: 1.12em;
+  letter-spacing: 1px;
+  padding-bottom: 1.5px;
+}
+.tpl-latex-cv-en .r-item-sub {
+  color: #1f2937;
+  font-style: italic;
+  font-weight: 400;
+}
+.tpl-latex-cv-en .r-avatar {
+  position: absolute;
+  top: var(--r-pad-y);
+  right: var(--r-pad-x);
+  width: 66px;
+  height: 84px;
+}
+
+/* ==================== 模板 9: kaoyan-retest (Pro) ==================== */
+.tpl-kaoyan-retest .r-header {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-top: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 4px;
+}
+.tpl-kaoyan-retest .r-highlight-box {
+  background: #ffffff;
+  border: 1.2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-top: 4px;
+  font-size: 0.96em;
+}
+.tpl-kaoyan-retest .r-sec-title {
+  border-bottom: 1.5px solid var(--accent);
+  padding-left: 6px;
+  border-left: 4px solid var(--accent);
+}
+
+/* ==================== 模板 10: executive-minimal (Pro) ==================== */
+.tpl-executive-minimal .r-header {
+  padding-bottom: 10px;
+  border-bottom: 3px solid #0f172a;
+}
+.tpl-executive-minimal .r-name {
+  font-size: 2.2em;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+.tpl-executive-minimal .r-section {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  column-gap: 16px;
+  align-items: start;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 8px;
+}
+.tpl-executive-minimal .r-sec-title {
+  border-bottom: none;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  font-size: 0.98em;
+  color: var(--accent);
+  line-height: 1.25;
+}
+.tpl-executive-minimal .r-sec-en {
+  margin-top: 2px;
+  font-size: 0.7em;
+}
+.tpl-executive-minimal .r-sec-body {
+  min-width: 0;
+}
+
+/* ==================== 打印导出精确矢量 PDF 规则 ==================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .studio-topbar,
+  .editor-panel,
+  .toolkit-panel,
+  .preview-toolbar,
+  .lock-preview-banner,
+  .modal-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+  .studio-workspace,
+  .preview-stage,
+  .paper-scaler {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    transform: none !important;
+    width: 210mm !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .resume-sheet {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+  .tpl-modern-sidebar .r-sidebar {
+    min-height: 297mm !important;
+  }
+  .page-break-line {
+    display: none !important;
+  }
+}
+
+</style>
+<link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/resume-craft/" />
+<meta name="description" content="校招/实习/保研/考研复试 10 套 A4 模板，一键压成完美一页，纯本地导出原生矢量 PDF。" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "简页工坊 · 简历与作品集排版", "operatingSystem": "Web Browser", "applicationCategory": "BusinessApplication", "description": "校招/实习/保研/考研复试 10 套 A4 模板，一键压成完美一页，纯本地导出原生矢量 PDF。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}</script>
+
+</head>
+<body data-tier="free">
+  <!-- 顶部工作台导航 -->
+  <header class="studio-topbar">
+    <div class="brand-group">
+      <div class="brand-logo" aria-hidden="true">简</div>
+      <div>
+        <div class="brand-name">简页工坊 <span class="brand-en">ResumeCraft</span></div>
+        <div class="brand-sub">纯本地离线运行 · 零上传隐私保护</div>
+      </div>
+      <span class="tier-badge" id="tierBadge">免费体验版</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="version-bar">
+        <select id="versionSelect" title="切换本地保存的简历版本" aria-label="选择简历版本"></select>
+        <button class="btn-ghost btn-sm" id="btnNewVersion" type="button" title="复制当前简历为新版本">+ 新版本</button>
+        <button class="btn-ghost btn-sm" id="btnDelVersion" type="button" title="删除当前版本">删</button>
+      </div>
+      <button class="btn-ghost btn-sm" id="btnImportJson" type="button" title="导入备份 JSON">导入</button>
+      <button class="btn-ghost btn-sm" id="btnExportJson" type="button" title="导出备份 JSON">备份</button>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+      <button class="btn-ghost btn-sm" id="btnPrivacyMask" type="button" title="隐私脱敏，方便截图分享">隐私打码</button>
+      <button class="btn-accent-soft btn-sm" id="btnOpenActivate" type="button">输入卡密解锁</button>
+      <button class="btn-primary" id="btnExportPdf" type="button">导出矢量 PDF</button>
+    </div>
+  </header>
+
+  <!-- 主三栏工作区 -->
+  <main class="studio-workspace">
+    <!-- 左栏：分模块编辑区 -->
+    <aside class="editor-panel">
+      <nav class="editor-tabs" id="editorTabs" aria-label="简历模块导航">
+        <button class="ed-tab active" data-tab="profile" type="button">基本信息</button>
+        <button class="ed-tab" data-tab="education" type="button">教育背景</button>
+        <button class="ed-tab" data-tab="experience" type="button">实习科研</button>
+        <button class="ed-tab" data-tab="projects" type="button">项目经历</button>
+        <button class="ed-tab" data-tab="awards" type="button">论文荣誉</button>
+        <button class="ed-tab" data-tab="skills" type="button">技能证书</button>
+        <button class="ed-tab" data-tab="sections" type="button">模块排序</button>
+      </nav>
+      <div class="editor-body" id="editorBody"></div>
+    </aside>
+
+    <!-- 中栏：A4 实时预览舞台 -->
+    <section class="preview-stage">
+      <div class="preview-toolbar">
+        <div class="fit-meter" id="fitMeter">
+          <span class="fit-dot ok" id="fitDot"></span>
+          <span id="fitText">检测中...</span>
+        </div>
+        <div class="preview-toolbar-actions">
+          <button class="btn-magic btn-sm" id="btnAutoFit" type="button">一键压成完美一页</button>
+          <button class="btn-ghost btn-sm" id="btnResetLayout" type="button">默认排版</button>
+          <div class="zoom-group">
+            <button class="btn-ghost btn-xs" id="btnZoomOut" type="button" aria-label="缩小预览">−</button>
+            <span id="zoomLabel">92%</span>
+            <button class="btn-ghost btn-xs" id="btnZoomIn" type="button" aria-label="放大预览">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 锁定模板试看提示横幅 -->
+      <div class="lock-preview-banner hidden" id="lockPreviewBanner">
+        <div>
+          <strong id="lockBannerTitle">正在试看高级模板</strong>
+          <span id="lockBannerDesc">当前为实时预览效果，解锁后可无水印导出矢量 PDF。</span>
+        </div>
+        <div class="lock-banner-actions">
+          <button class="btn-ghost btn-sm" id="btnRevertFreeTpl" type="button">切回已解锁模板</button>
+          <button class="btn-primary btn-sm" id="btnUnlockFromBanner" type="button">立即输入卡密解锁</button>
+        </div>
+      </div>
+
+      <div class="paper-scroll">
+        <div class="paper-scaler" id="paperScaler">
+          <div class="resume-sheet tpl-classic-campus" id="resumeSheet">
+            <div class="resume-watermark-diagonal" aria-hidden="true"><span>简页工坊免费体验版</span></div>
+            <div class="resume-watermark" aria-hidden="true">由 简页工坊 ResumeCraft 免费体验版导出 · 解锁永久版即刻去水印</div>
+            <div id="resumeContent"></div>
+            <div class="page-break-line" id="pageBreakLine" hidden>
+              <span>▲ 第一页 A4 底部边界（1123px）— 建议点上方「一键压成完美一页」</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏：模板 / 范文 / ATS体检 & 作品集抽屉 -->
+    <aside class="toolkit-panel">
+      <div class="toolkit-tabs" id="toolkitTabs">
+        <button class="tk-tab active" data-tk="design" type="button">模板样式</button>
+        <button class="tk-tab" data-tk="samples" type="button">范文套用</button>
+        <button class="tk-tab" data-tk="ats" type="button">体检与作品集</button>
+      </div>
+      <div class="toolkit-body" id="toolkitBody"></div>
+    </aside>
+  </main>
+
+  <!-- 激活码弹窗 -->
+  <div class="modal-backdrop hidden" id="activateModal" role="dialog" aria-modal="true" aria-labelledby="activateTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="activateTitle">解锁简页工坊永久版</h2>
+        <button class="modal-close" id="btnCloseActivate" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-sub">
+        采用本地数字签名离线验证，无需登录账号、无需联网上传简历，一次激活永久使用。
+      </p>
+      <div class="tier-compare">
+        <div class="tc-card">
+          <div class="tc-name">基础永久版 <span class="tc-price">¥19.9</span></div>
+          <div class="tc-coupon">首周券后 ¥12.9</div>
+          <ul>
+            <li>导出无水印高清矢量 PDF</li>
+            <li>解锁 6 套校招/实习/开发/金融模板</li>
+            <li>多版本简历本地管理与 JSON 备份</li>
+            <li>附赠双击即用离线备用包</li>
+          </ul>
+        </div>
+        <div class="tc-card tc-pro">
+          <div class="tc-badge">主推</div>
+          <div class="tc-name">旗舰全家桶 <span class="tc-price">¥39.9</span></div>
+          <div class="tc-coupon">首周券后 ¥29.9</div>
+          <ul>
+            <li>包含基础版全部权益 + 全部 10 套模板</li>
+            <li>保研学术 / 考研复试 / 类 LaTeX 英文 CV</li>
+            <li>ATS 与 STAR 满分体检诊断报告</li>
+            <li>一键生成响应式个人作品集网页 (.html)</li>
+          </ul>
+        </div>
+      </div>
+
+      <label class="form-label" for="licenseKeyInput">输入激活码（形如 JY-B-xxx 或 JY-P-xxx）</label>
+      <div class="activate-input-row">
+        <input id="licenseKeyInput" type="text" placeholder="粘贴小红书自动发货给你的激活码..." autocomplete="off" spellcheck="false" />
+        <button class="btn-primary" id="btnVerifyKey" type="button">立即验证激活</button>
+      </div>
+      <div class="activate-msg" id="activateMsg"></div>
+
+      <div class="activate-tip">
+        <strong>还没有激活码？</strong><br />
+        请在小红书搜索「简页工坊」或在对应笔记左下角商品卡拍下，系统自动秒发激活码 + 离线备用包，零等待、永久买断不自动续费。
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF 导出指引弹窗 -->
+  <div class="modal-backdrop hidden" id="printModal" role="dialog" aria-modal="true" aria-labelledby="printTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="printTitle">导出高清矢量 PDF（3 秒搞定）</h2>
+        <button class="modal-close" id="btnClosePrint" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="printTierNotice" class="print-notice"></div>
+      <ol class="print-steps">
+        <li>点击下方「打开打印面板」后，目标打印机选择 <strong>「另存为 PDF」</strong>；</li>
+        <li>纸张尺寸选 <strong>A4</strong>，边距选 <strong>「无」</strong>，缩放保持 <strong>100% / 默认</strong>；</li>
+        <li>展开「更多设置」，务必勾选 <strong>「背景图形」</strong>，确保色块与线条完整输出；</li>
+        <li>保存出的 PDF 为纯矢量文字，HR 招聘系统与导师可正常复制/检索关键词。</li>
+      </ol>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="btnCancelPrint" type="button">再改改内容</button>
+        <button class="btn-primary" id="btnConfirmPrint" type="button">打开打印面板导出 PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    window.__JIANYE_BUILD_CONFIG__ = {"mode": "online", "presetTier": "free", "publicKey": {"qx_hex": "6a7f02101142bdb3f0999cb3007acf56264b9a226ea9a820c2cd24e27589c415", "qy_hex": "872257f04f9e9a5942e60ce6305c16bf3a97585aabc5850896db5af7a1b65581", "curve": "P-256", "version": 1}};
+  </script>
+  <script>
+/* === crypto.js === */
+/* 简页工坊 ResumeCraft - 纯 JS 零依赖 SHA-256 + NIST P-256 ECDSA 离线验签器
+ * 兼容 HTTPS 与 file:// 离线协议，同时支持浏览器 window.JianyeCrypto 与 Node.js CommonJS。
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.JianyeCrypto = factory();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  // ==================== Pure JS SHA-256 ====================
+  const K256 = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ]);
+
+  function rotr(x, n) {
+    return (x >>> n) | (x << (32 - n));
+  }
+
+  function sha256Bytes(input) {
+    const len = input.length;
+    const bitLenHi = Math.floor((len * 8) / 0x100000000);
+    const bitLenLo = (len * 8) >>> 0;
+    const padLen = ((len + 9 + 63) & ~63);
+    const buf = new Uint8Array(padLen);
+    buf.set(input);
+    buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, bitLenHi, false);
+    dv.setUint32(padLen - 4, bitLenLo, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+
+    for (let i = 0; i < padLen; i += 64) {
+      for (let t = 0; t < 16; t++) {
+        w[t] = dv.getUint32(i + t * 4, false);
+      }
+      for (let t = 16; t < 64; t++) {
+        const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let t = 0; t < 64; t++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const temp1 = (h + S1 + ch + K256[t] + w[t]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+
+    const out = new Uint8Array(32);
+    const odv = new DataView(out.buffer);
+    odv.setUint32(0, h0, false); odv.setUint32(4, h1, false);
+    odv.setUint32(8, h2, false); odv.setUint32(12, h3, false);
+    odv.setUint32(16, h4, false); odv.setUint32(20, h5, false);
+    odv.setUint32(24, h6, false); odv.setUint32(28, h7, false);
+    return out;
+  }
+
+  // ==================== NIST P-256 (BigInt) ====================
+  const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
+  const A = P - 3n;
+  const B = 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn;
+  const N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+  const G = [
+    0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n,
+    0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n,
+  ];
+  const MSG_PREFIX = new Uint8Array([
+    74, 73, 65, 78, 89, 69, 45, 69, 67, 68, 83, 65, 45, 80, 50, 53, 54, 45, 86, 49, 124,
+  ]); // "JIANYE-ECDSA-P256-V1|"
+
+  function mod(a, m) {
+    const r = a % m;
+    return r >= 0n ? r : r + m;
+  }
+
+  function modInv(a, m) {
+    let t = 0n, newT = 1n;
+    let r = m, newR = mod(a, m);
+    while (newR !== 0n) {
+      const q = r / newR;
+      [t, newT] = [newT, t - q * newT];
+      [r, newR] = [newR, r - q * newR];
+    }
+    if (r !== 1n) throw new Error("Not invertible");
+    return t < 0n ? t + m : t;
+  }
+
+  function isOnCurve(pt) {
+    if (!pt) return true;
+    const [x, y] = pt;
+    if (x < 0n || x >= P || y < 0n || y >= P) return false;
+    return mod(y * y - (x * x * x + A * x + B), P) === 0n;
+  }
+
+  function pointAdd(p1, p2) {
+    if (!p1) return p2;
+    if (!p2) return p1;
+    const [x1, y1] = p1;
+    const [x2, y2] = p2;
+    let m;
+    if (x1 === x2) {
+      if (mod(y1 + y2, P) === 0n) return null;
+      m = mod((3n * x1 * x1 + A) * modInv(2n * y1, P), P);
+    } else {
+      m = mod((y2 - y1) * modInv(x2 - x1, P), P);
+    }
+    const x3 = mod(m * m - x1 - x2, P);
+    const y3 = mod(m * (x1 - x3) - y1, P);
+    return [x3, y3];
+  }
+
+  function scalarMul(k, pt) {
+    let scalar = mod(k, N);
+    if (scalar === 0n || !pt) return null;
+    let res = null;
+    let add = pt;
+    while (scalar > 0n) {
+      if (scalar & 1n) res = pointAdd(res, add);
+      add = pointAdd(add, add);
+      scalar >>= 1n;
+    }
+    return res;
+  }
+
+  function bytesToBigInt(bytes) {
+    let hex = "0x";
+    for (let i = 0; i < bytes.length; i++) {
+      hex += bytes[i].toString(16).padStart(2, "0");
+    }
+    return BigInt(hex);
+  }
+
+  function base64UrlDecode(str) {
+    if (!/^[A-Za-z0-9\-_]+$/.test(str)) {
+      throw new Error("Invalid base64url characters");
+    }
+    const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    let bin;
+    if (typeof atob === "function") {
+      bin = atob(padded);
+    } else if (typeof Buffer !== "undefined") {
+      return new Uint8Array(Buffer.from(padded, "base64"));
+    } else {
+      throw new Error("No base64 decoder available");
+    }
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function verifyLicenseKey(keyStr, pubKeyHexObj) {
+    const clean = String(keyStr || "").trim().replace(/\s+/g, "");
+    if (!clean) {
+      return { valid: false, tier: "free", serial: null, error: "请输入激活码" };
+    }
+    const firstDash = clean.indexOf("-");
+    const secondDash = firstDash >= 0 ? clean.indexOf("-", firstDash + 1) : -1;
+    if (firstDash < 0 || secondDash < 0) {
+      return { valid: false, tier: "free", serial: null, error: "激活码格式应为 JY-B-xxx 或 JY-P-xxx" };
+    }
+    const prefix = clean.slice(0, firstDash);
+    const tag = clean.slice(firstDash + 1, secondDash);
+    const body = clean.slice(secondDash + 1);
+    if (prefix !== "JY" || (tag !== "B" && tag !== "P")) {
+      return { valid: false, tier: "free", serial: null, error: "激活码前缀不正确，请核对是否完整复制" };
+    }
+    if (!pubKeyHexObj || !pubKeyHexObj.qx_hex || !pubKeyHexObj.qy_hex) {
+      return { valid: false, tier: "free", serial: null, error: "公钥配置缺失，请使用完整版页面" };
+    }
+
+    let raw;
+    try {
+      raw = base64UrlDecode(body);
+    } catch (_err) {
+      return { valid: false, tier: "free", serial: null, error: "激活码字符损坏，请重新复制" };
+    }
+    if (raw.length !== 70) {
+      return { valid: false, tier: "free", serial: null, error: "激活码长度不正确，可能漏复制了字符" };
+    }
+
+    const payload = raw.subarray(0, 6);
+    const version = payload[0];
+    const tierCode = payload[1];
+    const serial =
+      ((payload[2] << 24) >>> 0) + (payload[3] << 16) + (payload[4] << 8) + payload[5];
+
+    if (version !== 1 || (tierCode !== 1 && tierCode !== 2)) {
+      return { valid: false, tier: "free", serial: null, error: "激活码版本或档位无效" };
+    }
+    const expectedTag = tierCode === 1 ? "B" : "P";
+    if (tag !== expectedTag) {
+      return { valid: false, tier: "free", serial: null, error: "激活码档位标记校验失败" };
+    }
+
+    const r = bytesToBigInt(raw.subarray(6, 38));
+    const s = bytesToBigInt(raw.subarray(38, 70));
+    if (r < 1n || r >= N || s < 1n || s >= N) {
+      return { valid: false, tier: "free", serial: null, error: "激活码签名参数无效" };
+    }
+
+    let q;
+    try {
+      q = [BigInt("0x" + pubKeyHexObj.qx_hex), BigInt("0x" + pubKeyHexObj.qy_hex)];
+      if (!isOnCurve(q)) {
+        return { valid: false, tier: "free", serial: null, error: "公钥不在曲线上" };
+      }
+      const msg = new Uint8Array(MSG_PREFIX.length + payload.length);
+      msg.set(MSG_PREFIX, 0);
+      msg.set(payload, MSG_PREFIX.length);
+      const digest = sha256Bytes(msg);
+      const z = mod(bytesToBigInt(digest), N);
+      const w = modInv(s, N);
+      const u1 = mod(z * w, N);
+      const u2 = mod(r * w, N);
+      const pt = pointAdd(scalarMul(u1, G), scalarMul(u2, q));
+      if (!pt || mod(pt[0], N) !== r) {
+        return { valid: false, tier: "free", serial: null, error: "激活码未通过数字签名验证" };
+      }
+    } catch (_err) {
+      return { valid: false, tier: "free", serial: null, error: "本地验证异常，请检查浏览器版本" };
+    }
+
+    return {
+      valid: true,
+      tier: tierCode === 1 ? "basic" : "pro",
+      serial: serial,
+    };
+  }
+
+  return {
+    sha256Bytes,
+    verifyLicenseKey,
+  };
+});
+
+/* === samples.js === */
+/* 简页工坊 ResumeCraft - 10 套高质量真实范文库（校招实习 6 套 + 保研/考研/英文学术 4 套） */
+(function (root) {
+  "use strict";
+
+  const SAMPLE_LIST = [
+    {
+      id: "campus_backend",
+      name: "校招 · Java/后端开发实习生",
+      category: "campus",
+      tier: "free",
+      recommendedTemplate: "classic-campus",
+      recommendedAccent: "#1e40af",
+      summary: "高并发缓存/消息队列项目 + 量化 QPS 与耗时指标",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "林致远",
+          title: "求职意向：Java / Go 后端开发工程师（2027 届校招 / 暑期实习）",
+          phone: "138-0013-8824",
+          email: "linzhiyuan.dev@example.com",
+          location: "上海 · 可随时到岗 / 每周 5 天",
+          links: "github.com/linzhiyuan-dev",
+          tagLine: "中共党员 · 预计 2027.06 毕业 · CET-6 (562)",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "计算机科学与技术本科在读，GPA 前 12%，扎实掌握 Java 并发编程、JVM、MySQL 索引调优与 Redis 缓存架构。两段后端实习/高并发实战经历，注重压测验证与线上稳定性，具备良好的需求拆解与文档沉淀习惯。",
+        },
+        education: [
+          {
+            school: "华东理工大学",
+            degree: "计算机科学与技术 · 本科",
+            period: "2023.09 - 2027.06",
+            location: "上海",
+            highlight: "GPA 3.74 / 4.0（专业排名 14 / 126，前 11%）",
+            details: "主修课程：数据结构与算法(95)、操作系统(92)、计算机网络(94)、数据库系统原理(93)、编译原理(89)\n英语水平：CET-6 562 分；具备流畅阅读英文技术文档与 RFC 规范能力",
+          },
+        ],
+        experience: [
+          {
+            org: "星辰云科技（杭州）",
+            role: "后端开发实习生 · 交易中台组",
+            period: "2026.06 - 2026.09",
+            location: "杭州",
+            bullets: [
+              "重构订单超时自动关单链路，引入 RocketMQ 延迟消息替代高频扫表定时任务，数据库 CPU 峰值下降 42%，关单延迟稳定控制在 1.5s 以内。",
+              "针对大促热点商品查询场景落地「Caffeine 本地缓存 + Redis」两级缓存，并设计布隆过滤器与分布式互斥锁防御穿透/击穿，核心接口 P99 耗时由 186ms 降至 28ms。",
+              "编写 Prometheus + Grafana 接口监控面板及自动化回归用例 36 条，实习期间累计提交 PR 24 个，零线上 P2 及以上故障。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "CampusFlash 校园二手交易高并发秒杀平台",
+            role: "核心后端开发（个人独立完成）",
+            period: "2026.02 - 2026.05",
+            tech: "Spring Boot 3 · Redis · Lua · RabbitMQ · MySQL 8",
+            bullets: [
+              "设计基于「Redis + Lua 原子脚本预扣库存 + 消息队列异步落库」的分层削峰方案，配合数据库乐观锁杜绝超卖，JMeter 压测下吞吐量提升至 4,800 QPS。",
+              "实现令牌桶限流与接口幂等性校验机制（雪花算法 + 唯一索引），在模拟 10,000 并发突发流量时订单成功率达 99.94%，无重复下单。",
+              "完善 Docker Compose 一键部署与压力测试报告，项目在 GitHub 获 160+ Star 并作为学院课程示范工程展示。",
+            ],
+          },
+          {
+            name: "MiniKV 轻量级分布式键值存储引擎",
+            role: "组长（3 人团队）",
+            period: "2025.09 - 2025.12",
+            tech: "Go · gRPC · Raft · LSM-Tree",
+            bullets: [
+              "参考 LSM-Tree 实现 WAL 预写日志、MemTable 跳表与后台异步 Compaction，写入吞吐较原生 SQLite 提升 5.3 倍。",
+              "基于简化 Raft 协议实现 Leader 选举与日志复制，完成 3 节点网络分区容错测试与自动选主恢复验证（恢复耗时 < 600ms）。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "第十六届蓝桥杯全国软件和信息技术专业人才大赛 Java 组省赛一等奖", date: "2026.04", detail: "全国总决赛优秀奖" },
+          { title: "校级一等学业奖学金（连续两年） / 三好学生标兵", date: "2025.10", detail: "GPA 专业前 12%" },
+          { title: "大学生创新创业训练计划（国家级立项）", date: "2025.05", detail: "核心成员 · 结题优秀" },
+        ],
+        skills: [
+          { label: "编程语言", content: "Java（熟悉集合、并发包、JVM 内存模型与 GC 调优）、Go、SQL、Shell" },
+          { label: "中间件与存储", content: "MySQL（索引/事务/MVCC/Explain 调优）、Redis（持久化/集群/Lua）、RocketMQ / RabbitMQ" },
+          { label: "工程与基础", content: "Spring Boot、MyBatis-Plus、Linux 常用排障、Docker、Git、数据结构与计算机网络" },
+        ],
+      },
+    },
+    {
+      id: "campus_intern",
+      name: "通用 · 大二/大三暑期实习",
+      category: "campus",
+      tier: "free",
+      recommendedTemplate: "fresh-accent",
+      recommendedAccent: "#0f766e",
+      summary: "零大厂经历也能脱颖而出，主打项目与校园活动量化包装",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "苏晚晴",
+          title: "求职意向：互联网暑期实习生（运营 / 产品助理 / 项目管理）",
+          phone: "139-0021-4510",
+          email: "suwanqing@example.com",
+          location: "南京 · 暑期可连续实习 3 个月以上",
+          links: "作品集可随简历附上",
+          tagLine: "2028 届本科 · CET-6 (548) · 可快速上手",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "做事有条理、执行力强的理工/经管复合背景本科生。虽无头部大厂实习，但在校期间主导过千人级招新与内容矩阵运营，擅长用 Excel/Python 做基础数据复盘，习惯以「目标-动作-结果」推动跨团队协作落地。",
+        },
+        education: [
+          {
+            school: "南京农业大学",
+            degree: "信息管理与信息系统 · 本科",
+            period: "2024.09 - 2028.06",
+            location: "南京",
+            highlight: "GPA 3.68 / 4.0（前 15%） · 校级二等奖学金",
+            details: "主修课程：管理学、统计学、Python 数据分析、数据库应用、市场营销学、项目管理\n语言证书：CET-4 (586)、CET-6 (548)、计算机二级 MS Office 优秀",
+          },
+        ],
+        experience: [
+          {
+            org: "校新媒体中心 · 内容运营部",
+            role: "副部长（统筹 12 人团队）",
+            period: "2025.09 - 2026.06",
+            location: "南京",
+            bullets: [
+              "搭建「选题库—脚本模板—AB 封面测试—48h 数据复盘」标准化生产 SOP，公众号月均推文打开率从 8.4% 提升至 15.2%，净增关注粉丝 4,300+。",
+              "策划「期末复习攻略」「保研经验谈」等 6 期专题系列，单篇最高阅读量突破 2.8 万，转发收藏比达 18.6%。",
+            ],
+          },
+          {
+            org: "青藤教育咨询（本地工作室）",
+            role: "兼职活动执行助理",
+            period: "2026.01 - 2026.03",
+            location: "南京",
+            bullets: [
+              "协助推进寒假线上公开课 5 场，负责社群预热文案、签到核销与课后问卷整理，累计覆盖学员 1,200+，到课率提升 19%。",
+              "使用 Excel 数据透视表自动统计渠道转化漏斗，帮助负责人识别 2 个低效投放群组并优化推广话术。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "校园闲置流转与活动信息聚合问卷调研项目",
+            role: "项目负责人",
+            period: "2025.11 - 2026.01",
+            tech: "问卷星 · Excel · Figma 低保真原型",
+            bullets: [
+              "面向 3 所高校发放并回收有效问卷 642 份，通过交叉分析提炼出「信息分散、信任成本高、履约麻烦」3 大核心痛点。",
+              "产出 12 页用户洞察报告与 6 个高优先级功能原型页面，获学院创新创业模拟赛二等奖。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "全国大学生电子商务「创新、创意及创业」挑战赛校赛一等奖", date: "2026.04", detail: "负责商业计划书与答辩 PPT" },
+          { title: "校级二等学业奖学金 / 优秀学生干部", date: "2025.11", detail: "专业综合测评前 15%" },
+        ],
+        skills: [
+          { label: "办公与分析", content: "精通 Excel（VLOOKUP、数据透视表、基础看板）、PPT 汇报排版、Word 长文档规范" },
+          { label: "内容与工具", content: "秀米/135 排版、Canva/Figma 基础原型、剪映短视频粗剪、XMind 流程梳理" },
+          { label: "技术基础", content: "了解 Python Pandas 数据清洗与 SQL 基础查询（SELECT/JOIN/GROUP BY）" },
+        ],
+      },
+    },
+    {
+      id: "campus_frontend",
+      name: "校招 · 前端 / 全栈开发工程师",
+      category: "campus",
+      tier: "basic",
+      recommendedTemplate: "tech-elite",
+      recommendedAccent: "#0284c7",
+      summary: "TypeScript/React/性能优化与工程化实践亮点",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "陈屿",
+          title: "求职意向：前端开发工程师 / 全栈实习生（React / Vue / TS）",
+          phone: "136-0098-7741",
+          email: "chenyu.fe@example.com",
+          location: "深圳 / 广州 · 2027 届",
+          links: "github.com/chenyu-ui · chenyu.design",
+          tagLine: "CET-6 (551) · 开源组件库贡献者",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "专注于高性能 Web 交互与前端工程化，熟练使用 React 18、Vue 3 与 TypeScript。拥有中后台复杂表单、可视化大屏与首屏性能优化实战经验，追求像素级 UI 还原与可维护代码质量。",
+        },
+        education: [
+          {
+            school: "华南理工大学",
+            degree: "软件工程 · 本科",
+            period: "2023.09 - 2027.06",
+            location: "广州",
+            highlight: "GPA 3.71 / 4.0（前 15%）",
+            details: "主修课程：Web 前端工程、数据结构、操作系统、人机交互、计算机图形学基础",
+          },
+        ],
+        experience: [
+          {
+            org: "微光协同办公（SaaS 团队）",
+            role: "前端开发实习生",
+            period: "2026.05 - 2026.09",
+            location: "深圳",
+            bullets: [
+              "主导文档协作平台「大纲表格视图」模块重构，引入虚拟滚动与增量 Diff 渲染，5,000 行数据下滚动帧率由 24 FPS 提升至稳定 58 FPS。",
+              "推进 Vite 打包优化（按需分包、图片 WebP 化、预加载关键 CSS），首屏 LCP 从 3.4s 缩短至 1.2s，核心页面 JS 体积降低 38%。",
+              "封装 14 个通用业务 Hook 与 TypeScript 类型声明，并补充 Vitest 单元测试，团队复用率超过 80%。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "SnapDeck 离线 Markdown 演示文稿编辑器",
+            role: "独立作者",
+            period: "2026.01 - 2026.04",
+            tech: "React 18 · TypeScript · Zustand · Vite · Tailwind CSS",
+            bullets: [
+              "实现实时双栏分屏预览、自定义 CSS 主题切换、快捷键翻页及零依赖矢量 PDF 打印导出。",
+              "采用 Web Worker 异步解析超大文档语法高亮，主线程输入延迟稳定低于 16ms。",
+            ],
+          },
+          {
+            name: "CampusMap 校园活动与教室空闲查询 H5",
+            role: "前端负责人",
+            period: "2025.09 - 2025.12",
+            tech: "Vue 3 · Pinia · ECharts · PWA",
+            bullets: [
+              "支持离线缓存课表数据与按楼栋/节次秒级筛选，累计服务校内同学 3,600+ 人次，日活跃峰值 680+。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "中国高校计算机大赛微信小程序应用开发赛华南赛区二等奖", date: "2026.05", detail: "负责全部前端架构与交互" },
+          { title: "校级优秀共青团员 / 学院学业奖学金", date: "2025.10", detail: "连续两年获奖" },
+        ],
+        skills: [
+          { label: "核心栈", content: "HTML5、CSS3（Flex/Grid/打印样式）、JavaScript (ES2023)、TypeScript、React 18、Vue 3" },
+          { label: "工程化", content: "Vite、Webpack、ESLint/Prettier、Git 工作流、Vitest 单元测试、Node.js 基础" },
+          { label: "性能与体验", content: "Core Web Vitals 优化、浏览器缓存与事件循环、响应式设计、无障碍与暗色模式" },
+        ],
+      },
+    },
+    {
+      id: "campus_pm",
+      name: "校招 · 互联网产品经理",
+      category: "campus",
+      tier: "basic",
+      recommendedTemplate: "modern-sidebar",
+      recommendedAccent: "#7c3aed",
+      summary: "B/C 端需求洞察、留存转化指标与完整商业闭环",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "周明澈",
+          title: "求职意向：产品经理（校招 / 策略·AI 应用·SaaS 方向）",
+          phone: "135-0076-2190",
+          email: "zhoumingche.pm@example.com",
+          location: "北京 · 2027 届",
+          links: "个人产品分析博客 / 12 篇拆解文章",
+          tagLine: "CET-6 (579) · 熟悉 SQL/Python 分析",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "具备「用户洞察—数据验证—原型落地—迭代复盘」全链路思维的产品新人。关注效率工具与 AI 辅助工作流赛道，擅长通过 SQL 漏斗分析定位问题，推动研发与设计高效协作。",
+        },
+        education: [
+          {
+            school: "北京邮电大学",
+            degree: "电子商务（技术与管理方向）· 本科",
+            period: "2023.09 - 2027.06",
+            location: "北京",
+            highlight: "GPA 3.79 / 4.0（前 10%）",
+            details: "主修课程：产品设计、统计学、数据库原理、机器学习导论、网络经济学",
+          },
+        ],
+        experience: [
+          {
+            org: "智策办公科技（AI SaaS 独角兽）",
+            role: "产品经理实习生 · 增长与留存组",
+            period: "2026.05 - 2026.09",
+            location: "北京",
+            bullets: [
+              "主导新手引导流程改版：通过 SQL 拆解注册后 24 小时流失节点，砍掉 2 个冗余配置步并上线行业模板一键套用，新客首日核心动作激活率提升 14.6%。",
+              "独立负责「周报自动总结」小功能 PRD 撰写、埋点设计与灰度 AB 实验（覆盖 20% 活跃用户），推动次周留存提升 3.8 个百分点。",
+              "定期输出 10+ 份竞品迭代周报与 18 例用户深访纪要，协助主 PM 确定 Q4 付费墙权益分层方案。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "研途伴侣 · 考研复试问答练习小程序（从 0 到 1）",
+            role: "产品负责人",
+            period: "2025.12 - 2026.04",
+            tech: "Figma · SQL · Prompt 流程设计",
+            bullets: [
+              "完成 32 位一战/上岸学长深访，锁定「专业课口头表达卡壳」「英语追问焦虑」两项高频痛点。",
+              "规划「限时模拟提问 + 关键词评分 + 复盘错题本」MVP，校内社群冷启动两周获取自然注册用户 1,450+，次日留存 36%。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "全国大学生互联网+创新创业大赛北京市铜奖", date: "2026.06", detail: "项目产品与商业模式主笔" },
+          { title: "校级一等学业奖学金", date: "2025.10", detail: "专业综合排名前 10%" },
+        ],
+        skills: [
+          { label: "产品方法", content: "需求池管理、PRD 撰写、用户访谈、AB 实验设计、埋点规划、竞品与商业模式拆解" },
+          { label: "工具矩阵", content: "Figma / Axure 原型、XMind、飞书多维表格、SQL（Window Functions）、Excel、Python 绘图" },
+          { label: "英语与表达", content: "CET-6 579；逻辑清晰，具备面向技术/业务双方的跨团队推进经验" },
+        ],
+      },
+    },
+    {
+      id: "campus_ops",
+      name: "校招 · 新媒体 / 内容增长运营",
+      category: "campus",
+      tier: "basic",
+      recommendedTemplate: "product-ops",
+      recommendedAccent: "#e11d48",
+      summary: "小红书/公众号爆文矩阵、涨粉转化与 ROI 复盘",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "许知夏",
+          title: "求职意向：内容运营 / 增长运营 / 电商运营（2027 届）",
+          phone: "137-0054-8321",
+          email: "xuzhixia.ops@example.com",
+          location: "杭州 / 上海",
+          links: "小红书个人矩阵累计 1.8w 粉（可展示后台截图）",
+          tagLine: "网感敏锐 · 擅长数据驱动内容复盘",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "重度内容平台创作者与数据型运营新人，独立从 0 起号运营垂直学习效率账号，掌握小红书 SEO 搜索流量与爆文拆解方法论，兼具视觉审美与活动转化落地能力。",
+        },
+        education: [
+          {
+            school: "浙江传媒学院",
+            degree: "网络与新媒体 · 本科",
+            period: "2023.09 - 2027.06",
+            location: "杭州",
+            highlight: "GPA 3.76 / 4.0（前 8%） · 国家励志奖学金",
+            details: "主修课程：新媒体营销、内容策划、数据分析与可视化、广告心理学、视觉传达基础",
+          },
+        ],
+        experience: [
+          {
+            org: "橙子优选电商工作室",
+            role: "小红书内容运营实习生",
+            period: "2026.04 - 2026.08",
+            location: "杭州",
+            bullets: [
+              "负责文具/桌面效率品类搜索词矩阵布局，累计输出笔记 96 篇，其中千赞爆文 11 篇、百赞笔记 34 篇，笔记自然点击率均值达 11.8%（超行业均值 4.2pp）。",
+              "搭建「标题钩子 × 首图模板 × 评论区置顶引导」AB 测试表，带动店铺挂车商品访客数环比增长 68%，单月自然流 GMV 突破 ¥42,000。",
+              "对接 25 位腰尾部 KOC 寄拍与脚本审核，优化 Brief 模板使单篇合作产出效率提升 40%。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "个人小红书账号「夏天的效率笔记」从 0 到 1.8w 粉",
+            role: "独立主理人",
+            period: "2025.03 - 至今",
+            tech: "Figma · Canva · 剪映 · 飞书表格",
+            bullets: [
+              "聚焦大学生简历、期末备考与效率工具干货，最高单篇获赞 1.4 万、收藏 2.1 万，累计总赞藏突破 13 万。",
+              "建立 200+ 爆款选题词库与标准化封面规范，实现周更 4 篇不断更。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "全国大学生广告艺术大赛省赛二等奖（文案策划类）", date: "2025.09", detail: "独立完成脚本与投放策略" },
+          { title: "国家励志奖学金 / 校级三好学生", date: "2025.11", detail: "专业综合排名第 6" },
+        ],
+        skills: [
+          { label: "平台运营", content: "小红书 SEO 布局与商品卡转化、公众号选题策划、社群私域 SOP 与转化活动执行" },
+          { label: "视觉与剪辑", content: "Canva/Figma 排版作图、PS 基础修图、剪映口播/图文轮播视频制作" },
+          { label: "数据复盘", content: "精通 Excel 漏斗表、点击率/互动率/藏赞比归因分析、基础 SQL 查询" },
+        ],
+      },
+    },
+    {
+      id: "campus_finance",
+      name: "校招 · 财务 / 审计 / 券商行研",
+      category: "campus",
+      tier: "basic",
+      recommendedTemplate: "finance-consulting",
+      recommendedAccent: "#0f172a",
+      summary: "极简沉稳投行风，突出证书、建模与底稿严谨度",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "沈嘉言",
+          title: "求职意向：财务分析 / 审计 / 行业研究（2027 届应届生）",
+          phone: "138-0032-6619",
+          email: "shenjiayan.fin@example.com",
+          location: "上海 · 可接受短期出差",
+          links: "CPA 已通过 2 科（会计 / 财管）",
+          tagLine: "IELTS 7.0 · 熟练 Wind / Excel 建模",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "财经院校会计学高绩点学生，已通过 CPA 会计与财务成本管理，兼具券商研究所行研与事务所审计双段实习经历。对三张财务报表勾稽关系、DCF/可比估值及行业数据整理有扎实功底，严谨细心。",
+        },
+        education: [
+          {
+            school: "上海财经大学",
+            degree: "会计学（ACCA 方向）· 本科",
+            period: "2023.09 - 2027.06",
+            location: "上海",
+            highlight: "GPA 3.82 / 4.0（专业前 8%） · 一等人民奖学金",
+            details: "核心课程：中级财务会计(96)、公司金融(94)、审计学(92)、财务报表分析(95)、计量经济学(90)\n资格考试：CPA 通过 2 科（会计、财管）；IELTS 7.0（L7.5 / R8.0）；证券从业资格",
+          },
+        ],
+        experience: [
+          {
+            org: "某头部券商研究所 · 消费行业组",
+            role: "行业研究实习生",
+            period: "2026.06 - 2026.09",
+            location: "上海",
+            bullets: [
+              "协助撰写《现制茶饮与轻食连锁出海趋势》深度报告（48 页），独立负责 Wind 与国家统计局底层数据清洗及 18 张对比图表制作。",
+              "搭建 3 家可比上市公司财务预测与 DCF 估值模型，覆盖营收拆分、毛利率敏感性及自由现金流测算，模型被首席分析师直接采纳用于路演 PPT。",
+              "参与 6 场上市公司业绩交流会与专家访谈，平均 2 小时内完成高质量纪要提炼与核心预期差标记。",
+            ],
+          },
+          {
+            org: "华兴会计师事务所（特殊普通合伙）",
+            role: "年审实习生",
+            period: "2026.01 - 2026.02",
+            location: "上海",
+            bullets: [
+              "独立负责货币资金、应收账款与期间费用等 4 个科目实质性程序底稿编制及银行函证追踪，累计核对凭证 420+ 张，零错漏返工。",
+              "使用 Excel 编写自动对账公式，协助项目组将抽凭核对耗时缩短约 35%。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "新能源产业链上市公司研发投入与盈利质量实证分析",
+            role: "团队负责人",
+            period: "2025.09 - 2025.12",
+            tech: "Stata · Python · Wind 数据库",
+            bullets: [
+              "整理 2019–2024 年 86 家样本企业面板数据，完成固定效应回归与稳健性检验，产出 1.5 万字课程论文获 96 分（年级第 1）。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "全国大学生财会案例分析大赛华东赛区二等奖", date: "2026.05", detail: "负责估值与风险敏感性分析" },
+          { title: "上海财经大学一等学业奖学金 / 优秀学生", date: "2025.10", detail: "连续两年专业前 10%" },
+        ],
+        skills: [
+          { label: "财务与建模", content: "熟练三张报表分析、DCF/PE/EV-EBITDA 估值模型、审计底稿编制与企业会计准则" },
+          { label: "数据工具", content: "精通 Wind / 同花顺 iFinD、Excel（宏基础/动态数组/建模）、PowerPoint 投行排版、Stata、SQL" },
+          { label: "证书与语言", content: "CPA（2/6 会计+财管）、证券从业资格、IELTS 7.0、CET-6 618" },
+        ],
+      },
+    },
+    {
+      id: "baoyan_cs",
+      name: "保研夏令营 · 理工/计算机学术版",
+      category: "academic",
+      tier: "pro",
+      recommendedTemplate: "baoyan-academic",
+      recommendedAccent: "#1e3a8a",
+      summary: "严格对齐清北华五导师视角：GPA排名+科研论文+核心课程+竞赛",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "陆景行",
+          title: "推免申请意向：人工智能 / 计算机系统结构（直博 / 学硕）",
+          phone: "139-0088-5102",
+          email: "lujingxing.ac@example.com",
+          location: "西安 · 具备夏令营/预推免全时段参营条件",
+          links: "github.com/lujx-research · Google Scholar",
+          tagLine: "GPA 3.91/4.0 (2/118) · CCF-B 一作在投",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "拟申请 2027 级推免研究生。本科综合成绩专业前 2%，核心数理与计算机课程均分 93+。拥有两年实验室科研训练经历，聚焦高效大语言模型推理与边缘端量化部署，已发表 EI 会议论文 1 篇、CCF-B 类会议在投 1 篇（导师外第一作者）。",
+        },
+        education: [
+          {
+            school: "西北工业大学",
+            degree: "计算机科学与技术（拔尖实验班）· 工学学士",
+            period: "2023.09 - 2027.06",
+            location: "西安",
+            highlight: "GPA 3.91 / 4.00（排名 2 / 118，前 1.7%） · 已确认保研资格",
+            details: "核心课程：高等数学(98)、线性代数(96)、概率论与数理统计(95)、数据结构与算法(97)、操作系统(94)、机器学习(96)、最优化方法(93)\n英语水平：CET-4 (632)、CET-6 (596)、IELTS 7.0（口语 6.5，可全英文汇报学术论文）",
+          },
+        ],
+        experience: [
+          {
+            org: "智能计算与系统实验室（导师：XXX 教授）",
+            role: "本科科研助理（大二起连续进组 20 个月）",
+            period: "2024.11 - 至今",
+            location: "西安",
+            bullets: [
+              "提出面向长上下文推理的「自适应混合精度 KV-Cache 压缩策略」，在不显著损毁 perplexity（增幅 < 0.08）前提下将显存占用降低 51.4%，单卡吞吐提升 1.82×。",
+              "独立负责实验框架搭建（PyTorch + Triton 自定义算子）、消融实验设计与英文论文撰写，成果已投稿至 CCF-B 类国际会议（审稿中）。",
+              "协助导师维护组内开源 Benchmark 代码库，指导 2 名低年级本科生完成复现与实验脚本编写。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "面向物联网终端的轻量化视觉异常检测模型剪枝研究",
+            role: "国家级大创项目负责人",
+            period: "2025.04 - 2026.03",
+            tech: "PyTorch · ONNX · TensorRT · Jetson Orin",
+            bullets: [
+              "设计通道敏感度感知的结构化剪枝算法，模型参数量压缩 64%，在 Jetson 边缘板上推理延时由 41ms 降至 14ms。",
+              "项目以「优秀」等级结题，相关成果发表于 IEEE 国际会议（EI 检索，第一作者）并申请国家发明专利 1 项。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "【论文】J. Lu et al. Adaptive Mixed-Precision KV-Cache Compression for Long-Context LLMs", date: "2026.06", detail: "CCF-B 在投 · 第一作者" },
+          { title: "【论文】J. Lu et al. Channel-Aware Structured Pruning for Edge Anomaly Detection", date: "2025.12", detail: "EI 会议收录 · 第一作者" },
+          { title: "国家奖学金（连续两年，2024–2025 / 2025–2026）", date: "2025.11", detail: "学院综合测评第 1 名" },
+          { title: "美国大学生数学建模竞赛（MCM/ICM）F 奖（特等奖提名）", date: "2026.02", detail: "队长 · 建模与论文撰写" },
+          { title: "ICPC 国际大学生程序设计竞赛区域赛银牌", date: "2025.11", detail: "负责图论与动态规划题" },
+        ],
+        skills: [
+          { label: "科研与框架", content: "PyTorch、Triton、CUDA 基础、HuggingFace、LaTeX 学术写作、Zotero 文献管理" },
+          { label: "编程与系统", content: "Python、C++17、Linux 集群与 Slurm 调度、Docker、Git、Shell" },
+          { label: "研究兴趣", content: "高效大模型推理（LLM Systems）、模型量化剪枝、端侧多模态部署" },
+        ],
+      },
+    },
+    {
+      id: "baoyan_econ",
+      name: "保研夏令营 · 经管/人文社科版",
+      category: "academic",
+      tier: "pro",
+      recommendedTemplate: "baoyan-academic",
+      recommendedAccent: "#7f1d1d",
+      summary: "典雅学术绛红配色，突出绩点排名、课题调研与论文成果",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "温舒桐",
+          title: "推免申请意向：应用经济学 / 公共管理 / 新闻传播（学硕 / 专硕）",
+          phone: "136-0043-9087",
+          email: "wenshutong.ac@example.com",
+          location: "武汉 · 可线下参加全国夏令营面试",
+          links: "学术代表作摘要及工作论文可随材料附送",
+          tagLine: "GPA 3.93/4.0 (1/84) · CSSCI 扩展刊合作发表",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "经济学拔尖人才基地班在读，连续三年综合测评第 1 名。具备扎实的计量经济学与因果推断实证训练，关注数字经济与区域可持续发展议题，具备独立田野调研与英文文献综述能力。",
+        },
+        education: [
+          {
+            school: "中南财经政法大学",
+            degree: "经济学（文澜拔尖班）· 经济学学士",
+            period: "2023.09 - 2027.06",
+            location: "武汉",
+            highlight: "GPA 3.93 / 4.00（排名 1 / 84，前 1.2%） · 加权均分 93.6",
+            details: "核心课程：微观经济学(97)、宏观经济学(95)、计量经济学(96)、产业经济学(94)、统计学(96)、高等数学(95)\n英语能力：CET-6 614 分、IELTS 7.5（阅读 8.5 / 写作 7.0）",
+          },
+        ],
+        experience: [
+          {
+            org: "国家社会科学基金重点项目课题组（导师：XXX 教授）",
+            role: "核心科研助理",
+            period: "2025.03 - 至今",
+            location: "武汉",
+            bullets: [
+              "负责 2013–2024 年全国 284 个地级市数字基础设施与绿色创新面板数据匹配清洗（样本量 3,400+ 行），建立可复现 Stata Do-file 归档流程。",
+              "基于多期 DID 与工具变量法完成核心实证回归、平行趋势检验与安慰剂检验，撰写文献综述与机制分析初稿 1.8 万字。",
+              "参与课题组在鄂湘两省 6 县市的实地政务访谈调研，整理半结构化访谈稿 4.5 万字。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "《数字普惠金融是否缩小了县域城乡收入差距？》工作论文",
+            role: "独立作者",
+            period: "2025.10 - 2026.05",
+            tech: "Stata 18 · R · LaTeX · ArcGIS 空间计量",
+            bullets: [
+              "利用空间杜宾模型揭示相邻县域间存在显著正向溢出效应，研究结论入选「中国青年经济学者论坛」并作分会场汇报。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "【论文】《数字治理赋能基层减负的组态路径研究》", date: "2026.03", detail: "CSSCI 扩展版期刊 · 第二作者（导师一作）" },
+          { title: "国家奖学金 / 湖北省优秀大学生候选人", date: "2025.11", detail: "综合排名 1/84" },
+          { title: "「挑战杯」全国大学生课外学术科技作品竞赛省赛特等奖", date: "2025.08", detail: "核心撰稿人 · 负责实证部分" },
+          { title: "全国大学生市场调查与分析大赛国家一等奖", date: "2025.05", detail: "队长" },
+        ],
+        skills: [
+          { label: "实证与软件", content: "精通 Stata（DID/IV/PSM/空间计量）、R 语言绘图、Python 基础文本分析、ArcGIS、SPSS" },
+          { label: "数据库与排版", content: "Wind、CSMAR、EPS、中国统计年鉴、知网/Web of Science 文献计量、LaTeX 规范排版" },
+          { label: "研究方向", content: "数字经济、产业政策评估、区域发展与因果推断" },
+        ],
+      },
+    },
+    {
+      id: "kaoyan_retest",
+      name: "考研复试 / 调剂高通过率版",
+      category: "academic",
+      tier: "pro",
+      recommendedTemplate: "kaoyan-retest",
+      recommendedAccent: "#065f46",
+      summary: "导师 5 秒抓重点：初试成绩栏醒目置顶 + 本科核心课 + 毕设科研潜力",
+      data: {
+        lang: "zh",
+        profile: {
+          name: "顾言琛",
+          title: "拟报考 / 复试专业：电子信息（人工智能方向） · 初试总分 386",
+          phone: "135-0019-7432",
+          email: "guyanchen.ky@example.com",
+          location: "成都 · 一志愿复试 / 随时可线上或线下参加面试",
+          links: "本科毕业设计源码：github.com/guyanchen-grad",
+          tagLine: "政治 72 | 英语一 76 | 数学一 126 | 专业课 112",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "初试总分 386 分（数学一 126 / 专业课 112），具备扎实的数理基础与工程动手能力。本科无顶尖论文但有完整的毕业设计、学科竞赛与工程实践闭环，态度踏实、执行力强，读研期间可立即投入实验室代码开发与实验复现工作。",
+        },
+        education: [
+          {
+            school: "西南交通大学（或替换为本科院校）",
+            degree: "自动化 · 工学学士",
+            period: "2022.09 - 2026.06",
+            location: "成都",
+            highlight: "初试成绩：总分 386（政治 72 · 英语一 76 · 数学一 126 · 专业课 112）",
+            details: "本科成绩：GPA 3.62 / 4.0（前 22%） · 英语水平：CET-4 (589)、CET-6 (521)\n高分主修课程：高等数学(94)、线性代数(92)、信号与系统(91)、自动控制原理(95)、C 语言程序设计(96)",
+          },
+        ],
+        experience: [
+          {
+            org: "本科毕业设计（导师评分：优秀论文候选）",
+            role: "独立完成 · 基于改进 YOLOv8 的光伏板表面缺陷检测系统",
+            period: "2025.11 - 2026.05",
+            location: "成都",
+            bullets: [
+              "针对小目标漏检痛点，在颈部网络引入轻量级注意力机制并优化 CIoU 损失函数，在公开光伏缺陷数据集上 mAP@0.5 从 86.2% 提升至 91.7%。",
+              "完成 PyQt5 可视化检测界面与模型量化导出，单帧检测耗时 18ms，已通过导师中期优秀验收。",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "全国大学生智能汽车竞赛（室内视觉导航组）",
+            role: "算法与控制核心成员",
+            period: "2024.09 - 2025.07",
+            tech: "C++ · OpenCV · STM32 · PID 控制",
+            bullets: [
+              "负责摄像头畸变矫正、赛道边缘识别与分段 PID 闭环调参，小车稳定巡航速度提升 28%，最终获西部赛区二等奖。",
+            ],
+          },
+          {
+            name: "课程实验：Linux 多线程高并发日志收集工具",
+            role: "组长",
+            period: "2024.03 - 2024.06",
+            tech: "C++11 · POSIX 线程 · 环形缓冲区",
+            bullets: [
+              "实现异步双缓冲日志写入机制与简单线程池，解决高频率日志打印阻塞主业务线程的问题，通过全部压测用例。",
+            ],
+          },
+        ],
+        awards: [
+          { title: "全国大学生智能汽车竞赛西部赛区二等奖", date: "2025.07", detail: "负责视觉识别与控制调参" },
+          { title: "全国大学生数学建模竞赛省赛二等奖", date: "2024.11", detail: "负责 Python 建模求解" },
+          { title: "校级二等学业奖学金 / 优秀毕业生候选", date: "2025.10", detail: "无挂科记录" },
+        ],
+        skills: [
+          { label: "编程与框架", content: "熟练 Python、C/C++、PyTorch、OpenCV、MATLAB 仿真；了解 Git 与 Linux 基本操作" },
+          { label: "英语与读研规划", content: "已养成阅读 IEEE/arXiv 英文文献习惯；入学前计划提前完成组内指定基线代码复现与数学补充" },
+          { label: "个人特质", content: "代码规范、作息规律、抗压能力强，愿意踏实做好实验数据整理与工程支撑" },
+        ],
+      },
+    },
+    {
+      id: "academic_en",
+      name: "English Academic CV (LaTeX-Style)",
+      category: "academic",
+      tier: "pro",
+      recommendedTemplate: "latex-cv-en",
+      recommendedAccent: "#111827",
+      summary: "Classic Computer Modern serif CV for graduate admission & overseas labs",
+      data: {
+        lang: "en",
+        profile: {
+          name: "Alex (Zhiheng) Wang",
+          title: "B.Eng. Candidate in Computer Science · Prospective M.S./Ph.D. Applicant",
+          phone: "+86 138-0010-2026",
+          email: "zhiheng.wang@example.edu.cn",
+          location: "Beijing, China",
+          links: "github.com/zhiheng-wang · scholar.google.com/zhiheng",
+          tagLine: "GPA 3.92/4.00 (Rank 3/140) · TOEFL 108",
+          avatar: "",
+          showAvatar: false,
+          summary:
+            "Senior undergraduate researching efficient machine learning systems and structured reasoning. First-author paper under review at NeurIPS Workshop / ACL Findings with open-source PyTorch artifacts. Seeking research-oriented graduate opportunities starting Fall 2027.",
+        },
+        education: [
+          {
+            school: "Beihang University (BUAA)",
+            degree: "B.Eng. in Computer Science and Engineering",
+            period: "Sep 2023 – Jun 2027 (Expected)",
+            location: "Beijing, China",
+            highlight: "GPA: 3.92 / 4.00 (Rank: 3 / 140, Top 2.1%) · National Scholarship",
+            details: "Selected Coursework: Algorithms (98), Operating Systems (95), Machine Learning (97), Linear Algebra (96), Probability & Statistics (95)\nStandardized Tests: TOEFL iBT 108 (R30 / L28 / S24 / W26); GRE 328 (V158 / Q170 / AW4.5)",
+          },
+        ],
+        experience: [
+          {
+            org: "Reliable AI & Systems Lab, Beihang University",
+            role: "Undergraduate Research Assistant (Advisor: Prof. L. Zhang)",
+            period: "Oct 2024 – Present",
+            location: "Beijing, China",
+            bullets: [
+              "Proposed Sparse-Route Speculative Decoding for long-chain reasoning models, achieving a 1.74× wall-clock speedup on GSM8K and MATH benchmarks with zero accuracy degradation.",
+              "Implemented custom Triton kernels and reproducible evaluation pipelines in PyTorch; open-sourced repository reaching 240+ GitHub stars.",
+              "Co-authored technical documentation and mentored two junior undergraduates on ablation experiments across 8×A800 GPU nodes.",
+            ],
+          },
+        ],
+        projects: [
+          {
+            name: "LiteEval: Lightweight Reproducible Benchmark Suite for Small LMs",
+            role: "Lead Developer",
+            period: "Jan 2026 – May 2026",
+            tech: "Python · PyTorch · vLLM · Docker",
+            bullets: [
+              "Unified 12 reasoning and coding benchmarks behind a single YAML runner with deterministic seeding, cutting evaluation setup time by 60%.",
+            ],
+          },
+        ],
+        awards: [
+          { title: "[Under Review] Z. Wang, L. Zhang. Sparse-Route Speculative Decoding for Efficient Reasoning", date: "2026", detail: "First Author" },
+          { title: "[Published] Z. Wang et al. Token-Budgeted Verification on Edge Devices", date: "2025", detail: "IEEE ICME Workshop (Oral)" },
+          { title: "National Scholarship, Ministry of Education of China (Top 1%)", date: "2025", detail: "Merit-based" },
+          { title: "ACM-ICPC Asia Regional Contest — Silver Medal", date: "2025", detail: "Team Captain" },
+        ],
+        skills: [
+          { label: "Programming", content: "Python, C++17, CUDA/Triton (working), SQL, Bash, LaTeX, Git" },
+          { label: "ML & Systems", content: "PyTorch, HuggingFace Transformers, vLLM, DeepSpeed, Slurm, Linux profiling" },
+          { label: "Languages", content: "Mandarin Chinese (Native), English (Fluent — TOEFL 108, GRE 328)" },
+        ],
+      },
+    },
+  ];
+
+  const TEMPLATE_META = [
+    { id: "classic-campus", name: "经典校招蓝", tier: "free", tag: "通用首选", desc: "HR 最熟悉的结构化单栏排版，打印极其稳妥", accent: "#1e40af" },
+    { id: "fresh-accent", name: "清新实习版", tier: "free", tag: "青春简洁", desc: "柔和徽章与清晰层级，适合大二/大三暑期实习", accent: "#0f766e" },
+    { id: "tech-elite", name: "大厂极客开发版", tier: "basic", tag: "技术岗", desc: "高信息密度，突出 GitHub、技术栈与量化指标", accent: "#0284c7" },
+    { id: "modern-sidebar", name: "双栏视觉现代版", tier: "basic", tag: "产品/设计", desc: "左栏联系与技能矩阵 + 右栏核心战绩，辨识度极高", accent: "#7c3aed" },
+    { id: "product-ops", name: "增长运营活力版", tier: "basic", tag: "运营/市场", desc: "顶部视觉头卡 + 醒目数据标签，一眼抓住核心 ROI", accent: "#e11d48" },
+    { id: "finance-consulting", name: "投行财会沉稳版", tier: "basic", tag: "金融/咨询", desc: "经典黑白深灰衬线风，高度契合券商与四大会计所", accent: "#0f172a" },
+    { id: "baoyan-academic", name: "保研夏令营学术版", tier: "pro", tag: "保研爆款", desc: "置顶绩点排名与代表作论文栏，严格贴合导师审阅习惯", accent: "#1e3a8a" },
+    { id: "latex-cv-en", name: "类 LaTeX 学术 CV", tier: "pro", tag: "免装环境", desc: "复刻经典 Computer Modern 学术排版，中英文皆高级", accent: "#111827" },
+    { id: "kaoyan-retest", name: "考研复试调剂专属", tier: "pro", tag: "导师最爱", desc: "初试四科分数醒目置顶，放大高分课程与毕设潜力", accent: "#065f46" },
+    { id: "executive-minimal", name: "极简高密一页旗舰", tier: "pro", tag: "全能高阶", desc: "瑞士网格留白美学，轻松容纳 2 页干货压进完美 1 页", accent: "#334155" },
+  ];
+
+  root.JianyeSamples = {
+    SAMPLE_LIST,
+    TEMPLATE_META,
+    getSampleById: function (id) {
+      return SAMPLE_LIST.find((s) => s.id === id) || SAMPLE_LIST[0];
+    },
+    getTemplateById: function (id) {
+      return TEMPLATE_META.find((t) => t.id === id) || TEMPLATE_META[0];
+    },
+  };
+})(typeof globalThis !== "undefined" ? globalThis : window);
+
+/* === ats_analyzer.js === */
+/* 简页工坊 ResumeCraft - 本地零上传 ATS & STAR 简历体检引擎（PRO 旗舰功能） */
+(function (root) {
+  "use strict";
+
+  const TRACK_KEYWORDS = {
+    tech: {
+      label: "校招技术/开发",
+      keywords: ["Java", "Go", "Python", "React", "Vue", "TypeScript", "SQL", "MySQL", "Redis", "Docker", "Git", "Linux", "QPS", "并发", "缓存", "接口", "压测", "优化", "架构", "单元测试"],
+    },
+    product: {
+      label: "产品/运营/增长",
+      keywords: ["PRD", "留存", "转化", "活跃", "漏斗", "AB", "复盘", "SOP", "用户访谈", "增长", "点击率", "ROI", "GMV", "Figma", "SQL", "Excel", "竞品", "闭环"],
+    },
+    finance: {
+      label: "金融/财会/咨询",
+      keywords: ["财务", "报表", "DCF", "估值", "建模", "审计", "底稿", "Wind", "Excel", "CPA", "IELTS", "敏感性", "现金流", "毛利率", "回归", "Stata", "尽调"],
+    },
+    baoyan: {
+      label: "保研夏令营",
+      keywords: ["GPA", "排名", "论文", "一作", "科研", "实验", "专利", "奖学金", "CET-6", "IELTS", "TOEFL", "竞赛", "大创", "复现", "课题", "综述", "LaTeX", "推荐"],
+    },
+    kaoyan: {
+      label: "考研复试/调剂",
+      keywords: ["初试", "总分", "数学", "专业课", "毕业设计", "竞赛", "奖学金", "CET", "实验", "代码", "英文文献", "复现", "踏实", "自动化", "模型"],
+    },
+  };
+
+  const STRONG_VERBS = [
+    "主导", "重构", "设计", "搭建", "实现", "落地", "优化", "推进", "提升", "降低", "缩短", "压缩", "封装",
+    "独立", "提出", "建立", "策划", "负责搭建", "撰写", "验证", "发表", "解决",
+    "Proposed", "Implemented", "Designed", "Built", "Unified", "Achieved", "Reduced", "Co-authored", "Led",
+  ];
+
+  const WEAK_WORDS = ["负责", "参与", "协助", "帮忙", "做了", "进行了", "了解到", "熟悉一些", "XX", "TODO", "示例", "待填写"];
+
+  function collectBullets(data) {
+    const out = [];
+    (data.experience || []).forEach((e) => (e.bullets || []).forEach((b) => out.push(String(b || ""))));
+    (data.projects || []).forEach((p) => (p.bullets || []).forEach((b) => out.push(String(b || ""))));
+    return out.filter((s) => s.trim().length > 0);
+  }
+
+  function buildFullText(data) {
+    const parts = [
+      data.profile?.name || "",
+      data.profile?.title || "",
+      data.profile?.summary || "",
+      data.profile?.tagLine || "",
+      data.profile?.links || "",
+    ];
+    (data.education || []).forEach((e) => parts.push(e.school, e.degree, e.highlight, e.details));
+    (data.experience || []).forEach((e) => parts.push(e.org, e.role, ...(e.bullets || [])));
+    (data.projects || []).forEach((p) => parts.push(p.name, p.role, p.tech, ...(p.bullets || [])));
+    (data.awards || []).forEach((a) => parts.push(a.title, a.detail));
+    (data.skills || []).forEach((s) => parts.push(s.label, s.content));
+    return parts.filter(Boolean).join("\n");
+  }
+
+  function analyzeResume(data, trackKey, pageFillRatio) {
+    const track = TRACK_KEYWORDS[trackKey] || TRACK_KEYWORDS.tech;
+    const bullets = collectBullets(data);
+    const fullText = buildFullText(data);
+    const lowerText = fullText.toLowerCase();
+
+    // 1. 量化成果密度 (25分)
+    const metricRegex = /(\d+(\.\d+)?\s*(%|倍|×|万|千|亿|小时|秒|ms|s|天|页|篇|个|项|次|条|分|QPS|FPS|Star|pp|W|k|\+)|GPA\s*\d|前\s*\d+|Top\s*\d+|第[一二三四五1-9]|CCF-[ABC]|SCI|CSSCI|EI|mAP)/i;
+    const quantifiedCount = bullets.filter((b) => metricRegex.test(b)).length;
+    const quantRatio = bullets.length ? quantifiedCount / bullets.length : 0;
+    const quantScore = Math.min(25, Math.round(quantRatio * 28));
+
+    // 2. STAR 强动作动词 (20分)
+    const strongHits = bullets.filter((b) => STRONG_VERBS.some((v) => b.includes(v))).length;
+    const strongRatio = bullets.length ? strongHits / bullets.length : 0;
+    const weakHits = WEAK_WORDS.slice(0, 6).filter((w) => fullText.includes(w));
+    let starScore = Math.round(strongRatio * 22) - Math.min(4, Math.max(0, weakHits.length - 1));
+    starScore = Math.max(0, Math.min(20, starScore));
+
+    // 3. 结构完整度与一页贴合 (20分)
+    let structScore = 0;
+    if (data.profile?.name?.trim()) structScore += 3;
+    if (data.profile?.phone?.trim() && data.profile?.email?.trim()) structScore += 4;
+    if ((data.education || []).length > 0) structScore += 4;
+    if ((data.experience || []).length + (data.projects || []).length >= 2) structScore += 4;
+    const fill = typeof pageFillRatio === "number" ? pageFillRatio : 0.9;
+    if (fill >= 0.80 && fill <= 1.02) structScore += 5;
+    else if (fill >= 0.65 && fill <= 1.12) structScore += 3;
+    else structScore += 1;
+
+    // 4. 岗位/学术关键词匹配 (20分)
+    const matchedKeywords = [];
+    const missingKeywords = [];
+    track.keywords.forEach((kw) => {
+      if (lowerText.includes(kw.toLowerCase())) matchedKeywords.push(kw);
+      else missingKeywords.push(kw);
+    });
+    const kwRatio = matchedKeywords.length / Math.max(1, Math.min(10, track.keywords.length));
+    const kwScore = Math.min(20, Math.round(kwRatio * 20));
+
+    // 5. 规范与避坑 (15分)
+    const warnings = [];
+    let cleanScore = 15;
+    const placeholders = ["XXX", "TODO", "待填写", "替换为", "example.com"].filter((p) => fullText.includes(p));
+    if (placeholders.length > 0) {
+      cleanScore -= 4;
+      warnings.push(`检测到待替换占位词：${placeholders.join(" / ")}，投递前请务必修改。`);
+    }
+    const longBullets = bullets.filter((b) => b.length > 115);
+    if (longBullets.length > 0) {
+      cleanScore -= Math.min(4, longBullets.length * 2);
+      warnings.push(`有 ${longBullets.length} 条经历描述超过 115 字，建议拆成 2 条或精简为「动作+结果」。`);
+    }
+    if (!data.profile?.links?.trim() && (trackKey === "tech" || trackKey === "baoyan")) {
+      cleanScore -= 2;
+      warnings.push("技术 / 保研方向建议补充 GitHub、个人主页或代表作链接，可信度更高。");
+    }
+    if (fill > 1.02) {
+      cleanScore -= 3;
+      warnings.push("当前排版已超出 A4 一页高度，建议使用「一键压成完美一页」按钮。");
+    }
+    cleanScore = Math.max(0, cleanScore);
+
+    const totalScore = Math.max(0, Math.min(100, quantScore + starScore + structScore + kwScore + cleanScore));
+    const grade = totalScore >= 88 ? "S" : totalScore >= 76 ? "A" : totalScore >= 62 ? "B" : "C";
+
+    const tips = [...warnings];
+    if (quantRatio < 0.65) {
+      tips.push(`当前 ${bullets.length} 条经历中有 ${quantifiedCount} 条包含量化数字，建议再为 ${Math.max(1, Math.ceil(bullets.length * 0.7) - quantifiedCount)} 条补充百分比、耗时、规模或排名。`);
+    }
+    if (weakHits.length >= 2) {
+      tips.push(`高频弱动词提示：出现了「${weakHits.slice(0, 3).join("、")}」，可替换为「主导、重构、搭建、推进、验证」。`);
+    }
+    if (missingKeywords.length > 0) {
+      tips.push(`对比【${track.label}】高频关键词，可酌情补充：${missingKeywords.slice(0, 6).join("、")}。`);
+    }
+    if (tips.length === 0) {
+      tips.push("结构清晰、量化充分、关键词覆盖优秀，导出矢量 PDF 后即可直接网申或发导师邮件！");
+    }
+
+    return {
+      totalScore,
+      grade,
+      trackLabel: track.label,
+      dimensions: [
+        { name: "量化成果密度", score: quantScore, max: 25, desc: `${quantifiedCount}/${bullets.length} 条含数字结果` },
+        { name: "STAR 强动词", score: starScore, max: 20, desc: `${strongHits}/${bullets.length} 条动作有力` },
+        { name: "结构与一页度", score: structScore, max: 20, desc: `页面填充约 ${Math.round(fill * 100)}%` },
+        { name: "关键词匹配度", score: kwScore, max: 20, desc: `命中 ${matchedKeywords.length}/${track.keywords.length} 个高频词` },
+        { name: "排版与规范度", score: cleanScore, max: 15, desc: warnings.length ? `${warnings.length} 项待优化` : "无明显硬伤" },
+      ],
+      matchedKeywords,
+      missingKeywords: missingKeywords.slice(0, 8),
+      tips,
+    };
+  }
+
+  root.JianyeATS = {
+    TRACK_KEYWORDS,
+    analyzeResume,
+  };
+})(typeof globalThis !== "undefined" ? globalThis : window);
+
+/* === portfolio_gen.js === */
+/* 简页工坊 ResumeCraft - 个人作品集单文件响应式网页生成器（PRO 旗舰功能） */
+(function (root) {
+  "use strict";
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function generatePortfolioHTML(data, accentColor) {
+    const p = data.profile || {};
+    const accent = accentColor || "#1e40af";
+    const name = p.name || "个人作品集";
+    const isEn = data.lang === "en";
+
+    const eduCards = (data.education || [])
+      .map(
+        (e) => `
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <h3>${esc(e.school)}</h3>
+            <span class="badge">${esc(e.period)}</span>
+          </div>
+          <p class="sub">${esc(e.degree)}${e.location ? " · " + esc(e.location) : ""}</p>
+          ${e.highlight ? `<p class="highlight">${esc(e.highlight)}</p>` : ""}
+          ${e.details ? `<p class="muted">${esc(e.details).replace(/\n/g, "<br>")}</p>` : ""}
+        </div>
+      </div>`
+      )
+      .join("");
+
+    const expCards = (data.experience || [])
+      .map(
+        (e) => `
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>${esc(e.org)}</h3>
+            <p class="sub">${esc(e.role)}${e.location ? " · " + esc(e.location) : ""}</p>
+          </div>
+          <span class="badge">${esc(e.period)}</span>
+        </div>
+        <ul>
+          ${(e.bullets || []).filter(Boolean).map((b) => `<li>${esc(b)}</li>`).join("")}
+        </ul>
+      </article>`
+      )
+      .join("");
+
+    const projCards = (data.projects || [])
+      .map(
+        (pr) => `
+      <article class="card proj-card">
+        <div class="card-head">
+          <div>
+            <h3>${esc(pr.name)}</h3>
+            <p class="sub">${esc(pr.role)}</p>
+          </div>
+          <span class="badge">${esc(pr.period)}</span>
+        </div>
+        ${pr.tech ? `<div class="tags">${esc(pr.tech).split(/[·,，\/]/).map((t) => t.trim()).filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        <ul>
+          ${(pr.bullets || []).filter(Boolean).map((b) => `<li>${esc(b)}</li>`).join("")}
+        </ul>
+      </article>`
+      )
+      .join("");
+
+    const awardRows = (data.awards || [])
+      .map(
+        (a) => `
+      <div class="award-row">
+        <div>
+          <strong>${esc(a.title)}</strong>
+          ${a.detail ? `<span class="muted"> · ${esc(a.detail)}</span>` : ""}
+        </div>
+        <span class="badge">${esc(a.date)}</span>
+      </div>`
+      )
+      .join("");
+
+    const skillCards = (data.skills || [])
+      .map(
+        (s) => `
+      <div class="skill-card">
+        <div class="skill-title">${esc(s.label)}</div>
+        <p>${esc(s.content)}</p>
+      </div>`
+      )
+      .join("");
+
+    const avatarHtml =
+      p.showAvatar && p.avatar
+        ? `<img class="avatar" src="${esc(p.avatar)}" alt="${esc(name)}">`
+        : `<div class="avatar avatar-fallback">${esc(name.slice(0, 1))}</div>`;
+
+    return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(name)} · ${isEn ? "Portfolio & CV" : "个人作品集与简历主页"}</title>
+  <style>
+    :root {
+      --accent: ${esc(accent)};
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --soft: rgba(30, 64, 175, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --soft: rgba(96, 165, 250, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+    .avatar-fallback {
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-size: 38px;
+      font-weight: 800;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.2; }
+    .hero-title { margin: 0 0 10px; color: var(--accent); font-weight: 700; font-size: 16px; }
+    .hero-summary { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+    .contact-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    section { margin-top: 36px; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sec-head h2 { margin: 0; font-size: 20px; }
+    .sec-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card, .tl-card, .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card-head, .tl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .card h3, .tl-card h3 { margin: 0; font-size: 16.5px; }
+    .sub { margin: 2px 0 8px; color: var(--accent); font-weight: 600; font-size: 13.5px; }
+    .highlight {
+      margin: 4px 0 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      display: inline-block;
+    }
+    .muted { color: var(--muted); font-size: 13.5px; margin: 0; }
+    .badge {
+      white-space: nowrap;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    li { margin-bottom: 5px; }
+    .timeline { border-left: 2px solid var(--border); padding-left: 18px; display: grid; gap: 14px; }
+    .tl-item { position: relative; }
+    .tl-dot {
+      position: absolute;
+      left: -24px;
+      top: 22px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .award-list { display: grid; gap: 10px; }
+    .award-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .skill-title { font-weight: 800; color: var(--accent); margin-bottom: 6px; font-size: 14px; }
+    .skill-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    @media (max-width: 720px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 24px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .award-row { flex-direction: column; align-items: flex-start; }
+    }
+    @media print {
+      .nav { display: none; }
+      body { background: #fff; }
+      .card, .tl-card, .hero, .award-row, .skill-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">${esc(name)}</a>
+      <div class="nav-actions">
+        <button class="btn" id="themeBtn" type="button">切换深色 / 浅色</button>
+        <button class="btn btn-primary" onclick="window.print()" type="button">打印 / 存为 PDF</button>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    <header class="hero">
+      ${avatarHtml}
+      <div>
+        <h1>${esc(name)}</h1>
+        <p class="hero-title">${esc(p.title)}</p>
+        ${p.summary ? `<p class="hero-summary">${esc(p.summary)}</p>` : ""}
+        <div class="contact-bar">
+          ${p.phone ? `<span class="pill">${esc(p.phone)}</span>` : ""}
+          ${p.email ? `<span class="pill">${esc(p.email)}</span>` : ""}
+          ${p.location ? `<span class="pill">${esc(p.location)}</span>` : ""}
+          ${p.links ? `<span class="pill">${esc(p.links)}</span>` : ""}
+        </div>
+      </div>
+    </header>
+    ${eduCards ? `<section><div class="sec-head"><h2>${isEn ? "Education" : "教育背景"}</h2></div><div class="timeline">${eduCards}</div></section>` : ""}
+    ${expCards ? `<section><div class="sec-head"><h2>${isEn ? "Experience & Research" : "实习与科研经历"}</h2></div><div style="display:grid;gap:14px;">${expCards}</div></section>` : ""}
+    ${projCards ? `<section><div class="sec-head"><h2>${isEn ? "Selected Projects" : "核心项目与作品"}</h2></div><div class="grid-2">${projCards}</div></section>` : ""}
+    ${awardRows ? `<section><div class="sec-head"><h2>${isEn ? "Publications & Honors" : "论文成果与荣誉奖项"}</h2></div><div class="award-list">${awardRows}</div></section>` : ""}
+    ${skillCards ? `<section><div class="sec-head"><h2>${isEn ? "Technical Skills" : "专业技能与证书"}</h2></div><div class="grid-2">${skillCards}</div></section>` : ""}
+    <footer>Generated locally with 简页工坊 ResumeCraft · 零依赖单文件离线作品集</footer>
+  </main>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+      });
+    })();
+  <\/script>
+<a href="../../index.html" class="no-print" style="position:fixed;left:12px;bottom:12px;z-index:99;background:#0f172a;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(15,23,42,0.25);">← 极简工具港</a>
+</body>
+</html>`;
+  }
+
+  root.JianyePortfolio = {
+    generatePortfolioHTML,
+  };
+})(typeof globalThis !== "undefined" ? globalThis : window);
+
+/* === app.js === */
+/* 简页工坊 ResumeCraft - 核心工作台状态、实时渲染、一键压一页、离线卡密门控 */
+(function () {
+  "use strict";
+
+  const BUILD = window.__JIANYE_BUILD_CONFIG__ || {
+    mode: "online",
+    presetTier: "free",
+    publicKey: null,
+  };
+
+  const STORAGE_KEYS = {
+    versions: "jianye_versions_v1",
+    activeId: "jianye_active_id_v1",
+    license: "jianye_license_key_v1",
+  };
+
+  const TIER_RANK = { free: 0, basic: 1, pro: 2 };
+  const TIER_LABEL = {
+    free: "免费体验版",
+    basic: "基础永久版",
+    pro: "旗舰全家桶",
+  };
+
+  const ACCENT_SWATCHES = [
+    "#1e40af", "#0284c7", "#0f766e", "#065f46",
+    "#7c3aed", "#e11d48", "#7f1d1d", "#0f172a",
+  ];
+
+  const DEFAULT_SECTION_ORDER = [
+    { key: "education", label: "教育背景", en: "Education", visible: true },
+    { key: "experience", label: "实习与科研经历", en: "Experience", visible: true },
+    { key: "projects", label: "项目与课题经历", en: "Projects", visible: true },
+    { key: "awards", label: "论文成果与荣誉", en: "Publications & Honors", visible: true },
+    { key: "skills", label: "技能与证书", en: "Skills", visible: true },
+  ];
+
+  const DEFAULT_LAYOUT = {
+    fontSize: 10.6,
+    lineHeight: 1.48,
+    secGap: 11,
+    padY: 26,
+    padX: 32,
+  };
+
+  const state = {
+    tier: "free",
+    licenseSerial: null,
+    versions: [],
+    activeId: null,
+    activeEditorTab: "profile",
+    activeToolkitTab: "design",
+    atsTrack: "tech",
+    privacyMask: false,
+    zoom: 0.88,
+    lastFillRatio: 0.9,
+    lastFitPx: 1123,
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function toast(msg) {
+    const box = $("toastContainer");
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  function maskText(text, kind) {
+    if (!state.privacyMask || !text) return text;
+    if (kind === "phone") return String(text).replace(/(\d{3})\d{4}(\d{4})/, "$1****$2");
+    if (kind === "email") return String(text).replace(/^(.{2})[^@]+(@.+)$/, "$1***$2");
+    if (kind === "name") return String(text).slice(0, 1) + "**";
+    return text;
+  }
+
+  function hasAccess(requiredTier) {
+    return (TIER_RANK[state.tier] || 0) >= (TIER_RANK[requiredTier] || 0);
+  }
+
+  function makeVersionFromSample(sampleId, titleOverride) {
+    const sample = window.JianyeSamples.getSampleById(sampleId);
+    return {
+      id: "v_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+      title: titleOverride || sample.name.replace(/\s*·\s*/g, " "),
+      template: sample.recommendedTemplate || "classic-campus",
+      accent: sample.recommendedAccent || "#1e40af",
+      layout: deepClone(DEFAULT_LAYOUT),
+      sections: deepClone(DEFAULT_SECTION_ORDER),
+      data: deepClone(sample.data),
+    };
+  }
+
+  function getActiveVersion() {
+    let v = state.versions.find((x) => x.id === state.activeId);
+    if (!v) {
+      v = state.versions[0];
+      state.activeId = v.id;
+    }
+    if (!v.layout) v.layout = deepClone(DEFAULT_LAYOUT);
+    if (!v.sections) v.sections = deepClone(DEFAULT_SECTION_ORDER);
+    return v;
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.versions, JSON.stringify(state.versions));
+      localStorage.setItem(STORAGE_KEYS.activeId, state.activeId || "");
+    } catch (_e) {
+      // ignore quota errors
+    }
+  }
+
+  function initTier() {
+    state.tier = BUILD.presetTier || "free";
+    if (BUILD.mode === "online" && state.tier === "free") {
+      try {
+        const savedKey = localStorage.getItem(STORAGE_KEYS.license);
+        if (savedKey && BUILD.publicKey && window.JianyeCrypto) {
+          const res = window.JianyeCrypto.verifyLicenseKey(savedKey, BUILD.publicKey);
+          if (res.valid) {
+            state.tier = res.tier;
+            state.licenseSerial = res.serial;
+          }
+        }
+      } catch (_e) {
+        // ignore storage errors
+      }
+    }
+    applyTierUI();
+  }
+
+  function applyTierUI() {
+    document.body.setAttribute("data-tier", state.tier);
+    const badge = $("tierBadge");
+    badge.textContent = TIER_LABEL[state.tier] || "免费体验版";
+    const actBtn = $("btnOpenActivate");
+    if (state.tier === "pro") {
+      actBtn.textContent = "已激活旗舰版";
+      actBtn.style.background = "#fef3c7";
+      actBtn.style.color = "#92400e";
+      actBtn.style.borderColor = "#f59e0b";
+    } else if (state.tier === "basic") {
+      actBtn.textContent = "升级旗舰版";
+    } else {
+      actBtn.textContent = "输入卡密解锁";
+    }
+    updateLockBanner();
+  }
+
+  function updateLockBanner() {
+    const v = getActiveVersion();
+    const tpl = window.JianyeSamples.getTemplateById(v.template);
+    const banner = $("lockPreviewBanner");
+    if (!hasAccess(tpl.tier)) {
+      banner.classList.remove("hidden");
+      $("lockBannerTitle").textContent = `正在试看「${tpl.name}」（需${TIER_LABEL[tpl.tier]}）`;
+      $("lockBannerDesc").textContent = "编辑与排版完全实时可见；导出无水印 PDF 需解锁对应档位。";
+    } else {
+      banner.classList.add("hidden");
+    }
+  }
+
+  function initVersions() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.versions);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          state.versions = parsed;
+          state.activeId = localStorage.getItem(STORAGE_KEYS.activeId) || parsed[0].id;
+          return;
+        }
+      }
+    } catch (_e) {
+      // ignore
+    }
+    const defaultSample = BUILD.presetTier === "pro" ? "baoyan_cs" : "campus_backend";
+    const v1 = makeVersionFromSample(defaultSample);
+    state.versions = [v1];
+    state.activeId = v1.id;
+    persist();
+  }
+
+  function renderVersionSelect() {
+    const sel = $("versionSelect");
+    sel.innerHTML = state.versions
+      .map((v) => `<option value="${esc(v.id)}" ${v.id === state.activeId ? "selected" : ""}>${esc(v.title)}</option>`)
+      .join("");
+  }
+
+  // ==================== 渲染 A4 简历 ====================
+  function renderSectionContent(secKey, data, isEn) {
+    if (secKey === "education") {
+      const list = data.education || [];
+      if (!list.length) return "";
+      return list
+        .map(
+          (e) => `
+        <div class="r-item">
+          <div class="r-item-head">
+            <div>
+              <span class="r-item-primary">${esc(e.school)}</span>
+              <span class="r-item-secondary">${esc(e.degree)}</span>
+            </div>
+            <span class="r-item-date">${esc(e.period)}${e.location ? " · " + esc(e.location) : ""}</span>
+          </div>
+          ${e.highlight ? `<div class="r-highlight-box">${esc(e.highlight)}</div>` : ""}
+          ${e.details ? `<p class="r-text-block">${esc(e.details)}</p>` : ""}
+        </div>`
+        )
+        .join("");
+    }
+    if (secKey === "experience") {
+      const list = data.experience || [];
+      if (!list.length) return "";
+      return list
+        .map(
+          (e) => `
+        <div class="r-item">
+          <div class="r-item-head">
+            <div>
+              <span class="r-item-primary">${esc(e.org)}</span>
+            </div>
+            <span class="r-item-date">${esc(e.period)}${e.location ? " · " + esc(e.location) : ""}</span>
+          </div>
+          <div class="r-item-sub"><span>${esc(e.role)}</span></div>
+          <ul class="r-bullets">
+            ${(e.bullets || []).filter((b) => String(b).trim()).map((b) => `<li>${esc(b)}</li>`).join("")}
+          </ul>
+        </div>`
+        )
+        .join("");
+    }
+    if (secKey === "projects") {
+      const list = data.projects || [];
+      if (!list.length) return "";
+      return list
+        .map(
+          (p) => `
+        <div class="r-item">
+          <div class="r-item-head">
+            <div>
+              <span class="r-item-primary">${esc(p.name)}</span>
+              <span class="r-item-secondary">${esc(p.role)}</span>
+            </div>
+            <span class="r-item-date">${esc(p.period)}</span>
+          </div>
+          ${p.tech ? `<div class="r-item-sub"><span class="r-item-tech">${esc(p.tech)}</span></div>` : ""}
+          <ul class="r-bullets">
+            ${(p.bullets || []).filter((b) => String(b).trim()).map((b) => `<li>${esc(b)}</li>`).join("")}
+          </ul>
+        </div>`
+        )
+        .join("");
+    }
+    if (secKey === "awards") {
+      const list = data.awards || [];
+      if (!list.length) return "";
+      return `<div class="r-award-list">${list
+        .map(
+          (a) => `
+        <div class="r-award-row">
+          <div class="r-award-title">${esc(a.title)}${a.detail ? `<span class="r-award-detail">（${esc(a.detail)}）</span>` : ""}</div>
+          <span class="r-item-date">${esc(a.date)}</span>
+        </div>`
+        )
+        .join("")}</div>`;
+    }
+    if (secKey === "skills") {
+      const list = data.skills || [];
+      if (!list.length) return "";
+      return `<div class="r-skill-grid">${list
+        .map(
+          (s) => `
+        <div class="r-skill-row">
+          <div class="r-skill-label">${esc(s.label)}：</div>
+          <div class="r-skill-content">${esc(s.content)}</div>
+        </div>`
+        )
+        .join("")}</div>`;
+    }
+    return "";
+  }
+
+  function renderResume() {
+    const v = getActiveVersion();
+    const d = v.data;
+    const p = d.profile || {};
+    const isEn = d.lang === "en";
+    const sheet = $("resumeSheet");
+
+    sheet.className = "resume-sheet tpl-" + v.template;
+    sheet.style.setProperty("--accent", v.accent || "#1e40af");
+    sheet.style.setProperty("--r-font-size", (v.layout.fontSize || 10.6) + "px");
+    sheet.style.setProperty("--r-line-height", String(v.layout.lineHeight || 1.48));
+    sheet.style.setProperty("--r-sec-gap", (v.layout.secGap || 11) + "px");
+    sheet.style.setProperty("--r-pad-y", (v.layout.padY || 26) + "px");
+    sheet.style.setProperty("--r-pad-x", (v.layout.padX || 32) + "px");
+
+    const avatarHtml =
+      p.showAvatar && p.avatar
+        ? `<img class="r-avatar" src="${esc(p.avatar)}" alt="头像" />`
+        : "";
+
+    const metaItems = [
+      p.phone ? maskText(p.phone, "phone") : "",
+      p.email ? maskText(p.email, "email") : "",
+      p.location || "",
+      p.links || "",
+    ].filter(Boolean);
+
+    const buildSectionBlock = (sec) => {
+      if (!sec.visible) return "";
+      const inner = renderSectionContent(sec.key, d, isEn);
+      if (!inner) return "";
+      const titleText = isEn ? sec.en : sec.label;
+      return `
+        <div class="r-section">
+          <h3 class="r-sec-title">
+            <span>${esc(titleText)}</span>
+            ${!isEn && sec.en ? `<span class="r-sec-en">${esc(sec.en)}</span>` : ""}
+          </h3>
+          <div class="r-sec-body">${inner}</div>
+        </div>`;
+    };
+
+    if (v.template === "modern-sidebar") {
+      const sideKeys = new Set(["skills", "awards"]);
+      const sideHtml = v.sections.filter((s) => sideKeys.has(s.key)).map(buildSectionBlock).join("");
+      const mainHtml = v.sections.filter((s) => !sideKeys.has(s.key)).map(buildSectionBlock).join("");
+      $("resumeContent").innerHTML = `
+        <aside class="r-sidebar">
+          ${avatarHtml}
+          <h1 class="r-name">${esc(maskText(p.name, "name"))}</h1>
+          <div class="r-title">${esc(p.title)}</div>
+          ${p.tagLine ? `<div class="r-tagline">${esc(p.tagLine)}</div>` : ""}
+          <div class="r-meta">${metaItems.map((m) => `<span class="r-meta-item">${esc(m)}</span>`).join("")}</div>
+          ${sideHtml}
+        </aside>
+        <div class="r-main-col">
+          ${p.summary ? `<div class="r-summary">${esc(p.summary)}</div>` : ""}
+          ${mainHtml}
+        </div>`;
+    } else {
+      const headerHtml = `
+        <header class="r-header">
+          <div class="r-header-main">
+            <h1 class="r-name">${esc(maskText(p.name, "name"))}</h1>
+            <div class="r-title">${esc(p.title)}</div>
+            <div class="r-meta">${metaItems.map((m) => `<span class="r-meta-item">${esc(m)}</span>`).join("")}</div>
+            ${p.tagLine ? `<div class="r-tagline">${esc(p.tagLine)}</div>` : ""}
+          </div>
+          ${avatarHtml}
+        </header>
+        ${p.summary ? `<div class="r-summary">${esc(p.summary)}</div>` : ""}`;
+      const sectionsHtml = v.sections.map(buildSectionBlock).join("");
+      $("resumeContent").innerHTML = headerHtml + sectionsHtml;
+    }
+
+    updateLockBanner();
+    requestAnimationFrame(updateFitMeter);
+  }
+
+  function updateFitMeter() {
+    const sheet = $("resumeSheet");
+    const content = $("resumeContent");
+    const targetH = 1123;
+    const prevMin = sheet.style.minHeight;
+    sheet.style.minHeight = "0px";
+    const naturalH = Math.round(sheet.getBoundingClientRect().height || content.scrollHeight || targetH);
+    sheet.style.minHeight = prevMin;
+
+    // 抵消缩放因子
+    const scale = state.zoom || 1;
+    const unscaledH = Math.round(sheet.scrollHeight || naturalH / scale);
+    const ratio = unscaledH / targetH;
+    state.lastFitPx = unscaledH;
+    state.lastFillRatio = ratio;
+
+    const dot = $("fitDot");
+    const text = $("fitText");
+    const brk = $("pageBreakLine");
+
+    if (unscaledH <= targetH + 4) {
+      const pct = Math.min(100, Math.round(ratio * 100));
+      if (pct >= 78) {
+        dot.className = "fit-dot ok";
+        text.textContent = `完美一页 · 填充率 ${pct}%`;
+      } else {
+        dot.className = "fit-dot warn";
+        text.textContent = `一页偏空 · 填充率 ${pct}%（可调大字号）`;
+      }
+      brk.hidden = true;
+    } else {
+      dot.className = "fit-dot over";
+      text.textContent = `超出 1 页 +${unscaledH - targetH}px`;
+      brk.hidden = false;
+    }
+
+    if (state.activeToolkitTab === "ats") {
+      renderToolkit();
+    }
+  }
+
+  function applyZoom() {
+    $("paperScaler").style.transform = `scale(${state.zoom})`;
+    $("zoomLabel").textContent = Math.round(state.zoom * 100) + "%";
+  }
+
+  function autoFitOnePage() {
+    const v = getActiveVersion();
+    const sheet = $("resumeSheet");
+    const targetH = 1123;
+    // 从舒适标准开始逐步微调直到落入 1 页内
+    let layout = { fontSize: 10.8, lineHeight: 1.5, secGap: 12, padY: 26, padX: 32 };
+    const applyTemp = (l) => {
+      sheet.style.setProperty("--r-font-size", l.fontSize + "px");
+      sheet.style.setProperty("--r-line-height", String(l.lineHeight));
+      sheet.style.setProperty("--r-sec-gap", l.secGap + "px");
+      sheet.style.setProperty("--r-pad-y", l.padY + "px");
+      sheet.style.setProperty("--r-pad-x", l.padX + "px");
+    };
+
+    const measureH = () => {
+      sheet.style.minHeight = "0px";
+      const h = sheet.scrollHeight;
+      sheet.style.minHeight = "";
+      return h;
+    };
+
+    applyTemp(layout);
+    let safety = 0;
+    while (measureH() > targetH && safety < 28) {
+      if (layout.secGap > 6) layout.secGap -= 1;
+      else if (layout.padY > 16) layout.padY -= 2;
+      else if (layout.lineHeight > 1.30) layout.lineHeight = +(layout.lineHeight - 0.03).toFixed(2);
+      else if (layout.fontSize > 9.0) layout.fontSize = +(layout.fontSize - 0.2).toFixed(1);
+      else if (layout.padX > 22) layout.padX -= 2;
+      else break;
+      applyTemp(layout);
+      safety++;
+    }
+    // 如果偏空，适当舒展
+    safety = 0;
+    while (measureH() < targetH * 0.88 && safety < 14) {
+      const candidate = { ...layout };
+      if (candidate.fontSize < 11.4) candidate.fontSize = +(candidate.fontSize + 0.2).toFixed(1);
+      else if (candidate.secGap < 16) candidate.secGap += 1;
+      else if (candidate.lineHeight < 1.62) candidate.lineHeight = +(candidate.lineHeight + 0.03).toFixed(2);
+      else break;
+      applyTemp(candidate);
+      if (measureH() > targetH) {
+        applyTemp(layout);
+        break;
+      }
+      layout = candidate;
+      safety++;
+    }
+
+    v.layout = layout;
+    persist();
+    renderResume();
+    if (state.activeToolkitTab === "design") renderToolkit();
+    toast("已智能排版为舒适 A4 一页布局");
+  }
+
+  // ==================== 左栏编辑器渲染 ====================
+  function renderEditor() {
+    const v = getActiveVersion();
+    const d = v.data;
+    const body = $("editorBody");
+    const tab = state.activeEditorTab;
+
+    if (tab === "profile") {
+      const p = d.profile;
+      body.innerHTML = `
+        <div class="ed-group">
+          <div class="ed-group-head"><span class="ed-group-title">头像（可选，本地 Base64 存储）</span></div>
+          <div class="avatar-uploader">
+            <div class="avatar-thumb">${p.avatar ? `<img src="${esc(p.avatar)}" style="width:100%;height:100%;object-fit:cover;border-radius:5px;" alt=""/>` : "无图"}</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;gap:6px;">
+                <button class="btn-ghost btn-sm" id="btnPickAvatar" type="button">上传证件照</button>
+                <button class="btn-danger" id="btnClearAvatar" type="button">清除</button>
+              </div>
+              <label style="font-size:11px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="chkShowAvatar" ${p.showAvatar ? "checked" : ""}/> 在简历中显示头像
+              </label>
+              <input type="file" id="avatarFileInput" accept="image/*" hidden />
+            </div>
+          </div>
+        </div>
+        <div class="ed-group">
+          <div class="ed-row-2">
+            <div class="field"><label>姓名</label><input type="text" data-p="name" value="${esc(p.name)}" /></div>
+            <div class="field"><label>城市 / 到岗时间</label><input type="text" data-p="location" value="${esc(p.location)}" /></div>
+          </div>
+          <div class="field"><label>求职 / 推免 / 复试意向</label><input type="text" data-p="title" value="${esc(p.title)}" /></div>
+          <div class="ed-row-2">
+            <div class="field"><label>手机</label><input type="text" data-p="phone" value="${esc(p.phone)}" /></div>
+            <div class="field"><label>邮箱</label><input type="text" data-p="email" value="${esc(p.email)}" /></div>
+          </div>
+          <div class="field"><label>GitHub / 作品集 / 学术主页</label><input type="text" data-p="links" value="${esc(p.links)}" /></div>
+          <div class="field"><label>亮点标签（如 GPA/排名、初试四科分数）</label><input type="text" data-p="tagLine" value="${esc(p.tagLine)}" /></div>
+          <div class="field"><label>个人优势摘要（2–3 句）</label><textarea rows="4" data-p="summary">${esc(p.summary)}</textarea></div>
+          <div class="field">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="chkLangEn" ${d.lang === "en" ? "checked" : ""}/> 切换为英文栏目标题（Academic CV 模式）
+            </label>
+          </div>
+        </div>`;
+
+      body.querySelectorAll("[data-p]").forEach((el) => {
+        el.addEventListener("input", () => {
+          p[el.dataset.p] = el.value;
+          persist();
+          renderResume();
+        });
+      });
+      $("chkLangEn").addEventListener("change", (e) => {
+        d.lang = e.target.checked ? "en" : "zh";
+        persist();
+        renderResume();
+      });
+      $("chkShowAvatar").addEventListener("change", (e) => {
+        p.showAvatar = e.target.checked;
+        persist();
+        renderResume();
+      });
+      $("btnPickAvatar").addEventListener("click", () => $("avatarFileInput").click());
+      $("btnClearAvatar").addEventListener("click", () => {
+        p.avatar = "";
+        p.showAvatar = false;
+        persist();
+        renderEditor();
+        renderResume();
+      });
+      $("avatarFileInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          p.avatar = String(reader.result || "");
+          p.showAvatar = true;
+          persist();
+          renderEditor();
+          renderResume();
+          toast("证件照已本地加载（零上传）");
+        };
+        reader.readAsDataURL(file);
+      });
+      return;
+    }
+
+    if (tab === "education") {
+      renderListEditor(
+        body,
+        d.education,
+        "教育背景",
+        { school: "新学校", degree: "专业 · 学位", period: "2023.09 - 2027.06", location: "", highlight: "GPA / 排名 / 初试成绩亮点", details: "主修课程与英语成绩" },
+        [
+          { key: "school", label: "学校名称" },
+          { key: "degree", label: "专业与学位" },
+          { key: "period", label: "就读时间" },
+          { key: "location", label: "城市" },
+          { key: "highlight", label: "醒目高亮条（GPA / 排名 / 考研初试总分）", full: true },
+          { key: "details", label: "核心课程与语言成绩（支持换行）", type: "textarea", rows: 3, full: true },
+        ]
+      );
+      return;
+    }
+
+    if (tab === "experience") {
+      renderListEditor(
+        body,
+        d.experience,
+        "实习 / 科研 / 毕设经历",
+        { org: "公司 / 实验室名称", role: "岗位 / 角色", period: "2026.06 - 2026.09", location: "", bullets: ["请使用 STAR 法则描述：做了什么 + 用了什么方法 + 量化结果提升多少%"] },
+        [
+          { key: "org", label: "单位 / 实验室" },
+          { key: "role", label: "岗位 / 角色" },
+          { key: "period", label: "起止时间" },
+          { key: "location", label: "地点" },
+          { key: "bullets", label: "成果要点（每行一条）", type: "bullets", rows: 4, full: true },
+        ]
+      );
+      return;
+    }
+
+    if (tab === "projects") {
+      renderListEditor(
+        body,
+        d.projects,
+        "项目 / 课题 / 竞赛经历",
+        { name: "项目名称", role: "负责人 / 核心成员", period: "2026.01 - 2026.04", tech: "技术栈或研究工具", bullets: ["突出核心难点、实现方案与量化收益"] },
+        [
+          { key: "name", label: "项目名称", full: true },
+          { key: "role", label: "承担角色" },
+          { key: "period", label: "时间" },
+          { key: "tech", label: "技术栈 / 方法工具（用 · 分隔）", full: true },
+          { key: "bullets", label: "项目要点（每行一条）", type: "bullets", rows: 4, full: true },
+        ]
+      );
+      return;
+    }
+
+    if (tab === "awards") {
+      renderListEditor(
+        body,
+        d.awards,
+        "论文成果与荣誉奖项",
+        { title: "奖项或论文标题", date: "2026.05", detail: "等级 / 作者顺序" },
+        [
+          { key: "title", label: "论文 / 奖项名称", full: true },
+          { key: "date", label: "时间" },
+          { key: "detail", label: "补充说明 / 作者位次" },
+        ]
+      );
+      return;
+    }
+
+    if (tab === "skills") {
+      renderListEditor(
+        body,
+        d.skills,
+        "专业技能与证书",
+        { label: "技能分类", content: "具体技能与熟练度" },
+        [
+          { key: "label", label: "分类名称" },
+          { key: "content", label: "具体内容", type: "textarea", rows: 2, full: true },
+        ]
+      );
+      return;
+    }
+
+    if (tab === "sections") {
+      body.innerHTML = `
+        <p class="field-hint" style="margin-bottom:10px;">调整各模块在 A4 纸上的上下顺序，或临时隐藏不需要的模块。</p>
+        ${v.sections
+          .map(
+            (s, i) => `
+          <div class="sec-order-row">
+            <label class="sec-order-left" style="cursor:pointer;">
+              <input type="checkbox" data-sec-vis="${i}" ${s.visible ? "checked" : ""} />
+              <span>${esc(s.label)}</span>
+            </label>
+            <div style="display:flex;gap:4px;">
+              <button class="btn-ghost btn-xs" data-sec-up="${i}" ${i === 0 ? "disabled" : ""} type="button">↑</button>
+              <button class="btn-ghost btn-xs" data-sec-down="${i}" ${i === v.sections.length - 1 ? "disabled" : ""} type="button">↓</button>
+            </div>
+          </div>`
+          )
+          .join("")}`;
+      body.querySelectorAll("[data-sec-vis]").forEach((el) => {
+        el.addEventListener("change", () => {
+          v.sections[Number(el.dataset.secVis)].visible = el.checked;
+          persist();
+          renderResume();
+        });
+      });
+      body.querySelectorAll("[data-sec-up]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const i = Number(el.dataset.secUp);
+          if (i > 0) {
+            [v.sections[i - 1], v.sections[i]] = [v.sections[i], v.sections[i - 1]];
+            persist();
+            renderEditor();
+            renderResume();
+          }
+        });
+      });
+      body.querySelectorAll("[data-sec-down]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const i = Number(el.dataset.secDown);
+          if (i < v.sections.length - 1) {
+            [v.sections[i + 1], v.sections[i]] = [v.sections[i], v.sections[i + 1]];
+            persist();
+            renderEditor();
+            renderResume();
+          }
+        });
+      });
+    }
+  }
+
+  function renderListEditor(container, list, title, templateObj, fields) {
+    container.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-weight:800;font-size:13px;">${esc(title)}（${list.length} 条）</span>
+        <button class="btn-accent-soft btn-sm" id="btnAddItem" type="button">+ 新增一条</button>
+      </div>
+      ${list
+        .map(
+          (item, idx) => `
+        <div class="ed-group">
+          <div class="ed-group-head">
+            <span class="ed-group-title">#${idx + 1}</span>
+            <div style="display:flex;gap:4px;">
+              <button class="btn-ghost btn-xs" data-up="${idx}" ${idx === 0 ? "disabled" : ""} type="button">↑</button>
+              <button class="btn-danger" data-del="${idx}" type="button">删除</button>
+            </div>
+          </div>
+          ${fields
+            .map((f) => {
+              const val = f.type === "bullets" ? (item[f.key] || []).join("\n") : item[f.key] || "";
+              if (f.type === "textarea" || f.type === "bullets") {
+                return `<div class="field"><label>${esc(f.label)}</label><textarea rows="${f.rows || 3}" data-idx="${idx}" data-key="${f.key}" data-kind="${f.type}">${esc(val)}</textarea></div>`;
+              }
+              return `<div class="field"><label>${esc(f.label)}</label><input type="text" data-idx="${idx}" data-key="${f.key}" value="${esc(val)}" /></div>`;
+            })
+            .join("")}
+        </div>`
+        )
+        .join("")}`;
+
+    $("btnAddItem").addEventListener("click", () => {
+      list.push(deepClone(templateObj));
+      persist();
+      renderEditor();
+      renderResume();
+    });
+    container.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        list.splice(Number(btn.dataset.del), 1);
+        persist();
+        renderEditor();
+        renderResume();
+      });
+    });
+    container.querySelectorAll("[data-up]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.up);
+        if (i > 0) {
+          [list[i - 1], list[i]] = [list[i], list[i - 1]];
+          persist();
+          renderEditor();
+          renderResume();
+        }
+      });
+    });
+    container.querySelectorAll("[data-key]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const i = Number(el.dataset.idx);
+        const k = el.dataset.key;
+        if (el.dataset.kind === "bullets") {
+          list[i][k] = el.value.split("\n");
+        } else {
+          list[i][k] = el.value;
+        }
+        persist();
+        renderResume();
+      });
+    });
+  }
+
+  // ==================== 右栏工具抽屉渲染 ====================
+  function renderToolkit() {
+    const v = getActiveVersion();
+    const body = $("toolkitBody");
+    const tk = state.activeToolkitTab;
+
+    if (tk === "design") {
+      const tpls = window.JianyeSamples.TEMPLATE_META;
+      body.innerHTML = `
+        <div class="tk-section-title">主题配色</div>
+        <div class="color-swatches">
+          ${ACCENT_SWATCHES.map(
+            (c) => `<button class="swatch ${v.accent === c ? "active" : ""}" style="background:${c}" data-color="${c}" type="button" aria-label="配色 ${c}"></button>`
+          ).join("")}
+        </div>
+        <div class="tk-section-title">版式微调（实时生效）</div>
+        <div class="slider-row">
+          <label><span>正文字号</span><span>${v.layout.fontSize}px</span></label>
+          <input type="range" min="9.0" max="12.2" step="0.1" value="${v.layout.fontSize}" data-lay="fontSize" />
+        </div>
+        <div class="slider-row">
+          <label><span>行距</span><span>${v.layout.lineHeight}</span></label>
+          <input type="range" min="1.25" max="1.75" step="0.02" value="${v.layout.lineHeight}" data-lay="lineHeight" />
+        </div>
+        <div class="slider-row">
+          <label><span>模块间距</span><span>${v.layout.secGap}px</span></label>
+          <input type="range" min="5" max="20" step="1" value="${v.layout.secGap}" data-lay="secGap" />
+        </div>
+        <div class="slider-row">
+          <label><span>上下页边距</span><span>${v.layout.padY}px</span></label>
+          <input type="range" min="14" max="40" step="1" value="${v.layout.padY}" data-lay="padY" />
+        </div>
+        <div class="tk-section-title" style="margin-top:12px;">10 套出版级模板（点击可实时试看）</div>
+        <div class="tpl-grid">
+          ${tpls
+            .map((t) => {
+              const unlocked = hasAccess(t.tier);
+              const badgeTxt = unlocked ? (t.tier === "free" ? "免费" : "已解锁") : TIER_LABEL[t.tier];
+              return `
+              <div class="tpl-card ${v.template === t.id ? "active" : ""}" data-tpl="${t.id}">
+                <div class="tpl-card-head">
+                  <span class="tpl-card-name">${unlocked ? "" : "🔒 "}${esc(t.name)}</span>
+                  <span class="tpl-pill ${t.tier}">${badgeTxt}</span>
+                </div>
+                <div class="tpl-card-desc">${esc(t.desc)}</div>
+              </div>`;
+            })
+            .join("")}
+        </div>`;
+
+      body.querySelectorAll("[data-color]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          v.accent = btn.dataset.color;
+          persist();
+          renderToolkit();
+          renderResume();
+        });
+      });
+      body.querySelectorAll("[data-lay]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          v.layout[inp.dataset.lay] = Number(inp.value);
+          inp.previousElementSibling.lastElementChild.textContent =
+            inp.dataset.lay === "lineHeight" ? inp.value : inp.value + "px";
+          persist();
+          renderResume();
+        });
+      });
+      body.querySelectorAll("[data-tpl]").forEach((card) => {
+        card.addEventListener("click", () => {
+          v.template = card.dataset.tpl;
+          const meta = window.JianyeSamples.getTemplateById(v.template);
+          if (meta && meta.accent) v.accent = meta.accent;
+          persist();
+          renderToolkit();
+          renderResume();
+          if (!hasAccess(meta.tier)) {
+            toast(`已开启「${meta.name}」实时试看，解锁后无水印导出`);
+          }
+        });
+      });
+      return;
+    }
+
+    if (tk === "samples") {
+      const list = window.JianyeSamples.SAMPLE_LIST;
+      body.innerHTML = `
+        <p class="field-hint" style="margin-bottom:10px;">一键套用真实量化范文作为写作起点（会覆盖当前版本内容，建议先点顶部「+ 新版本」备份）。</p>
+        ${list
+          .map((s) => {
+            const ok = hasAccess(s.tier);
+            return `
+            <div class="sample-card">
+              <div class="sample-card-head">
+                <span class="sample-card-name">${ok ? "" : "🔒 "}${esc(s.name)}</span>
+                <span class="tpl-pill ${s.tier}">${TIER_LABEL[s.tier]}</span>
+              </div>
+              <p>${esc(s.summary)}</p>
+              <button class="btn-sm ${ok ? "btn-accent-soft" : "btn-ghost"}" data-sample="${s.id}" type="button">
+                ${ok ? "一键套用该范文" : "解锁后套用该范文"}
+              </button>
+            </div>`;
+          })
+          .join("")}`;
+
+      body.querySelectorAll("[data-sample]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sample = window.JianyeSamples.getSampleById(btn.dataset.sample);
+          if (!hasAccess(sample.tier)) {
+            openActivateModal();
+            return;
+          }
+          v.data = deepClone(sample.data);
+          v.template = sample.recommendedTemplate || v.template;
+          v.accent = sample.recommendedAccent || v.accent;
+          v.title = sample.name.replace(/\s*·\s*/g, " ");
+          persist();
+          renderVersionSelect();
+          renderEditor();
+          renderResume();
+          toast("已套用范文：" + sample.name);
+        });
+      });
+      return;
+    }
+
+    if (tk === "ats") {
+      const isPro = hasAccess("pro");
+      const tracks = window.JianyeATS.TRACK_KEYWORDS;
+      const report = window.JianyeATS.analyzeResume(v.data, state.atsTrack, state.lastFillRatio);
+
+      body.innerHTML = `
+        <div class="field" style="margin-bottom:10px;">
+          <label>选择目标体检赛道</label>
+          <select id="atsTrackSelect" style="width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;">
+            ${Object.entries(tracks)
+              .map(([k, val]) => `<option value="${k}" ${k === state.atsTrack ? "selected" : ""}>${esc(val.label)}</option>`)
+              .join("")}
+          </select>
+        </div>
+        <div class="ats-hero">
+          <div class="ats-ring">
+            <span class="ats-num" id="atsTotalScore">${report.totalScore}</span>
+            <span class="ats-grade">${report.grade} 级</span>
+          </div>
+          <div>
+            <div style="font-weight:800;font-size:13.5px;">ATS & STAR 本地体检得分</div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:3px;">赛道：${esc(report.trackLabel)} · 纯本地规则分析</div>
+          </div>
+        </div>
+        ${
+          isPro
+            ? `
+          ${report.dimensions
+            .map(
+              (dim) => `
+            <div class="ats-dim">
+              <div class="ats-dim-top"><span>${esc(dim.name)}</span><span>${dim.score}/${dim.max}（${esc(dim.desc)}）</span></div>
+              <div class="ats-bar"><div style="width:${Math.round((dim.score / dim.max) * 100)}%"></div></div>
+            </div>`
+            )
+            .join("")}
+          <div class="ats-tips">
+            <div style="font-weight:800;font-size:12px;margin-bottom:6px;">诊断与改写建议</div>
+            <ul style="margin:0;padding-left:16px;">
+              ${report.tips.map((t) => `<li>${esc(t)}</li>`).join("")}
+            </ul>
+            ${
+              report.missingKeywords.length
+                ? `<div style="font-size:11px;font-weight:700;margin-top:8px;color:#475569;">可补充的高频关键词：</div>
+                   <div class="kw-chips">${report.missingKeywords.map((kw) => `<span class="kw-chip">${esc(kw)}</span>`).join("")}</div>`
+                : ""
+            }
+          </div>`
+            : `
+          <div class="ats-tips" style="background:#fffbeb;border-color:#fcd34d;">
+            <div style="font-weight:800;font-size:12px;color:#92400e;margin-bottom:4px;">🔒 完整诊断为旗舰全家桶权益</div>
+            <div style="font-size:11.5px;color:#78350f;margin-bottom:8px;">当前已检测到首条改进点：${esc(report.tips[0] || "可进一步量化成果")}</div>
+            <button class="btn-primary btn-sm" id="btnUnlockAts" type="button">解锁查看全部 5 维得分与缺失关键词</button>
+          </div>`
+        }
+        <div class="portfolio-box">
+          <h4>${isPro ? "个人作品集网页一键导出" : "🔒 个人作品集网页生成（旗舰版）"}</h4>
+          <p>把当前简历一键生成可双击离线打开、支持深浅色切换与手机自适应的 <strong>单文件个人主页 HTML</strong>，直接放进邮件附件或 GitHub Pages 加分！</p>
+          <button class="btn-primary btn-sm" id="btnExportPortfolio" type="button" style="width:100%;">
+            ${isPro ? "一键生成并下载个人作品集 (.html)" : "解锁旗舰版后生成作品集"}
+          </button>
+        </div>`;
+
+      $("atsTrackSelect").addEventListener("change", (e) => {
+        state.atsTrack = e.target.value;
+        renderToolkit();
+      });
+      const unlockBtn = $("btnUnlockAts");
+      if (unlockBtn) unlockBtn.addEventListener("click", openActivateModal);
+
+      $("btnExportPortfolio").addEventListener("click", () => {
+        if (!isPro) {
+          openActivateModal();
+          return;
+        }
+        const html = window.JianyePortfolio.generatePortfolioHTML(v.data, v.accent);
+        downloadFile((v.data.profile?.name || "个人") + "_作品集主页.html", html, "text/html;charset=utf-8");
+        toast("已生成响应式个人作品集 HTML");
+      });
+    }
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 300);
+  }
+
+  // ==================== 弹窗与激活逻辑 ====================
+  function openActivateModal() {
+    $("activateMsg").textContent = "";
+    $("activateMsg").className = "activate-msg";
+    $("activateModal").classList.remove("hidden");
+  }
+
+  function closeActivateModal() {
+    $("activateModal").classList.add("hidden");
+  }
+
+  function verifyInputKey() {
+    const key = $("licenseKeyInput").value.trim();
+    const msg = $("activateMsg");
+    if (!BUILD.publicKey || !window.JianyeCrypto) {
+      msg.className = "activate-msg err";
+      msg.textContent = "当前页面未嵌入公钥配置，请使用正式发布版页面打开。";
+      return;
+    }
+    const res = window.JianyeCrypto.verifyLicenseKey(key, BUILD.publicKey);
+    if (!res.valid) {
+      msg.className = "activate-msg err";
+      msg.textContent = "✖ " + (res.error || "激活码无效");
+      return;
+    }
+    if ((TIER_RANK[res.tier] || 0) < (TIER_RANK[state.tier] || 0)) {
+      msg.className = "activate-msg ok";
+      msg.textContent = `当前已是更高等级（${TIER_LABEL[state.tier]}），无需重复激活低档卡密。`;
+      return;
+    }
+    state.tier = res.tier;
+    state.licenseSerial = res.serial;
+    try {
+      localStorage.setItem(STORAGE_KEYS.license, key);
+    } catch (_e) {
+      // ignore
+    }
+    applyTierUI();
+    renderToolkit();
+    msg.className = "activate-msg ok";
+    msg.textContent = `✓ 激活成功！已永久解锁【${TIER_LABEL[res.tier]}】（授权编号 #${res.serial}）`;
+    toast(`欢迎使用简页工坊 · ${TIER_LABEL[res.tier]}`);
+    setTimeout(closeActivateModal, 900);
+  }
+
+  function openPrintModal() {
+    const v = getActiveVersion();
+    const tpl = window.JianyeSamples.getTemplateById(v.template);
+    const notice = $("printTierNotice");
+    if (state.tier === "free") {
+      notice.className = "print-notice free";
+      notice.textContent = "提示：当前为免费体验版，导出 PDF 将保留淡水印角标；输入激活码即可无水印导出。";
+    } else if (!hasAccess(tpl.tier)) {
+      notice.className = "print-notice free";
+      notice.textContent = `提示：当前模板「${tpl.name}」为${TIER_LABEL[tpl.tier]}模板，请先切回已解锁模板或升级旗舰版再导出。`;
+    } else {
+      notice.className = "print-notice paid";
+      notice.textContent = `✓ 已激活【${TIER_LABEL[state.tier]}】，即将导出纯矢量无水印高清 PDF。`;
+    }
+    $("printModal").classList.remove("hidden");
+  }
+
+  // ==================== 事件绑定 ====================
+  function bindEvents() {
+    $("editorTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      state.activeEditorTab = btn.dataset.tab;
+      $("editorTabs").querySelectorAll(".ed-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      renderEditor();
+    });
+
+    $("toolkitTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tk]");
+      if (!btn) return;
+      state.activeToolkitTab = btn.dataset.tk;
+      $("toolkitTabs").querySelectorAll(".tk-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      renderToolkit();
+    });
+
+    $("versionSelect").addEventListener("change", (e) => {
+      state.activeId = e.target.value;
+      persist();
+      renderEditor();
+      renderToolkit();
+      renderResume();
+    });
+
+    $("btnNewVersion").addEventListener("click", () => {
+      const cur = getActiveVersion();
+      const copy = deepClone(cur);
+      copy.id = "v_" + Date.now();
+      copy.title = cur.title + " 副本";
+      state.versions.push(copy);
+      state.activeId = copy.id;
+      persist();
+      renderVersionSelect();
+      renderEditor();
+      renderResume();
+      toast("已创建新简历版本副本");
+    });
+
+    $("btnDelVersion").addEventListener("click", () => {
+      if (state.versions.length <= 1) {
+        toast("至少保留 1 个简历版本");
+        return;
+      }
+      const idx = state.versions.findIndex((x) => x.id === state.activeId);
+      if (idx >= 0) {
+        state.versions.splice(idx, 1);
+        state.activeId = state.versions[0].id;
+        persist();
+        renderVersionSelect();
+        renderEditor();
+        renderResume();
+        toast("已删除当前版本");
+      }
+    });
+
+    $("btnExportJson").addEventListener("click", () => {
+      const v = getActiveVersion();
+      downloadFile((v.data.profile?.name || "resume") + "_简页备份.json", JSON.stringify(v, null, 2), "application/json");
+      toast("已导出本地 JSON 备份");
+    });
+
+    $("btnImportJson").addEventListener("click", () => $("jsonFileInput").click());
+    $("jsonFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(String(reader.result || "{}"));
+          if (!obj.data || !obj.data.profile) throw new Error("格式不匹配");
+          obj.id = "v_" + Date.now();
+          state.versions.push(obj);
+          state.activeId = obj.id;
+          persist();
+          renderVersionSelect();
+          renderEditor();
+          renderToolkit();
+          renderResume();
+          toast("JSON 备份导入成功");
+        } catch (_err) {
+          toast("导入失败：请确认是简页工坊导出的 JSON 文件");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    $("btnPrivacyMask").addEventListener("click", () => {
+      state.privacyMask = !state.privacyMask;
+      $("btnPrivacyMask").classList.toggle("active", state.privacyMask);
+      renderResume();
+      toast(state.privacyMask ? "已开启隐私打码（方便截图）" : "已关闭隐私打码");
+    });
+
+    $("btnAutoFit").addEventListener("click", autoFitOnePage);
+    $("btnResetLayout").addEventListener("click", () => {
+      getActiveVersion().layout = deepClone(DEFAULT_LAYOUT);
+      persist();
+      renderResume();
+      if (state.activeToolkitTab === "design") renderToolkit();
+      toast("已恢复默认排版参数");
+    });
+
+    $("btnZoomOut").addEventListener("click", () => {
+      state.zoom = Math.max(0.55, +(state.zoom - 0.08).toFixed(2));
+      applyZoom();
+    });
+    $("btnZoomIn").addEventListener("click", () => {
+      state.zoom = Math.min(1.2, +(state.zoom + 0.08).toFixed(2));
+      applyZoom();
+    });
+
+    $("btnRevertFreeTpl").addEventListener("click", () => {
+      const v = getActiveVersion();
+      v.template = "classic-campus";
+      v.accent = "#1e40af";
+      persist();
+      renderToolkit();
+      renderResume();
+    });
+    $("btnUnlockFromBanner").addEventListener("click", openActivateModal);
+
+    $("btnOpenActivate").addEventListener("click", openActivateModal);
+    $("btnCloseActivate").addEventListener("click", closeActivateModal);
+    $("btnVerifyKey").addEventListener("click", verifyInputKey);
+    $("licenseKeyInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyInputKey();
+    });
+
+    $("btnExportPdf").addEventListener("click", openPrintModal);
+    $("btnClosePrint").addEventListener("click", () => $("printModal").classList.add("hidden"));
+    $("btnCancelPrint").addEventListener("click", () => $("printModal").classList.add("hidden"));
+    $("btnConfirmPrint").addEventListener("click", () => {
+      $("printModal").classList.add("hidden");
+      setTimeout(() => window.print(), 120);
+    });
+  }
+
+  // 供自动化测试/截图读取与切换的轻量全局接口
+  window.JianyeStudio = {
+    getState: () => ({ tier: state.tier, activeTemplate: getActiveVersion().template, fitPx: state.lastFitPx }),
+    applySampleAndTemplate: (sampleId, templateId, accent) => {
+      const v = getActiveVersion();
+      const s = window.JianyeSamples.getSampleById(sampleId);
+      v.data = deepClone(s.data);
+      v.template = templateId || s.recommendedTemplate;
+      v.accent = accent || s.recommendedAccent;
+      renderEditor();
+      renderToolkit();
+      renderResume();
+      autoFitOnePage();
+    },
+    switchToolkitTab: (tab) => {
+      state.activeToolkitTab = tab;
+      $("toolkitTabs").querySelectorAll(".tk-tab").forEach((b) => b.classList.toggle("active", b.dataset.tk === tab));
+      renderToolkit();
+    },
+    generatePortfolioSample: () => {
+      const v = getActiveVersion();
+      return window.JianyePortfolio.generatePortfolioHTML(v.data, v.accent);
+    },
+  };
+
+  function boot() {
+    initVersions();
+    initTier();
+    renderVersionSelect();
+    applyZoom();
+    renderEditor();
+    renderToolkit();
+    renderResume();
+    bindEvents();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+</body>
+</html>

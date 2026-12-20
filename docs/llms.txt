@@ -1,0 +1,24 @@
+# 极简工具港 ClearTool Hub
+
+> 纯浏览器本地运行的免费效率微工具站 · 零上传隐私保护 · 即开即用
+
+## Tools
+- [简页工坊 · 简历与作品集排版](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/resume-craft/): 校招/实习/保研/考研复试 10 套 A4 模板，一键压成完美一页，纯本地导出原生矢量 PDF。
+- [本地图片批量压缩与水印](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/image-compress/): 浏览器端离线批量压缩 JPG/PNG/WebP、限制宽度、叠加半透明文字水印，零上传不泄密。
+- [Markdown 知识卡片与 PDF 工坊](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/pdf-poster-studio/): 把文字笔记一键排版为干净的 A4 矢量 PDF 或 1080×1440 (3:4) 高清知识卡片 PNG。
+- [CSV 乱码修复与表格清洗](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/csv-cleaner/): 一键识别 GBK/UTF-8 解决 Excel 打开 CSV 乱码，支持去重、去空行、筛选与导出 UTF-8-BOM。
+- [电商定价利润 & 个税年终奖计算器](https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/profit-tax-calc/): 实时测算单笔净利润、回本单数与日百目标，同步对比工资个税与年终奖最优计税方案。
+
+## Guides
+- [简历写出一页半怎么办？3 分钟优雅压成完美 A4 一页](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/how-to-fit-resume-on-one-page/): 无需把页边距调到 0.5cm，通过结构精简、版式参数微调与本地一键压一页工具，让校招与保研简历干净耐看。
+- [警惕导出简历自动续费陷阱：零上传本地隐私工具怎么选](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/avoid-monthly-resume-subscription/): 拆解常见在线简历网站的订阅套路与隐私风险，对比纯浏览器本地离线排版方案。
+- [保研夏令营与考研复试简历怎么排？导师 5 秒只看这 4 块](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/baoyan-academic-cv-structure/): 严格对齐高校导师审阅习惯，讲清 GPA 排名、论文专利、科研项目与初试分数的最佳展示顺序。
+- [不会 LaTeX 也能做出经典学术 CV：免装环境网页直出方案](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/latex-style-cv-without-overleaf/): 告别 Overleaf 免费版编译超时与宏包报错，在浏览器里所见即所得排版中英文学术 CV。
+- [如何不上传云端批量压缩图片并转为 WebP（保护原图隐私）](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/batch-compress-images-locally-webp/): 利用浏览器 Canvas 在本地批量缩小电商主图、证件照与博客配图体积，并支持叠加中文半透明水印。
+- [自媒体与电商原创配图防盗：批量叠加半透明中文水印指南](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/add-watermark-protect-original-images/): 不用打开 Photoshop，3 秒在浏览器给多张商品图、案例图加上干净克制的防盗水印。
+- [如何把文字笔记快速排成 3:4 高清知识卡片（零 PS 门槛）](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/markdown-to-xiaohongshu-knowledge-cards/): 使用 Markdown 知识卡片工坊，一键切换 4 套高级主题色，导出 1080×1440 清晰配图与干净 PDF。
+- [复习笔记与面试复盘怎么导出美观干净的 PDF 文档](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/clean-markdown-to-vector-pdf-notes/): 无需复杂 Word 样式设置，纯本地将 Markdown 大纲转换为带页边距与清晰层级的可检索 PDF。
+- [Excel 打开 CSV 变乱码？一键 GBK / UTF-8-BOM 互转彻底修复](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/fix-csv-chinese-garbled-encoding-excel/): 不用装 Python 也能在浏览器里秒修乱码 CSV，同时支持去空行、按列去重与干净表格预览。
+- [几千行客户/订单明细如何 10 秒去空行、按手机号去重](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/csv-deduplicate-and-clean-tips/): 整理报名表、订单表和问卷导出的常见脏数据清洗步骤，告别繁琐 Excel 公式。
+- [副业与电商定价公式：算清平台抽成与每天赚 100 块需要几单](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/ecommerce-digital-product-profit-margin/): 别只看标价不看净利润！用定价精算器拆解抽成、成本、投流费用与最优价格带。
+- [年终奖单独计税还是并入综合所得？一张表算出省钱方案](https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/year-end-bonus-tax-comparison-2026/): 薪资与年终奖处于税率跳档临界点时，选错计税方式可能多交上千元个税，提前测算更安心。

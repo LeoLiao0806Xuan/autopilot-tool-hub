@@ -1,0 +1,68 @@
+"""极简工具港 ClearTool Hub - 全自动 CI/CD 部署脚本（构建 → 校验 → Git 提交推送 → IndexNow 推送）。"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+from pathlib import Path
+import subprocess
+import sys
+
+HUB_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = HUB_DIR / "scripts"
+
+
+def run(cmd: list[str], allow_fail: bool = False) -> subprocess.CompletedProcess:
+    proc = subprocess.run(cmd, cwd=str(HUB_DIR), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if proc.stdout.strip():
+        print(proc.stdout.strip())
+    if proc.returncode != 0 and proc.stderr.strip():
+        print(proc.stderr.strip())
+    if proc.returncode != 0 and not allow_fail:
+        sys.exit(proc.returncode)
+    return proc
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="全自动构建校验推送流水线")
+    parser.add_argument("--fast", action="store_true", help="使用快速静态校验（跳过 Playwright）")
+    args = parser.parse_args()
+
+    # 1. 构建静态站
+    run([sys.executable, str(SCRIPTS_DIR / "build_site.py")])
+
+    # 2. 校验链接与 XML（可选 Playwright）
+    vcmd = [sys.executable, str(SCRIPTS_DIR / "verify_site.py")]
+    if args.fast:
+        vcmd.append("--fast")
+    run(vcmd)
+
+    # 3. Git 初始化与自动提交
+    if not (HUB_DIR / ".git").exists():
+        run(["git", "init", "-b", "main"])
+    run(["git", "add", "-A"])
+    status = run(["git", "status", "--porcelain"], allow_fail=True)
+    if status.stdout.strip():
+        msg = f"auto: update ClearTool Hub ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
+        run(["git", "commit", "-m", msg])
+        print(f"[OK] Git 已提交：{msg}")
+    else:
+        print("[SKIP] 无新文件变更需要提交")
+
+    # 4. 检测是否已绑定远程 GitHub 仓库，绑定则自动推送 + 实时 IndexNow
+    remotes = run(["git", "remote"], allow_fail=True).stdout.strip().splitlines()
+    if "origin" in remotes:
+        push_proc = run(["git", "push", "-u", "origin", "main"], allow_fail=True)
+        if push_proc.returncode == 0:
+            print("[OK] 已自动推送至 GitHub，GitHub Pages 将自动上线部署！")
+            run([sys.executable, str(SCRIPTS_DIR / "promote_ping.py"), "--live"], allow_fail=True)
+        else:
+            print("[WARN] Git 推送未成功（请确认已登录 GitHub 授权），本地构建与提交已安全保留。")
+            run([sys.executable, str(SCRIPTS_DIR / "promote_ping.py")], allow_fail=True)
+    else:
+        print("[INFO] 尚未绑定远程仓库 origin（绑定一次 GitHub 空仓库后，后续每日将全自动发布上线）。")
+        run([sys.executable, str(SCRIPTS_DIR / "promote_ping.py")], allow_fail=True)
+
+
+if __name__ == "__main__":
+    main()

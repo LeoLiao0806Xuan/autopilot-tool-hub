@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown 知识卡片与 PDF 工坊 - 免费零上传 - 极简工具港</title>
+  <meta name="description" content="将 Markdown 笔记一键转为干净的 A4 矢量 PDF 或 1080×1440 (3:4) 高清知识卡片 PNG，4 套配色即点即换。" />
+  <link rel="stylesheet" href="../../common.css" />
+  <style>
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .md-area { width: 100%; height: 420px; font-family: Consolas, "Microsoft YaHei", monospace; font-size: 13.5px; line-height: 1.65; }
+    .card-preview {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      min-height: 420px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .card-preview h1 { margin-top: 0; font-size: 26px; border-bottom: 2px solid #1e40af; padding-bottom: 8px; }
+    .card-preview h2 { font-size: 19px; color: #1e40af; margin: 18px 0 8px; }
+    .card-preview blockquote { margin: 12px 0; padding: 10px 14px; background: #eff6ff; border-left: 4px solid #1e40af; border-radius: 0 8px 8px 0; }
+    .card-preview ul { padding-left: 20px; }
+    .card-preview li { margin-bottom: 6px; }
+    #posterCanvas { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; margin: 12px auto 0; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+    @media print {
+      .no-print { display: none !important; }
+      .split { display: block !important; }
+      .card-preview { border: none !important; padding: 0 !important; }
+    }
+  </style>
+<link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/tools/pdf-poster-studio/" />
+<meta name="keywords" content="知识卡片生成,Markdown转PDF,3比4配图,排版工具" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Markdown 知识卡片与 PDF 工坊", "operatingSystem": "Web Browser", "applicationCategory": "UtilitiesApplication", "description": "把文字笔记一键排版为干净的 A4 矢量 PDF 或 1080×1440 (3:4) 高清知识卡片 PNG。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}</script>
+
+</head>
+<body>
+  <header class="hub-nav no-print">
+  <div class="hub-nav-inner">
+    <a class="hub-brand" href="../../index.html">
+      <span class="hub-logo">港</span>
+      <span>极简工具港</span>
+    </a>
+    <nav class="hub-links" aria-label="主导航">
+      <a href="../../index.html">全部工具</a>
+      <a href="../../tools/resume-craft/index.html">简历工坊</a>
+      <a href="../../index.html#guides">实用指南</a>
+      <a href="../../rss.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+    <div class="tool-header no-print">
+      <span class="privacy-pill">● 纯浏览器本地排版 · 双格式一键输出</span>
+      <h1>Markdown 知识卡片与 PDF 工坊</h1>
+      <p>左侧写笔记，右侧实时渲染干净 A4 文档（可存矢量 PDF）或生成 1080×1440 (3:4) 高清社交配图 PNG。</p>
+    </div>
+
+    <div class="panel no-print" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;color:#475569;">卡片配色：</label>
+        <select id="themeSel" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;">
+          <option value="ocean">深海蓝（干货推荐）</option>
+          <option value="paper">报刊米黄（阅读舒缓）</option>
+          <option value="dark">科技暗黑（极客风）</option>
+          <option value="minimal">极简纯白（商务风）</option>
+        </select>
+        <button class="btn btn-sm" id="btnTpl1" type="button">模板：面试复盘</button>
+        <button class="btn btn-sm" id="btnTpl2" type="button">模板：效率清单</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-success btn-sm" id="btnGenPng" type="button">导出 3:4 知识卡片 PNG</button>
+        <button class="btn btn-primary btn-sm" id="btnPrintPdf" type="button">导出 A4 矢量 PDF</button>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="panel no-print">
+        <label style="display:block;font-weight:800;margin-bottom:8px;">Markdown 原文编辑</label>
+        <textarea id="mdInput" class="md-area"></textarea>
+      </div>
+      <div class="panel">
+        <div id="docPreview" class="card-preview"></div>
+      </div>
+    </div>
+
+    <div class="panel no-print" id="canvasBox" style="display:none;text-align:center;">
+      <div style="display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;">
+        <strong>已渲染 1080×1440 (3:4) 高清 PNG 预览</strong>
+        <a id="dlPngLink" class="btn btn-primary btn-sm" download="知识卡片_1080x1440.png">下载高清 PNG</a>
+      </div>
+      <canvas id="posterCanvas" width="1080" height="1440"></canvas>
+    </div>
+
+    <section class="cta-strip no-print">
+  <div>
+    <h3>需要无水印矢量 PDF 简历、保研学术 CV 与作品集网页？</h3>
+    <p>基础版 ¥19.9 / 旗舰版 ¥39.9 一次买断无自动续费 · 本地零上传隐私安全。</p>
+  </div>
+  <a class="btn btn-primary" href="../../tools/resume-craft/index.html">免费试用简页工坊 →</a>
+</section>
+  </main>
+  <footer class="hub-footer no-print">
+  <div>© 2026 极简工具港 ClearTool Hub · 全部工具纯浏览器本地运行 · 零上传隐私保护</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">首页</a>·
+    <a href="../../tools/resume-craft/index.html">简页工坊</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      const TPL_INTERVIEW = `# 2026 春招面试高频 3 个必问点
+
+> 回答任何项目问题，优先用「背景 → 动作 → 量化结果」控制在 90 秒内。
+
+## 1. 最难的一次技术/业务推进
+- 讲清楚当时卡住的真实指标（耗时、报错率、流失率）
+- 说明你对比过的 2 个方案与最终取舍理由
+- 给出上线后的量化前后对比（如 P99 186ms → 28ms）
+
+## 2. 没有大厂实习怎么突出亮点
+- 精选 1 个能跑通演示的完整个人项目或毕业设计
+- 附带 GitHub 链接或单文件个人作品集网页
+
+## 3. 反问面试官加分题
+- 这个岗位入职前 3 个月最关键的交付目标是什么？
+- 团队目前最想解决的效率或业务瓶颈在哪里？`;
+
+      const TPL_CHECKLIST = `# 每天 10 分钟高效率复盘清单
+
+> 少纠结排版与空想，把精力集中在真正产出复利的动作上。
+
+## 晨间确认（3 分钟）
+- 写出今天必须完成的 1 件高价值任务
+- 清理会打断专注的无关通知
+
+## 午后交付（5 分钟）
+- 检查文档/代码是否已沉淀为可复用资产
+- 关键文件顺手留一份本地备份
+
+## 晚间收尾（2 分钟）
+- 记录 1 个今天真实跑通的小进展
+- 为明天提前准备一个零阻力开局`;
+
+      const THEMES = {
+        ocean: { bg: "#0f172a", card: "#1e293b", text: "#f8fafc", sub: "#cbd5e1", accent: "#38bdf8", quoteBg: "rgba(56,189,248,0.14)" },
+        paper: { bg: "#f5f0e6", card: "#fffdf8", text: "#292524", sub: "#57534e", accent: "#9a3412", quoteBg: "#ffedd5" },
+        dark: { bg: "#09090b", card: "#18181b", text: "#fafafa", sub: "#a1a1aa", accent: "#10b981", quoteBg: "rgba(16,185,129,0.15)" },
+        minimal: { bg: "#f1f5f9", card: "#ffffff", text: "#0f172a", sub: "#475569", accent: "#1e40af", quoteBg: "#eff6ff" },
+      };
+
+      const mdInput = document.getElementById("mdInput");
+      const docPreview = document.getElementById("docPreview");
+      const themeSel = document.getElementById("themeSel");
+      const canvasBox = document.getElementById("canvasBox");
+      const canvas = document.getElementById("posterCanvas");
+      const dlPngLink = document.getElementById("dlPngLink");
+
+      function esc(s) {
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      }
+
+      function renderHtml(md) {
+        const lines = md.split(/\r?\n/);
+        let html = "", inList = false;
+        const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line) { closeList(); continue; }
+          if (line.startsWith("# ")) { closeList(); html += `<h1>${esc(line.slice(2))}</h1>`; }
+          else if (line.startsWith("## ")) { closeList(); html += `<h2>${esc(line.slice(3))}</h2>`; }
+          else if (line.startsWith("> ")) { closeList(); html += `<blockquote>${esc(line.slice(2))}</blockquote>`; }
+          else if (line.startsWith("- ") || line.startsWith("* ")) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += `<li>${esc(line.slice(2))}</li>`;
+          } else {
+            closeList();
+            html += `<p>${esc(line)}</p>`;
+          }
+        }
+        closeList();
+        docPreview.innerHTML = html;
+      }
+
+      function wrapLines(ctx, text, maxW) {
+        const out = [];
+        let cur = "";
+        for (const ch of text) {
+          const test = cur + ch;
+          if (ctx.measureText(test).width > maxW && cur) {
+            out.push(cur); cur = ch;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) out.push(cur);
+        return out;
+      }
+
+      function renderCanvasPng() {
+        const t = THEMES[themeSel.value] || THEMES.ocean;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = t.bg; ctx.fillRect(0, 0, 1080, 1440);
+        // 内卡
+        ctx.fillStyle = t.card;
+        ctx.beginPath();
+        ctx.roundRect(56, 60, 968, 1320, 32);
+        ctx.fill();
+
+        let y = 138;
+        ctx.fillStyle = t.accent;
+        ctx.font = "bold 24px 'Microsoft YaHei', sans-serif";
+        ctx.fillText("极简工具港 · 知识卡片", 112, y);
+        y += 66;
+
+        const lines = mdInput.value.split(/\r?\n/);
+        for (const raw of lines) {
+          if (y > 1280) break;
+          const line = raw.trim();
+          if (!line) { y += 18; continue; }
+          if (line.startsWith("# ")) {
+            ctx.fillStyle = t.text; ctx.font = "bold 54px 'Microsoft YaHei', sans-serif";
+            for (const wl of wrapLines(ctx, line.slice(2), 856)) { ctx.fillText(wl, 112, y); y += 68; }
+            ctx.fillStyle = t.accent; ctx.fillRect(112, y - 34, 140, 6);
+            y += 16;
+          } else if (line.startsWith("## ")) {
+            y += 14;
+            ctx.fillStyle = t.accent; ctx.font = "bold 36px 'Microsoft YaHei', sans-serif";
+            for (const wl of wrapLines(ctx, line.slice(3), 856)) { ctx.fillText(wl, 112, y); y += 48; }
+            y += 6;
+          } else if (line.startsWith("> ")) {
+            ctx.font = "28px 'Microsoft YaHei', sans-serif";
+            const wrapped = wrapLines(ctx, line.slice(2), 800);
+            const boxH = wrapped.length * 42 + 32;
+            ctx.fillStyle = t.quoteBg;
+            ctx.beginPath(); ctx.roundRect(112, y - 24, 856, boxH, 14); ctx.fill();
+            ctx.fillStyle = t.accent; ctx.fillRect(112, y - 24, 8, boxH);
+            ctx.fillStyle = t.text;
+            wrapped.forEach((wl, idx) => ctx.fillText(wl, 140, y + 12 + idx * 42));
+            y += boxH + 18;
+          } else if (line.startsWith("- ") || line.startsWith("* ")) {
+            ctx.fillStyle = t.sub; ctx.font = "28px 'Microsoft YaHei', sans-serif";
+            const wrapped = wrapLines(ctx, "• " + line.slice(2), 840);
+            wrapped.forEach((wl) => { ctx.fillText(wl, 122, y); y += 42; });
+            y += 6;
+          } else {
+            ctx.fillStyle = t.sub; ctx.font = "28px 'Microsoft YaHei', sans-serif";
+            for (const wl of wrapLines(ctx, line, 856)) { ctx.fillText(wl, 112, y); y += 42; }
+            y += 8;
+          }
+        }
+
+        ctx.fillStyle = t.sub;
+        ctx.font = "22px 'Microsoft YaHei', sans-serif";
+        ctx.fillText("由 极简工具港 ClearTool Hub 纯本地生成 · 零上传隐私保护", 112, 1340);
+
+        dlPngLink.href = canvas.toDataURL("image/png");
+        canvasBox.style.display = "block";
+      }
+
+      mdInput.value = TPL_INTERVIEW;
+      renderHtml(mdInput.value);
+      mdInput.addEventListener("input", () => renderHtml(mdInput.value));
+      document.getElementById("btnTpl1").addEventListener("click", () => { mdInput.value = TPL_INTERVIEW; renderHtml(mdInput.value); });
+      document.getElementById("btnTpl2").addEventListener("click", () => { mdInput.value = TPL_CHECKLIST; renderHtml(mdInput.value); });
+      document.getElementById("btnGenPng").addEventListener("click", renderCanvasPng);
+      themeSel.addEventListener("change", () => { if (canvasBox.style.display === "block") renderCanvasPng(); });
+      document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>

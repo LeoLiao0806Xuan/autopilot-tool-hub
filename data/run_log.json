@@ -1,0 +1,4 @@
+{
+  "daily_quota_rule": "max 1 AI automation run per calendar day (Asia/Shanghai), strictly 1 atomic item per run to stay well below 20% of a 5-hour quota window",
+  "runs": []
+}

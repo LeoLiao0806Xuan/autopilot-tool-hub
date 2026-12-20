@@ -1,0 +1,8 @@
+{
+  "git_remote": "origin",
+  "git_branch": "main",
+  "enable_indexnow": true,
+  "baidu_site": "",
+  "baidu_token": "",
+  "daily_quota_cap_note": "严格控制为每日单次 1 项原子产出，避免超出单次 5 小时额度窗口的 20%。"
+}
