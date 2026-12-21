@@ -43,8 +43,8 @@ def main() -> None:
     assert base.startswith("https://"), f"Invalid base_url in config/site.json: {base}"
 
     checks = [
-        ("/", ("LootMath", "Steam")),
-        ("/calc/server-ram-calc/", ("Steam Co-op Dedicated Server RAM", "aff=11834")),
+        ("/", ("LootMath", "Steam", "G-YB5M2GMTHC")),
+        ("/calc/server-ram-calc/", ("Steam Co-op Dedicated Server RAM", "aff=11834", "G-YB5M2GMTHC")),
         ("/calc/palworld-breeding/", ("Palworld", "aff=11834")),
         ("/calc/valheim-crafting/", ("Valheim", "aff=11834")),
         ("/sitemap.xml", ("<urlset", "/calc/server-ram-calc/")),

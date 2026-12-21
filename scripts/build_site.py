@@ -203,10 +203,11 @@ def analytics_and_meta(site: dict, mon: dict, is_roblox: bool = False) -> str:
         parts.append(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{esc(cf_tok)}"}}\'></script>')
     ga4 = (site.get("ga4_measurement_id") or "").strip()
     if ga4:
+        ga4_opts = ",{'allow_google_signals':false,'allow_ad_personalization_signals':false}" if is_roblox else ""
         parts.append(
             f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4)}"></script>'
             f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}'
-            f'gtag("js",new Date());gtag("config","{esc(ga4)}");'
+            f'gtag("js",new Date());gtag("config","{esc(ga4)}"{ga4_opts});'
             f'window.lootTrack=function(e,p){{gtag("event",e,p||{{}});}};</script>'
         )
     else:

@@ -1,6 +1,6 @@
 # LootMath 自动化副业复盘看板
 
-> 生成时间：`2026-12-21 11:51` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
+> 生成时间：`2026-12-21 12:04` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
 
 ## 1. 站点资产与计算器深度
 | 指标 | 数值 | 说明 |
@@ -14,12 +14,13 @@
 ## 2. 无人化运行与推送健康度
 - **每日 09:17 云端自动任务**：已记录 `1` 次（路线图已完成 `9` 项 / 队列剩余 `5` 项；近 7 天 AI 实际产出 `0` 篇，跳过 `0` 次）
 - **最近一次自动产出**：`2026-12-21 cloud_daily/radar+playwright+probe (ok)`
-- **最近一次 IndexNow 推送**：`2026-12-21 11:42:38 · live · HTTP 200 (50 URLs)`
+- **最近一次 IndexNow 推送**：`2026-12-21 11:51:38 · live · HTTP 200 (50 URLs)`
 
 ## 3. 变现与招行收款就绪清单
 | 模块 | 状态 | 下一步触发条件 |
 | :--- | :---: | :--- |
 | Cloudflare Web Analytics | ✅ 已生效 | 随时在 Cloudflare 面板看真实访客与热门页 |
+| Google Analytics 4 (`lootTrack` 归因) | ✅ 已生效 (G-YB5M2GMTHC) | 自动统计 `affiliate_click` / `copy_discord_summary` / `copy_share_link` |
 | Google Search Console | ✅ 已验证 | 观察收录页数与排名 8–20 位的长尾词 |
 | 独立 `.com` 域名 | ⏳ 待绑定 | GSC 出现稳定曝光/点击后花约 ¥70/年绑定 |
 | Google AdSense（电汇招行 `CMBCCNBS`） | ⏳ 待申请 | 绑定 `.com` 后申请，Steam 页自动开启 3 广告位 |

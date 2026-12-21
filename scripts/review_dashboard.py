@@ -66,6 +66,7 @@ def main() -> None:
     pending = max(0.0, total_net - withdrawn)
 
     cf_ok = bool((site.get("cloudflare_beacon_token") or "").strip())
+    ga4_id = (site.get("ga4_measurement_id") or "").strip()
     gsc_ok = bool((site.get("gsc_verification") or "").strip())
     domain_ok = bool((site.get("custom_domain") or "").strip())
     adsense_ok = bool((mon.get("adsense_client") or "").strip())
@@ -104,6 +105,7 @@ def main() -> None:
         f"| 模块 | 状态 | 下一步触发条件 |",
         f"| :--- | :---: | :--- |",
         f"| Cloudflare Web Analytics | {'✅ 已生效' if cf_ok else '❌ 未配置'} | 随时在 Cloudflare 面板看真实访客与热门页 |",
+        f"| Google Analytics 4 (`lootTrack` 归因) | {'✅ 已生效 (' + ga4_id + ')' if ga4_id else '⏳ 未配置'} | 自动统计 `affiliate_click` / `copy_discord_summary` / `copy_share_link` |",
         f"| Google Search Console | {'✅ 已验证' if gsc_ok else '❌ 未配置'} | 观察收录页数与排名 8–20 位的长尾词 |",
         f"| 独立 `.com` 域名 | {'✅ 已绑定 (' + site.get('custom_domain', '') + ')' if domain_ok else '⏳ 待绑定'} | GSC 出现稳定曝光/点击后花约 ¥70/年绑定 |",
         f"| Google AdSense（电汇招行 `CMBCCNBS`） | {'✅ 已接入' if adsense_ok else '⏳ 待申请'} | 绑定 `.com` 后申请，Steam 页自动开启 3 广告位 |",
