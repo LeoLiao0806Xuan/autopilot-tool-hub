@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-21 03:10:59",
+  "built_at": "2026-12-21 11:18:45",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 11,
   "guide_count": 11,
@@ -11,7 +11,7 @@
       "lastmod": "2026-12-21",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "32f09c4ab96ac732",
+      "content_hash": "8c21d2e8f7ca42cd",
       "indexable": true
     },
     {
@@ -331,15 +331,15 @@
       "lastmod": "2026-12-21",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "398222b0ab5a538c",
+      "content_hash": "05b9afac0f189e3b",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/roblox/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.85",
       "title": "Roblox Calculators Hub",
-      "content_hash": "3541510e5a9927bb",
+      "content_hash": "85fa0209c0d91713",
       "indexable": true
     },
     {

@@ -1,0 +1,5 @@
+{
+  "mode": "rotate",
+  "note": "Set mode to 'ctr' and populate ctr_scores (slug -> click-through/traffic score) once GSC/Cloudflare data accumulates; in 'rotate' mode cards shuffle fairly per visitor.",
+  "ctr_scores": {}
+}

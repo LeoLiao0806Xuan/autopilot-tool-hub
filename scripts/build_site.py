@@ -675,13 +675,40 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     urls.append({"url": priv_canon, "lastmod": lm, "priority": "0.4", "title": "Privacy Policy", "content_hash": ch, "indexable": True})
 
     # ---- 5.5 Auto-Synced Category & Formula Hubs (/steam/, /roblox/, /formulas/) ----
+    traffic_rank_path = DATA_DIR / "traffic_rank.json"
+    traffic_rank = load_json(traffic_rank_path) if traffic_rank_path.exists() else {"mode": "rotate", "ctr_scores": {}}
+    rank_mode = (traffic_rank.get("mode") or "rotate").strip().lower()
+    ctr_scores = traffic_rank.get("ctr_scores") or {}
+
+    # Sort guides newest-first (preserve reverse insertion order for ties so newest cloud guide appears #1)
+    indexed_guides = list(enumerate(guides))
+    indexed_guides.sort(key=lambda pair: (pair[1].get("published_at", ""), pair[0]), reverse=True)
+    sorted_guides = [g for _, g in indexed_guides]
+    newest_guide_date = sorted_guides[0].get("published_at", "") if sorted_guides else ""
+
+    def server_ram_media_html(plat: str, badge_label: str) -> str:
+        return (
+            '<div class="card-media" style="background:radial-gradient(circle at 25% 25%, rgba(245,158,11,0.28), transparent 55%),'
+            'radial-gradient(circle at 80% 75%, rgba(56,189,248,0.22), transparent 55%),'
+            'linear-gradient(135deg,#0f172a 0%,#151b26 55%,#1f2937 100%);display:flex;align-items:center;justify-content:center;">'
+            '<div style="text-align:center;padding:12px;">'
+            '<div style="font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:.12em;color:var(--brand);text-transform:uppercase;font-weight:700;">Dedicated Server Sizer</div>'
+            '<div style="font-size:22px;font-weight:800;color:#f8fafc;margin-top:4px;letter-spacing:-0.02em;">4 GB → 64 GB RAM</div>'
+            '<div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Palworld · Valheim · Enshrouded · Abiotic · Soulmask</div>'
+            '</div>'
+            f'<div class="card-media-badges"><span class="badge {"steam" if plat=="Steam" else "roblox"}">{plat}</span><span class="badge ok">{badge_label}</span></div></div>'
+        )
+
     def make_sub_calc_card(slug: str, meta: dict) -> str:
         plat = meta["platform"]
         img = game_img_rel(meta.get("game_slug", ""), "../")
-        media = (
-            f'<div class="card-media"><img src="{img}" alt="{esc(meta["title"])}" loading="lazy" />'
-            f'<div class="card-media-badges"><span class="badge {"steam" if plat=="Steam" else "roblox"}">{plat}</span><span class="badge ok">Calculator</span></div></div>'
-        ) if img else ""
+        if img:
+            media = (
+                f'<div class="card-media"><img src="{img}" alt="{esc(meta["title"])}" loading="lazy" />'
+                f'<div class="card-media-badges"><span class="badge {"steam" if plat=="Steam" else "roblox"}">{plat}</span><span class="badge ok">Calculator</span></div></div>'
+            )
+        else:
+            media = server_ram_media_html(plat, "Calculator")
         return f"""<article class="card game-card">
           {media}
           <div class="card-body">
@@ -693,8 +720,8 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
 
     steam_hub_cards = "\n".join(make_sub_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Steam")
     steam_guides_html = "\n".join(
-        f'<a class="card" href="../guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
-        for gu in guides if game_map.get(gu.get("game_slug", ""), {}).get("platform") == "Steam"
+        f'<a class="card" href="../guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">{esc(gu["published_at"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
+        for gu in sorted_guides if game_map.get(gu.get("game_slug", ""), {}).get("platform") == "Steam"
     )
     steam_canon = f"{base_url}/steam/"
     steam_title = f"Steam Indie & Survival Calculators | {site['site_name']}"
@@ -719,8 +746,8 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
 
     roblox_hub_cards = "\n".join(make_sub_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Roblox")
     roblox_guides_html = "\n".join(
-        f'<a class="card" href="../guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
-        for gu in guides if game_map.get(gu.get("game_slug", ""), {}).get("platform") == "Roblox"
+        f'<a class="card" href="../guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">{esc(gu["published_at"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
+        for gu in sorted_guides if game_map.get(gu.get("game_slug", ""), {}).get("platform") == "Roblox"
     )
     roblox_canon = f"{base_url}/roblox/"
     roblox_title = f"Roblox Economy, Trade & Odds Calculators | {site['site_name']}"
@@ -769,11 +796,15 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     def make_calc_card(slug: str, meta: dict) -> str:
         plat = meta["platform"]
         img = game_img_rel(meta.get("game_slug", ""), "./")
-        media = (
-            f'<div class="card-media"><img src="{img}" alt="{esc(meta["title"])}" loading="lazy" />'
-            f'<div class="card-media-badges"><span class="badge {"steam" if plat=="Steam" else "roblox"}">{plat}</span><span class="badge ok">Dedicated Tool</span></div></div>'
-        ) if img else ""
-        return f"""<article class="card game-card filter-item" data-plat="{plat}" data-q="{esc(meta['title'] + ' ' + meta['desc'])}">
+        ctr_val = float(ctr_scores.get(slug, 0) or 0)
+        if img:
+            media = (
+                f'<div class="card-media"><img src="{img}" alt="{esc(meta["title"])}" loading="lazy" />'
+                f'<div class="card-media-badges"><span class="badge {"steam" if plat=="Steam" else "roblox"}">{plat}</span><span class="badge ok">Dedicated Tool</span></div></div>'
+            )
+        else:
+            media = server_ram_media_html(plat, "Dedicated Tool")
+        return f"""<article class="card game-card filter-item" data-plat="{plat}" data-slug="{esc(slug)}" data-ctr="{ctr_val}" data-q="{esc(meta['title'] + ' ' + meta['desc'])}">
           {media}
           <div class="card-body">
             <h3 class="card-title">{esc(meta['title'])}</h3>
@@ -783,16 +814,28 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         </article>"""
 
     dock_items = "\n".join(
-        f'<a class="dock-item" href="./calc/{esc(g["calc_slug"])}/index.html">'
+        f'<a class="dock-item" data-slug="{esc(g["calc_slug"])}" data-ctr="{float(ctr_scores.get(g["calc_slug"], 0) or 0)}" href="./calc/{esc(g["calc_slug"])}/index.html">'
         f'<img class="dock-thumb" src="{game_img_rel(g["slug"], "./")}" alt="{esc(g["name"])}" />'
         f'<div class="dock-meta"><div class="dock-name">{esc(g["name"])}</div><div class="dock-plat">{esc(g["platform"])}</div></div></a>'
         for g in games
     )
-    steam_cards = "\n".join(make_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Steam")
-    roblox_cards = "\n".join(make_calc_card(s, m) for s, m in CALC_META.items() if m["platform"] == "Roblox")
+    steam_items = [(s, m) for s, m in CALC_META.items() if m["platform"] == "Steam"]
+    roblox_items = [(s, m) for s, m in CALC_META.items() if m["platform"] == "Roblox"]
+    if rank_mode == "ctr" and ctr_scores:
+        steam_items.sort(key=lambda pair: float(ctr_scores.get(pair[0], 0) or 0), reverse=True)
+        roblox_items.sort(key=lambda pair: float(ctr_scores.get(pair[0], 0) or 0), reverse=True)
+    steam_cards = "\n".join(make_calc_card(s, m) for s, m in steam_items)
+    roblox_cards = "\n".join(make_calc_card(s, m) for s, m in roblox_items)
+    new_badge_html = '<span class="badge steam">NEW</span>'
     guide_cards = "\n".join(
-        f'<a class="card" href="./guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;"><div class="card-title">{esc(gu["title"])}</div><div style="font-size:12px;color:var(--subtle);margin-bottom:6px;">{esc(gu["published_at"])}</div><p class="card-desc">{esc(gu["description"])}</p></a>'
-        for gu in guides
+        f'<a class="card" href="./guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;">'
+        f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">'
+        f'<span style="font-size:12px;color:var(--subtle);">{esc(gu["published_at"])}</span>'
+        f'{new_badge_html if gu.get("published_at") == newest_guide_date else ""}'
+        f'</div>'
+        f'<div class="card-title">{esc(gu["title"])}</div>'
+        f'<p class="card-desc">{esc(gu["description"])}</p></a>'
+        for gu in sorted_guides
     )
     code_cards = "\n".join(
         f'<article class="card game-card filter-item" data-plat="Roblox" data-q="{esc(c["game_name"] + " codes")}">'
@@ -806,25 +849,45 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     home_hero_attr = f'class="hero hero-art" style="{hero_bg_style(home_hero_img)}"' if home_hero_img else 'class="hero"'
     home_body = f"""<main class="wrap">
   <section {home_hero_attr}>
-    <span class="hero-pill">The Math Behind the Loot · 10 Game Calculators · Zero Pop-ups</span>
+    <span class="hero-pill">The Math Behind the Loot · {len(CALC_META)} Calculators · {len(sorted_guides)} Guides · Zero Pop-ups</span>
     <h1>Formula-Transparent Game Calculators</h1>
     <p>{esc(site['site_description'])}</p>
     <div class="search-row"><input id="hubSearch" type="search" placeholder="Search tools or games (e.g. Palworld, Valheim, Abiotic, Fisch)..." /></div>
   </section>
-  <nav class="game-dock" aria-label="Quick Game Jump">{dock_items}</nav>
+  <nav class="game-dock" id="gameDock" aria-label="Quick Game Jump">{dock_items}</nav>
   {ad_slot(mon, "adsense_slot_top")}
   <div class="filter-bar" id="platBar">
     <button class="filter-btn active" data-plat="All" type="button">All ({len(CALC_META)} Tools)</button>
     <button class="filter-btn" data-plat="Steam" type="button">Steam Indie ({sum(1 for m in CALC_META.values() if m['platform']=='Steam')})</button>
     <button class="filter-btn" data-plat="Roblox" type="button">Roblox ({sum(1 for m in CALC_META.values() if m['platform']=='Roblox')})</button>
   </div>
-  <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators</h2><div class="grid-3">{steam_cards}</div></section>
-  <section id="roblox-calcs" style="margin-top:30px;"><h2>Roblox Economy &amp; Probability Calculators</h2><div class="grid-3">{roblox_cards}</div></section>
-  <section id="guides" style="margin-top:30px;"><h2>Formula &amp; Strategy Guides ({len(guides)})</h2><div class="grid-3">{guide_cards}</div></section>
+  <section id="steam-calcs"><h2>Steam Survival &amp; Crafting Calculators</h2><div class="grid-3" id="steamGrid">{steam_cards}</div></section>
+  <section id="roblox-calcs" style="margin-top:30px;"><h2>Roblox Economy &amp; Probability Calculators</h2><div class="grid-3" id="robloxGrid">{roblox_cards}</div></section>
+  <section id="guides" style="margin-top:30px;"><h2>Latest Formula &amp; Strategy Guides ({len(sorted_guides)})</h2><div class="grid-3">{guide_cards}</div></section>
   <section id="codes" style="margin-top:30px;"><h2>Companion Roblox Code Archive ({len(codes)})</h2><p style="margin:-6px 0 12px;font-size:13px;color:var(--subtle);">Secondary utility pages with linked sources—no fake codes or generators.</p><div class="grid-3">{code_cards}</div></section>
 </main>
 <script>
 (function(){{
+  // Fair random rotation until CTR data is populated; switches to CTR-descending automatically when mode === 'ctr'
+  const RANK_MODE = {json.dumps(rank_mode)};
+  function reorderContainer(id){{
+    const box = document.getElementById(id);
+    if (!box) return;
+    const kids = Array.from(box.children);
+    if (RANK_MODE === 'ctr') {{
+      kids.sort((a, b) => (Number(b.dataset.ctr) || 0) - (Number(a.dataset.ctr) || 0));
+    }} else {{
+      for (let i = kids.length - 1; i > 0; i--) {{
+        const j = Math.floor(Math.random() * (i + 1));
+        [kids[i], kids[j]] = [kids[j], kids[i]];
+      }}
+    }}
+    kids.forEach(k => box.appendChild(k));
+  }}
+  reorderContainer('gameDock');
+  reorderContainer('steamGrid');
+  reorderContainer('robloxGrid');
+
   const s = document.getElementById('hubSearch');
   const items = Array.from(document.querySelectorAll('.filter-item'));
   let plat = 'All';

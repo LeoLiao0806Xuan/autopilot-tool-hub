@@ -1,4 +1,4 @@
-name: LootMath Cloud Autopilot (S1 Full QA + Alerts)
+name: LootMath Cloud Autopilot (S1 Full QA + Auto Deploy + Alerts)
 
 on:
   schedule:
@@ -9,6 +9,8 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: lootmath-cloud-autopilot
@@ -67,8 +69,13 @@ jobs:
             echo "No changes to commit."
           fi
 
-      - name: Post-deploy Live Production Healthcheck
-        run: python scripts/live_healthcheck.py
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact (docs/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
 
       - name: Open GitHub Issue alert on failure (triggers email to owner)
         if: failure()
@@ -85,6 +92,37 @@ jobs:
                 "### LootMath 云端自动化告警",
                 `- **失败时间 (UTC)**: ${new Date().toISOString()}`,
                 `- **工作流日志**: ${runUrl}`,
-                "- **建议动作**: 点开上方日志查看是 Playwright 质量闸门拦截、线上探活失败，还是 Gemini API 限流。",
+                "- **建议动作**: 点开上方日志查看是 Playwright 质量闸门拦截、Gemini API 异常，还是推送失败。",
               ].join("\n"),
+            });
+
+  deploy-pages:
+    needs: cloud-autopilot
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Checkout repository for live healthcheck
+        uses: actions/checkout@v4
+
+      - name: Post-deploy Live Production Healthcheck
+        run: python scripts/live_healthcheck.py
+
+      - name: Open GitHub Issue alert on live probe failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const runUrl = `${context.payload.repository.html_url}/actions/runs/${context.runId}`;
+            const dateStr = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Alert] LootMath Live Pages Deploy/Probe Failed (${dateStr})`,
+              body: `线上发布或探活失败，请查看日志：${runUrl}`,
             });
