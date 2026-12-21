@@ -30,9 +30,29 @@ CST = timezone(timedelta(hours=8))
 
 MODEL_CANDIDATES = [
     m.strip()
-    for m in os.environ.get("GEMINI_MODELS", "gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash").split(",")
+    for m in os.environ.get(
+        "GEMINI_MODELS",
+        "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.5-flash,gemini-3.0-flash",
+    ).split(",")
     if m.strip()
 ]
+
+
+def discover_flash_models(api_key: str) -> list[str]:
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        found = []
+        for m in data.get("models", []):
+            name = (m.get("name") or "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" in methods and "flash" in name.lower() and "embedding" not in name.lower():
+                found.append(name)
+        return found[:5]
+    except Exception as e:
+        print(f"[WARN] Model auto-discovery failed: {e}")
+        return []
 
 
 def today_cst() -> str:
@@ -61,17 +81,22 @@ def infer_game_slug(item: dict, valid_slugs: set[str]) -> str:
 
 def call_gemini_json(api_key: str, prompt: str) -> dict:
     last_err = ""
-    for model_id in MODEL_CANDIDATES:
+    candidates = list(MODEL_CANDIDATES)
+    tried: set[str] = set()
+    discovered = False
+
+    while candidates:
+        model_id = candidates.pop(0)
+        if model_id in tried:
+            continue
+        tried.add(model_id)
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
-        gen_cfg: dict = {
-            "temperature": 0.35,
-            "responseMimeType": "application/json",
-        }
-        if "2.5" in model_id:
-            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": gen_cfg,
+            "generationConfig": {
+                "temperature": 0.35,
+                "responseMimeType": "application/json",
+            },
         }
         req = urllib.request.Request(
             url,
@@ -100,6 +125,12 @@ def call_gemini_json(api_key: str, prompt: str) -> dict:
         except Exception as e:
             last_err = f"{model_id} error: {e}"
             print(f"[WARN] {last_err}")
+        if not candidates and not discovered:
+            discovered = True
+            extra = [m for m in discover_flash_models(api_key) if m not in tried]
+            if extra:
+                print(f"[INFO] Auto-discovered fallback Flash models: {extra}")
+                candidates.extend(extra)
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 
