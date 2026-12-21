@@ -55,6 +55,8 @@ def main() -> None:
 
     runs = run_log.get("runs", [])
     last_run = runs[-1] if runs else None
+    ai_ok_7d = [r for r in runs[-14:] if r.get("kind") == "cloud_ai" and r.get("status") == "ok"]
+    ai_skips = [r for r in runs[-7:] if r.get("kind") == "cloud_ai" and str(r.get("status", "")).startswith("skipped")]
     queued_items = [x for x in roadmap if x.get("status") == "queued"]
     shipped_items = [x for x in roadmap if x.get("status") == "shipped"]
 
@@ -94,7 +96,7 @@ def main() -> None:
         f"| 待加深计算器（< 6 KB） | `{len(shallow_calcs)}` | {', '.join(shallow_calcs) if shallow_calcs else '全部已达标'} |",
         f"",
         f"## 2. 无人化运行与推送健康度",
-        f"- **每日 09:00 自动任务**：已运行 `{len(runs)}` 次（路线图已完成 `{len(shipped_items)}` 项 / 队列剩余 `{len(queued_items)}` 项）",
+        f"- **每日 09:17 云端自动任务**：已记录 `{len(runs)}` 次（路线图已完成 `{len(shipped_items)}` 项 / 队列剩余 `{len(queued_items)}` 项；近 7 天 AI 实际产出 `{len(ai_ok_7d)}` 篇，跳过 `{len(ai_skips)}` 次）",
         f"- **最近一次自动产出**：{last_run_str}",
         f"- **最近一次 IndexNow 推送**：{last_ping_str}",
         f"",

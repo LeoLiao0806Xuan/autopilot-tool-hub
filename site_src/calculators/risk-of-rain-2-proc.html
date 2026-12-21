@@ -1,0 +1,113 @@
+<main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/risk-of-rain-2/index.html">Risk of Rain 2</a> / Proc &amp; Tougher Times Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · Risk of Rain 2</span>
+    <h1>Risk of Rain 2 Proc Coefficient &amp; Tougher Times Calculator</h1>
+    <p>Calculate exact hyperbolic block odds for Tougher Times, effective on-hit proc chances across survivor skill coefficients, and Crit / Bleed breakpoints for Monsoon and Eclipse runs.</p>
+  </section>
+  <!--AD_TOP-->
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <strong>Quick Run Build Presets</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-rr-preset="commando">Commando 10-Bear Proc</button>
+        <button class="btn btn-sm" type="button" data-rr-preset="mult">MUL-T Nailgun Bleed (0.6×)</button>
+        <button class="btn btn-sm" type="button" data-rr-preset="railgunner">Railgunner Heavy Proc (1.5×)</button>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="rrTougher">Tougher Times (Bear Stacks)</label><input id="rrTougher" type="number" min="0" max="200" value="10" /></div>
+      <div class="field"><label for="rrProc">Skill Proc Coefficient</label>
+        <select id="rrProc">
+          <option value="0.2">0.2× (Captain Shotgun Pellet / Fast DoT)</option>
+          <option value="0.6">0.6× (MUL-T Nailgun)</option>
+          <option value="0.7">0.7× (Huntress Flurry)</option>
+          <option value="1.0" selected>1.0× (Commando / Standard Primary)</option>
+          <option value="1.5">1.5× (Railgunner Supercharge)</option>
+        </select>
+      </div>
+      <div class="field"><label for="rrItem">On-Hit Item</label>
+        <select id="rrItem">
+          <option value="tritip" selected>Tri-Tip Dagger (+10% Bleed / stack)</option>
+          <option value="sticky">Sticky Bomb (+5% / stack)</option>
+          <option value="atg">AtG Missile Mk. 1 (10% flat, +300% dmg/stack)</option>
+          <option value="ukulele">Ukulele (25% flat, +2 targets/stack)</option>
+        </select>
+      </div>
+      <div class="field"><label for="rrStacks">On-Hit Item Stacks</label><input id="rrStacks" type="number" min="1" max="50" value="5" /></div>
+      <div class="field"><label for="rrGlasses">Lens-Maker's Glasses</label><input id="rrGlasses" type="number" min="0" max="15" value="7" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Tougher Times Block</div><div class="kpi-val brand" id="rrBlock">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Effective HP Multiplier</div><div class="kpi-val green" id="rrEhp">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Effective On-Hit Proc</div><div class="kpi-val" id="rrEffProc">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total Crit Chance</div><div class="kpi-val" id="rrCrit">-</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Tougher Times Hyperbolic Scaling Reference</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Tougher Times uses hyperbolic stacking: <code>BlockChance = 1 − 1 / (1 + 0.15 × n)</code>. Because each bear adds a flat <strong>+15% Effective HP</strong>, stacking bears never reaches 100% block—yet every single bear gives the exact same linear EHP increase.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tougher Times Stacks</th><th>Block Chance</th><th>Effective HP Multiplier</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1 bear</td><td class="mono">13.0%</td><td class="mono">1.15× EHP</td><td>Best value white defense item in the game</td></tr>
+          <tr><td class="mono">5 bears</td><td class="mono">42.9%</td><td class="mono">1.75× EHP</td><td>Strong Stage 3–5 survival breakpoint</td></tr>
+          <tr><td class="mono">10 bears</td><td class="mono">60.0%</td><td class="mono">2.50× EHP</td><td>Classic Monsoon loop defense target</td></tr>
+          <tr><td class="mono">20 bears</td><td class="mono">75.0%</td><td class="mono">4.00× EHP</td><td>Diminishing visual % but steady +15% EHP each</td></tr>
+          <tr><td class="mono">50 bears</td><td class="mono">88.2%</td><td class="mono">8.50× EHP</td><td>Heavy loop territory (watch out for Void/DoTs)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const PRESETS = {
+    commando:   { rrTougher: 10, rrProc: "1.0", rrItem: "tritip", rrStacks: 10, rrGlasses: 9 },
+    mult:       { rrTougher: 7,  rrProc: "0.6", rrItem: "tritip", rrStacks: 12, rrGlasses: 10 },
+    railgunner: { rrTougher: 8,  rrProc: "1.5", rrItem: "atg",    rrStacks: 3,  rrGlasses: 5 }
+  };
+  function calc(){
+    const bears = Math.max(0, Number(document.getElementById("rrTougher").value) || 0);
+    const procC = Math.max(0.05, Number(document.getElementById("rrProc").value) || 1.0);
+    const item = document.getElementById("rrItem").value;
+    const stacks = Math.max(1, Number(document.getElementById("rrStacks").value) || 1);
+    const glasses = Math.max(0, Number(document.getElementById("rrGlasses").value) || 0);
+
+    const block = 1 - (1 / (1 + 0.15 * bears));
+    const ehp = 1 + 0.15 * bears;
+
+    let baseChance = 10;
+    if (item === "tritip") baseChance = Math.min(100, 10 * stacks);
+    else if (item === "sticky") baseChance = Math.min(100, 5 * stacks);
+    else if (item === "atg") baseChance = 10;
+    else if (item === "ukulele") baseChance = 25;
+
+    const effProc = Math.min(100, baseChance * procC);
+    const crit = Math.min(100, 1 + glasses * 10);
+
+    document.getElementById("rrBlock").textContent = `${(block * 100).toFixed(1)}%`;
+    document.getElementById("rrEhp").textContent = `${ehp.toFixed(2)}×`;
+    document.getElementById("rrEffProc").textContent = `${effProc.toFixed(1)}%`;
+    document.getElementById("rrCrit").textContent = `${crit.toFixed(0)}%`;
+  }
+  document.querySelectorAll("[data-rr-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = PRESETS[btn.dataset.rrPreset];
+      if (!cfg) return;
+      Object.keys(cfg).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(cfg[id]);
+      });
+      calc();
+    });
+  });
+  ["rrTougher","rrProc","rrItem","rrStacks","rrGlasses"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); }
+  });
+  calc();
+})();
+</script>

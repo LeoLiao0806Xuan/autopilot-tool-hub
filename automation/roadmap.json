@@ -1,88 +1,20 @@
 {
+  "policy": "Steam-first (100% of new content & cloud AI budget goes to high-RPM Steam scenario answers & calculators; Roblox layer is maintenance-only).",
   "roadmap": [
-    {
-      "id": "lm-01",
-      "kind": "calculator_deepen",
-      "slug": "abiotic-power",
-      "title": "Add full Abiotic Factor appliance & turret wattage reference table + multi-circuit presets",
-      "status": "shipped"
-    },
-    {
-      "id": "lm-02",
-      "kind": "calculator_deepen",
-      "slug": "soulmask-tribe",
-      "title": "Add full Soulmask alloy & furnace fuel recipe table (Bronze, Iron, Steel, Mysterious)",
-      "status": "shipped"
-    },
-    {
-      "id": "lm-03",
-      "kind": "calculator_deepen",
-      "slug": "enshrouded-build",
-      "title": "Add full Enshrouded top-tier food buff comparison table & Flame Altar material checklist",
-      "status": "shipped"
-    },
-    {
-      "id": "lm-04",
-      "kind": "calculator_deepen",
-      "slug": "palworld-breeding",
-      "title": "Add Palworld notable 4-passive parent-pair breeding planner & work-speed preset table",
-      "status": "shipped"
-    },
-    {
-      "id": "lm-05",
-      "kind": "codes_refresh",
-      "slug": "fisch",
-      "title": "Re-verify Fisch active codes with official Fischipedia source links",
-      "status": "queued"
-    },
-    {
-      "id": "lm-06",
-      "kind": "calculator_deepen",
-      "slug": "valheim-crafting",
-      "title": "Add full Valheim Mistlands & Ashlands armor/weapon upgrade material tables",
-      "status": "shipped"
-    },
-    {
-      "id": "lm-07",
-      "kind": "guide",
-      "slug": "abiotic-factor-power-grid-layout",
-      "title": "Write Abiotic Factor Dark Energy / Cascade Lab Battery & Laser Power Guide (Steam)",
-      "status": "shipped"
-    },
-    {
-      "id": "lm-08",
-      "kind": "calculator",
-      "slug": "core-keeper-mining",
-      "title": "Build Core Keeper Mining Damage & Drill Smelting Calculator (Steam)",
-      "status": "queued"
-    },
-    {
-      "id": "lm-09",
-      "kind": "calculator",
-      "slug": "v-rising-servant-calc",
-      "title": "Build V Rising Servant Expertise & Hunt Success Odds Calculator (Steam)",
-      "status": "queued"
-    },
-    {
-      "id": "lm-10",
-      "kind": "codes_refresh",
-      "slug": "blox-fruits",
-      "title": "Re-verify Blox Fruits active codes against Blox Fruits Wiki with source links",
-      "status": "queued"
-    },
-    {
-      "id": "lm-11",
-      "kind": "calculator",
-      "slug": "risk-of-rain-2-proc",
-      "title": "Build Risk of Rain 2 Proc Chain & Tougher Times Scaling Calculator (Steam)",
-      "status": "queued"
-    },
-    {
-      "id": "lm-12",
-      "kind": "guide",
-      "slug": "palworld-work-speed-math",
-      "title": "Write Palworld Work Speed, Artisan & Nocturnal Throughput Guide (Steam)",
-      "status": "queued"
-    }
+    { "id": "lm-01", "kind": "calculator_deepen", "slug": "abiotic-power", "title": "Add full Abiotic Factor appliance & turret wattage reference table + multi-circuit presets", "status": "shipped" },
+    { "id": "lm-02", "kind": "calculator_deepen", "slug": "soulmask-tribe", "title": "Add full Soulmask alloy & furnace fuel recipe table (Bronze, Iron, Steel, Mysterious)", "status": "shipped" },
+    { "id": "lm-03", "kind": "calculator_deepen", "slug": "enshrouded-build", "title": "Add full Enshrouded top-tier food buff comparison table & Flame Altar material checklist", "status": "shipped" },
+    { "id": "lm-04", "kind": "calculator_deepen", "slug": "palworld-breeding", "title": "Add Palworld notable 4-passive parent-pair breeding planner & work-speed preset table", "status": "shipped" },
+    { "id": "lm-05", "kind": "codes_refresh", "slug": "fisch", "title": "Fisch codes (Roblox layer frozen to maintenance-only)", "status": "maintenance_only" },
+    { "id": "lm-06", "kind": "calculator_deepen", "slug": "valheim-crafting", "title": "Add full Valheim Mistlands & Ashlands armor/weapon upgrade material tables", "status": "shipped" },
+    { "id": "lm-07", "kind": "guide", "slug": "abiotic-factor-power-grid-layout", "title": "Write Abiotic Factor Dark Energy / Cascade Lab Battery & Laser Power Guide (Steam)", "status": "shipped" },
+    { "id": "lm-08", "kind": "calculator", "slug": "core-keeper-mining", "title": "Build Core Keeper Mining Damage & Drill Smelting Calculator (Steam)", "status": "shipped" },
+    { "id": "lm-09", "kind": "calculator", "slug": "v-rising-servant-calc", "title": "Build V Rising Servant Expertise & Hunt Success Odds Calculator (Steam)", "status": "shipped" },
+    { "id": "lm-10", "kind": "codes_refresh", "slug": "blox-fruits", "title": "Blox Fruits codes (Roblox layer frozen to maintenance-only)", "status": "maintenance_only" },
+    { "id": "lm-11", "kind": "calculator", "slug": "risk-of-rain-2-proc", "title": "Build Risk of Rain 2 Proc Chain & Tougher Times Scaling Calculator (Steam)", "status": "shipped" },
+    { "id": "lm-12", "kind": "guide", "slug": "palworld-work-speed-math", "title": "How Much Faster Is Artisan + Work Slave + Serious in Palworld? Exact Work Speed Ratios (Steam)", "status": "queued" },
+    { "id": "lm-13", "kind": "guide", "slug": "palworld-4-vs-8-player-server-ram", "title": "How Much RAM Does a 4-Player vs 8-Player Palworld Dedicated Server Need? (Steam)", "status": "queued" },
+    { "id": "lm-14", "kind": "guide", "slug": "valheim-how-much-iron-for-4-players", "title": "How Much Iron & Coal Does a 4-Player Valheim Squad Need for Lv3 Swamp Gear? (Steam)", "status": "queued" },
+    { "id": "lm-15", "kind": "guide", "slug": "v-rising-dedicated-server-offline-hunts", "title": "How Much RAM Does a V Rising Co-op Server Need for 24/7 Servant Hunts? (Steam)", "status": "queued" }
   ]
 }

@@ -60,6 +60,42 @@
     "summary": "Calculate exact raw ore, tin/flux, charcoal wood, and smelting batch duration scaled by worker Kiln proficiency."
   },
   {
+    "slug": "core-keeper",
+    "name": "Core Keeper",
+    "platform": "Steam",
+    "genre": "Co-op Underground Sandbox",
+    "calc_slug": "core-keeper-mining",
+    "calc_title": "Core Keeper Mining Damage & Drill Calculator",
+    "codes_slug": "",
+    "guide_slug": "core-keeper-mining-drill-math",
+    "badge": "Co-op Hit",
+    "summary": "Check exact biome wall mining hits, 1,800-ore boulder Scarlet Drill depletion timers, and Smelter ratios."
+  },
+  {
+    "slug": "v-rising",
+    "name": "V Rising",
+    "platform": "Steam",
+    "genre": "Vampire Survival / Castle RPG",
+    "calc_slug": "v-rising-servant-calc",
+    "calc_title": "V Rising Servant Expertise & Hunt Calculator",
+    "codes_slug": "",
+    "guide_slug": "v-rising-servant-hunt-math",
+    "badge": "Dedicated Server",
+    "summary": "Calculate servant hunt power, success odds, loot scaling by mission duration, and injury risk across every region."
+  },
+  {
+    "slug": "risk-of-rain-2",
+    "name": "Risk of Rain 2",
+    "platform": "Steam",
+    "genre": "Co-op Roguelike Shooter",
+    "calc_slug": "risk-of-rain-2-proc",
+    "calc_title": "Risk of Rain 2 Proc & Tougher Times Calculator",
+    "codes_slug": "",
+    "guide_slug": "risk-of-rain-2-proc-tougher-times-math",
+    "badge": "Overwhelmingly+",
+    "summary": "Compute Tougher Times hyperbolic block odds, effective HP scaling, and survivor skill proc coefficients."
+  },
+  {
     "slug": "fisch",
     "name": "Fisch",
     "platform": "Roblox",

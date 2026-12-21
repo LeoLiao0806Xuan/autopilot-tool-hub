@@ -92,6 +92,39 @@ CALC_META = {
             ("Why does Valheim need much less RAM than Palworld or Enshrouded?", "Valheim runs a lightweight Unity dedicated server (~3 GB base + 0.25 GB/player), whereas UE5 and voxel worlds hold far more world state in RAM."),
         ],
     },
+    "core-keeper-mining": {
+        "title": "Core Keeper Mining Damage & Drill Calculator",
+        "platform": "Steam",
+        "game_slug": "core-keeper",
+        "desc": "Compute exact biome wall hits, 1,800-ore boulder Scarlet Drill depletion timers, and Smelter ratios.",
+        "formula": "HitsToBreak = ceil(WallHP / MiningDamage). DrillOrePerHr = Drills × 360 (1 ore / 10s). SmeltersNeeded = ceil(DrillOrePerHr / 300).",
+        "faqs": [
+            ("How many Drills can fit around one Core Keeper ore boulder?", "Up to 8 Drills fit around a standard 2×2 boulder, yielding 2,880 ore/hr and emptying ~1,800 ore in ~38 minutes."),
+            ("How many Smelters keep up with 8 Drills?", "At ~300 bars/hr per Smelter, 10 Smelters keep pace with an 8-drill boulder without belt backups."),
+        ],
+    },
+    "v-rising-servant-calc": {
+        "title": "V Rising Servant Expertise & Hunt Calculator",
+        "platform": "Steam",
+        "game_slug": "v-rising",
+        "desc": "Plan castle servant hunts with gear level, Expertise %, region/blood bonuses, and 2h–24h loot scaling.",
+        "formula": "EffectivePower = (GearLevel × 10 + TraitBonus) × (1 + Expertise%) × SquadFactor + DurationBonus.",
+        "faqs": [
+            ("Do servant hunts progress while offline on a dedicated server?", "Yes. On a 24/7 dedicated server, 16h and 24h hunts tick down continuously even when no clan members are online."),
+            ("Why prioritize 90–100% Blood Quality servants?", "Higher blood quality rolls much higher Servant Expertise %, boosting both Hunt Power and mission loot yield."),
+        ],
+    },
+    "risk-of-rain-2-proc": {
+        "title": "Risk of Rain 2 Proc & Tougher Times Calculator",
+        "platform": "Steam",
+        "game_slug": "risk-of-rain-2",
+        "desc": "Exact Tougher Times hyperbolic block odds, Effective HP scaling, Crit breakpoints, and survivor Proc Coefficients.",
+        "formula": "BlockChance = 1 − 1 / (1 + 0.15 × n), EffectiveHP = 1 + 0.15 × n, EffectiveProc = min(100%, ItemChance × SkillProcCoeff).",
+        "faqs": [
+            ("What block chance does 10 Tougher Times give?", "Exactly 60.0% block chance (2.50× Effective HP) via the hyperbolic formula 1 − 1 / (1 + 1.5)."),
+            ("How many Lens-Maker's Glasses reach 100% Crit?", "Survivors have 1% base crit, so 10 Glasses (or 9 Glasses + Predatory Instincts + Harvester's Scythe) hits 100%."),
+        ],
+    },
     "fisch-value": {
         "title": "Fisch Catch & Mutation Value Calculator",
         "platform": "Roblox",
@@ -198,6 +231,9 @@ GAME_SERVER_RAM_HINTS = {
     "Enshrouded": "Voxel bases scale fast—plan 12–16 GB RAM for 4–10 Flameborn exploring together.",
     "Abiotic Factor": "6–8 GB RAM keeps 4–8 scientists, turrets, and facility sectors running 24/7.",
     "Soulmask": "12–16 GB RAM prevents tick-rate drops once your tribe automates multiple bases.",
+    "Core Keeper": "4–6 GB RAM keeps automated drill farms and 4–8 underground explorers running 24/7.",
+    "V Rising": "8–12 GB RAM lets your castle servant hunts tick down continuously 24/7 while your clan is offline.",
+    "Risk of Rain 2": "Host lag-free co-op survival & modding sessions with dedicated hardware.",
 }
 
 
@@ -208,6 +244,9 @@ def server_affiliate_box(mon: dict, game_name: str, is_steam: bool, rel: str = "
     label = (mon.get("server_host_affiliate_label") or "Host a Dedicated Multiplayer Server").strip()
     note = (mon.get("server_host_affiliate_note") or "Affiliate partner link — supports LootMath at no extra cost.").strip()
     ram_hint = GAME_SERVER_RAM_HINTS.get(game_name, f"Keep your {game_name} co-op world online 24/7 with dedicated hardware.")
+    slug_tag = "".join(ch if ch.isalnum() else "-" for ch in game_name.lower()).strip("-")
+    sep = "&" if "?" in url else "?"
+    tracked_url = f"{url}{sep}utm_source=lootmath&utm_campaign={slug_tag}"
     return f"""<section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--brand);background:linear-gradient(135deg, rgba(245,158,11,0.08), var(--card));">
   <div>
     <span class="badge steam" style="margin-bottom:6px;">Dedicated Co-op Hosting</span>
@@ -217,7 +256,7 @@ def server_affiliate_box(mon: dict, game_name: str, is_steam: bool, rel: str = "
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
     <a class="btn btn-sm" href="{rel}calc/server-ram-calc/index.html">Size Your RAM</a>
-    <a class="btn btn-primary btn-sm" href="{esc(url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
+    <a class="btn btn-primary btn-sm" href="{esc(tracked_url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{{type:'server_host',game:'{esc(game_name)}'}})">{esc(label)} →</a>
   </div>
 </section>"""
 

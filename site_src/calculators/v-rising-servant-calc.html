@@ -1,0 +1,121 @@
+<main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/v-rising/index.html">V Rising</a> / Servant Hunt Calculator</div>
+  <section class="hero">
+    <span class="hero-pill">Steam · V Rising</span>
+    <h1>V Rising Servant Expertise, Gear &amp; Hunt Success Calculator</h1>
+    <p>Optimize castle servant missions across Farbane, Dunley, Silverlight, Gloomrot, and Mortium. Compute effective hunt power, success probability, loot scaling by duration, and injury risk.</p>
+  </section>
+  <!--AD_TOP-->
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <strong>Quick Castle Hunt Presets</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-vr-preset="dunley">Dunley Cotton Farm</button>
+        <button class="btn btn-sm" type="button" data-vr-preset="silverlight">Silverlight Gold (2 Servants)</button>
+        <button class="btn btn-sm" type="button" data-vr-preset="mortium">Mortium Endgame (Lv 84)</button>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="vrGear">Servant Gear Level</label><input id="vrGear" type="number" min="10" max="95" value="65" /></div>
+      <div class="field"><label for="vrZone">Target Hunt Zone</label>
+        <select id="vrZone">
+          <option value="320">Farbane Woods (320 Req. Power)</option>
+          <option value="520">Dunley Farmlands (520 Req. Power)</option>
+          <option value="680" selected>Cursed Forest (680 Req. Power)</option>
+          <option value="760">Silverlight Hills (760 Req. Power)</option>
+          <option value="780">Gloomrot North (780 Req. Power)</option>
+          <option value="830">Ruins of Mortium (830 Req. Power)</option>
+        </select>
+      </div>
+      <div class="field"><label for="vrExp">Servant Expertise (%)</label><input id="vrExp" type="number" min="0" max="50" value="32" /></div>
+      <div class="field"><label for="vrMatch">Region / Blood Trait Match</label>
+        <select id="vrMatch">
+          <option value="0">No Trait Match (+0)</option>
+          <option value="100" selected>Matched Region OR Blood (+100 Power)</option>
+          <option value="200">Matched Both Region &amp; Blood (+200 Power)</option>
+        </select>
+      </div>
+      <div class="field"><label for="vrHours">Mission Duration</label>
+        <select id="vrHours">
+          <option value="2">2 Hours (High Risk / Fast)</option>
+          <option value="4">4 Hours (Balanced)</option>
+          <option value="8">8 Hours (Standard)</option>
+          <option value="16" selected>16 Hours (Safe Overnight)</option>
+          <option value="24">24 Hours (Max Loot / Lowest Risk)</option>
+        </select>
+      </div>
+      <div class="field"><label for="vrCount">Servants Assigned</label><input id="vrCount" type="number" min="1" max="4" value="1" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Effective Hunt Power</div><div class="kpi-val brand" id="vrPower">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Success Chance</div><div class="kpi-val green" id="vrSuccess">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Loot Yield Index</div><div class="kpi-val" id="vrLoot">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Injury Risk Verdict</div><div class="kpi-val" id="vrRisk" style="font-size:16px;">-</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>V Rising Hunt Zones &amp; Expertise Scaling Reference</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">High Blood Quality prisoners roll higher <strong>Servant Expertise</strong> (up to ~40%+ on 100% blood), multiplying both Hunt Power and passive loot bonus. Sending 16h–24h hunts reduces ambush injury risk and raises total haul.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hunt Region</th><th>Baseline Difficulty</th><th>Key Farmable Loot</th><th>Best Blood Origin Match</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Farbane Woods</strong></td><td class="mono">320 Power</td><td>Copper, Sulphur, Paper, Whetstone</td><td>Farbane Bandit / Militia</td></tr>
+          <tr><td><strong>Dunley Farmlands</strong></td><td class="mono">520 Power</td><td>Cotton, Iron, Quartz, Scrolls</td><td>Dunley Militia / Nun</td></tr>
+          <tr><td><strong>Cursed Forest</strong></td><td class="mono">680 Power</td><td>Ghost Crystal, Silk, Mutated Grease</td><td>Cursed Village / Lurker</td></tr>
+          <tr><td><strong>Silverlight Hills</strong></td><td class="mono">760 Power</td><td>Gold Jewelry, Silver Ore, Schematics</td><td>Brighthaven Paladin / Cleric</td></tr>
+          <tr><td><strong>Gloomrot North</strong></td><td class="mono">780 Power</td><td>Tech Scrap, Radium Alloy, Batteries</td><td>Trancendum Mutant / Scientist</td></tr>
+          <tr><td><strong>Ruins of Mortium</strong></td><td class="mono">830 Power</td><td>Stygian Shards, Onyx Tears, Blood Crystals</td><td>Draculin Blood Cultist</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const DUR_BONUS = { 2: -100, 4: -40, 8: 0, 16: 60, 24: 100 };
+  const DUR_LOOT  = { 2: 0.45, 4: 0.70, 8: 1.0, 16: 1.45, 24: 1.85 };
+  const PRESETS = {
+    dunley:      { vrGear: 52, vrZone: "520", vrExp: 24, vrMatch: "100", vrHours: "16", vrCount: 1 },
+    silverlight: { vrGear: 74, vrZone: "760", vrExp: 36, vrMatch: "100", vrHours: "16", vrCount: 2 },
+    mortium:     { vrGear: 84, vrZone: "830", vrExp: 40, vrMatch: "200", vrHours: "24", vrCount: 2 }
+  };
+  function calc(){
+    const gear = Math.max(1, Number(document.getElementById("vrGear").value) || 65);
+    const req = Math.max(100, Number(document.getElementById("vrZone").value) || 680);
+    const exp = Math.max(0, Number(document.getElementById("vrExp").value) || 0);
+    const match = Number(document.getElementById("vrMatch").value) || 0;
+    const hrs = Number(document.getElementById("vrHours").value) || 16;
+    const cnt = Math.max(1, Number(document.getElementById("vrCount").value) || 1);
+
+    const perServant = (gear * 10 + match) * (1 + exp / 100);
+    const totalPower = Math.round(perServant * (1 + (cnt - 1) * 0.42) + (DUR_BONUS[hrs] || 0));
+    const ratio = totalPower / req;
+    const success = Math.max(5, Math.min(100, Math.round(ratio * 92)));
+    const lootIdx = ((DUR_LOOT[hrs] || 1) * (1 + exp / 100) * (match >= 100 ? 1.2 : 1.0) * cnt).toFixed(2);
+    const risk = success >= 95 ? "Safe (Low Injury)" : success >= 75 ? "Moderate Risk" : "High Injury Risk";
+
+    document.getElementById("vrPower").textContent = `${totalPower} / ${req}`;
+    document.getElementById("vrSuccess").textContent = `${success}%`;
+    document.getElementById("vrLoot").textContent = `${lootIdx}× base`;
+    document.getElementById("vrRisk").textContent = risk;
+  }
+  document.querySelectorAll("[data-vr-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = PRESETS[btn.dataset.vrPreset];
+      if (!cfg) return;
+      Object.keys(cfg).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(cfg[id]);
+      });
+      calc();
+    });
+  });
+  ["vrGear","vrZone","vrExp","vrMatch","vrHours","vrCount"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); }
+  });
+  calc();
+})();
+</script>

@@ -167,6 +167,11 @@
     document.getElementById("srTip").textContent = g.tip;
     document.getElementById("srAdviceTitle").textContent = `${g.name} (${players} players) → Target ${plan} GB Dedicated Server`;
     document.getElementById("srAdviceBody").textContent = `Estimated peak load is ${peak.toFixed(1)} GB; a ${plan} GB plan gives safe GC & autosave headroom without out-of-memory crashes.`;
+    const sbBtn = document.getElementById("srShockbyteBtn");
+    if (sbBtn) {
+      sbBtn.textContent = `Deploy ${plan} GB ${g.name} Server on Shockbyte →`;
+      sbBtn.href = `https://shockbyte.com/billing/aff.php?aff=11834&utm_source=lootmath&utm_campaign=ram-${gKey}-${plan}gb`;
+    }
   }
   document.querySelectorAll("[data-sr-preset]").forEach(btn => {
     btn.addEventListener("click", () => {

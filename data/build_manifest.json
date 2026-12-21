@@ -1,57 +1,57 @@
 {
-  "built_at": "2026-12-21 11:26:19",
+  "built_at": "2026-12-21 11:38:41",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 11,
-  "guide_count": 11,
-  "total_urls": 43,
-  "indexable_urls": 41,
+  "tool_count": 14,
+  "guide_count": 14,
+  "total_urls": 52,
+  "indexable_urls": 50,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
       "lastmod": "2026-12-21",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "adf39d01606ad933",
+      "content_hash": "0ce20edeb039b289",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "00d6380f8e6ebedd",
+      "content_hash": "a9fb20fabec3881b",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.95",
       "title": "Valheim Ore, Coal & Upgrade Calculator",
-      "content_hash": "e5d35bc277d56a65",
+      "content_hash": "93cb9d0ea4f57bff",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.95",
       "title": "Enshrouded Skill Points, Food & Flame Altar Planner",
-      "content_hash": "a3bd578a10c4bb04",
+      "content_hash": "fef6a8882de5a5ab",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "fb600e743ddd495c",
+      "content_hash": "3064db3b6404eeea",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.95",
       "title": "Soulmask Tribe Smelting & Charcoal Calculator",
-      "content_hash": "17d2e772bc2c561d",
+      "content_hash": "3acb634b9db7ccb7",
       "indexable": true
     },
     {
@@ -59,7 +59,31 @@
       "lastmod": "2026-12-21",
       "priority": "0.95",
       "title": "Steam Co-op Server RAM & Spec Calculator",
-      "content_hash": "7a7a3b7659f42fbc",
+      "content_hash": "b3f8a6d82fe6175b",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/core-keeper-mining/",
+      "lastmod": "2026-12-21",
+      "priority": "0.95",
+      "title": "Core Keeper Mining Damage & Drill Calculator",
+      "content_hash": "d8ab62bf83bb7a23",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/v-rising-servant-calc/",
+      "lastmod": "2026-12-21",
+      "priority": "0.95",
+      "title": "V Rising Servant Expertise & Hunt Calculator",
+      "content_hash": "02f5a735b1d738c4",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/risk-of-rain-2-proc/",
+      "lastmod": "2026-12-21",
+      "priority": "0.95",
+      "title": "Risk of Rain 2 Proc & Tougher Times Calculator",
+      "content_hash": "1b4ce7ecd1065702",
       "indexable": true
     },
     {
@@ -144,42 +168,66 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/palworld/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "31b21fb6b4397a0c",
+      "content_hash": "ad9000ab74a9c7bb",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/valheim/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Valheim Hub",
-      "content_hash": "b03f8294efef13c1",
+      "content_hash": "aced9b4f7413361c",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/enshrouded/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Enshrouded Hub",
-      "content_hash": "ac18b695bae5550e",
+      "content_hash": "f9fcc195cdd98124",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/abiotic-factor/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Abiotic Factor Hub",
-      "content_hash": "e968b96af570ac7c",
+      "content_hash": "4bf69c4e387fa224",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/soulmask/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Soulmask Hub",
-      "content_hash": "3926df3802386f29",
+      "content_hash": "fbfec6528a825f93",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/core-keeper/",
+      "lastmod": "2026-12-21",
+      "priority": "0.8",
+      "title": "Core Keeper Hub",
+      "content_hash": "c21bf4903a0c0b82",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/v-rising/",
+      "lastmod": "2026-12-21",
+      "priority": "0.8",
+      "title": "V Rising Hub",
+      "content_hash": "3583fc16e04411b7",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/risk-of-rain-2/",
+      "lastmod": "2026-12-21",
+      "priority": "0.8",
+      "title": "Risk of Rain 2 Hub",
+      "content_hash": "647d930adbcc7894",
       "indexable": true
     },
     {
@@ -264,42 +312,42 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/palworld-breeding-cake-efficiency/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
-      "content_hash": "7ea139fedfd89a12",
+      "content_hash": "d5797680f7b3bcda",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/valheim-biome-ore-upgrade-plan/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Valheim Ore & Coal Planning Guide: Stop Short-Shipping Iron & Silver",
-      "content_hash": "980855e2cb72a148",
+      "content_hash": "f89fbaf4aad4f153",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/enshrouded-best-early-builds-guide/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Enshrouded Best Early Builds: Battlemage, Ranger & Barbarian Paths",
-      "content_hash": "ba4b5e37692ed9b5",
+      "content_hash": "a0cd6ef918456eec",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/abiotic-factor-base-and-trait-guide/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Abiotic Factor Survival Guide: Best Traits & Base Power Grid Setup",
-      "content_hash": "1341a417c85f9475",
+      "content_hash": "6fb956e1bcd38ff1",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/soulmask-tribe-automation-guide/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast",
-      "content_hash": "4d81e2215c310080",
+      "content_hash": "a057fadca38a7710",
       "indexable": true
     },
     {
@@ -307,7 +355,31 @@
       "lastmod": "2026-12-21",
       "priority": "0.8",
       "title": "Abiotic Factor Cascade Lab Battery & Laser Power Grid Guide",
-      "content_hash": "ab3a31d93383012a",
+      "content_hash": "651ca044724a7cc9",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/core-keeper-mining-drill-math/",
+      "lastmod": "2026-12-21",
+      "priority": "0.8",
+      "title": "Core Keeper Mining Damage Breakpoints & 8-Drill Boulder Guide",
+      "content_hash": "8e1c41a392f9f674",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/v-rising-servant-hunt-math/",
+      "lastmod": "2026-12-21",
+      "priority": "0.8",
+      "title": "V Rising Servant Expertise, Blood Quality & 24h Hunt Math",
+      "content_hash": "1592bbe29fc6ebba",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/risk-of-rain-2-proc-tougher-times-math/",
+      "lastmod": "2026-12-21",
+      "priority": "0.8",
+      "title": "Risk of Rain 2 Proc Coefficients & Tougher Times Hyperbolic Math",
+      "content_hash": "e9cda5efc0f0ced4",
       "indexable": true
     },
     {
@@ -331,7 +403,7 @@
       "lastmod": "2026-12-21",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "7009e1125d3073ad",
+      "content_hash": "ea895b4e8f65960d",
       "indexable": true
     },
     {
@@ -344,10 +416,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/formulas/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.85",
       "title": "Game Math Formulas",
-      "content_hash": "95ba52e7dd6278c7",
+      "content_hash": "321cb8e1f0d9de41",
       "indexable": true
     }
   ]

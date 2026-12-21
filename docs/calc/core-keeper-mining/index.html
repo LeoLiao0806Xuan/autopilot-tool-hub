@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Keeper Mining Damage &amp; Drill Calculator | LootMath</title>
+  <meta name="description" content="Compute exact biome wall hits, 1,800-ore boulder Scarlet Drill depletion timers, and Smelter ratios." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/core-keeper-mining/" />
+  <meta property="og:site_name" content="LootMath" />
+  <meta property="og:title" content="Core Keeper Mining Damage &amp; Drill Calculator | LootMath" />
+  <meta property="og:description" content="Compute exact biome wall hits, 1,800-ore boulder Scarlet Drill depletion timers, and Smelter ratios." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/core-keeper-mining/" />
+  <meta property="og:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Core Keeper Mining Damage &amp; Drill Calculator | LootMath" />
+  <meta name="twitter:description" content="Compute exact biome wall hits, 1,800-ore boulder Scarlet Drill depletion timers, and Smelter ratios." />
+  <meta name="twitter:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Core Keeper Mining Damage & Drill Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Compute exact biome wall hits, 1,800-ore boulder Scarlet Drill depletion timers, and Smelter ratios.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Drills can fit around one Core Keeper ore boulder?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 8 Drills fit around a standard 2×2 boulder, yielding 2,880 ore/hr and emptying ~1,800 ore in ~38 minutes."}}, {"@type": "Question", "name": "How many Smelters keep up with 8 Drills?", "acceptedAnswer": {"@type": "Answer", "text": "At ~300 bars/hr per Smelter, 10 Smelters keep pace with an 8-drill boulder without belt backups."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/"}, {"@type": "ListItem", "position": 2, "name": "Steam Tools", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/"}, {"@type": "ListItem", "position": 3, "name": "Core Keeper Mining Damage & Drill Calculator", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/core-keeper-mining/"}]}</script>
+  <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e058286fc5754a51901e446936ee2971"}'></script>
+  <script>window.lootTrack=function(){};</script>
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../steam/index.html">Steam Tools</a>
+      <a href="../../roblox/index.html">Roblox Tools</a>
+      <a href="../../calc/server-ram-calc/index.html">Server RAM</a>
+      <a href="../../formulas/index.html">Formulas</a>
+      <a href="../../about/index.html">About</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/core-keeper/index.html">Core Keeper</a> / Mining &amp; Drill Calculator</div>
+  <section class="hero hero-art" style="background-image:linear-gradient(95deg,rgba(12,15,20,0.94) 0%,rgba(12,15,20,0.78) 55%,rgba(12,15,20,0.38) 100%),url('../../assets/games/core-keeper.jpg');">
+    <span class="hero-pill">Steam · Core Keeper</span>
+    <h1>Core Keeper Mining Damage, Drill &amp; Smelter Calculator</h1>
+    <p>Check exact hits to break any biome wall from Dirt to Obsidian, size Scarlet Drill arrays on 1,800-ore boulders, and match Furnace smelting capacity so your automated ore line never backs up.</p>
+  </section>
+  
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <strong>Quick Mining Presets</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-ck-preset="early">Early Tin Pick (140 DMG)</button>
+        <button class="btn btn-sm" type="button" data-ck-preset="scarlet">8-Drill Scarlet Boulder</button>
+        <button class="btn btn-sm" type="button" data-ck-preset="endgame">Solarite Endgame (1,800 DMG)</button>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label for="ckDmg">Total Mining Damage</label><input id="ckDmg" type="number" min="10" max="5000" value="450" /></div>
+      <div class="field"><label for="ckWall">Target Biome Wall</label>
+        <select id="ckWall">
+          <option value="15">Dirt Wall (15 HP)</option>
+          <option value="85">Clay Wall (85 HP)</option>
+          <option value="160">Stone / Forgotten Ruins (160 HP)</option>
+          <option value="340">Mold / Azeos Wilderness (340 HP)</option>
+          <option value="620" selected>Sunken Sea / Limestone (620 HP)</option>
+          <option value="960">Desert / Galaxite Wall (960 HP)</option>
+          <option value="1320">Shimmering Frontier (1,320 HP)</option>
+          <option value="1650">Obsidian / Passage Wall (1,650 HP)</option>
+        </select>
+      </div>
+      <div class="field"><label for="ckSwings">Mining Speed (Swings / sec)</label><input id="ckSwings" type="number" min="0.5" max="6" step="0.1" value="1.6" /></div>
+      <div class="field"><label for="ckDrills">Drills on Ore Boulder (1,800 ore)</label><input id="ckDrills" type="number" min="1" max="16" value="8" /></div>
+      <div class="field"><label for="ckFurnaces">Active Smelters / Furnaces</label><input id="ckFurnaces" type="number" min="1" max="30" value="4" /></div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Hits to Break Wall</div><div class="kpi-val brand" id="ckHits">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Time per Block</div><div class="kpi-val" id="ckTTB">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Drill Output (Ore / Hr)</div><div class="kpi-val green" id="ckOreHr">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Boulder Empty / Smelters Needed</div><div class="kpi-val" id="ckDeplete" style="font-size:16px;">-</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Biome Wall Hardness &amp; Breakpoint Reference</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Standard Drills extract <strong>1 ore every 10 seconds (360 ore/hr per drill)</strong>. A full ore boulder holds roughly <strong>1,800 ore</strong>, while each Smelter processes ~300 bars/hr (12s per bar).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Biome / Wall Type</th><th>Wall HP</th><th>1-Hit Threshold</th><th>2-Hit Threshold</th><th>Recommended Pickaxe Tier</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dirt / Clay</strong></td><td class="mono">15 – 85</td><td class="mono">85+ DMG</td><td class="mono">43+ DMG</td><td>Copper / Tin Pickaxe</td></tr>
+          <tr><td><strong>Forgotten Ruins (Stone)</strong></td><td class="mono">160</td><td class="mono">160+ DMG</td><td class="mono">80+ DMG</td><td>Iron Pickaxe</td></tr>
+          <tr><td><strong>Azeos' Wilderness / Mold</strong></td><td class="mono">340</td><td class="mono">340+ DMG</td><td class="mono">170+ DMG</td><td>Scarlet Pickaxe + Miner Set</td></tr>
+          <tr><td><strong>Sunken Sea</strong></td><td class="mono">620</td><td class="mono">620+ DMG</td><td class="mono">310+ DMG</td><td>Octarine Pickaxe / Sledge</td></tr>
+          <tr><td><strong>Desert of Beginnings</strong></td><td class="mono">960</td><td class="mono">960+ DMG</td><td class="mono">480+ DMG</td><td>Galaxite Pickaxe / Stormbringer</td></tr>
+          <tr><td><strong>Shimmering / Obsidian</strong></td><td class="mono">1,320 – 1,650</td><td class="mono">1,650+ DMG</td><td class="mono">825+ DMG</td><td>Solarite Pickaxe + Full Mining Buffs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<div class="wrap" style="padding-top:0;">
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
+    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
+    </div>
+  </section>
+  
+  <section class="panel">
+    <h2>Formula &amp; Methodology</h2>
+    <p style="margin:0;color:var(--muted);font-size:14px;">HitsToBreak = ceil(WallHP / MiningDamage). DrillOrePerHr = Drills × 360 (1 ore / 10s). SmeltersNeeded = ceil(DrillOrePerHr / 300).</p>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+  </section>
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--brand);background:linear-gradient(135deg, rgba(245,158,11,0.08), var(--card));">
+  <div>
+    <span class="badge steam" style="margin-bottom:6px;">Dedicated Co-op Hosting</span>
+    <div><strong>Running a multiplayer world in Core Keeper?</strong></div>
+    <div style="font-size:13.5px;color:var(--muted);margin-top:3px;">4–6 GB RAM keeps automated drill farms and 4–8 underground explorers running 24/7.</div>
+    <div style="font-size:12px;color:var(--subtle);margin-top:4px;">Affiliate partner link (Shockbyte) — supports LootMath at no extra cost to you.</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn btn-sm" href="../../calc/server-ram-calc/index.html">Size Your RAM</a>
+    <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=core-keeper" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'server_host',game:'Core Keeper'})">Host a Dedicated Server on Shockbyte →</a>
+  </div>
+</section>
+  <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>How many Drills can fit around one Core Keeper ore boulder?</strong><div>Up to 8 Drills fit around a standard 2×2 boulder, yielding 2,880 ore/hr and emptying ~1,800 ore in ~38 minutes.</div></div><div class="faq-item"><strong>How many Smelters keep up with 8 Drills?</strong><div>At ~300 bars/hr per Smelter, 10 Smelters keep pace with an 8-drill boulder without belt backups.</div></div></section>
+  
+  <section class="panel"><h2>Related Steam Calculators</h2><div class="grid-3"><a class="card game-card" href="../palworld-breeding/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/palworld.jpg" alt="Palworld Cake &amp; 4-Passive Breeding Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Palworld Cake &amp; 4-Passive Breeding Calculator</div><p class="card-desc">Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.</p></div></a><a class="card game-card" href="../valheim-crafting/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/valheim.jpg" alt="Valheim Ore, Coal &amp; Upgrade Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Valheim Ore, Coal &amp; Upgrade Calculator</div><p class="card-desc">Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.</p></div></a><a class="card game-card" href="../enshrouded-build/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/enshrouded.jpg" alt="Enshrouded Skill Points, Food &amp; Flame Altar Planner" loading="lazy" /></div><div class="card-body"><div class="card-title">Enshrouded Skill Points, Food &amp; Flame Altar Planner</div><p class="card-desc">Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.</p></div></a></div></section>
+</div>
+<script>
+(function(){
+  const PRESETS = {
+    early:   { ckDmg: 140,  ckWall: "160",  ckSwings: 1.3, ckDrills: 2,  ckFurnaces: 2 },
+    scarlet: { ckDmg: 450,  ckWall: "620",  ckSwings: 1.6, ckDrills: 8,  ckFurnaces: 10 },
+    endgame: { ckDmg: 1800, ckWall: "1650", ckSwings: 2.2, ckDrills: 8,  ckFurnaces: 10 }
+  };
+  function calc(){
+    const dmg = Math.max(1, Number(document.getElementById("ckDmg").value) || 1);
+    const hp = Math.max(1, Number(document.getElementById("ckWall").value) || 160);
+    const swings = Math.max(0.2, Number(document.getElementById("ckSwings").value) || 1.6);
+    const drills = Math.max(1, Number(document.getElementById("ckDrills").value) || 1);
+    const furnaces = Math.max(1, Number(document.getElementById("ckFurnaces").value) || 1);
+
+    const hits = Math.ceil(hp / dmg);
+    const ttb = hits / swings;
+    const oreHr = drills * 360;
+    const depleteMin = Math.round((1800 / oreHr) * 60);
+    const neededFurnaces = Math.ceil(oreHr / 300);
+
+    document.getElementById("ckHits").textContent = `${hits} hit${hits > 1 ? "s" : ""}`;
+    document.getElementById("ckTTB").textContent = `${ttb.toFixed(2)}s`;
+    document.getElementById("ckOreHr").textContent = `${oreHr.toLocaleString()} ore/hr`;
+    document.getElementById("ckDeplete").textContent = `${depleteMin}m · need ${neededFurnaces} smelters (have ${furnaces})`;
+  }
+  document.querySelectorAll("[data-ck-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = PRESETS[btn.dataset.ckPreset];
+      if (!cfg) return;
+      Object.keys(cfg).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(cfg[id]);
+      });
+      calc();
+    });
+  });
+  ["ckDmg","ckWall","ckSwings","ckDrills","ckFurnaces"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); }
+  });
+  calc();
+})();
+</script>
+
+<script>
+(function(){
+  const btn = document.getElementById('lmShareBtn');
+  const rst = document.getElementById('lmResetBtn');
+  const scope = document.querySelector('main') || document;
+  const storeKey = 'lootmath_state_core-keeper-mining';
+  function collectState(){
+    const st = {};
+    scope.querySelectorAll('input[id], select[id]').forEach(el => {
+      if (el.type === 'checkbox' || el.type === 'radio') st[el.id] = !!el.checked;
+      else st[el.id] = el.value;
+    });
+    return st;
+  }
+  function applyState(st){
+    if (!st || typeof st !== 'object') return;
+    Object.keys(st).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!st[id];
+      else el.value = String(st[id]);
+      el.dispatchEvent(new Event('input', {bubbles: true}));
+      el.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+  }
+  function saveLocal(){
+    try { localStorage.setItem(storeKey, JSON.stringify(collectState())); } catch (_) {}
+  }
+  try {
+    const raw = new URLSearchParams(window.location.search).get('s');
+    if (raw) {
+      applyState(JSON.parse(raw));
+    } else {
+      const saved = localStorage.getItem(storeKey);
+      if (saved) applyState(JSON.parse(saved));
+    }
+  } catch (_) {}
+  scope.addEventListener('input', saveLocal);
+  scope.addEventListener('change', saveLocal);
+  if (btn) btn.addEventListener('click', () => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('s', JSON.stringify(collectState()));
+      window.history.replaceState(null, '', u.toString());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u.toString()).catch(() => {});
+      }
+      window.lootTrack('copy_share_link', {calc: 'core-keeper-mining'});
+      const prev = btn.textContent;
+      btn.textContent = 'Link Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+  if (rst) rst.addEventListener('click', () => {
+    try { localStorage.removeItem(storeKey); } catch (_) {}
+    const u = new URL(window.location.href);
+    u.searchParams.delete('s');
+    window.location.href = u.toString();
+  });
+})();
+</script>
+  <footer class="footer">
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>·
+    <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report Formula / Request Game</a>
+  </div>
+</footer>
+</body>
+</html>

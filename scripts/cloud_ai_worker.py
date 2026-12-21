@@ -79,7 +79,7 @@ def infer_game_slug(item: dict, valid_slugs: set[str]) -> str:
     return ""
 
 
-def call_gemini_json(api_key: str, prompt: str) -> dict:
+def call_gemini_json(api_key: str, prompt: str) -> tuple[dict, str]:
     last_err = ""
     candidates = list(MODEL_CANDIDATES)
     tried: set[str] = set()
@@ -113,7 +113,7 @@ def call_gemini_json(api_key: str, prompt: str) -> dict:
             text = re.sub(r"^```json\s*|\s*```$", "", text, flags=re.IGNORECASE).strip()
             parsed = json.loads(text)
             print(f"[INFO] Gemini model '{model_id}' returned valid JSON.")
-            return parsed
+            return parsed, model_id
         except urllib.error.HTTPError as e:
             err_body = ""
             try:
@@ -167,10 +167,35 @@ def validate_guide(obj: dict, expected_slug: str, expected_game: str) -> dict:
     }
 
 
+def append_ai_log(item: str, status: str, note: str = "") -> None:
+    data = {"daily_quota_rule": "max 1 AI automation run per calendar day (Asia/Shanghai)", "runs": []}
+    if RUN_LOG_PATH.exists():
+        try:
+            loaded = json.loads(RUN_LOG_PATH.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and isinstance(loaded.get("runs"), list):
+                data = loaded
+        except Exception:
+            pass
+    now = datetime.now(CST)
+    entry = {
+        "date": now.strftime("%Y-%m-%d"),
+        "timestamp": now.strftime("%Y-%m-%d %H:%M:%S+08:00"),
+        "kind": "cloud_ai",
+        "item": item,
+        "status": status,
+    }
+    if note:
+        entry["note"] = note[:240]
+    data["runs"].append(entry)
+    data["runs"] = data["runs"][-90:]
+    RUN_LOG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("[SKIP] GEMINI_API_KEY secret not set yet — skipping cloud AI guide generation.")
+        print("[WARN] GEMINI_API_KEY secret not set — recording skipped_no_key in run_log.json.")
+        append_ai_log("none", "skipped_no_key", "GEMINI_API_KEY missing in GitHub Secrets")
         return
 
     if already_ran_ai_today():
@@ -198,7 +223,8 @@ def main() -> None:
             break
 
     if not target:
-        print("[SKIP] No queued structured guide items ready for cloud AI worker.")
+        print("[WARN] No queued Steam guide items ready — recording skipped_empty_queue in run_log.json.")
+        append_ai_log("none", "skipped_empty_queue", "Add more Steam scenario guides to automation/roadmap.json")
         return
 
     game_obj = next((g for g in games if g["slug"] == target_game), {})
@@ -219,17 +245,19 @@ def main() -> None:
     )
 
     try:
-        raw_obj = call_gemini_json(api_key, prompt)
+        raw_obj, used_model = call_gemini_json(api_key, prompt)
         guide_entry = validate_guide(raw_obj, target["slug"], target_game)
     except Exception as e:
         print(f"[WARN] Cloud AI worker failed validation/API call (zero files modified): {e}")
+        append_ai_log(target["slug"], "failed", str(e))
         sys.exit(1)
 
     guides.append(guide_entry)
     GUIDES_PATH.write_text(json.dumps(guides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     target["status"] = "shipped"
     ROADMAP_PATH.write_text(json.dumps(rm_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] Cloud AI worker generated structured guide '{guide_entry['slug']}' for {game_name} (roadmap {target['id']} -> shipped)")
+    append_ai_log(f"{guide_entry['slug']}@{used_model}", "ok", f"Generated Steam guide for {game_name}")
+    print(f"[OK] Cloud AI worker ({used_model}) generated structured guide '{guide_entry['slug']}' for {game_name} (roadmap {target['id']} -> shipped)")
 
 
 if __name__ == "__main__":
