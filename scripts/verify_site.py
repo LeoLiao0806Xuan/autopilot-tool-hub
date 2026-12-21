@@ -117,17 +117,17 @@ def check_playwright() -> None:
             pg.close()
 
             checks_map = {
-                "palworld-breeding": ("wheat", lambda p: p.fill("#pwEggs", "40")),
-                "valheim-crafting": ("Iron", lambda p: p.select_option("#vhLvl", "4")),
-                "enshrouded-build": ("HP", lambda p: p.fill("#enLvl", "30")),
-                "abiotic-power": ("cap", lambda p: p.fill("#abMk", "5")),
-                "soulmask-tribe": ("Charcoal", lambda p: p.fill("#smQty", "200")),
-                "server-ram-calc": ("GB RAM", lambda p: p.fill("#srPlayers", "12")),
-                "fisch-value": ("C$", lambda p: p.click("#chkShiny")),
-                "grow-a-garden": ("×", lambda p: p.select_option("#growthMut", "50")),
-                "blox-fruits-trade": ("M", lambda p: p.click("#tabStats")),
-                "anime-vanguards-traits": ("%", lambda p: p.fill("#avRolls", "1200")),
-                "sols-rng-odds": ("1 in", lambda p: p.fill("#srLuck", "25")),
+                "palworld-breeding": (("200", "600 wheat"), lambda p: p.fill("#pwEggs", "40")),
+                "valheim-crafting": (("202 Iron", "404"), lambda p: p.select_option("#vhLvl", "4")),
+                "enshrouded-build": (("HP",), lambda p: p.fill("#enLvl", "30")),
+                "abiotic-power": (("cap",), lambda p: p.fill("#abMk", "5")),
+                "soulmask-tribe": (("Charcoal",), lambda p: p.fill("#smQty", "200")),
+                "server-ram-calc": (("32 GB RAM",), lambda p: p.fill("#srPlayers", "12")),
+                "fisch-value": (("C$",), lambda p: p.click("#chkShiny")),
+                "grow-a-garden": (("×",), lambda p: p.select_option("#growthMut", "50")),
+                "blox-fruits-trade": (("M",), lambda p: p.click("#tabStats")),
+                "anime-vanguards-traits": (("%",), lambda p: p.fill("#avRolls", "1200")),
+                "sols-rng-odds": (("1 in",), lambda p: p.fill("#srLuck", "25")),
             }
             calc_pages = sorted((DOCS_DIR / "calc").glob("*/index.html"))
             for cp in calc_pages:
@@ -135,11 +135,13 @@ def check_playwright() -> None:
                 path = f"/calc/{slug}/index.html"
                 pg, errs = visit(path)
                 if slug in checks_map:
-                    must_contain, action = checks_map[slug]
+                    must_list, action = checks_map[slug]
                     action(pg)
                     pg.wait_for_timeout(80)
                     body = pg.inner_text("body")
-                    assert must_contain in body and "NaN" not in body and "Formula & Methodology" in body, f"{path} check failed"
+                    for token in must_list:
+                        assert token in body, f"{path} math assertion failed: expected '{token}'"
+                    assert "NaN" not in body and "Formula & Methodology" in body, f"{path} check failed"
                 else:
                     assert pg.locator("h1").count() == 1, f"{path} expected 1 h1"
                     body = pg.inner_text("body")
@@ -195,6 +197,24 @@ def check_playwright() -> None:
         server.shutdown()
 
 
+def check_duplicate_titles() -> None:
+    seen: dict[str, str] = {}
+    dupes: list[tuple[str, str, str]] = []
+    for hf in sorted(DOCS_DIR.rglob("*.html")):
+        txt = hf.read_text(encoding="utf-8")
+        m = re.search(r"<title>(.*?)</title>", txt, flags=re.IGNORECASE | re.DOTALL)
+        if not m:
+            continue
+        title = re.sub(r"\s+", " ", m.group(1)).strip()
+        rel = str(hf.relative_to(DOCS_DIR))
+        if title in seen:
+            dupes.append((title, seen[title], rel))
+        else:
+            seen[title] = rel
+    assert not dupes, f"Duplicate page titles detected: {dupes[:5]}"
+    print(f"[PASS] All {len(seen)} HTML pages have unique <title> tags (0 duplicates)")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fast", action="store_true")
@@ -202,6 +222,7 @@ def main() -> None:
     check_unique_calcs()
     check_xml()
     check_links()
+    check_duplicate_titles()
     check_codes_integrity()
     if not args.fast:
         check_playwright()
