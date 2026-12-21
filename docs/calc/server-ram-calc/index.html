@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
   <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
   <link rel="stylesheet" href="../../styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Steam Co-op Server RAM & Spec Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Steam Co-op Server RAM & Spec Calculator", "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/", "isAccessibleForFree": true, "applicationCategory": "GameApplication", "operatingSystem": "Any", "description": "Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much RAM does an 8-player Palworld dedicated server need?", "acceptedAnswer": {"@type": "Answer", "text": "An 8-player mid-game Palworld world peaks near 18–21 GB RAM; a 24 GB plan with daily auto-restarts prevents UE5 out-of-memory crashes."}}, {"@type": "Question", "name": "Why does Valheim need much less RAM than Palworld or Enshrouded?", "acceptedAnswer": {"@type": "Answer", "text": "Valheim runs a lightweight Unity dedicated server (~3 GB base + 0.25 GB/player), whereas UE5 and voxel worlds hold far more world state in RAM."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/"}, {"@type": "ListItem", "position": 2, "name": "Steam Tools", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/"}, {"@type": "ListItem", "position": 3, "name": "Steam Co-op Server RAM & Spec Calculator", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/"}]}</script>
   <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
@@ -117,9 +117,10 @@
 </main>
 <div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div><strong>Share Build with Your Co-op Squad</strong><div style="font-size:13px;color:var(--subtle);">Copy a formatted Discord/Reddit result summary or a direct URL with your exact inputs pre-filled.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-primary btn-sm" id="lmDiscordBtn" type="button">Copy Discord Summary</button>
+      <button class="btn btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
     </div>
   </section>
@@ -129,6 +130,7 @@
     <p style="margin:0;color:var(--muted);font-size:14px;">PeakGB = (BaseWorldGB + Players × PerPlayerGB) × ModFactor × WorldAgeFactor. Recommended plan rounds up PeakGB × 1.10 to standard hosting tiers (4–64 GB).</p>
     <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
+  
   
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>How much RAM does an 8-player Palworld dedicated server need?</strong><div>An 8-player mid-game Palworld world peaks near 18–21 GB RAM; a 24 GB plan with daily auto-restarts prevents UE5 out-of-memory crashes.</div></div><div class="faq-item"><strong>Why does Valheim need much less RAM than Palworld or Enshrouded?</strong><div>Valheim runs a lightweight Unity dedicated server (~3 GB base + 0.25 GB/player), whereas UE5 and voxel worlds hold far more world state in RAM.</div></div></section>
   
@@ -195,6 +197,7 @@
 <script>
 (function(){
   const btn = document.getElementById('lmShareBtn');
+  const dsc = document.getElementById('lmDiscordBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
   const storeKey = 'lootmath_state_server-ram-calc';
@@ -231,18 +234,42 @@
   } catch (_) {}
   scope.addEventListener('input', saveLocal);
   scope.addEventListener('change', saveLocal);
+  function buildShareUrl(){
+    const u = new URL(window.location.href);
+    u.searchParams.set('s', JSON.stringify(collectState()));
+    window.history.replaceState(null, '', u.toString());
+    return u.toString();
+  }
   if (btn) btn.addEventListener('click', () => {
     try {
-      const u = new URL(window.location.href);
-      u.searchParams.set('s', JSON.stringify(collectState()));
-      window.history.replaceState(null, '', u.toString());
+      const shareUrl = buildShareUrl();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(u.toString()).catch(() => {});
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
       }
       window.lootTrack('copy_share_link', {calc: 'server-ram-calc'});
       const prev = btn.textContent;
       btn.textContent = 'Link Copied!';
       setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+  if (dsc) dsc.addEventListener('click', () => {
+    try {
+      const shareUrl = buildShareUrl();
+      const kpis = [];
+      scope.querySelectorAll('.kpi').forEach(k => {
+        const l = (k.querySelector('.kpi-lbl') || {}).textContent || '';
+        const v = (k.querySelector('.kpi-val') || {}).textContent || '';
+        if (l.trim() && v.trim()) kpis.push(l.trim() + ': **' + v.trim() + '**');
+      });
+      const titleTxt = ((document.querySelector('h1') || {}).textContent || 'Steam Co-op Server RAM &amp; Spec Calculator').trim();
+      const summary = '**' + titleTxt + '**\n' + kpis.slice(0, 4).join(' · ') + '\nInteractive calc: ' + shareUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+      window.lootTrack('copy_discord_summary', {calc: 'server-ram-calc'});
+      const prev = dsc.textContent;
+      dsc.textContent = 'Discord Summary Copied!';
+      setTimeout(() => { dsc.textContent = prev; }, 1500);
     } catch (_) {}
   });
   if (rst) rst.addEventListener('click', () => {

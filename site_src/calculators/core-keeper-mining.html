@@ -39,6 +39,13 @@
       <div class="kpi"><div class="kpi-lbl">Drill Output (Ore / Hr)</div><div class="kpi-val green" id="ckOreHr">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Boulder Empty / Smelters Needed</div><div class="kpi-val" id="ckDeplete" style="font-size:16px;">-</div></div>
     </div>
+    <div class="verdict-box ok" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong>Keep Automated Drill Lines Running 24/7</strong>
+        <div id="ckSrvBody" style="font-size:13px;color:var(--muted);margin-top:2px;">Dedicated co-op worlds keep conveyor belts and smelters active for up to 8 underground explorers.</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=inline-core-keeper" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'inline_painpoint',game:'Core Keeper'})">Host Core Keeper Server →</a>
+    </div>
   </section>
 
   <section class="panel">
@@ -83,6 +90,10 @@
     document.getElementById("ckTTB").textContent = `${ttb.toFixed(2)}s`;
     document.getElementById("ckOreHr").textContent = `${oreHr.toLocaleString()} ore/hr`;
     document.getElementById("ckDeplete").textContent = `${depleteMin}m · need ${neededFurnaces} smelters (have ${furnaces})`;
+    const ckSrv = document.getElementById("ckSrvBody");
+    if (ckSrv) {
+      ckSrv.textContent = `Pulling ${oreHr.toLocaleString()} ore/hr across ${drills} Drills? A 4–6 GB 24/7 server keeps all ${neededFurnaces} smelters running for your co-op crew (sponsored partner).`;
+    }
   }
   document.querySelectorAll("[data-ck-preset]").forEach(btn => {
     btn.addEventListener("click", () => {

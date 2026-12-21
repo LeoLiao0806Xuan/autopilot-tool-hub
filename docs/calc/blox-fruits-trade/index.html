@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
   <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
   <link rel="stylesheet" href="../../styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Blox Fruits Trade Value (W/F/L) & Stat Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Blox Fruits Trade Value (W/F/L) & Stat Calculator", "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/", "isAccessibleForFree": true, "applicationCategory": "GameApplication", "operatingSystem": "Any", "description": "Check fruit trade fairness with 40% Beli gap rules, allocate Level 2600 stats, and plan 2x EXP boosts.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do community values differ from Beli shop prices?", "acceptedAnswer": {"@type": "Answer", "text": "PvP and grinding demand (e.g., Buddha, Portal, Dragon) drives player trading value far above static NPC Beli prices."}}, {"@type": "Question", "name": "How do I reset my stats for free?", "acceptedAnswer": {"@type": "Answer", "text": "Use an active stat reset code (such as KITT_RESET) before reallocating."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/"}, {"@type": "ListItem", "position": 2, "name": "Roblox Tools", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/roblox/"}, {"@type": "ListItem", "position": 3, "name": "Blox Fruits Trade Value (W/F/L) & Stat Calculator", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/"}]}</script>
   <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
@@ -90,9 +90,10 @@
 </main>
 <div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div><strong>Share Build with Your Co-op Squad</strong><div style="font-size:13px;color:var(--subtle);">Copy a formatted Discord/Reddit result summary or a direct URL with your exact inputs pre-filled.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-primary btn-sm" id="lmDiscordBtn" type="button">Copy Discord Summary</button>
+      <button class="btn btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
     </div>
   </section>
@@ -103,6 +104,7 @@
     <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
   
+  <section class="panel"><h2>Blox Fruits Scenario &amp; Formula Guides</h2><div class="grid-3"><a class="card" href="../../guides/blox-fruits-trading-and-leveling-guide/index.html" style="text-decoration:none;"><div style="font-size:12px;color:var(--subtle);margin-bottom:4px;">2026-12-20</div><div class="card-title">Blox Fruits Trading Value Rules (40% Gap) &amp; Fast Level 2600 Plan</div><p class="card-desc">Avoid bad trades with W/F/L value checks and stretch every 20-minute 2x EXP code for maximum quest efficiency.</p></a></div></section>
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>Why do community values differ from Beli shop prices?</strong><div>PvP and grinding demand (e.g., Buddha, Portal, Dragon) drives player trading value far above static NPC Beli prices.</div></div><div class="faq-item"><strong>How do I reset my stats for free?</strong><div>Use an active stat reset code (such as KITT_RESET) before reallocating.</div></div></section>
   
   <section class="panel"><h2>Related Roblox Calculators</h2><div class="grid-3"><a class="card game-card" href="../fisch-value/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/fisch.jpg" alt="Fisch Catch &amp; Mutation Value Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Fisch Catch &amp; Mutation Value Calculator</div><p class="card-desc">Exact C$ sell values with Shiny, Sparkling, and rare mutation multipliers—plus Appraise break-even rolls.</p></div></a><a class="card game-card" href="../grow-a-garden/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/grow-a-garden.jpg" alt="Grow a Garden Mutation Stack Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Grow a Garden Mutation Stack Calculator</div><p class="card-desc">Weight-squared scaling combined with Gold/Rainbow growth mutations and stacked environmental mutations.</p></div></a><a class="card game-card" href="../anime-vanguards-traits/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/anime-vanguards.jpg" alt="Anime Vanguards Trait Reroll &amp; Gem Budget Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Anime Vanguards Trait Reroll &amp; Gem Budget Calculator</div><p class="card-desc">Exact geometric probability math for rolling Monarch, Ethereal, Deadeye, Solar, and Blitz traits.</p></div></a></div></section>
@@ -178,6 +180,7 @@
 <script>
 (function(){
   const btn = document.getElementById('lmShareBtn');
+  const dsc = document.getElementById('lmDiscordBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
   const storeKey = 'lootmath_state_blox-fruits-trade';
@@ -214,18 +217,42 @@
   } catch (_) {}
   scope.addEventListener('input', saveLocal);
   scope.addEventListener('change', saveLocal);
+  function buildShareUrl(){
+    const u = new URL(window.location.href);
+    u.searchParams.set('s', JSON.stringify(collectState()));
+    window.history.replaceState(null, '', u.toString());
+    return u.toString();
+  }
   if (btn) btn.addEventListener('click', () => {
     try {
-      const u = new URL(window.location.href);
-      u.searchParams.set('s', JSON.stringify(collectState()));
-      window.history.replaceState(null, '', u.toString());
+      const shareUrl = buildShareUrl();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(u.toString()).catch(() => {});
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
       }
       window.lootTrack('copy_share_link', {calc: 'blox-fruits-trade'});
       const prev = btn.textContent;
       btn.textContent = 'Link Copied!';
       setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+  if (dsc) dsc.addEventListener('click', () => {
+    try {
+      const shareUrl = buildShareUrl();
+      const kpis = [];
+      scope.querySelectorAll('.kpi').forEach(k => {
+        const l = (k.querySelector('.kpi-lbl') || {}).textContent || '';
+        const v = (k.querySelector('.kpi-val') || {}).textContent || '';
+        if (l.trim() && v.trim()) kpis.push(l.trim() + ': **' + v.trim() + '**');
+      });
+      const titleTxt = ((document.querySelector('h1') || {}).textContent || 'Blox Fruits Trade Value (W/F/L) &amp; Stat Calculator').trim();
+      const summary = '**' + titleTxt + '**\n' + kpis.slice(0, 4).join(' · ') + '\nInteractive calc: ' + shareUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+      window.lootTrack('copy_discord_summary', {calc: 'blox-fruits-trade'});
+      const prev = dsc.textContent;
+      dsc.textContent = 'Discord Summary Copied!';
+      setTimeout(() => { dsc.textContent = prev; }, 1500);
     } catch (_) {}
   });
   if (rst) rst.addEventListener('click', () => {

@@ -38,10 +38,12 @@ jobs:
           pip install playwright
           python -m playwright install chromium --with-deps
 
-      - name: Run Steam Blue-Ocean Opportunity Radar
-        run: python scripts/discover_opportunities.py
+      - name: Run Steam Blue-Ocean Radar & Replenish Scenario Queue
+        run: |
+          python scripts/discover_opportunities.py
+          python scripts/replenish_roadmap.py
 
-      - name: Run Zero-Cost Cloud AI Structured Worker (optional when GEMINI_API_KEY set)
+      - name: Run Zero-Cost Cloud AI Structured Worker (Gemini Hydrogen Free Tier)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/cloud_ai_worker.py
@@ -53,7 +55,7 @@ jobs:
 
       - name: Record cloud run & refresh review dashboard
         run: |
-          python scripts/cloud_run_logger.py --kind cloud_daily --item "radar+playwright+probe" --status ok
+          python scripts/cloud_run_logger.py --kind cloud_daily --item "radar+playwright+deploy" --status ok
           python scripts/review_dashboard.py
 
       - name: Commit & push verified updates
@@ -62,9 +64,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/opportunities.json data/build_manifest.json data/run_log.json data/guides.json automation/roadmap.json reports/weekly_review.md docs/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(cloud): daily verified radar, QA & dashboard refresh"
+            git commit -m "chore(cloud): daily verified Steam scenario, QA & dashboard refresh"
             git push
-            python scripts/promote_ping.py --live || true
           else
             echo "No changes to commit."
           fi
@@ -76,6 +77,20 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "docs"
+
+      - name: Persist failure record to data/run_log.json so 3-strike breaker accumulates
+        if: failure()
+        run: |
+          git checkout -- docs/ data/guides.json automation/roadmap.json || true
+          python scripts/cloud_run_logger.py --kind cloud_daily --item "cloud-autopilot" --status failed --note "Workflow run ${{ github.run_id }} failed quality gate or AI worker"
+          git config user.name "LootMath Cloud Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/run_log.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(cloud): record failed run for circuit breaker"
+            git pull --rebase origin main || true
+            git push || true
+          fi
 
       - name: Open GitHub Issue alert on failure (triggers email to owner)
         if: failure()
@@ -92,12 +107,15 @@ jobs:
                 "### LootMath 云端自动化告警",
                 `- **失败时间 (UTC)**: ${new Date().toISOString()}`,
                 `- **工作流日志**: ${runUrl}`,
-                "- **建议动作**: 点开上方日志查看是 Playwright 质量闸门拦截、Gemini API 异常，还是推送失败。",
+                "- **说明**: 未通过质量闸门的页面已被丢弃，仅失败计数已记入 `data/run_log.json`（连续 3 次失败自动熔断）。",
               ].join("\n"),
             });
 
   deploy-pages:
     needs: cloud-autopilot
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -107,11 +125,19 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Checkout repository for live healthcheck
+      - name: Checkout repository for live healthcheck & incremental IndexNow
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
       - name: Post-deploy Live Production Healthcheck
         run: python scripts/live_healthcheck.py
+
+      - name: Ping IndexNow AFTER Pages deployment & live verification succeed
+        run: python scripts/promote_ping.py --live --changed-only || true
 
       - name: Open GitHub Issue alert on live probe failure
         if: failure()

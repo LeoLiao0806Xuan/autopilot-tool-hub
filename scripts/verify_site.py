@@ -173,6 +173,9 @@ def check_playwright() -> None:
 
             pg2, errs2 = visit(shared_url.replace(base, ""))
             assert pg2.input_value("#abMk") == "7", f"Expected restored #abMk=7, got {pg2.input_value('#abMk')}"
+            pg2.click("#lmDiscordBtn")
+            pg2.wait_for_timeout(60)
+            assert "Discord Summary Copied!" in pg2.inner_text("#lmDiscordBtn"), "Discord summary button failed"
             assert "NaN" not in pg2.inner_text("body")
             assert not errs and not errs2, f"Share round-trip errors: {errs} {errs2}"
             pg2.close()

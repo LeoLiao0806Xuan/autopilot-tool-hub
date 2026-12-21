@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
   <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
   <link rel="stylesheet" href="../../styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Palworld Cake & 4-Passive Breeding Calculator", "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": "Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Palworld Cake & 4-Passive Breeding Calculator", "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/", "isAccessibleForFree": true, "applicationCategory": "GameApplication", "operatingSystem": "Any", "description": "Exact Ranch ingredients for bulk Cake crafting, incubation timers, and clean 4-passive inheritance odds.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Cakes should I prep for a perfect 4-passive Pal?", "acceptedAnswer": {"@type": "Answer", "text": "With zero junk passives on the parents, budget ~22–25 Cakes for a 90% confidence chance."}}, {"@type": "Question", "name": "Does egg temperature comfort really cut incubation time in half?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Matching the egg's preferred biome temperature reaches +100% speed (2× faster)."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/"}, {"@type": "ListItem", "position": 2, "name": "Steam Tools", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/"}, {"@type": "ListItem", "position": 3, "name": "Palworld Cake & 4-Passive Breeding Calculator", "item": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/"}]}</script>
   <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
@@ -101,6 +101,13 @@
       <div class="kpi"><div class="kpi-lbl">Total Hatch Wall-Time</div><div class="kpi-val" id="pwWallTime">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Est. Cake Bake Time</div><div class="kpi-val" id="pwBakeTime">-</div></div>
     </div>
+    <div class="verdict-box ok" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong id="pwSrvTitle">24/7 Overnight Breeding &amp; Ranch Tip</strong>
+        <div id="pwSrvBody" style="font-size:13px;color:var(--muted);margin-top:2px;">Local single-player worlds pause egg incubators and Ranch milk/honey drops when you close the game.</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=inline-palworld" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'inline_painpoint',game:'Palworld'})">Run 24/7 Palworld Server →</a>
+    </div>
   </section>
 
   <section class="panel">
@@ -137,9 +144,10 @@
 </main>
 <div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div><strong>Share Build with Your Co-op Squad</strong><div style="font-size:13px;color:var(--subtle);">Copy a formatted Discord/Reddit result summary or a direct URL with your exact inputs pre-filled.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-primary btn-sm" id="lmDiscordBtn" type="button">Copy Discord Summary</button>
+      <button class="btn btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
     </div>
   </section>
@@ -161,6 +169,7 @@
     <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=palworld" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'server_host',game:'Palworld'})">Host a Dedicated Server on Shockbyte →</a>
   </div>
 </section>
+  <section class="panel"><h2>Palworld Scenario &amp; Formula Guides</h2><div class="grid-3"><a class="card" href="../../guides/palworld-breeding-cake-efficiency/index.html" style="text-decoration:none;"><div style="font-size:12px;color:var(--subtle);margin-bottom:4px;">2026-12-20</div><div class="card-title">Palworld Breeding Guide: Cake Automation &amp; 4-Passive Inheritance Math</div><p class="card-desc">Set up a zero-bottleneck Cake farm and calculate realistic egg counts to breed perfect 4-passive combat or worker Pals.</p></a></div></section>
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>How many Cakes should I prep for a perfect 4-passive Pal?</strong><div>With zero junk passives on the parents, budget ~22–25 Cakes for a 90% confidence chance.</div></div><div class="faq-item"><strong>Does egg temperature comfort really cut incubation time in half?</strong><div>Yes. Matching the egg&#x27;s preferred biome temperature reaches +100% speed (2× faster).</div></div></section>
   
   <section class="panel"><h2>Related Steam Calculators</h2><div class="grid-3"><a class="card game-card" href="../valheim-crafting/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/valheim.jpg" alt="Valheim Ore, Coal &amp; Upgrade Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Valheim Ore, Coal &amp; Upgrade Calculator</div><p class="card-desc">Compute exact ingot, coal (2:1 smelter ratio), smelter time, and Longship trips for Lv1–Lv4 gear.</p></div></a><a class="card game-card" href="../enshrouded-build/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/enshrouded.jpg" alt="Enshrouded Skill Points, Food &amp; Flame Altar Planner" loading="lazy" /></div><div class="card-body"><div class="card-title">Enshrouded Skill Points, Food &amp; Flame Altar Planner</div><p class="card-desc">Stack 3-slot food buffs, plan Level 1–35 skill points plus Shroud Roots, and check Flame Altar upgrade keys.</p></div></a><a class="card game-card" href="../abiotic-power/index.html" style="text-decoration:none;"><div class="card-media"><img src="../../assets/games/abiotic-factor.jpg" alt="Abiotic Factor Night Blackout Battery Calculator" loading="lazy" /></div><div class="card-body"><div class="card-title">Abiotic Factor Night Blackout Battery Calculator</div><p class="card-desc">Size daisy-chained Makeshift and Industrial batteries to survive the 9:00 PM – 6:00 AM blackout.</p></div></a></div></section>
@@ -195,6 +204,10 @@
     document.getElementById("pwConf90").textContent = `${eggs90} cakes`;
     document.getElementById("pwWallTime").textContent = wallHours >= 1 ? `${wallHours.toFixed(1)} hrs` : `${Math.round(wallHours * 60)} mins`;
     document.getElementById("pwBakeTime").textContent = bakeMins >= 60 ? `${(bakeMins / 60).toFixed(1)} hrs` : `${bakeMins} mins`;
+    const srvBody = document.getElementById("pwSrvBody");
+    if (srvBody) {
+      srvBody.textContent = `Local saves freeze timers on logout — a 16–24 GB 24/7 dedicated server keeps ${incubs} incubators and Ranch pals running through all ${n} eggs overnight (sponsored partner).`;
+    }
   }
   document.querySelectorAll("[data-pw-preset]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -217,6 +230,7 @@
 <script>
 (function(){
   const btn = document.getElementById('lmShareBtn');
+  const dsc = document.getElementById('lmDiscordBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
   const storeKey = 'lootmath_state_palworld-breeding';
@@ -253,18 +267,42 @@
   } catch (_) {}
   scope.addEventListener('input', saveLocal);
   scope.addEventListener('change', saveLocal);
+  function buildShareUrl(){
+    const u = new URL(window.location.href);
+    u.searchParams.set('s', JSON.stringify(collectState()));
+    window.history.replaceState(null, '', u.toString());
+    return u.toString();
+  }
   if (btn) btn.addEventListener('click', () => {
     try {
-      const u = new URL(window.location.href);
-      u.searchParams.set('s', JSON.stringify(collectState()));
-      window.history.replaceState(null, '', u.toString());
+      const shareUrl = buildShareUrl();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(u.toString()).catch(() => {});
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
       }
       window.lootTrack('copy_share_link', {calc: 'palworld-breeding'});
       const prev = btn.textContent;
       btn.textContent = 'Link Copied!';
       setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+  if (dsc) dsc.addEventListener('click', () => {
+    try {
+      const shareUrl = buildShareUrl();
+      const kpis = [];
+      scope.querySelectorAll('.kpi').forEach(k => {
+        const l = (k.querySelector('.kpi-lbl') || {}).textContent || '';
+        const v = (k.querySelector('.kpi-val') || {}).textContent || '';
+        if (l.trim() && v.trim()) kpis.push(l.trim() + ': **' + v.trim() + '**');
+      });
+      const titleTxt = ((document.querySelector('h1') || {}).textContent || 'Palworld Cake &amp; 4-Passive Breeding Calculator').trim();
+      const summary = '**' + titleTxt + '**\n' + kpis.slice(0, 4).join(' · ') + '\nInteractive calc: ' + shareUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+      window.lootTrack('copy_discord_summary', {calc: 'palworld-breeding'});
+      const prev = dsc.textContent;
+      dsc.textContent = 'Discord Summary Copied!';
+      setTimeout(() => { dsc.textContent = prev; }, 1500);
     } catch (_) {}
   });
   if (rst) rst.addEventListener('click', () => {

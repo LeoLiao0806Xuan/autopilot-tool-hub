@@ -52,6 +52,13 @@
       <div class="kpi"><div class="kpi-lbl">Loot Yield Index</div><div class="kpi-val" id="vrLoot">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Injury Risk Verdict</div><div class="kpi-val" id="vrRisk" style="font-size:16px;">-</div></div>
     </div>
+    <div class="verdict-box ok" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong>Offline Castle Hunt Timer Warning</strong>
+        <div id="vrSrvBody" style="font-size:13px;color:var(--muted);margin-top:2px;">Local solo saves freeze servant mission timers the second you exit V Rising.</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=inline-v-rising" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'inline_painpoint',game:'V Rising'})">Tick 24/7 on Shockbyte →</a>
+    </div>
   </section>
 
   <section class="panel">
@@ -100,6 +107,10 @@
     document.getElementById("vrSuccess").textContent = `${success}%`;
     document.getElementById("vrLoot").textContent = `${lootIdx}× base`;
     document.getElementById("vrRisk").textContent = risk;
+    const vrSrv = document.getElementById("vrSrvBody");
+    if (vrSrv) {
+      vrSrv.textContent = `Local saves freeze ${hrs}h servant timers when you log off — an 8–12 GB 24/7 dedicated server finishes ${hrs}-hour missions while your clan sleeps (sponsored partner).`;
+    }
   }
   document.querySelectorAll("[data-vr-preset]").forEach(btn => {
     btn.addEventListener("click", () => {

@@ -1,6 +1,6 @@
 # LootMath 自动化副业复盘看板
 
-> 生成时间：`2026-12-21 11:42` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
+> 生成时间：`2026-12-21 11:51` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
 
 ## 1. 站点资产与计算器深度
 | 指标 | 数值 | 说明 |
@@ -12,9 +12,9 @@
 | 待加深计算器（< 6 KB） | `4` | `anime-vanguards-traits` (4.6 KB), `fisch-value` (5.5 KB), `grow-a-garden` (5.3 KB), `sols-rng-odds` (4.0 KB) |
 
 ## 2. 无人化运行与推送健康度
-- **每日 09:17 云端自动任务**：已记录 `1` 次（路线图已完成 `9` 项 / 队列剩余 `4` 项；近 7 天 AI 实际产出 `0` 篇，跳过 `0` 次）
+- **每日 09:17 云端自动任务**：已记录 `1` 次（路线图已完成 `9` 项 / 队列剩余 `5` 项；近 7 天 AI 实际产出 `0` 篇，跳过 `0` 次）
 - **最近一次自动产出**：`2026-12-21 cloud_daily/radar+playwright+probe (ok)`
-- **最近一次 IndexNow 推送**：`2026-12-21 11:38:57 · live · HTTP 200 (50 URLs)`
+- **最近一次 IndexNow 推送**：`2026-12-21 11:42:38 · live · HTTP 200 (50 URLs)`
 
 ## 3. 变现与招行收款就绪清单
 | 模块 | 状态 | 下一步触发条件 |

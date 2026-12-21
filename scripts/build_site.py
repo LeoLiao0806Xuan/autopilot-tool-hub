@@ -408,6 +408,13 @@ def main() -> None:
 
     urls: list[dict] = []
     game_map = {g["slug"]: g for g in games}
+    guides_by_game: dict[str, list[dict]] = {}
+    for idx_g, gu_item in enumerate(guides):
+        gs_key = gu_item.get("game_slug", "")
+        if gs_key:
+            guides_by_game.setdefault(gs_key, []).append((idx_g, gu_item))
+    for gs_key in guides_by_game:
+        guides_by_game[gs_key].sort(key=lambda pair: (pair[1].get("published_at", ""), pair[0]), reverse=True)
 
     # ---- 1. Dedicated Calculators (shareable URL state + transparent formula + FAQPage + Related) ----
     for c_slug, meta in CALC_META.items():
@@ -438,11 +445,23 @@ def main() -> None:
         mid_ad = ad_slot(mon, "adsense_slot_mid") if is_steam else ""
         bot_ad = ad_slot(mon, "adsense_slot_bottom") if is_steam else ""
         aff_box = "" if c_slug == "server-ram-calc" else server_affiliate_box(mon, g_name, is_steam=is_steam, rel="../../")
+        game_guides_pairs = guides_by_game.get(g_slug, [])
+        game_guides_sec = ""
+        if game_guides_pairs:
+            gg_links = "".join(
+                f'<a class="card" href="../../guides/{esc(gu_it["slug"])}/index.html" style="text-decoration:none;">'
+                f'<div style="font-size:12px;color:var(--subtle);margin-bottom:4px;">{esc(gu_it["published_at"])}</div>'
+                f'<div class="card-title">{esc(gu_it["title"])}</div>'
+                f'<p class="card-desc">{esc(gu_it["description"])}</p></a>'
+                for _, gu_it in game_guides_pairs[:6]
+            )
+            game_guides_sec = f'<section class="panel"><h2>{esc(g_name)} Scenario &amp; Formula Guides</h2><div class="grid-3">{gg_links}</div></section>'
         extra_sections = f"""<div class="wrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share or Bookmark This Build</strong><div style="font-size:13px;color:var(--subtle);">Encodes your exact inputs into the URL so teammates can open the same math.</div></div>
+    <div><strong>Share Build with Your Co-op Squad</strong><div style="font-size:13px;color:var(--subtle);">Copy a formatted Discord/Reddit result summary or a direct URL with your exact inputs pre-filled.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-primary btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-primary btn-sm" id="lmDiscordBtn" type="button">Copy Discord Summary</button>
+      <button class="btn btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
     </div>
   </section>
@@ -453,6 +472,7 @@ def main() -> None:
     <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
   </section>
   {aff_box}
+  {game_guides_sec}
   <section class="panel"><h2>Frequently Asked Questions</h2>{faq_items}</section>
   {bot_ad}
   <section class="panel"><h2>Related {esc(meta["platform"])} Calculators</h2><div class="grid-3">{related_cards}</div></section>
@@ -460,6 +480,7 @@ def main() -> None:
         share_script = f"""<script>
 (function(){{
   const btn = document.getElementById('lmShareBtn');
+  const dsc = document.getElementById('lmDiscordBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
   const storeKey = 'lootmath_state_{esc(c_slug)}';
@@ -496,18 +517,42 @@ def main() -> None:
   }} catch (_) {{}}
   scope.addEventListener('input', saveLocal);
   scope.addEventListener('change', saveLocal);
+  function buildShareUrl(){{
+    const u = new URL(window.location.href);
+    u.searchParams.set('s', JSON.stringify(collectState()));
+    window.history.replaceState(null, '', u.toString());
+    return u.toString();
+  }}
   if (btn) btn.addEventListener('click', () => {{
     try {{
-      const u = new URL(window.location.href);
-      u.searchParams.set('s', JSON.stringify(collectState()));
-      window.history.replaceState(null, '', u.toString());
+      const shareUrl = buildShareUrl();
       if (navigator.clipboard && navigator.clipboard.writeText) {{
-        navigator.clipboard.writeText(u.toString()).catch(() => {{}});
+        navigator.clipboard.writeText(shareUrl).catch(() => {{}});
       }}
       window.lootTrack('copy_share_link', {{calc: '{esc(c_slug)}'}});
       const prev = btn.textContent;
       btn.textContent = 'Link Copied!';
       setTimeout(() => {{ btn.textContent = prev; }}, 1400);
+    }} catch (_) {{}}
+  }});
+  if (dsc) dsc.addEventListener('click', () => {{
+    try {{
+      const shareUrl = buildShareUrl();
+      const kpis = [];
+      scope.querySelectorAll('.kpi').forEach(k => {{
+        const l = (k.querySelector('.kpi-lbl') || {{}}).textContent || '';
+        const v = (k.querySelector('.kpi-val') || {{}}).textContent || '';
+        if (l.trim() && v.trim()) kpis.push(l.trim() + ': **' + v.trim() + '**');
+      }});
+      const titleTxt = ((document.querySelector('h1') || {{}}).textContent || '{esc(meta["title"])}').trim();
+      const summary = '**' + titleTxt + '**\\n' + kpis.slice(0, 4).join(' · ') + '\\nInteractive calc: ' + shareUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(summary).catch(() => {{}});
+      }}
+      window.lootTrack('copy_discord_summary', {{calc: '{esc(c_slug)}'}});
+      const prev = dsc.textContent;
+      dsc.textContent = 'Discord Summary Copied!';
+      setTimeout(() => {{ dsc.textContent = prev; }}, 1500);
     }} catch (_) {{}}
   }});
   if (rst) rst.addEventListener('click', () => {{
@@ -528,7 +573,7 @@ def main() -> None:
         canon = f"{base_url}/calc/{c_slug}/"
         plat_hub_url = f"{base_url}/{'steam' if is_steam else 'roblox'}/"
         lds = [
-            {"@context": "https://schema.org", "@type": "WebApplication", "name": meta["title"], "applicationCategory": "GameApplication", "operatingSystem": "Web Browser", "description": meta["desc"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+            {"@context": "https://schema.org", "@type": "WebApplication", "name": meta["title"], "url": canon, "isAccessibleForFree": True, "applicationCategory": "GameApplication", "operatingSystem": "Any", "description": meta["desc"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in meta["faqs"]]},
             breadcrumb_ld([("Home", base_url + "/"), (f"{meta['platform']} Tools", plat_hub_url), (meta["title"], canon)]),
         ]
@@ -621,6 +666,17 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         plat_cls = "roblox" if g["platform"] == "Roblox" else "steam"
         g_hero_img = game_img_rel(g["slug"], "../../")
         g_hero_attr = f'class="hero hero-art" style="{hero_bg_style(g_hero_img)}"' if g_hero_img else 'class="hero"'
+        hub_guides_pairs = guides_by_game.get(g["slug"], [])
+        hub_guides_html = ""
+        if hub_guides_pairs:
+            hg_cards = "".join(
+                f'<a class="card" href="../../guides/{esc(gu_it["slug"])}/index.html" style="text-decoration:none;">'
+                f'<div style="font-size:12px;color:var(--subtle);margin-bottom:4px;">{esc(gu_it["published_at"])}</div>'
+                f'<div class="card-title">{esc(gu_it["title"])}</div>'
+                f'<p class="card-desc">{esc(gu_it["description"])}</p></a>'
+                for _, gu_it in hub_guides_pairs
+            )
+            hub_guides_html = f'<section class="panel"><h2>All {esc(g["name"])} Guides ({len(hub_guides_pairs)})</h2><div class="grid-3">{hg_cards}</div></section>'
         body = f"""<main class="wrap-narrow">
   <div class="breadcrumb"><a href="../../index.html">Home</a> / Games / {esc(g['name'])}</div>
   <section {g_hero_attr}>
@@ -632,10 +688,11 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     <h2>Dedicated Tools for {esc(g['name'])}</h2>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a class="btn btn-primary" href="../../calc/{esc(g['calc_slug'])}/index.html">{esc(g['calc_title'])} →</a>
-      <a class="btn" href="../../guides/{esc(g['guide_slug'])}/index.html">Formula &amp; Strategy Guide →</a>
+      <a class="btn" href="../../guides/{esc(g['guide_slug'])}/index.html">Primary Formula Guide →</a>
       {codes_btn}
     </div>
   </section>
+  {hub_guides_html}
   <section class="panel"><span class="badge {plat_cls}">{esc(g['platform'])}</span><span class="badge info" style="margin-left:6px;">{esc(g['badge'])}</span><p style="margin:12px 0 0;color:var(--muted);">100% dedicated calculator with published formulas—no generic clones.</p></section>
   {server_affiliate_box(mon, g['name'], is_steam=(g['platform'] == 'Steam'))}
 </main>"""

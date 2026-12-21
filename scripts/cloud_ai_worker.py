@@ -38,18 +38,24 @@ MODEL_CANDIDATES = [
 ]
 
 
-def discover_flash_models(api_key: str) -> list[str]:
+def discover_text_models(api_key: str) -> list[str]:
+    blocked = ("embedding", "imagen", "veo", "tts", "audio", "aqa", "vision")
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
         with urllib.request.urlopen(url, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-        found = []
+        preferred, others = [], []
         for m in data.get("models", []):
             name = (m.get("name") or "").replace("models/", "")
+            low = name.lower()
             methods = m.get("supportedGenerationMethods") or []
-            if "generateContent" in methods and "flash" in name.lower() and "embedding" not in name.lower():
-                found.append(name)
-        return found[:5]
+            if "generateContent" not in methods or any(b in low for b in blocked):
+                continue
+            if any(k in low for k in ("hydrogen", "flash", "pro")):
+                preferred.append(name)
+            else:
+                others.append(name)
+        return (preferred + others)[:6]
     except Exception as e:
         print(f"[WARN] Model auto-discovery failed: {e}")
         return []
@@ -127,11 +133,44 @@ def call_gemini_json(api_key: str, prompt: str) -> tuple[dict, str]:
             print(f"[WARN] {last_err}")
         if not candidates and not discovered:
             discovered = True
-            extra = [m for m in discover_flash_models(api_key) if m not in tried]
+            extra = [m for m in discover_text_models(api_key) if m not in tried]
             if extra:
-                print(f"[INFO] Auto-discovered fallback Flash models: {extra}")
+                print(f"[INFO] Auto-discovered fallback Gemini models: {extra}")
                 candidates.extend(extra)
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+
+
+BANNED_PHRASES = (
+    "free robux",
+    "promo code:",
+    "handheld multitester",
+    "1000 units of power",
+    "in today's fast-paced",
+    "delve into",
+)
+
+
+def load_verified_formula_anchor(game_slug: str) -> str:
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("lm_build_site", HUB_DIR / "scripts" / "build_site.py")
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            lines = []
+            for c_slug, meta in getattr(mod, "CALC_META", {}).items():
+                if meta.get("game_slug") == game_slug:
+                    lines.append(f"Calculator ({c_slug}): {meta.get('formula', '')}")
+                    for q, a in meta.get("faqs", []):
+                        lines.append(f"Verified FAQ: {q} -> {a}")
+            hints = getattr(mod, "GAME_SERVER_RAM_HINTS", {})
+            for gname, hint in hints.items():
+                if gname.lower().replace(" ", "-") == game_slug:
+                    lines.append(f"Verified Server Sizing Hint: {hint}")
+            return "\n".join(lines)
+    except Exception:
+        pass
+    return ""
 
 
 def validate_guide(obj: dict, expected_slug: str, expected_game: str) -> dict:
@@ -143,11 +182,13 @@ def validate_guide(obj: dict, expected_slug: str, expected_game: str) -> dict:
     assert 15 <= len(title) <= 140, f"Invalid title length: {len(title)}"
     assert 40 <= len(desc) <= 340, f"Invalid description length: {len(desc)}"
     assert isinstance(sections, list) and len(sections) >= 3, "Need at least 3 guide sections"
+    full_blob = (title + " " + desc).lower()
     clean_secs = []
     for s in sections[:6]:
         h = str(s.get("heading") or "").strip()
         b = str(s.get("body") or "").strip()
         assert len(h) >= 4 and len(b) >= 60, f"Section too thin: {h} ({len(b)} chars)"
+        full_blob += " " + h.lower() + " " + b.lower()
         clean_secs.append({"heading": h, "body": b})
     assert isinstance(faqs, list) and len(faqs) >= 2, "Need at least 2 FAQs"
     clean_faqs = []
@@ -155,7 +196,10 @@ def validate_guide(obj: dict, expected_slug: str, expected_game: str) -> dict:
         q = str(f.get("q") or "").strip()
         a = str(f.get("a") or "").strip()
         assert len(q) >= 8 and len(a) >= 25, f"FAQ too thin: {q} ({len(a)} chars)"
+        full_blob += " " + q.lower() + " " + a.lower()
         clean_faqs.append({"q": q, "a": a})
+    for bad in BANNED_PHRASES:
+        assert bad not in full_blob, f"Rejected banned/hallucinated phrase '{bad}'"
     return {
         "slug": expected_slug,
         "title": title,
@@ -230,15 +274,17 @@ def main() -> None:
     game_obj = next((g for g in games if g["slug"] == target_game), {})
     game_name = game_obj.get("name", target_game)
     game_summary = game_obj.get("summary", "")
+    formula_anchor = load_verified_formula_anchor(target_game)
     prompt = (
         f"You are a hardcore, accuracy-obsessed game mechanics writer for LootMath.\n"
-        f"Write a concise, formula-transparent English strategy guide for the Steam game '{game_name}' "
-        f"matching this topic: '{target['title']}'.\n"
-        f"Verified context for {game_name}: {game_summary}\n"
+        f"Write a concrete, scenario-driven English numerical answer page for the Steam game '{game_name}' "
+        f"answering this exact question/topic: '{target['title']}'.\n"
+        f"Verified summary for {game_name}: {game_summary}\n"
+        f"Verified LootMath formulas & facts (MUST stay 100% consistent with these numbers):\n{formula_anchor}\n"
         "Strict accuracy & quality rules:\n"
         "- NEVER invent fake item names, fake tools, fake patch numbers, or fake promo codes.\n"
-        "- Only cite mechanics, ratios, and item names that genuinely exist in the game; if an exact number varies by patch, explain the ratio/decision rule cleanly instead of guessing.\n"
-        "- Avoid generic AI filler ('vital', 'master', 'seamless', 'ensure optimal'). Write tight, practical player advice.\n"
+        "- Anchor your math examples directly to the verified formulas above; show worked step-by-step calculations players can immediately apply.\n"
+        "- Avoid generic AI filler ('vital', 'master', 'seamless', 'ensure optimal', 'delve into'). Write tight, practical player advice.\n"
         "- Return ONLY valid JSON with keys: title (string, 30-95 chars), description (string, 90-200 chars), "
         "sections (array of 4 objects with heading and body >= 140 chars each), "
         "faqs (array of 3 objects with q and a >= 60 chars each)."

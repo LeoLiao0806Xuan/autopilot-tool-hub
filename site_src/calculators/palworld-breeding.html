@@ -61,6 +61,13 @@
       <div class="kpi"><div class="kpi-lbl">Total Hatch Wall-Time</div><div class="kpi-val" id="pwWallTime">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Est. Cake Bake Time</div><div class="kpi-val" id="pwBakeTime">-</div></div>
     </div>
+    <div class="verdict-box ok" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong id="pwSrvTitle">24/7 Overnight Breeding &amp; Ranch Tip</strong>
+        <div id="pwSrvBody" style="font-size:13px;color:var(--muted);margin-top:2px;">Local single-player worlds pause egg incubators and Ranch milk/honey drops when you close the game.</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=inline-palworld" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'inline_painpoint',game:'Palworld'})">Run 24/7 Palworld Server →</a>
+    </div>
   </section>
 
   <section class="panel">
@@ -125,6 +132,10 @@
     document.getElementById("pwConf90").textContent = `${eggs90} cakes`;
     document.getElementById("pwWallTime").textContent = wallHours >= 1 ? `${wallHours.toFixed(1)} hrs` : `${Math.round(wallHours * 60)} mins`;
     document.getElementById("pwBakeTime").textContent = bakeMins >= 60 ? `${(bakeMins / 60).toFixed(1)} hrs` : `${bakeMins} mins`;
+    const srvBody = document.getElementById("pwSrvBody");
+    if (srvBody) {
+      srvBody.textContent = `Local saves freeze timers on logout — a 16–24 GB 24/7 dedicated server keeps ${incubs} incubators and Ranch pals running through all ${n} eggs overnight (sponsored partner).`;
+    }
   }
   document.querySelectorAll("[data-pw-preset]").forEach(btn => {
     btn.addEventListener("click", () => {

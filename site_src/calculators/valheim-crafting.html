@@ -64,6 +64,13 @@
         <tbody id="vhTable"></tbody>
       </table>
     </div>
+    <div class="verdict-box ok" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong>Always-On Viking Smelting &amp; Portals</strong>
+        <div id="vhSrvBody" style="font-size:13px;color:var(--muted);margin-top:2px;">Let teammates drop off ore and run smelters without waiting for the host PC to come online.</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=inline-valheim" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'inline_painpoint',game:'Valheim'})">Host 4–6 GB Valheim Server →</a>
+    </div>
   </section>
 
   <section class="panel">
@@ -123,6 +130,10 @@
     document.getElementById("kTime").textContent = mins >= 60 ? `${(mins / 60).toFixed(1)} hrs` : `${mins} mins`;
     document.getElementById("kTrips").textContent = `${Math.max(1, Math.ceil(oreCount / shipCap))} trip(s)`;
     document.getElementById("vhTable").innerHTML = rows.join("");
+    const vhSrv = document.getElementById("vhSrvBody");
+    if (vhSrv) {
+      vhSrv.textContent = `Smelting ${total.toLocaleString()} ${tier.label} (${coal.toLocaleString()} coal) for ${players} Viking(s)? A 4–6 GB 24/7 server lets your squad haul and smelt anytime without host lag (sponsored partner).`;
+    }
   }
   document.querySelectorAll("[data-vh-preset]").forEach(btn => {
     btn.addEventListener("click", () => {
