@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-21 11:18:45",
+  "built_at": "2026-12-21 11:23:21",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 11,
   "guide_count": 11,
@@ -11,7 +11,7 @@
       "lastmod": "2026-12-21",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "8c21d2e8f7ca42cd",
+      "content_hash": "8e898500da05426c",
       "indexable": true
     },
     {
@@ -306,8 +306,8 @@
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/abiotic-factor-power-grid-layout/",
       "lastmod": "2026-12-21",
       "priority": "0.8",
-      "title": "Abiotic Factor Dark Energy & Cascade Lab Battery Laser Power Guide",
-      "content_hash": "37c2ac534db0b68f",
+      "title": "Abiotic Factor Cascade Lab Battery & Laser Power Grid Guide",
+      "content_hash": "ab3a31d93383012a",
       "indexable": true
     },
     {
@@ -331,7 +331,7 @@
       "lastmod": "2026-12-21",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "05b9afac0f189e3b",
+      "content_hash": "e33ca73c2d0dcc7b",
       "indexable": true
     },
     {

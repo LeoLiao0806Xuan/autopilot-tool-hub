@@ -32,7 +32,7 @@ MODEL_CANDIDATES = [
     m.strip()
     for m in os.environ.get(
         "GEMINI_MODELS",
-        "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.5-flash,gemini-3.0-flash",
+        "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash",
     ).split(",")
     if m.strip()
 ]
@@ -201,13 +201,18 @@ def main() -> None:
         print("[SKIP] No queued structured guide items ready for cloud AI worker.")
         return
 
-    game_name = next((g["name"] for g in games if g["slug"] == target_game), target_game)
+    game_obj = next((g for g in games if g["slug"] == target_game), {})
+    game_name = game_obj.get("name", target_game)
+    game_summary = game_obj.get("summary", "")
     prompt = (
+        f"You are a hardcore, accuracy-obsessed game mechanics writer for LootMath.\n"
         f"Write a concise, formula-transparent English strategy guide for the Steam game '{game_name}' "
         f"matching this topic: '{target['title']}'.\n"
-        "Rules:\n"
-        "- Never invent fake patch numbers or fake promo codes.\n"
-        "- Focus on concrete in-game math, ratios, thresholds, and practical player decisions.\n"
+        f"Verified context for {game_name}: {game_summary}\n"
+        "Strict accuracy & quality rules:\n"
+        "- NEVER invent fake item names, fake tools, fake patch numbers, or fake promo codes.\n"
+        "- Only cite mechanics, ratios, and item names that genuinely exist in the game; if an exact number varies by patch, explain the ratio/decision rule cleanly instead of guessing.\n"
+        "- Avoid generic AI filler ('vital', 'master', 'seamless', 'ensure optimal'). Write tight, practical player advice.\n"
         "- Return ONLY valid JSON with keys: title (string, 30-95 chars), description (string, 90-200 chars), "
         "sections (array of 4 objects with heading and body >= 140 chars each), "
         "faqs (array of 3 objects with q and a >= 60 chars each)."
