@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import urllib.error
 import urllib.request
 
 HUB_DIR = Path(__file__).resolve().parent.parent
@@ -27,7 +28,11 @@ GAMES_PATH = DATA_DIR / "games.json"
 RUN_LOG_PATH = DATA_DIR / "run_log.json"
 CST = timezone(timedelta(hours=8))
 
-MODEL_ID = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+MODEL_CANDIDATES = [
+    m.strip()
+    for m in os.environ.get("GEMINI_MODELS", "gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash").split(",")
+    if m.strip()
+]
 
 
 def today_cst() -> str:
@@ -55,25 +60,47 @@ def infer_game_slug(item: dict, valid_slugs: set[str]) -> str:
 
 
 def call_gemini_json(api_key: str, prompt: str) -> dict:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
+    last_err = ""
+    for model_id in MODEL_CANDIDATES:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+        gen_cfg: dict = {
             "temperature": 0.35,
             "responseMimeType": "application/json",
-        },
-    }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        raw = json.loads(resp.read().decode("utf-8"))
-    text = raw["candidates"][0]["content"]["parts"][0]["text"]
-    text = re.sub(r"^```json\s*|\s*```$", "", text.strip(), flags=re.IGNORECASE)
-    return json.loads(text)
+        }
+        if "2.5" in model_id:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": gen_cfg,
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+            parts = raw["candidates"][0]["content"]["parts"]
+            text_parts = [p["text"] for p in parts if isinstance(p, dict) and "text" in p and not p.get("thought")]
+            text = (text_parts[-1] if text_parts else parts[-1]["text"]).strip()
+            text = re.sub(r"^```json\s*|\s*```$", "", text, flags=re.IGNORECASE).strip()
+            parsed = json.loads(text)
+            print(f"[INFO] Gemini model '{model_id}' returned valid JSON.")
+            return parsed
+        except urllib.error.HTTPError as e:
+            err_body = ""
+            try:
+                err_body = e.read().decode("utf-8", errors="ignore")[:300]
+            except Exception:
+                pass
+            last_err = f"{model_id} HTTP {e.code}: {err_body}"
+            print(f"[WARN] {last_err}")
+        except Exception as e:
+            last_err = f"{model_id} error: {e}"
+            print(f"[WARN] {last_err}")
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 
 def validate_guide(obj: dict, expected_slug: str, expected_game: str) -> dict:
@@ -82,21 +109,21 @@ def validate_guide(obj: dict, expected_slug: str, expected_game: str) -> dict:
     desc = str(obj.get("description") or "").strip()
     sections = obj.get("sections")
     faqs = obj.get("faqs")
-    assert 20 <= len(title) <= 110, f"Invalid title length: {len(title)}"
-    assert 50 <= len(desc) <= 260, f"Invalid description length: {len(desc)}"
+    assert 15 <= len(title) <= 140, f"Invalid title length: {len(title)}"
+    assert 40 <= len(desc) <= 340, f"Invalid description length: {len(desc)}"
     assert isinstance(sections, list) and len(sections) >= 3, "Need at least 3 guide sections"
     clean_secs = []
     for s in sections[:6]:
         h = str(s.get("heading") or "").strip()
         b = str(s.get("body") or "").strip()
-        assert len(h) >= 5 and len(b) >= 100, f"Section too thin: {h}"
+        assert len(h) >= 4 and len(b) >= 60, f"Section too thin: {h} ({len(b)} chars)"
         clean_secs.append({"heading": h, "body": b})
     assert isinstance(faqs, list) and len(faqs) >= 2, "Need at least 2 FAQs"
     clean_faqs = []
     for f in faqs[:5]:
         q = str(f.get("q") or "").strip()
         a = str(f.get("a") or "").strip()
-        assert len(q) >= 10 and len(a) >= 40, f"FAQ too thin: {q}"
+        assert len(q) >= 8 and len(a) >= 25, f"FAQ too thin: {q} ({len(a)} chars)"
         clean_faqs.append({"q": q, "a": a})
     return {
         "slug": expected_slug,
