@@ -6,13 +6,28 @@
     "game_slug": "fisch",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "How Sell Value Scales", "body": "Every catch starts with base C$ derived from fish rarity and weight. Shiny (1.85×) and Sparkling (1.85×) stack multiplicatively with a single mutation (e.g., Aurora 6.5×, Mythical 4.5×, or Abyssal 3.5×)." },
-      { "heading": "When to Appraise vs Sell Immediately", "body": "Appraising makes mathematical sense on high-base-value Mythical/Exotic catches during Mutation Surge events where rerolling into Shiny, Sparkling, or a 3.5×–6.5× mutation dramatically outpaces the flat fee." },
-      { "heading": "Fischmas Event Prep", "body": "Redeem active winter codes for free Peppermints and holiday bait before targeting event-limited species to maximize C$ per hour." }
+      {
+        "heading": "How Sell Value Scales",
+        "body": "Every catch starts with base C$ derived from fish rarity and weight. Shiny (1.85×) and Sparkling (1.85×) stack multiplicatively with a single mutation (e.g., Aurora 6.5×, Mythical 4.5×, or Abyssal 3.5×)."
+      },
+      {
+        "heading": "When to Appraise vs Sell Immediately",
+        "body": "Appraising makes mathematical sense on high-base-value Mythical/Exotic catches during Mutation Surge events where rerolling into Shiny, Sparkling, or a 3.5×–6.5× mutation dramatically outpaces the flat fee."
+      },
+      {
+        "heading": "Fischmas Event Prep",
+        "body": "Redeem active winter codes for free Peppermints and holiday bait before targeting event-limited species to maximize C$ per hour."
+      }
     ],
     "faqs": [
-      { "q": "Do Shiny and Sparkling stack in Fisch?", "a": "Yes. Both apply separate 1.85× multipliers, giving ~3.42× combined before any mutation multiplier." },
-      { "q": "Can a fish hold two mutations at once?", "a": "No—only one primary mutation applies at a time alongside Shiny/Sparkling." }
+      {
+        "q": "Do Shiny and Sparkling stack in Fisch?",
+        "a": "Yes. Both apply separate 1.85× multipliers, giving ~3.42× combined before any mutation multiplier."
+      },
+      {
+        "q": "Can a fish hold two mutations at once?",
+        "a": "No—only one primary mutation applies at a time alongside Shiny/Sparkling."
+      }
     ]
   },
   {
@@ -22,12 +37,24 @@
     "game_slug": "grow-a-garden",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "The Core Stack Formula", "body": "Crop value scales roughly with BasePrice × (Weight / BaseWeight)² × GrowthMutation × (1 + sum(EnvMutation − 1)). Notice environmental mutations add their bonus multipliers together while Gold (20×) and Rainbow (50×) multiply the entire total." },
-      { "heading": "Prioritize Heavy Rare Crops", "body": "Because weight is squared, a single 2× heavier Mango, Beanstalk, or Candy Blossom sells for 4× more before mutations even roll." },
-      { "heading": "Save Harvests Through Weather Events", "body": "Avoid harvesting giant Gold/Rainbow fruits early—letting Wet, Chilled/Frozen, Shocked (100×), or Celestial (120×) stack multiplies final payout dramatically." }
+      {
+        "heading": "The Core Stack Formula",
+        "body": "Crop value scales roughly with BasePrice × (Weight / BaseWeight)² × GrowthMutation × (1 + sum(EnvMutation − 1)). Notice environmental mutations add their bonus multipliers together while Gold (20×) and Rainbow (50×) multiply the entire total."
+      },
+      {
+        "heading": "Prioritize Heavy Rare Crops",
+        "body": "Because weight is squared, a single 2× heavier Mango, Beanstalk, or Candy Blossom sells for 4× more before mutations even roll."
+      },
+      {
+        "heading": "Save Harvests Through Weather Events",
+        "body": "Avoid harvesting giant Gold/Rainbow fruits early—letting Wet, Chilled/Frozen, Shocked (100×), or Celestial (120×) stack multiplies final payout dramatically."
+      }
     ],
     "faqs": [
-      { "q": "Is Rainbow always better than Gold?", "a": "Yes. Rainbow provides a 50× growth multiplier compared to 20× for Gold." }
+      {
+        "q": "Is Rainbow always better than Gold?",
+        "a": "Yes. Rainbow provides a 50× growth multiplier compared to 20× for Gold."
+      }
     ]
   },
   {
@@ -37,12 +64,24 @@
     "game_slug": "blox-fruits",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "Understanding the 40% Value Gap Rule", "body": "Blox Fruits blocks trades when in-game Beli price difference exceeds 40%. High-demand fruits like Buddha and Portal often carry much higher community trading value than their NPC Beli tag." },
-      { "heading": "Best Grinding Build (First to Third Sea)", "body": "Put roughly 1/3 of stat points into Melee (energy + damage), 1/3 into Defense (HP), and the rest into Blox Fruit or Sword. Reset for free with code KITT_RESET when pivoting to PvP." },
-      { "heading": "Stacking 2x EXP Codes Smartly", "body": "Group quests cleanly with an elemental/Buddha fruit before redeeming a 20-minute EXP code so zero minutes are wasted traveling between islands." }
+      {
+        "heading": "Understanding the 40% Value Gap Rule",
+        "body": "Blox Fruits blocks trades when in-game Beli price difference exceeds 40%. High-demand fruits like Buddha and Portal often carry much higher community trading value than their NPC Beli tag."
+      },
+      {
+        "heading": "Best Grinding Build (First to Third Sea)",
+        "body": "Put roughly 1/3 of stat points into Melee (energy + damage), 1/3 into Defense (HP), and the rest into Blox Fruit or Sword. Reset for free with code KITT_RESET when pivoting to PvP."
+      },
+      {
+        "heading": "Stacking 2x EXP Codes Smartly",
+        "body": "Group quests cleanly with an elemental/Buddha fruit before redeeming a 20-minute EXP code so zero minutes are wasted traveling between islands."
+      }
     ],
     "faqs": [
-      { "q": "Can I redeem all 2x EXP codes at once?", "a": "Yes, their durations stack safely, and the timer pauses when you log out." }
+      {
+        "q": "Can I redeem all 2x EXP codes at once?",
+        "a": "Yes, their durations stack safely, and the timer pauses when you log out."
+      }
     ]
   },
   {
@@ -52,11 +91,20 @@
     "game_slug": "anime-vanguards",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "Why 1,000 Rolls Is NOT a Guarantee", "body": "At a 0.1% (1 in 1,000) rate, the probability of hitting Monarch in exactly 1,000 rolls is only 63.2%. Nearly 37% of players need more—use the 90% confidence threshold (~2,302 rolls) to plan realistically." },
-      { "heading": "Roll Only on Endgame Carry Units", "body": "Save scarce rerolls for top-tier banner units with strong late-wave DPS scaling rather than temporary starter epics." }
+      {
+        "heading": "Why 1,000 Rolls Is NOT a Guarantee",
+        "body": "At a 0.1% (1 in 1,000) rate, the probability of hitting Monarch in exactly 1,000 rolls is only 63.2%. Nearly 37% of players need more—use the 90% confidence threshold (~2,302 rolls) to plan realistically."
+      },
+      {
+        "heading": "Roll Only on Endgame Carry Units",
+        "body": "Save scarce rerolls for top-tier banner units with strong late-wave DPS scaling rather than temporary starter epics."
+      }
     ],
     "faqs": [
-      { "q": "How many rerolls for a 50% chance at Monarch?", "a": "About 693 rerolls give a 50/50 shot at a 0.1% trait." }
+      {
+        "q": "How many rerolls for a 50% chance at Monarch?",
+        "a": "About 693 rerolls give a 50/50 shot at a 0.1% trait."
+      }
     ]
   },
   {
@@ -66,11 +114,20 @@
     "game_slug": "sols-rng",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "How Luck Scales Drop Probability", "body": "When rolling with Luck Multiplier L, your effective single-roll odds move from 1/X toward L/X (capped at 1). Pair high-tier gauntlets with Heavenly/Oblivion potions strictly during optimal biomes." },
-      { "heading": "Planning Overnight AFK Sessions", "body": "At ~1 roll every 1.2–1.5 seconds (or faster with quick-roll settings), 8 hours overnight yields roughly 19,000–24,000 rolls—use our calculator to benchmark your target aura." }
+      {
+        "heading": "How Luck Scales Drop Probability",
+        "body": "When rolling with Luck Multiplier L, your effective single-roll odds move from 1/X toward L/X (capped at 1). Pair high-tier gauntlets with Heavenly/Oblivion potions strictly during optimal biomes."
+      },
+      {
+        "heading": "Planning Overnight AFK Sessions",
+        "body": "At ~1 roll every 1.2–1.5 seconds (or faster with quick-roll settings), 8 hours overnight yields roughly 19,000–24,000 rolls—use our calculator to benchmark your target aura."
+      }
     ],
     "faqs": [
-      { "q": "Does biome timing matter more than raw luck?", "a": "For biome-native auras, native biome odds provide a huge multiplier that far outweighs small glove upgrades." }
+      {
+        "q": "Does biome timing matter more than raw luck?",
+        "a": "For biome-native auras, native biome odds provide a huge multiplier that far outweighs small glove upgrades."
+      }
     ]
   },
   {
@@ -80,11 +137,20 @@
     "game_slug": "palworld",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "The 5-Ingredient Cake Pipeline", "body": "Each Cake requires 5 Flour, 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey. Dedicated Ranch Pals (Mozzarina, Chikipi, Beegarde) eliminate manual gathering completely." },
-      { "heading": "Zero Noise Parent Strategy", "body": "To maximize 4-passive inheritance odds, keep parents completely free of unwanted extra traits—aim for a clean (2 + 2) or (3 + 1) split across the pair." }
+      {
+        "heading": "The 5-Ingredient Cake Pipeline",
+        "body": "Each Cake requires 5 Flour, 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey. Dedicated Ranch Pals (Mozzarina, Chikipi, Beegarde) eliminate manual gathering completely."
+      },
+      {
+        "heading": "Zero Noise Parent Strategy",
+        "body": "To maximize 4-passive inheritance odds, keep parents completely free of unwanted extra traits—aim for a clean (2 + 2) or (3 + 1) split across the pair."
+      }
     ],
     "faqs": [
-      { "q": "How many eggs should I budget for a perfect 4-passive Pal?", "a": "With clean parents carrying only the 4 desired traits and zero junk passives, budget roughly 10–25 eggs depending on RNG variance." }
+      {
+        "q": "How many eggs should I budget for a perfect 4-passive Pal?",
+        "a": "With clean parents carrying only the 4 desired traits and zero junk passives, budget roughly 10–25 eggs depending on RNG variance."
+      }
     ]
   },
   {
@@ -94,11 +160,20 @@
     "game_slug": "valheim",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "Every Ingot Costs 2 Coal", "body": "Smelters consume 2 Coal per 1 Ore (1:2 ratio). Planning a 120-Iron crafting run means prepping 240 Wood in your Charcoal Kilns before filling the ship." },
-      { "heading": "Upgrade Priority Per Biome", "body": "Upgrade your primary weapon, shield, and chest armor first—skip maxing transitional Bronze armor when moving quickly into Iron." }
+      {
+        "heading": "Every Ingot Costs 2 Coal",
+        "body": "Smelters consume 2 Coal per 1 Ore (1:2 ratio). Planning a 120-Iron crafting run means prepping 240 Wood in your Charcoal Kilns before filling the ship."
+      },
+      {
+        "heading": "Upgrade Priority Per Biome",
+        "body": "Upgrade your primary weapon, shield, and chest armor first—skip maxing transitional Bronze armor when moving quickly into Iron."
+      }
     ],
     "faqs": [
-      { "q": "Is Level 4 Iron Armor worth the extra iron?", "a": "Usually Level 2–3 Iron armor plus a Level 3 shield is plenty to transition into Silver/Mountain gear." }
+      {
+        "q": "Is Level 4 Iron Armor worth the extra iron?",
+        "a": "Usually Level 2–3 Iron armor plus a Level 3 shield is plenty to transition into Silver/Mountain gear."
+      }
     ]
   },
   {
@@ -108,11 +183,20 @@
     "game_slug": "enshrouded",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "Prioritize Mobility Nodes First", "body": "Double Jump and Updraft from the Survivor/Ranger branch drastically speed up exploration, Shroud escapes, and boss kiting across every build." },
-      { "heading": "Unlock All Five Craftspeople Early", "body": "The Blacksmith, Alchemist, Hunter, Farmer, and Carpenter unlock foundational armor tiers and food buffs far more impactful than grinding extra levels." }
+      {
+        "heading": "Prioritize Mobility Nodes First",
+        "body": "Double Jump and Updraft from the Survivor/Ranger branch drastically speed up exploration, Shroud escapes, and boss kiting across every build."
+      },
+      {
+        "heading": "Unlock All Five Craftspeople Early",
+        "body": "The Blacksmith, Alchemist, Hunter, Farmer, and Carpenter unlock foundational armor tiers and food buffs far more impactful than grinding extra levels."
+      }
     ],
     "faqs": [
-      { "q": "Can I respec my Enshrouded skill tree?", "a": "Yes—resetting all points costs only 10 Runes at your Flame Altar." }
+      {
+        "q": "Can I respec my Enshrouded skill tree?",
+        "a": "Yes—resetting all points costs only 10 Runes at your Flame Altar."
+      }
     ]
   },
   {
@@ -122,11 +206,20 @@
     "game_slug": "abiotic-factor",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "Plug-in Batteries Beat Night Blackouts", "body": "Chain a Makeshift Battery between wall sockets and critical appliances (fridges, repair benches, Tesla coils) so power never dies when the facility lights cut out." },
-      { "heading": "Smart Starter Traits", "body": "Positive picks like Wrinkly Brainmeat (XP boost) and Buff Brainiac offset easily with manageable negatives such as Weak Bladder or Dry Skin." }
+      {
+        "heading": "Plug-in Batteries Beat Night Blackouts",
+        "body": "Chain a Makeshift Battery between wall sockets and critical appliances (fridges, repair benches, Tesla coils) so power never dies when the facility lights cut out."
+      },
+      {
+        "heading": "Smart Starter Traits",
+        "body": "Positive picks like Wrinkly Brainmeat (XP boost) and Buff Brainiac offset easily with manageable negatives such as Weak Bladder or Dry Skin."
+      }
     ],
     "faqs": [
-      { "q": "Where is the best early base location?", "a": "The Office Sector security office and mezzanine overlook offer built-in shutters, water proximity, and central portal access." }
+      {
+        "q": "Where is the best early base location?",
+        "a": "The Office Sector security office and mezzanine overlook offer built-in shutters, water proximity, and central portal access."
+      }
     ]
   },
   {
@@ -136,11 +229,59 @@
     "game_slug": "soulmask",
     "published_at": "2026-12-20",
     "sections": [
-      { "heading": "Recruit Specialists Over Combat Only", "body": "Inspect tribesmen proficiency caps before keeping them—workers with 120+ cap in Weaponcraft, Kiln, or Farming massively boost base throughput and output quality." },
-      { "heading": "Prevent Storage Jamming", "body": "Designate clear intake chests and fuel upkeep quotas so your kiln and loom workers never stall waiting for charcoal or raw ore." }
+      {
+        "heading": "Recruit Specialists Over Combat Only",
+        "body": "Inspect tribesmen proficiency caps before keeping them—workers with 120+ cap in Weaponcraft, Kiln, or Farming massively boost base throughput and output quality."
+      },
+      {
+        "heading": "Prevent Storage Jamming",
+        "body": "Designate clear intake chests and fuel upkeep quotas so your kiln and loom workers never stall waiting for charcoal or raw ore."
+      }
     ],
     "faqs": [
-      { "q": "How many tribesmen should run crafting full time?", "a": "Two to three dedicated logistics/crafting workers comfortably sustain a mid-game solo or duo tribe." }
+      {
+        "q": "How many tribesmen should run crafting full time?",
+        "a": "Two to three dedicated logistics/crafting workers comfortably sustain a mid-game solo or duo tribe."
+      }
+    ]
+  },
+  {
+    "slug": "abiotic-factor-power-grid-layout",
+    "title": "Abiotic Factor Dark Energy & Cascade Lab Battery Laser Power Guide",
+    "description": "Master Dark Energy laser grids and Cascade Laboratories power systems in Abiotic Factor with precise mathematical ratios, battery thresholds, and optimal wiring configurations.",
+    "game_slug": "abiotic-factor",
+    "published_at": "2026-12-21",
+    "sections": [
+      {
+        "heading": "Understanding Dark Energy Lasers and Power Draw",
+        "body": "Dark Energy lasers in Cascade Laboratories require a steady, uninterrupted power supply to function efficiently. Each laser emitter draws a constant baseline wattage from your connected power network. To prevent frequent grid overloads and sudden blackouts, you must calculate the total cumulative wattage of all active lasers before linking them to a single power source. Always ensure your generators and power strips operate below their maximum thermal and load capacity thresholds."
+      },
+      {
+        "heading": "Battery Storage Ratios and Capacitance Planning",
+        "body": "Deploying industrial and high-capacity batteries is vital for maintaining a continuous laser grid during power fluctuations. A standard large battery stores up to 1000 units of power and discharges at a fixed rate. To sustain a laser array through peak operational cycles, maintain a ratio of at least two large batteries per high-draw energy emitter. This guarantees a safe buffer zone, absorbing sudden spikes without tripping the circuit breakers or shutting down your defense networks."
+      },
+      {
+        "heading": "Optimizing Laser Refraction and Beam Pathways",
+        "body": "Beam management directly impacts both your facility defense and your energy preservation strategy. Use prisms and mirrors to refract a single powered laser beam across multiple nodes, multiplying your coverage without increasing the base power draw. Aligning beams at 90-degree angles minimizes energy degradation over distance. Calculate your spatial layouts carefully so that intersecting beams maintain maximum thermal output while keeping total electrical grid load at a manageable level."
+      },
+      {
+        "heading": "Troubleshooting Power Failures and Grid Overloads",
+        "body": "When a Cascade Lab power grid trips due to excessive draw, isolate the circuit by disconnecting non-essential appliances like lights and crafting benches. Check your wiring with the handheld multitester to identify bottlenecks where current exceeds cable limits. Upgrading standard cables to heavy-duty industrial wiring prevents resistance loss over long distances, ensuring your primary laser defenses stay fully powered during critical security events and entity breaches."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How many batteries do I need to run a single Dark Energy laser continuously?",
+        "a": "You need at least two large rechargeable batteries per laser emitter to sustain continuous firing through standard generator recharge cycles and power dips."
+      },
+      {
+        "q": "Why do my Cascade Lab power circuits keep tripping when I turn on the lasers?",
+        "a": "Circuits trip when the total wattage drawn by the lasers and connected machinery exceeds the maximum capacity threshold of your generators and power strips."
+      },
+      {
+        "q": "Does refracting laser beams with mirrors increase the total power consumption of the grid?",
+        "a": "No, refracting beams using mirrors and prisms multiplies your defensive coverage without increasing the baseline electrical power draw from your generators."
+      }
     ]
   }
 ]

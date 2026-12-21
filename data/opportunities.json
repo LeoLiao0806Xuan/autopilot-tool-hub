@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20 21:15:27",
+  "fetched_at": "2026-12-21 03:10:53",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
@@ -66,121 +66,121 @@
       "suggested_calc": "1-000-000-zombies-calc"
     },
     {
-      "appid": 5482030,
-      "name": "Everlamp",
-      "slug": "everlamp",
+      "appid": 5518300,
+      "name": "Bladestone: A Tale of Sword & Sorcery",
+      "slug": "bladestone-a-tale-of-sword-sorcery",
+      "score": 38,
+      "price_usd": 7.79,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5518300/",
+      "suggested_calc": "bladestone-a-tale-of-sword-sorcery-calc"
+    },
+    {
+      "appid": 5600410,
+      "name": "Counterspin",
+      "slug": "counterspin",
+      "score": 38,
+      "price_usd": 6.39,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5600410/",
+      "suggested_calc": "counterspin-calc"
+    },
+    {
+      "appid": 4838120,
+      "name": "KOUSAI TOSHI",
+      "slug": "kousai-toshi",
+      "score": 38,
+      "price_usd": 15.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4838120/",
+      "suggested_calc": "kousai-toshi-calc"
+    },
+    {
+      "appid": 5654500,
+      "name": "Mutant Alley 3",
+      "slug": "mutant-alley-3",
+      "score": 38,
+      "price_usd": 9.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5654500/",
+      "suggested_calc": "mutant-alley-3-calc"
+    },
+    {
+      "appid": 5677900,
+      "name": "My Strange Plant",
+      "slug": "my-strange-plant",
+      "score": 38,
+      "price_usd": 5.59,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5677900/",
+      "suggested_calc": "my-strange-plant-calc"
+    },
+    {
+      "appid": 5057770,
+      "name": "StoneEra",
+      "slug": "stoneera",
       "score": 38,
       "price_usd": 7.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5482030/",
-      "suggested_calc": "everlamp-calc"
+      "steam_url": "https://store.steampowered.com/app/5057770/",
+      "suggested_calc": "stoneera-calc"
     },
     {
-      "appid": 4970180,
-      "name": "HeroNet",
-      "slug": "heronet",
+      "appid": 5515130,
+      "name": "The Thorns of War",
+      "slug": "the-thorns-of-war",
       "score": 38,
-      "price_usd": 7.99,
+      "price_usd": 19.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/4970180/",
-      "suggested_calc": "heronet-calc"
+      "steam_url": "https://store.steampowered.com/app/5515130/",
+      "suggested_calc": "the-thorns-of-war-calc"
     },
     {
-      "appid": 5267460,
-      "name": "Manabit",
-      "slug": "manabit",
-      "score": 38,
-      "price_usd": 11.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5267460/",
-      "suggested_calc": "manabit-calc"
-    },
-    {
-      "appid": 4201310,
-      "name": "Rudravati: Curse of Bhankilla",
-      "slug": "rudravati-curse-of-bhankilla",
-      "score": 38,
-      "price_usd": 6.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4201310/",
-      "suggested_calc": "rudravati-curse-of-bhankilla-calc"
-    },
-    {
-      "appid": 5666520,
-      "name": "StarBurst Incremental",
-      "slug": "starburst-incremental",
-      "score": 38,
-      "price_usd": 7.64,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5666520/",
-      "suggested_calc": "starburst-incremental-calc"
-    },
-    {
-      "appid": 4138540,
-      "name": "Stuck in a Trench",
-      "slug": "stuck-in-a-trench",
-      "score": 38,
-      "price_usd": 5.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4138540/",
-      "suggested_calc": "stuck-in-a-trench-calc"
-    },
-    {
-      "appid": 5071850,
-      "name": "Tavern Game Night",
-      "slug": "tavern-game-night",
-      "score": 38,
-      "price_usd": 7.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5071850/",
-      "suggested_calc": "tavern-game-night-calc"
-    },
-    {
-      "appid": 1375140,
-      "name": "The BridgeMancer",
-      "slug": "the-bridgemancer",
-      "score": 38,
-      "price_usd": 6.79,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/1375140/",
-      "suggested_calc": "the-bridgemancer-calc"
-    },
-    {
-      "appid": 4658470,
-      "name": "Goldfish Simulator",
-      "slug": "goldfish-simulator",
+      "appid": 5734700,
+      "name": "Football Coach Life Simulator",
+      "slug": "football-coach-life-simulator",
       "score": 36,
-      "price_usd": 1.19,
+      "price_usd": 3.19,
       "reasons": [
         "new_releases",
         "fit:sim"
       ],
-      "steam_url": "https://store.steampowered.com/app/4658470/",
-      "suggested_calc": "goldfish-simulator-calc"
+      "steam_url": "https://store.steampowered.com/app/5734700/",
+      "suggested_calc": "football-coach-life-simulator-calc"
+    },
+    {
+      "appid": 5771400,
+      "name": "슬롯 포지 (Slot Forge)",
+      "slug": "slot-forge",
+      "score": 36,
+      "price_usd": 2.99,
+      "reasons": [
+        "new_releases",
+        "fit:forge"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5771400/",
+      "suggested_calc": "slot-forge-calc"
     },
     {
       "appid": 2406770,
@@ -196,16 +196,16 @@
       "suggested_calc": "bodycam-calc"
     },
     {
-      "appid": 4033420,
-      "name": "Chucho",
-      "slug": "chucho",
+      "appid": 4828800,
+      "name": "Alice's Desktop Adventure",
+      "slug": "alice-s-desktop-adventure",
       "score": 24,
-      "price_usd": 1.99,
+      "price_usd": 3.19,
       "reasons": [
         "new_releases"
       ],
-      "steam_url": "https://store.steampowered.com/app/4033420/",
-      "suggested_calc": "chucho-calc"
+      "steam_url": "https://store.steampowered.com/app/4828800/",
+      "suggested_calc": "alice-s-desktop-adventure-calc"
     }
   ]
 }
