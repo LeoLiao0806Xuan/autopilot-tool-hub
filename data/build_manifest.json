@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-21 11:23:21",
+  "built_at": "2026-12-21 11:26:19",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 11,
   "guide_count": 11,
@@ -11,7 +11,7 @@
       "lastmod": "2026-12-21",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "8e898500da05426c",
+      "content_hash": "adf39d01606ad933",
       "indexable": true
     },
     {
@@ -56,10 +56,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "priority": "0.95",
       "title": "Steam Co-op Server RAM & Spec Calculator",
-      "content_hash": "c4a22f12d08df65b",
+      "content_hash": "7a7a3b7659f42fbc",
       "indexable": true
     },
     {
@@ -331,7 +331,7 @@
       "lastmod": "2026-12-21",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "e33ca73c2d0dcc7b",
+      "content_hash": "7009e1125d3073ad",
       "indexable": true
     },
     {

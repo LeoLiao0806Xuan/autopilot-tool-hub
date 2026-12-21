@@ -100,7 +100,7 @@
           </div>
         </article>
 <article class="card game-card filter-item" data-plat="Steam" data-slug="server-ram-calc" data-ctr="0.0" data-q="Steam Co-op Server RAM &amp; Spec Calculator Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.">
-          <div class="card-media" style="background:radial-gradient(circle at 25% 25%, rgba(245,158,11,0.28), transparent 55%),radial-gradient(circle at 80% 75%, rgba(56,189,248,0.22), transparent 55%),linear-gradient(135deg,#0f172a 0%,#151b26 55%,#1f2937 100%);display:flex;align-items:center;justify-content:center;"><div style="text-align:center;padding:12px;"><div style="font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:.12em;color:var(--brand);text-transform:uppercase;font-weight:700;">Dedicated Server Sizer</div><div style="font-size:22px;font-weight:800;color:#f8fafc;margin-top:4px;letter-spacing:-0.02em;">4 GB → 64 GB RAM</div><div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Palworld · Valheim · Enshrouded · Abiotic · Soulmask</div></div><div class="card-media-badges"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div></div>
+          <div class="card-media"><img src="./assets/games/server-ram-calc.jpg" alt="Steam Co-op Server RAM &amp; Spec Calculator" loading="lazy" /><div class="card-media-badges"><span class="badge steam">Steam</span><span class="badge ok">Dedicated Tool</span></div></div>
           <div class="card-body">
             <h3 class="card-title">Steam Co-op Server RAM &amp; Spec Calculator</h3>
             <p class="card-desc">Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.</p>
@@ -182,9 +182,8 @@
     }
     kids.forEach(k => box.appendChild(k));
   }
+  // Only top Quick Game Jump dock rotates fairly until CTR data is populated; main grids stay fixed
   reorderContainer('gameDock');
-  reorderContainer('steamGrid');
-  reorderContainer('robloxGrid');
 
   const s = document.getElementById('hubSearch');
   const items = Array.from(document.querySelectorAll('.filter-item'));

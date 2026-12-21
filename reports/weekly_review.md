@@ -1,6 +1,6 @@
 # LootMath 自动化副业复盘看板
 
-> 生成时间：`2026-12-21 11:23` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
+> 生成时间：`2026-12-21 11:26` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
 
 ## 1. 站点资产与计算器深度
 | 指标 | 数值 | 说明 |
@@ -14,7 +14,7 @@
 ## 2. 无人化运行与推送健康度
 - **每日 09:00 自动任务**：已运行 `1` 次（路线图已完成 `6` 项 / 队列剩余 `6` 项）
 - **最近一次自动产出**：`2026-12-21 cloud_daily/radar+playwright+probe (ok)`
-- **最近一次 IndexNow 推送**：`2026-12-21 11:18:59 · live · HTTP 200 (41 URLs)`
+- **最近一次 IndexNow 推送**：`2026-12-21 11:23:26 · live · HTTP 200 (41 URLs)`
 
 ## 3. 变现与招行收款就绪清单
 | 模块 | 状态 | 下一步触发条件 |

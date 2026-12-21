@@ -84,7 +84,7 @@ CALC_META = {
     "server-ram-calc": {
         "title": "Steam Co-op Server RAM & Spec Calculator",
         "platform": "Steam",
-        "game_slug": "",
+        "game_slug": "server-ram-calc",
         "desc": "Estimate exact dedicated server RAM (GB), vCPU cores, and crash headroom for Palworld, Valheim, Enshrouded, Abiotic Factor, and Soulmask.",
         "formula": "PeakGB = (BaseWorldGB + Players × PerPlayerGB) × ModFactor × WorldAgeFactor. Recommended plan rounds up PeakGB × 1.10 to standard hosting tiers (4–64 GB).",
         "faqs": [
@@ -352,8 +352,11 @@ def main() -> None:
     (DOCS_DIR / f"{idx_key}.txt").write_text(idx_key, encoding="utf-8")
 
     def game_img_rel(g_slug: str, rel: str) -> str:
-        if (SRC_DIR / "assets" / "games" / f"{g_slug}.jpg").exists():
-            return f"{rel}assets/games/{g_slug}.jpg"
+        if not g_slug:
+            return ""
+        for ext in ("jpg", "png", "webp"):
+            if (SRC_DIR / "assets" / "games" / f"{g_slug}.{ext}").exists():
+                return f"{rel}assets/games/{g_slug}.{ext}"
         return ""
 
     def hero_bg_style(img_path: str) -> str:
@@ -884,9 +887,8 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     }}
     kids.forEach(k => box.appendChild(k));
   }}
+  // Only top Quick Game Jump dock rotates fairly until CTR data is populated; main grids stay fixed
   reorderContainer('gameDock');
-  reorderContainer('steamGrid');
-  reorderContainer('robloxGrid');
 
   const s = document.getElementById('hubSearch');
   const items = Array.from(document.querySelectorAll('.filter-item'));
