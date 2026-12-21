@@ -870,7 +870,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     roblox_cards = "\n".join(make_calc_card(s, m) for s, m in roblox_items)
     new_badge_html = '<span class="badge steam">NEW</span>'
     guide_cards = "\n".join(
-        f'<a class="card" href="./guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;">'
+        f'<a class="card filter-item" data-plat="{esc(game_map.get(gu.get("game_slug", ""), {}).get("platform", "Steam"))}" data-q="{esc(gu["title"] + " " + gu["description"])}" href="./guides/{esc(gu["slug"])}/index.html" style="text-decoration:none;">'
         f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">'
         f'<span style="font-size:12px;color:var(--subtle);">{esc(gu["published_at"])}</span>'
         f'{new_badge_html if gu.get("published_at") == newest_guide_date else ""}'
@@ -932,12 +932,19 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   const s = document.getElementById('hubSearch');
   const items = Array.from(document.querySelectorAll('.filter-item'));
   let plat = 'All';
+  const filterSections = ['steam-calcs', 'roblox-calcs', 'guides', 'codes']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
   function run(){{
     const q = (s.value||'').trim().toLowerCase();
     items.forEach(el => {{
       const okP = plat === 'All' || el.dataset.plat === plat;
       const okQ = !q || (el.dataset.q||'').toLowerCase().includes(q);
-      el.style.display = (okP && okQ) ? 'flex' : 'none';
+      el.style.display = (okP && okQ) ? '' : 'none';
+    }});
+    filterSections.forEach(sec => {{
+      const anyVisible = Array.from(sec.querySelectorAll('.filter-item')).some(el => el.style.display !== 'none');
+      sec.style.display = anyVisible ? '' : 'none';
     }});
   }}
   s.addEventListener('input', run);
