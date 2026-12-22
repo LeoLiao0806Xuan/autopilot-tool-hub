@@ -1,0 +1,9 @@
+name = "lootmath-cloud-trigger"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+# 01:05 UTC = 09:05 Asia/Shanghai (primary exact-minute trigger)
+# 01:45 UTC = 09:45 Asia/Shanghai (fast retry if transient API hiccup)
+# 06:05 UTC = 14:05 Asia/Shanghai (afternoon safety net)
+crons = ["5 1 * * *", "45 1 * * *", "5 6 * * *"]

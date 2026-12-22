@@ -2,14 +2,16 @@ name: LootMath Cloud Autopilot (S1 Full QA + Auto Deploy + Alerts)
 
 on:
   schedule:
-    # 4 staggered daily windows (Asia/Shanghai: 09:17, 11:13, 15:29, 20:11)
-    # Prevents missed days when GitHub free tier drops a single peak-hour cron;
-    # idempotent 2-second guard skips later windows once today's run succeeds.
+    # Secondary fallback windows (primary exact-minute trigger is Cloudflare Worker Cron -> workflow_dispatch)
     - cron: "17 1 * * *"
-    - cron: "13 3 * * *"
     - cron: "29 7 * * *"
     - cron: "11 12 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force run even if today's update already completed"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -36,12 +38,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Check idempotent daily guard (2s early exit on backup windows)
+      - name: Check universal idempotent daily guard (2s early exit on duplicate triggers)
         id: guard
         run: |
           DONE=$(python scripts/cloud_run_logger.py --already-done-today)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DONE" = "true" ]; then
-            echo "Today's cloud_daily update already succeeded — skipping backup cron window."
+          FORCE="${{ inputs.force || 'false' }}"
+          if [ "$FORCE" != "true" ] && [ "$DONE" = "true" ]; then
+            echo "Today's cloud_daily update already succeeded — skipping duplicate trigger."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=true" >> "$GITHUB_OUTPUT"
@@ -90,6 +93,7 @@ jobs:
           git add data/opportunities.json data/build_manifest.json data/run_log.json data/guides.json automation/roadmap.json reports/weekly_review.md docs/
           if ! git diff --cached --quiet; then
             git commit -m "chore(cloud): daily verified Steam scenario, QA & dashboard refresh"
+            git pull --rebase origin main || true
             git push
           else
             echo "No changes to commit."
