@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-22 07:36:33",
+  "fetched_at": "2026-12-22 19:13:05",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
@@ -53,161 +53,161 @@
       "suggested_calc": "text-factory-automation-calc"
     },
     {
-      "appid": 5504360,
-      "name": "Raise the Army From Zero Tactical RPG",
-      "slug": "raise-the-army-from-zero-tactical-rpg",
-      "score": 48,
-      "price_usd": 11.99,
+      "appid": 5664800,
+      "name": "La Revolution Simulator",
+      "slug": "la-revolution-simulator",
+      "score": 50,
+      "price_usd": 8.1,
       "reasons": [
         "new_releases",
-        "fit:rpg",
+        "fit:sim",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5504360/",
-      "suggested_calc": "raise-the-army-from-zero-tactical-rpg-calc"
+      "steam_url": "https://store.steampowered.com/app/5664800/",
+      "suggested_calc": "la-revolution-simulator-calc"
     },
     {
-      "appid": 5154680,
-      "name": "Little Colony",
-      "slug": "little-colony",
-      "score": 40,
-      "price_usd": 4.24,
-      "reasons": [
-        "new_releases",
-        "fit:colony"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5154680/",
-      "suggested_calc": "little-colony-calc"
-    },
-    {
-      "appid": 3556350,
-      "name": "DRAFTYCAR 2",
-      "slug": "draftycar-2",
+      "appid": 3880050,
+      "name": "Amanita",
+      "slug": "amanita",
       "score": 38,
-      "price_usd": 11.99,
+      "price_usd": 5.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/3556350/",
-      "suggested_calc": "draftycar-2-calc"
+      "steam_url": "https://store.steampowered.com/app/3880050/",
+      "suggested_calc": "amanita-calc"
     },
     {
-      "appid": 5470330,
-      "name": "Dark Sanctum",
-      "slug": "dark-sanctum",
-      "score": 38,
-      "price_usd": 9.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5470330/",
-      "suggested_calc": "dark-sanctum-calc"
-    },
-    {
-      "appid": 4634150,
-      "name": "Grape Stomper",
-      "slug": "grape-stomper",
-      "score": 38,
-      "price_usd": 5.09,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4634150/",
-      "suggested_calc": "grape-stomper-calc"
-    },
-    {
-      "appid": 5128700,
-      "name": "JUST SHOVEL IT!",
-      "slug": "just-shovel-it",
+      "appid": 5250940,
+      "name": "Astrovein",
+      "slug": "astrovein",
       "score": 38,
       "price_usd": 8.49,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5128700/",
-      "suggested_calc": "just-shovel-it-calc"
+      "steam_url": "https://store.steampowered.com/app/5250940/",
+      "suggested_calc": "astrovein-calc"
     },
     {
-      "appid": 5166400,
-      "name": "Meow Harvest",
-      "slug": "meow-harvest",
+      "appid": 5484370,
+      "name": "Catnip Wars 2: Empires",
+      "slug": "catnip-wars-2-empires",
       "score": 38,
-      "price_usd": 9.99,
+      "price_usd": 11.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5166400/",
-      "suggested_calc": "meow-harvest-calc"
+      "steam_url": "https://store.steampowered.com/app/5484370/",
+      "suggested_calc": "catnip-wars-2-empires-calc"
     },
     {
-      "appid": 1391530,
-      "name": "Mud and Blood",
-      "slug": "mud-and-blood",
-      "score": 38,
-      "price_usd": 12.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/1391530/",
-      "suggested_calc": "mud-and-blood-calc"
-    },
-    {
-      "appid": 4483600,
-      "name": "Non-League Manager",
-      "slug": "non-league-manager",
-      "score": 38,
-      "price_usd": 19.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4483600/",
-      "suggested_calc": "non-league-manager-calc"
-    },
-    {
-      "appid": 5057880,
-      "name": "RE:CHAINED ~Links of Redemption~",
-      "slug": "re-chained-links-of-redemption",
-      "score": 38,
-      "price_usd": 13.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5057880/",
-      "suggested_calc": "re-chained-links-of-redemption-calc"
-    },
-    {
-      "appid": 873270,
-      "name": "Rolled Out!",
-      "slug": "rolled-out",
+      "appid": 5313020,
+      "name": "Christmas Wonderland: Mega Bundle",
+      "slug": "christmas-wonderland-mega-bundle",
       "score": 38,
       "price_usd": 14.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/873270/",
-      "suggested_calc": "rolled-out-calc"
+      "steam_url": "https://store.steampowered.com/app/5313020/",
+      "suggested_calc": "christmas-wonderland-mega-bundle-calc"
     },
     {
-      "appid": 4433840,
-      "name": "Starlit Archive: Idle Collector",
-      "slug": "starlit-archive-idle-collector",
+      "appid": 5541350,
+      "name": "From Cave to Shelf",
+      "slug": "from-cave-to-shelf",
       "score": 38,
-      "price_usd": 5.94,
+      "price_usd": 5.1,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/4433840/",
-      "suggested_calc": "starlit-archive-idle-collector-calc"
+      "steam_url": "https://store.steampowered.com/app/5541350/",
+      "suggested_calc": "from-cave-to-shelf-calc"
+    },
+    {
+      "appid": 5569420,
+      "name": "Hentai Academy: The Last Summer We Lied",
+      "slug": "hentai-academy-the-last-summer-we-lied",
+      "score": 38,
+      "price_usd": 6.29,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5569420/",
+      "suggested_calc": "hentai-academy-the-last-summer-we-lied-calc"
+    },
+    {
+      "appid": 5131800,
+      "name": "Hero of the Kingdom: Echoes",
+      "slug": "hero-of-the-kingdom-echoes",
+      "score": 38,
+      "price_usd": 8.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5131800/",
+      "suggested_calc": "hero-of-the-kingdom-echoes-calc"
+    },
+    {
+      "appid": 2179180,
+      "name": "Hex Party",
+      "slug": "hex-party",
+      "score": 38,
+      "price_usd": 10.0,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/2179180/",
+      "suggested_calc": "hex-party-calc"
+    },
+    {
+      "appid": 5606780,
+      "name": "Hippos Hate Lava: Moon Rescue",
+      "slug": "hippos-hate-lava-moon-rescue",
+      "score": 38,
+      "price_usd": 5.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5606780/",
+      "suggested_calc": "hippos-hate-lava-moon-rescue-calc"
+    },
+    {
+      "appid": 4604660,
+      "name": "Honel's Identification",
+      "slug": "honel-s-identification",
+      "score": 38,
+      "price_usd": 7.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4604660/",
+      "suggested_calc": "honel-s-identification-calc"
+    },
+    {
+      "appid": 5135690,
+      "name": "Meeting the World:AIRA",
+      "slug": "meeting-the-world-aira",
+      "score": 38,
+      "price_usd": 8.09,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5135690/",
+      "suggested_calc": "meeting-the-world-aira-calc"
     }
   ]
 }
