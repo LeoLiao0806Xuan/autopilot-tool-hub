@@ -36,7 +36,7 @@
       "timestamp": "2026-12-23 03:16:15+08:00",
       "kind": "cloud_daily",
       "item": "radar+playwright+deploy",
-      "status": "ok"
+      "status": "skipped"
     }
   ]
 }

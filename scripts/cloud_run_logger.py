@@ -73,12 +73,21 @@ def main() -> None:
         return
 
     now = datetime.now(CST)
+    today_now = now.strftime("%Y-%m-%d")
+    effective_status = args.status
+    # If cloud_daily is logging 'ok' but today's cloud_ai degraded without succeeding, mark cloud_daily 'skipped'
+    # so Cloudflare Worker's checkDailyStatus() automatically retries on the next cron window!
+    if args.kind == "cloud_daily" and args.status == "ok":
+        ai_deg = any(r.get("date") == today_now and r.get("kind") == "cloud_ai" and r.get("status") == "degraded_ai_unavailable" for r in runs)
+        ai_ok = any(r.get("date") == today_now and r.get("kind") == "cloud_ai" and r.get("status") in ("ok", "skipped_empty_queue", "skipped_maintenance") for r in runs)
+        if ai_deg and not ai_ok:
+            effective_status = "skipped"
     entry = {
-        "date": now.strftime("%Y-%m-%d"),
+        "date": today_now,
         "timestamp": now.strftime("%Y-%m-%d %H:%M:%S+08:00"),
         "kind": args.kind,
         "item": args.item,
-        "status": args.status,
+        "status": effective_status,
     }
     if args.note:
         entry["note"] = args.note[:240]

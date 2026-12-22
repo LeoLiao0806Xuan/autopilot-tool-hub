@@ -32,14 +32,14 @@ MODEL_CANDIDATES = [
     m.strip()
     for m in os.environ.get(
         "GEMINI_MODELS",
-        "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash",
+        "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite",
     ).split(",")
     if m.strip()
 ]
 
 
 def discover_text_models(api_key: str) -> list[str]:
-    blocked = ("embedding", "imagen", "veo", "tts", "audio", "aqa", "vision")
+    blocked = ("embedding", "imagen", "veo", "tts", "audio", "aqa", "vision", "1.5", "2.0", "2.5")
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
         with urllib.request.urlopen(url, timeout=20) as resp:
