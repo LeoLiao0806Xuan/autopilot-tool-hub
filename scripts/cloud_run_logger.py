@@ -47,10 +47,20 @@ def main() -> None:
     today_str = datetime.now(CST).strftime("%Y-%m-%d")
 
     if args.already_done_today:
-        done = any(
+        daily_ok = any(
             r.get("date") == today_str and r.get("kind") == "cloud_daily" and r.get("status") == "ok"
             for r in runs
         )
+        ai_degraded = any(
+            r.get("date") == today_str and r.get("kind") == "cloud_ai" and r.get("status") == "degraded_ai_unavailable"
+            for r in runs
+        )
+        ai_succeeded_after = any(
+            r.get("date") == today_str and r.get("kind") == "cloud_ai" and r.get("status") in ("ok", "skipped_empty_queue", "skipped_maintenance")
+            for r in runs
+        )
+        # If morning run degraded due to transient free-LLM quota and hasn't succeeded yet, allow afternoon backup window to retry AI!
+        done = daily_ok and (not ai_degraded or ai_succeeded_after)
         print("true" if done else "false")
         return
 

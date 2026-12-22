@@ -18,6 +18,7 @@ permissions:
   issues: write
   pages: write
   id-token: write
+  models: read
 
 concurrency:
   group: lootmath-cloud-autopilot
@@ -67,10 +68,11 @@ jobs:
           python scripts/discover_opportunities.py
           python scripts/replenish_roadmap.py
 
-      - name: Run Zero-Cost Cloud AI Structured Worker (Gemini Hydrogen Free Tier)
+      - name: Run Zero-Cost Cloud AI Structured Worker (Gemini Free -> GitHub Models Failover)
         if: steps.guard.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/cloud_ai_worker.py
 
       - name: Build static site & run FULL Playwright + Math Assertions QA

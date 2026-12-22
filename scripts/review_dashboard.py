@@ -69,8 +69,15 @@ def main() -> None:
     ga4_id = (site.get("ga4_measurement_id") or "").strip()
     gsc_ok = bool((site.get("gsc_verification") or "").strip())
     domain_ok = bool((site.get("custom_domain") or "").strip())
+    cf_backup_url = (site.get("cloudflare_pages_backup_url") or "").strip()
     adsense_ok = bool((mon.get("adsense_client") or "").strip())
     server_aff_ok = bool((mon.get("server_host_affiliate_url") or "").strip())
+    launch_str = (site.get("launch_date") or "2026-12-20").strip()
+    try:
+        days_elapsed = max(1, (datetime.now() - datetime.strptime(launch_str, "%Y-%m-%d")).days + 1)
+    except Exception:
+        days_elapsed = 1
+    maint_mode = bool(site.get("maintenance_mode", False))
 
     last_run_str = (
         f"`{last_run['date']} {last_run['kind']}/{last_run['item']} ({last_run['status']})`"
@@ -104,12 +111,14 @@ def main() -> None:
         f"## 3. 变现与招行收款就绪清单",
         f"| 模块 | 状态 | 下一步触发条件 |",
         f"| :--- | :---: | :--- |",
-        f"| Cloudflare Web Analytics | {'✅ 已生效' if cf_ok else '❌ 未配置'} | 随时在 Cloudflare 面板看真实访客与热门页 |",
-        f"| Google Analytics 4 (`lootTrack` 归因) | {'✅ 已生效 (' + ga4_id + ')' if ga4_id else '⏳ 未配置'} | 自动统计 `affiliate_click` / `copy_discord_summary` / `copy_share_link` |",
-        f"| Google Search Console | {'✅ 已验证' if gsc_ok else '❌ 未配置'} | 观察收录页数与排名 8–20 位的长尾词 |",
-        f"| 独立 `.com` 域名 | {'✅ 已绑定 (' + site.get('custom_domain', '') + ')' if domain_ok else '⏳ 待绑定'} | GSC 出现稳定曝光/点击后花约 ¥70/年绑定 |",
-        f"| Google AdSense（电汇招行 `CMBCCNBS`） | {'✅ 已接入' if adsense_ok else '⏳ 待申请'} | 绑定 `.com` 后申请，Steam 页自动开启 3 广告位 |",
-        f"| 游戏服务器高佣联盟（Shockbyte） | {'✅ 已接入 (aff=11834)' if server_aff_ok else '⏳ 可选接入'} | 覆盖全部 Steam 联机页 + 内存估算器；满 \$25 提现 PayPal 买 `.com` |",
+        f"| Cloudflare Web Analytics | {'✅ 已生效' if cf_ok else '❌ 未配置'} | 全站无 Cookie 隐私流量统计 |",
+        f"| Google Analytics 4 (`lootTrack` 归因) | {'✅ 已生效 (' + ga4_id + ', Roblox 已隔离)' if ga4_id else '⏳ 未配置'} | 仅在 Steam 页统计 `affiliate_click` / `copy_discord_summary` |",
+        f"| Google Search Console & Bing | {'✅ 已验证' if gsc_ok else '❌ 未配置'} | 观察收录页数与排名 8–20 位的长尾词 |",
+        f"| Cloudflare Pages 实时热备镜像 | {'✅ 已就绪 (' + cf_backup_url + ')' if cf_backup_url else '⏳ 待绑定'} | 默认带 `X-Robots-Tag: noindex` 防重，随时可一键切主站 |",
+        f"| 独立 `.com` 域名 | {'✅ 已绑定 (' + site.get('custom_domain', '') + ')' if domain_ok else '⏳ 待佣金解锁'} | Shockbyte 首笔提现到 PayPal 后 0 垫资购买绑定 |",
+        f"| Google AdSense（电汇招行 `CMBCCNBS`） | {'✅ 已接入' if adsense_ok else '⏳ 待绑定 .com 后申请'} | 绑定 `.com` 后申请，Steam 页自动开启 3 广告位 |",
+        f"| 游戏服务器高佣联盟（Shockbyte） | {'✅ 已接入 (aff=11834)' if server_aff_ok else '⏳ 可选接入'} | 首月 70% 佣金（35 天成熟期，满 \$25 提现 PayPal） |",
+        f"| 90 天止损观察线（Day `{days_elapsed}` / `90`） | {'🛑 维护模式' if maint_mode else '🟢 深度集群增长中'} | 主攻 Palworld / Abiotic / V Rising 三大集群；第 90 天日均点击 <20 则转零耗能维护 |",
         f"",
         f"- **本地账本**：累计净进账 `¥{total_net:.2f}` · 已提现招行 `¥{withdrawn:.2f}` · 待提现 `¥{pending:.2f}`",
         f"",
@@ -117,6 +126,13 @@ def main() -> None:
     ]
 
     cands = opps.get("candidates", [])[:5]
+    breakouts = [
+        c for c in opps.get("candidates", [])
+        if c.get("score", 0) >= 65 and "new_releases" in c.get("reasons", [])
+    ]
+    if breakouts:
+        lines.append(f"> 🔥 **新游爆款抢发预警**：检测到 `{breakouts[0]['name']}`（评分 `{breakouts[0]['score']}`，新品榜命中）非常适合抢发专属计算器！")
+        lines.append("")
     if cands:
         lines.append(f"上次扫描：`{opps.get('fetched_at', 'unknown')}`（共扫描 {opps.get('total_scanned', 0)} 款 Steam 游戏，自动剔除红海与已覆盖游戏）：")
         lines.append("")

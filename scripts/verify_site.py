@@ -221,6 +221,33 @@ def check_duplicate_titles() -> None:
     print(f"[PASS] All {len(seen)} HTML pages have unique <title> tags (0 duplicates)")
 
 
+def check_coppa_and_privacy() -> None:
+    site = json.loads((HUB_DIR / "config" / "site.json").read_text(encoding="utf-8"))
+    games = json.loads(GAMES_PATH.read_text(encoding="utf-8"))
+    guides = json.loads((HUB_DIR / "data" / "guides.json").read_text(encoding="utf-8"))
+    roblox_games = {g["slug"] for g in games if g.get("platform") == "Roblox"}
+    roblox_calcs = {g["calc_slug"] for g in games if g.get("platform") == "Roblox"}
+    roblox_guides = {gu["slug"] for gu in guides if gu.get("game_slug") in roblox_games}
+
+    roblox_paths = [DOCS_DIR / "roblox" / "index.html"]
+    roblox_paths += [DOCS_DIR / "calc" / s / "index.html" for s in roblox_calcs]
+    roblox_paths += [DOCS_DIR / "games" / s / "index.html" for s in roblox_games]
+    roblox_paths += [DOCS_DIR / "guides" / s / "index.html" for s in roblox_guides if (DOCS_DIR / "guides" / s / "index.html").exists()]
+    roblox_paths += list((DOCS_DIR / "codes").glob("*/index.html"))
+
+    for rp in roblox_paths:
+        txt = rp.read_text(encoding="utf-8")
+        assert "googletagmanager.com" not in txt, f"COPPA violation: GA4 loaded on Roblox page {rp}"
+        assert "shockbyte.com" not in txt, f"COPPA violation: Affiliate link on Roblox page {rp}"
+
+    priv_txt = (DOCS_DIR / "privacy" / "index.html").read_text(encoding="utf-8")
+    if (site.get("ga4_measurement_id") or "").strip():
+        assert "Google Analytics 4" in priv_txt, "Privacy policy must disclose Google Analytics 4 when enabled"
+    if site.get("cloudflare_pages_standby", True):
+        assert (DOCS_DIR / "_headers").exists(), "Missing docs/_headers for Cloudflare Pages standby noindex"
+    print(f"[PASS] COPPA & privacy audit passed across {len(roblox_paths)} Roblox pages (0 GA4, 0 affiliate, privacy synced)")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fast", action="store_true")
@@ -230,6 +257,7 @@ def main() -> None:
     check_links()
     check_duplicate_titles()
     check_codes_integrity()
+    check_coppa_and_privacy()
     if not args.fast:
         check_playwright()
 

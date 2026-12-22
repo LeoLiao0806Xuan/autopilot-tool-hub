@@ -95,8 +95,8 @@
     {
       "id": "lm-14",
       "kind": "guide",
-      "slug": "valheim-how-much-iron-for-4-players",
-      "title": "How Much Iron & Coal Does a 4-Player Valheim Squad Need for Lv3 Swamp Gear? (Steam)",
+      "slug": "abiotic-factor-industrial-vs-carbon-battery-chain",
+      "title": "Abiotic Factor Industrial (150) vs Carbon (350) Battery Daisy-Chain Efficiency (Steam)",
       "status": "queued"
     },
     {
@@ -111,6 +111,13 @@
       "kind": "guide",
       "slug": "palworld-22-cakes-90-percent-4-passive-math",
       "title": "Why 22 Cakes Is the 90% Confidence Budget for Clean 4-Passive Breeding in Palworld (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-17",
+      "kind": "guide",
+      "slug": "abiotic-factor-tesla-coil-night-raid-power-buffer",
+      "title": "Abiotic Factor Base Defense Power Math: Isolating Tesla Coils from Fridge Circuits (Steam)",
       "status": "queued"
     }
   ]

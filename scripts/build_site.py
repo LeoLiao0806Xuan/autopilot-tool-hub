@@ -202,12 +202,11 @@ def analytics_and_meta(site: dict, mon: dict, is_roblox: bool = False) -> str:
     if cf_tok:
         parts.append(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{esc(cf_tok)}"}}\'></script>')
     ga4 = (site.get("ga4_measurement_id") or "").strip()
-    if ga4:
-        ga4_opts = ",{'allow_google_signals':false,'allow_ad_personalization_signals':false}" if is_roblox else ""
+    if ga4 and not is_roblox:
         parts.append(
             f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4)}"></script>'
             f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}'
-            f'gtag("js",new Date());gtag("config","{esc(ga4)}"{ga4_opts});'
+            f'gtag("js",new Date());gtag("config","{esc(ga4)}",{{"allow_google_signals":false,"allow_ad_personalization_signals":false}});'
             f'window.lootTrack=function(e,p){{gtag("event",e,p||{{}});}};</script>'
         )
     else:
@@ -390,6 +389,9 @@ def main() -> None:
         shutil.copytree(assets_src, DOCS_DIR / "assets", dirs_exist_ok=True)
     idx_key = site["indexnow_key"]
     (DOCS_DIR / f"{idx_key}.txt").write_text(idx_key, encoding="utf-8")
+    if site.get("cloudflare_pages_standby", True):
+        # Ignored by GitHub Pages; respected natively by Cloudflare Pages so the standby mirror never competes in search indices
+        (DOCS_DIR / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n", encoding="utf-8")
 
     def game_img_rel(g_slug: str, rel: str) -> str:
         if not g_slug:
@@ -755,17 +757,31 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     urls.append({"url": about_canon, "lastmod": lm, "priority": "0.5", "title": "About LootMath", "content_hash": ch, "indexable": True})
 
     priv_canon = f"{base_url}/privacy/"
-    priv_body = """<main class="wrap-narrow">
+    active_analytics = []
+    if (site.get("cloudflare_beacon_token") or "").strip():
+        active_analytics.append("Cloudflare Web Analytics (cookie-free aggregate traffic measurement across the site)")
+    if (site.get("ga4_measurement_id") or "").strip():
+        active_analytics.append(
+            "Google Analytics 4 (loaded strictly on non-Roblox Steam & general portal pages with Google Signals and Ad Personalization disabled; completely omitted from all Roblox pages)"
+        )
+    analytics_disclosure = "; and ".join(active_analytics) if active_analytics else "minimal server-free aggregate logs"
+    has_aff = bool((mon.get("server_host_affiliate_url") or "").strip())
+    aff_disclosure = (
+        "Steam multiplayer pages include clearly labeled sponsored partner links (such as Shockbyte dedicated server hosting with rel=\"sponsored nofollow\") that may earn a referral commission at no extra cost to you. All Roblox pages contain zero affiliate links."
+        if has_aff
+        else "We currently do not run third-party affiliate links."
+    )
+    priv_body = f"""<main class="wrap-narrow">
   <div class="breadcrumb"><a href="../index.html">Home</a> / Privacy Policy</div>
   <article class="panel" style="padding:30px 32px;">
     <h1 style="margin:0 0 12px;">Privacy Policy</h1>
-    <p>Last updated: 2026-12-20. LootMath respects visitor privacy—every calculator executes 100% locally inside your web browser. Inputs you enter (crop weights, fruit offers, battery counts, or trait rolls) are never uploaded to our servers.</p>
-    <h2>Analytics</h2>
-    <p>We prioritize privacy-first, cookie-free aggregate measurement (such as Cloudflare Web Analytics) to understand which calculators need updates and bug fixes. No personal profiles are sold or shared.</p>
-    <h2>Advertising &amp; Younger Audiences (COPPA)</h2>
-    <p>We strictly prohibit deceptive pop-under or redirect ads. When display advertising (such as Google AdSense) is enabled on eligible domains, third-party vendors may use cookies to serve ads in accordance with Google's advertising policies. Content pages focused on Roblox games are configured to avoid behavioral targeting and never solicit personal information from minors.</p>
-    <h2>External Links</h2>
-    <p>Some guides may link to official game stores, wikis, or optional affiliate links clearly labeled as such. We are not responsible for the privacy practices of external websites.</p>
+    <p>Last updated: {esc(site.get("last_updated") or today)}. LootMath respects visitor privacy—every calculator executes 100% locally inside your web browser. Inputs you enter (server player counts, battery counts, breeding pairs, crop weights, or trait rolls) are never uploaded to our servers.</p>
+    <h2>Active Analytics &amp; Scripts Disclosure</h2>
+    <p>To understand which calculators need updates and measure aggregate button interactions, LootMath currently uses: {esc(analytics_disclosure)}. No personal profiles are sold or shared.</p>
+    <h2>Younger Audiences &amp; Roblox Pages (COPPA Protection)</h2>
+    <p>We strictly prohibit deceptive pop-under or redirect ads. All pages focused on Roblox games omit Google Analytics 4, omit affiliate links, disable behavioral ad personalization, and never solicit personal information from minors.</p>
+    <h2>Affiliate Links &amp; Future Advertising</h2>
+    <p>{esc(aff_disclosure)} When display advertising (such as Google AdSense) is enabled on eligible custom domains in the future, third-party vendors may use cookies in accordance with Google's advertising policies.</p>
   </article>
 </main>"""
     priv_title = f"Privacy Policy | {site['site_name']}"

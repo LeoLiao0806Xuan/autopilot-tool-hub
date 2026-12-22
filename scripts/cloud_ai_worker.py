@@ -61,6 +61,43 @@ def discover_text_models(api_key: str) -> list[str]:
         return []
 
 
+def call_github_models_json(gh_token: str, prompt: str) -> tuple[dict, str]:
+    """Zero-cost secondary failover using GitHub Models free tier via GITHUB_TOKEN."""
+    gh_models = ("openai/gpt-4o-mini", "meta/Llama-3.3-70B-Instruct")
+    last_err = ""
+    for model_id in gh_models:
+        payload = {
+            "model": model_id,
+            "temperature": 0.3,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": "Return strictly valid JSON only."},
+                {"role": "user", "content": prompt},
+            ],
+        }
+        req = urllib.request.Request(
+            "https://models.github.ai/inference/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {gh_token}",
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                raw = json.loads(resp.read().decode("utf-8"))
+            text = raw["choices"][0]["message"]["content"].strip()
+            text = re.sub(r"^```json\s*|\s*```$", "", text, flags=re.IGNORECASE).strip()
+            parsed = json.loads(text)
+            print(f"[INFO] GitHub Models failover '{model_id}' returned valid JSON.")
+            return parsed, f"gh:{model_id}"
+        except Exception as e:
+            last_err = f"gh:{model_id} error: {e}"
+            print(f"[WARN] {last_err}")
+    raise RuntimeError(f"GitHub Models failover exhausted: {last_err}")
 def today_cst() -> str:
     return datetime.now(CST).strftime("%Y-%m-%d")
 
@@ -236,10 +273,21 @@ def append_ai_log(item: str, status: str, note: str = "") -> None:
 
 
 def main() -> None:
+    site_cfg_path = HUB_DIR / "config" / "site.json"
+    if site_cfg_path.exists():
+        try:
+            if json.loads(site_cfg_path.read_text(encoding="utf-8")).get("maintenance_mode"):
+                print("[SKIP] Site is in 90-day maintenance_mode — skipping new page generation.")
+                append_ai_log("none", "skipped_maintenance", "maintenance_mode=true in config/site.json")
+                return
+        except Exception:
+            pass
+
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        print("[WARN] GEMINI_API_KEY secret not set — recording skipped_no_key in run_log.json.")
-        append_ai_log("none", "skipped_no_key", "GEMINI_API_KEY missing in GitHub Secrets")
+    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not api_key and not gh_token:
+        print("[WARN] Neither GEMINI_API_KEY nor GITHUB_TOKEN set — recording skipped_no_key in run_log.json.")
+        append_ai_log("none", "skipped_no_key", "No free LLM credentials available")
         return
 
     if already_ran_ai_today():
@@ -290,11 +338,32 @@ def main() -> None:
         "faqs (array of 3 objects with q and a >= 60 chars each)."
     )
 
+    raw_obj = None
+    used_model = ""
+    errors: list[str] = []
+    if api_key:
+        try:
+            raw_obj, used_model = call_gemini_json(api_key, prompt)
+        except Exception as e:
+            errors.append(f"Gemini: {e}")
+            print(f"[WARN] Primary Gemini free tier failed, attempting GitHub Models free failover: {e}")
+
+    if raw_obj is None and gh_token:
+        try:
+            raw_obj, used_model = call_github_models_json(gh_token, prompt)
+        except Exception as e:
+            errors.append(f"GitHubModels: {e}")
+
+    if raw_obj is None:
+        msg = "; ".join(errors) or "All free LLM providers unavailable"
+        print(f"[WARN] Free LLM chain temporarily unavailable — degrading gracefully so deterministic pipeline continues: {msg}")
+        append_ai_log(target["slug"], "degraded_ai_unavailable", msg)
+        return
+
     try:
-        raw_obj, used_model = call_gemini_json(api_key, prompt)
         guide_entry = validate_guide(raw_obj, target["slug"], target_game)
     except Exception as e:
-        print(f"[WARN] Cloud AI worker failed validation/API call (zero files modified): {e}")
+        print(f"[WARN] Cloud AI worker failed schema/anti-hallucination validation (zero files modified): {e}")
         append_ai_log(target["slug"], "failed", str(e))
         sys.exit(1)
 
