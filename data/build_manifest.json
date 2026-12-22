@@ -1,25 +1,25 @@
 {
-  "built_at": "2026-12-21 12:04:41",
+  "built_at": "2026-12-22 07:36:52",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 14,
-  "guide_count": 14,
-  "total_urls": 52,
-  "indexable_urls": 50,
+  "guide_count": 15,
+  "total_urls": 53,
+  "indexable_urls": 51,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-22",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "e449b7644f5fdd97",
+      "content_hash": "7fe4fceb907ee385",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-22",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "07be1a7bd4b74902",
+      "content_hash": "a6c62de7c96c5d16",
       "indexable": true
     },
     {
@@ -168,10 +168,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/palworld/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-22",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "08bcbef08299e474",
+      "content_hash": "1c6cc3da3d06ce98",
       "indexable": true
     },
     {
@@ -383,6 +383,14 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/palworld-work-speed-math/",
+      "lastmod": "2026-12-22",
+      "priority": "0.8",
+      "title": "Artisan + Work Slave + Serious in Palworld: Exact Work Speed Ratios",
+      "content_hash": "56d4ca7c2240d3da",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/about/",
       "lastmod": "2026-12-20",
       "priority": "0.5",
@@ -400,10 +408,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-22",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "ea895b4e8f65960d",
+      "content_hash": "1a9df4348d1c0d23",
       "indexable": true
     },
     {

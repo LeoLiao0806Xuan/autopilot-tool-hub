@@ -7,6 +7,21 @@
       "kind": "cloud_daily",
       "item": "radar+playwright+probe",
       "status": "ok"
+    },
+    {
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22 15:36:52+08:00",
+      "kind": "cloud_ai",
+      "item": "palworld-work-speed-math@gemini-4-hydrogen",
+      "status": "ok",
+      "note": "Generated Steam guide for Palworld"
+    },
+    {
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22 15:37:00+08:00",
+      "kind": "cloud_daily",
+      "item": "radar+playwright+deploy",
+      "status": "ok"
     }
   ]
 }

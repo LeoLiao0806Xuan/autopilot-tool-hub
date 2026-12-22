@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-21 03:10:53",
+  "fetched_at": "2026-12-22 07:36:33",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
@@ -53,159 +53,161 @@
       "suggested_calc": "text-factory-automation-calc"
     },
     {
-      "appid": 5673600,
-      "name": "1,000,000 Zombies",
-      "slug": "1-000-000-zombies",
+      "appid": 5504360,
+      "name": "Raise the Army From Zero Tactical RPG",
+      "slug": "raise-the-army-from-zero-tactical-rpg",
+      "score": 48,
+      "price_usd": 11.99,
+      "reasons": [
+        "new_releases",
+        "fit:rpg",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5504360/",
+      "suggested_calc": "raise-the-army-from-zero-tactical-rpg-calc"
+    },
+    {
+      "appid": 5154680,
+      "name": "Little Colony",
+      "slug": "little-colony",
+      "score": 40,
+      "price_usd": 4.24,
+      "reasons": [
+        "new_releases",
+        "fit:colony"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5154680/",
+      "suggested_calc": "little-colony-calc"
+    },
+    {
+      "appid": 3556350,
+      "name": "DRAFTYCAR 2",
+      "slug": "draftycar-2",
       "score": 38,
-      "price_usd": 5.94,
+      "price_usd": 11.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5673600/",
-      "suggested_calc": "1-000-000-zombies-calc"
+      "steam_url": "https://store.steampowered.com/app/3556350/",
+      "suggested_calc": "draftycar-2-calc"
     },
     {
-      "appid": 5518300,
-      "name": "Bladestone: A Tale of Sword & Sorcery",
-      "slug": "bladestone-a-tale-of-sword-sorcery",
-      "score": 38,
-      "price_usd": 7.79,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5518300/",
-      "suggested_calc": "bladestone-a-tale-of-sword-sorcery-calc"
-    },
-    {
-      "appid": 5600410,
-      "name": "Counterspin",
-      "slug": "counterspin",
-      "score": 38,
-      "price_usd": 6.39,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5600410/",
-      "suggested_calc": "counterspin-calc"
-    },
-    {
-      "appid": 4838120,
-      "name": "KOUSAI TOSHI",
-      "slug": "kousai-toshi",
-      "score": 38,
-      "price_usd": 15.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4838120/",
-      "suggested_calc": "kousai-toshi-calc"
-    },
-    {
-      "appid": 5654500,
-      "name": "Mutant Alley 3",
-      "slug": "mutant-alley-3",
+      "appid": 5470330,
+      "name": "Dark Sanctum",
+      "slug": "dark-sanctum",
       "score": 38,
       "price_usd": 9.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5654500/",
-      "suggested_calc": "mutant-alley-3-calc"
+      "steam_url": "https://store.steampowered.com/app/5470330/",
+      "suggested_calc": "dark-sanctum-calc"
     },
     {
-      "appid": 5677900,
-      "name": "My Strange Plant",
-      "slug": "my-strange-plant",
+      "appid": 4634150,
+      "name": "Grape Stomper",
+      "slug": "grape-stomper",
       "score": 38,
-      "price_usd": 5.59,
+      "price_usd": 5.09,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5677900/",
-      "suggested_calc": "my-strange-plant-calc"
+      "steam_url": "https://store.steampowered.com/app/4634150/",
+      "suggested_calc": "grape-stomper-calc"
     },
     {
-      "appid": 5057770,
-      "name": "StoneEra",
-      "slug": "stoneera",
+      "appid": 5128700,
+      "name": "JUST SHOVEL IT!",
+      "slug": "just-shovel-it",
       "score": 38,
-      "price_usd": 7.99,
+      "price_usd": 8.49,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5057770/",
-      "suggested_calc": "stoneera-calc"
+      "steam_url": "https://store.steampowered.com/app/5128700/",
+      "suggested_calc": "just-shovel-it-calc"
     },
     {
-      "appid": 5515130,
-      "name": "The Thorns of War",
-      "slug": "the-thorns-of-war",
+      "appid": 5166400,
+      "name": "Meow Harvest",
+      "slug": "meow-harvest",
+      "score": 38,
+      "price_usd": 9.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5166400/",
+      "suggested_calc": "meow-harvest-calc"
+    },
+    {
+      "appid": 1391530,
+      "name": "Mud and Blood",
+      "slug": "mud-and-blood",
+      "score": 38,
+      "price_usd": 12.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/1391530/",
+      "suggested_calc": "mud-and-blood-calc"
+    },
+    {
+      "appid": 4483600,
+      "name": "Non-League Manager",
+      "slug": "non-league-manager",
       "score": 38,
       "price_usd": 19.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5515130/",
-      "suggested_calc": "the-thorns-of-war-calc"
+      "steam_url": "https://store.steampowered.com/app/4483600/",
+      "suggested_calc": "non-league-manager-calc"
     },
     {
-      "appid": 5734700,
-      "name": "Football Coach Life Simulator",
-      "slug": "football-coach-life-simulator",
-      "score": 36,
-      "price_usd": 3.19,
+      "appid": 5057880,
+      "name": "RE:CHAINED ~Links of Redemption~",
+      "slug": "re-chained-links-of-redemption",
+      "score": 38,
+      "price_usd": 13.99,
       "reasons": [
         "new_releases",
-        "fit:sim"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5734700/",
-      "suggested_calc": "football-coach-life-simulator-calc"
-    },
-    {
-      "appid": 5771400,
-      "name": "슬롯 포지 (Slot Forge)",
-      "slug": "slot-forge",
-      "score": 36,
-      "price_usd": 2.99,
-      "reasons": [
-        "new_releases",
-        "fit:forge"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5771400/",
-      "suggested_calc": "slot-forge-calc"
-    },
-    {
-      "appid": 2406770,
-      "name": "Bodycam",
-      "slug": "bodycam",
-      "score": 30,
-      "price_usd": 24.99,
-      "reasons": [
-        "top_sellers",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/2406770/",
-      "suggested_calc": "bodycam-calc"
+      "steam_url": "https://store.steampowered.com/app/5057880/",
+      "suggested_calc": "re-chained-links-of-redemption-calc"
     },
     {
-      "appid": 4828800,
-      "name": "Alice's Desktop Adventure",
-      "slug": "alice-s-desktop-adventure",
-      "score": 24,
-      "price_usd": 3.19,
+      "appid": 873270,
+      "name": "Rolled Out!",
+      "slug": "rolled-out",
+      "score": 38,
+      "price_usd": 14.99,
       "reasons": [
-        "new_releases"
+        "new_releases",
+        "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/4828800/",
-      "suggested_calc": "alice-s-desktop-adventure-calc"
+      "steam_url": "https://store.steampowered.com/app/873270/",
+      "suggested_calc": "rolled-out-calc"
+    },
+    {
+      "appid": 4433840,
+      "name": "Starlit Archive: Idle Collector",
+      "slug": "starlit-archive-idle-collector",
+      "score": 38,
+      "price_usd": 5.94,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4433840/",
+      "suggested_calc": "starlit-archive-idle-collector-calc"
     }
   ]
 }

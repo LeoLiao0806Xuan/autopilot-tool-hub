@@ -364,5 +364,44 @@
         "a": "No. Because the formula is hyperbolic (1 − 1 / (1 + 0.15n)), it approaches 100% asymptotically without ever reaching it."
       }
     ]
+  },
+  {
+    "slug": "palworld-work-speed-math",
+    "title": "Artisan + Work Slave + Serious in Palworld: Exact Work Speed Ratios",
+    "description": "Exact Work Speed math for Artisan + Work Slave + Serious in Palworld on Steam, plus 4-passive Cake budgets, incubation speedups, and co-op RAM sizing.",
+    "game_slug": "palworld",
+    "published_at": "2026-12-22",
+    "sections": [
+      {
+        "heading": "Exact Work Speed Ratio: +100% Speed (2.00x Base Output)",
+        "body": "Every standard Pal starts at 70 base Work Speed (1.00x). Artisan (+50%), Work Slave (+30%), and Serious (+20%) stack additively before multiplying that base stat: 50% + 30% + 20% = +100% total Work Speed. Worked math: 70 x (1 + 1.00) = 140 Work Speed, which is an exact 2.00x work rate and cuts craft duration by 50%. A 120-second task at 70 Work Speed finishes in 120 / 2.00 = 60 seconds. Adding Lucky (+15%) as a fourth passive pushes the sum to +115%, yielding 70 x 2.15 = 150.5 Work Speed (2.15x faster, dropping that 120-second task to 55.8 seconds)."
+      },
+      {
+        "heading": "Cake Ingredient Budget for Breeding All 4 Passives",
+        "body": "To lock Artisan, Work Slave, Serious, and a fourth trait onto one Pal, pair clean zero-noise parents (4+0, 3+1, or 2+2) for roughly a ~10% chance per egg of passing all 4 exact traits. Budget ~22-25 Cakes for a 90% confidence chance. Each egg requires 1 Cake: 5 Flour (15 Wheat) + 8 Red Berries + 7 Milk + 8 Eggs + 2 Honey. Multiplying by 25 Cakes gives your exact prep list: 125 Flour (375 Wheat), 200 Red Berries, 175 Milk, 200 Eggs, and 50 Honey. At 22 Cakes, that drops slightly to 110 Flour (330 Wheat), 176 Red Berries, 154 Milk, 176 Eggs, and 44 Honey."
+      },
+      {
+        "heading": "Egg Temperature Comfort and Cake-Baking Compounding",
+        "body": "Hatching 22-25 eggs fast depends on Egg Incubator comfort. Matching an egg's preferred biome temperature reaches +100% speed (2x faster). If a default Steam egg timer starts at 120 minutes, hitting +100% comfort cuts hatch time to 120 / 2.00 = 60 minutes. Running 5 incubators across 5 batches of eggs saves 5 full hours of waiting. Your first hatched Artisan + Work Slave + Serious Kindling Pal then runs at 2.00x Work Speed, baking the next 25-Cake batch in half the kitchen time."
+      },
+      {
+        "heading": "Dedicated Server RAM Sizing for Multi-Base Breeding",
+        "body": "Running simultaneous Cake farms, Grazing Ranches for Milk, Eggs, and Honey, and multiple Breeding Farms on a shared Steam world increases active Pal AI and timer ticks. Typical 4-8 player Palworld co-op worlds need 16-24 GB RAM for smooth UE5 performance. If 4 or more players each maintain active breeding lines and production bases around the clock, provisioning toward 24 GB RAM keeps server tick rates stable so Work Speed timers and incubators stay on schedule."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How many Cakes should I prep for a perfect 4-passive Pal in Palworld?",
+        "a": "With zero junk passives on the parents (4+0, 3+1, or 2+2), you get roughly a ~10% chance per egg of passing all 4 exact traits, so budget ~22-25 Cakes for a 90% confidence chance. For 25 Cakes, stockpile 125 Flour (375 Wheat), 200 Red Berries, 175 Milk, 200 Eggs, and 50 Honey."
+      },
+      {
+        "q": "Does egg temperature comfort really cut Palworld incubation time in half?",
+        "a": "Yes. Matching the egg's preferred biome temperature reaches +100% speed (2x faster). For example, a 120-minute incubation timer drops to 60 minutes at +100% comfort, halving your wait across a 25-egg breeding batch."
+      },
+      {
+        "q": "Does Work Slave reduce base crafting output because of its -30% Attack penalty?",
+        "a": "No. Work Slave grants +30% Work Speed and only reduces Attack by 30%, which has zero impact on Handiwork, Kindling, Planting, or Mining speed. Paired with Artisan (+50%) and Serious (+20%), it produces an exact +100% Work Speed bonus (2.00x faster)."
+      }
+    ]
   }
 ]
