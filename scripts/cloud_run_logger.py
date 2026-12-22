@@ -35,6 +35,7 @@ def load_log() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-breaker", action="store_true", help="Exit 2 if last 3 consecutive runs failed")
+    parser.add_argument("--already-done-today", action="store_true", help="Print 'true' if cloud_daily succeeded today (Asia/Shanghai), else 'false'")
     parser.add_argument("--kind", default="cloud_daily")
     parser.add_argument("--item", default="radar+qa+probe")
     parser.add_argument("--status", default="ok", choices=("ok", "failed", "skipped"))
@@ -43,6 +44,15 @@ def main() -> None:
 
     data = load_log()
     runs = data["runs"]
+    today_str = datetime.now(CST).strftime("%Y-%m-%d")
+
+    if args.already_done_today:
+        done = any(
+            r.get("date") == today_str and r.get("kind") == "cloud_daily" and r.get("status") == "ok"
+            for r in runs
+        )
+        print("true" if done else "false")
+        return
 
     if args.check_breaker:
         recent = runs[-3:]

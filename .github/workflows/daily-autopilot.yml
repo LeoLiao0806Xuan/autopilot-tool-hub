@@ -2,8 +2,13 @@ name: LootMath Cloud Autopilot (S1 Full QA + Auto Deploy + Alerts)
 
 on:
   schedule:
-    # 01:17 UTC = 09:17 Asia/Shanghai (off-the-hour avoids GitHub Actions :00 queue delays)
+    # 4 staggered daily windows (Asia/Shanghai: 09:17, 11:13, 15:29, 20:11)
+    # Prevents missed days when GitHub free tier drops a single peak-hour cron;
+    # idempotent 2-second guard skips later windows once today's run succeeds.
     - cron: "17 1 * * *"
+    - cron: "13 3 * * *"
+    - cron: "29 7 * * *"
+    - cron: "11 12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,6 +25,8 @@ jobs:
   cloud-autopilot:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      should_deploy: ${{ steps.guard.outputs.should_run }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,36 +36,54 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Check idempotent daily guard (2s early exit on backup windows)
+        id: guard
+        run: |
+          DONE=$(python scripts/cloud_run_logger.py --already-done-today)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DONE" = "true" ]; then
+            echo "Today's cloud_daily update already succeeded — skipping backup cron window."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Check 3-strike circuit breaker
+        if: steps.guard.outputs.should_run == 'true'
         run: python scripts/cloud_run_logger.py --check-breaker
 
       - name: Install Playwright & Chromium for full browser QA
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install playwright
           python -m playwright install chromium --with-deps
 
       - name: Run Steam Blue-Ocean Radar & Replenish Scenario Queue
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           python scripts/discover_opportunities.py
           python scripts/replenish_roadmap.py
 
       - name: Run Zero-Cost Cloud AI Structured Worker (Gemini Hydrogen Free Tier)
+        if: steps.guard.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/cloud_ai_worker.py
 
       - name: Build static site & run FULL Playwright + Math Assertions QA
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           python scripts/build_site.py
           python scripts/verify_site.py
 
       - name: Record cloud run & refresh review dashboard
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           python scripts/cloud_run_logger.py --kind cloud_daily --item "radar+playwright+deploy" --status ok
           python scripts/review_dashboard.py
 
       - name: Commit & push verified updates
+        if: steps.guard.outputs.should_run == 'true'
         run: |
           git config user.name "LootMath Cloud Bot"
           git config user.email "actions@users.noreply.github.com"
@@ -71,9 +96,11 @@ jobs:
           fi
 
       - name: Setup Pages
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload static site artifact (docs/)
+        if: steps.guard.outputs.should_run == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "docs"
@@ -113,6 +140,7 @@ jobs:
 
   deploy-pages:
     needs: cloud-autopilot
+    if: needs.cloud-autopilot.outputs.should_deploy == 'true'
     concurrency:
       group: "pages"
       cancel-in-progress: false
@@ -137,7 +165,16 @@ jobs:
         run: python scripts/live_healthcheck.py
 
       - name: Ping IndexNow AFTER Pages deployment & live verification succeed
-        run: python scripts/promote_ping.py --live --changed-only || true
+        run: |
+          python scripts/promote_ping.py --live --changed-only || true
+          git config user.name "LootMath Cloud Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/indexnow_state.json data/promote_log.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(cloud): sync IndexNow incremental hash state"
+            git pull --rebase origin main || true
+            git push || true
+          fi
 
       - name: Open GitHub Issue alert on live probe failure
         if: failure()
