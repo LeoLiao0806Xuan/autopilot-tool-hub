@@ -1,5 +1,5 @@
 {
-  "policy": "Steam-first (100% of new content & cloud AI budget goes to high-RPM Steam scenario answers & calculators; Roblox layer is maintenance-only).",
+  "policy": "Zero-Capital v5: Concentrate daily AI scenario pages on 3 flagship high-ticket server clusters (Palworld, Abiotic Factor, V Rising) + monitor breakout new Steam co-op launches; Roblox & other 5 Steam tools in maintenance.",
   "roadmap": [
     {
       "id": "lm-01",
@@ -97,7 +97,7 @@
       "kind": "guide",
       "slug": "abiotic-factor-industrial-vs-carbon-battery-chain",
       "title": "Abiotic Factor Industrial (150) vs Carbon (350) Battery Daisy-Chain Efficiency (Steam)",
-      "status": "queued"
+      "status": "shipped"
     },
     {
       "id": "lm-15",
@@ -118,6 +118,13 @@
       "kind": "guide",
       "slug": "abiotic-factor-tesla-coil-night-raid-power-buffer",
       "title": "Abiotic Factor Base Defense Power Math: Isolating Tesla Coils from Fridge Circuits (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-18",
+      "kind": "guide",
+      "slug": "palworld-jormuntide-ignis-cake-baking-speed",
+      "title": "Palworld Cake Baking Speed: Lv4 vs Lv5 Kindling & Artisan Time Savings (Steam)",
       "status": "queued"
     }
   ]

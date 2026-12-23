@@ -1,17 +1,17 @@
 {
-  "built_at": "2026-12-23 07:19:58",
+  "built_at": "2026-12-23 18:59:10",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 14,
-  "guide_count": 16,
-  "total_urls": 54,
-  "indexable_urls": 52,
+  "guide_count": 17,
+  "total_urls": 55,
+  "indexable_urls": 53,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
       "lastmod": "2026-12-23",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "6fbeca8f1ce7488c",
+      "content_hash": "0b66c625e9b13060",
       "indexable": true
     },
     {
@@ -40,10 +40,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-23",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "0dba31b79bf42c46",
+      "content_hash": "698b37925fa3f9fb",
       "indexable": true
     },
     {
@@ -192,10 +192,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/abiotic-factor/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-23",
       "priority": "0.8",
       "title": "Abiotic Factor Hub",
-      "content_hash": "39baa11dffe76d3e",
+      "content_hash": "9c98791d05bf5930",
       "indexable": true
     },
     {
@@ -399,6 +399,14 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/abiotic-factor-industrial-vs-carbon-battery-chain/",
+      "lastmod": "2026-12-24",
+      "priority": "0.8",
+      "title": "Abiotic Factor: Industrial (150) vs Carbon (350) Battery Daisy-Chain Math",
+      "content_hash": "75bd31b0f3cb3127",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/about/",
       "lastmod": "2026-12-20",
       "priority": "0.5",
@@ -419,7 +427,7 @@
       "lastmod": "2026-12-23",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "1868585b292efdae",
+      "content_hash": "db77a19d3904fefb",
       "indexable": true
     },
     {

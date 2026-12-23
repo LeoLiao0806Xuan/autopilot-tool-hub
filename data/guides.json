@@ -442,5 +442,44 @@
         "a": "Implement automated cron jobs or server manager scripts to safely save world states and restart the executable process every 12 hours to clear accumulated memory bloat."
       }
     ]
+  },
+  {
+    "slug": "abiotic-factor-industrial-vs-carbon-battery-chain",
+    "title": "Abiotic Factor: Industrial (150) vs Carbon (350) Battery Daisy-Chain Math",
+    "description": "Compare Industrial (150) vs Carbon (350) batteries in Abiotic Factor using verified 9-hour blackout math, 15% defense buffers, and daisy-chain wiring.",
+    "game_slug": "abiotic-factor",
+    "published_at": "2026-12-24",
+    "sections": [
+      {
+        "heading": "Blackout Load Formula & 15% Defense Buffer",
+        "body": "Before picking battery tiers, calculate your base power target using the verified LootMath formula: NightlyNeed = Sum(ApplianceDrawPerHr) × BlackoutHours. Because the facility blackout runs 9 in-game hours from 9:00 PM to 6:00 AM, multiply your hourly load by 9, then add a ~15% reserve buffer for defense spikes like Tesla coils firing. For a base drawing 40 power per hour, NightlyNeed = 40 × 9 = 360. Adding 15% (360 × 1.15) sets your minimum StoredCapacity target at 414."
+      },
+      {
+        "heading": "Industrial (150) vs Carbon (350) Capacity Math",
+        "body": "The baseline capacity formula StoredCapacity = (Makeshift × 50) + (Industrial × 150) shows why early chains bloat fast. Hitting our 414 target with Industrial (150) units requires 3 Industrial Batteries (3 × 150 = 450), or 2 Industrial plus 3 Makeshift Batteries (300 + 150 = 450). Upgrading to Carbon (350) batteries shrinks that footprint: 1 Carbon plus 1 Industrial delivers 500 capacity (350 + 150) in just two nodes, giving you 86 extra buffer instead of 36."
+      },
+      {
+        "heading": "Daisy-Chain Series Sizing for Heavy Defense",
+        "body": "Wire your batteries in strict series: Wall Socket → Battery 1 → Battery 2 → Power Strip → Appliances. For a heavy defense outpost drawing 70 power per hour, NightlyNeed = 70 × 9 = 630, and adding the 15% spike buffer requires 724.5 capacity (round up to 725). Reaching 725 takes 5 Industrial Batteries (5 × 150 = 750) in a long chain. Using Carbon (350) units cuts that to 2 Carbon plus 1 Makeshift (700 + 50 = 750) or 2 Carbon plus 1 Industrial (700 + 150 = 850)."
+      },
+      {
+        "heading": "Multi-Sector Scaling on Dedicated Servers",
+        "body": "Multi-scientist bases scale power demand across separate facility sectors. On a dedicated server, 6–8 GB RAM keeps 4–8 scientists, turrets, and facility sectors running 24/7 without hitching during 9:00 PM transitions. Size each sector independently using ApplianceDrawPerHr × 9 × 1.15: assign high-draw turret grids to Carbon (350) chains so you wire fewer nodes, while keeping low-draw fridge outposts on 1 Industrial (150) or stacked Makeshift (50) batteries."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How should I wire multiple batteries in a daisy-chain?",
+        "a": "Daisy-chain them in series: Wall Socket → Battery 1 → Battery 2 → Power Strip → Appliances. Keep all batteries inline before the Power Strip so total StoredCapacity feeds every connected appliance."
+      },
+      {
+        "q": "How long does the facility night blackout last?",
+        "a": "The facility night blackout typically lasts 9 in-game hours, running from 9:00 PM until 6:00 AM. Multiply your combined hourly appliance draw by 9 and add ~15% reserve capacity for defense spikes."
+      },
+      {
+        "q": "How many Industrial (150) batteries equal one Carbon (350) battery?",
+        "a": "One Carbon Battery (350) holds more charge than two Industrial Batteries (2 × 150 = 300) and matches two Industrial plus one Makeshift Battery (300 + 50 = 350), saving two daisy-chain slots."
+      }
+    ]
   }
 ]

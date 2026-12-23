@@ -52,6 +52,21 @@
       "kind": "cloud_daily",
       "item": "radar+playwright+deploy",
       "status": "ok"
+    },
+    {
+      "date": "2026-12-24",
+      "timestamp": "2026-12-24 02:59:10+08:00",
+      "kind": "cloud_ai",
+      "item": "abiotic-factor-industrial-vs-carbon-battery-chain@gemini-4-hydrogen",
+      "status": "ok",
+      "note": "Generated Steam guide for Abiotic Factor"
+    },
+    {
+      "date": "2026-12-24",
+      "timestamp": "2026-12-24 02:59:18+08:00",
+      "kind": "cloud_daily",
+      "item": "radar+playwright+deploy",
+      "status": "ok"
     }
   ]
 }
