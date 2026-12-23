@@ -187,5 +187,12 @@
     "url_count": 0,
     "indexnow": "skipped (0 changed)",
     "baidu": "skipped"
+  },
+  {
+    "time": "2026-12-23 18:59:42",
+    "mode": "live-incremental",
+    "url_count": 5,
+    "indexnow": "HTTP 200",
+    "baidu": "skipped"
   }
 ]
