@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-22 19:13:05",
+  "fetched_at": "2026-12-23 07:19:04",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
@@ -53,83 +53,57 @@
       "suggested_calc": "text-factory-automation-calc"
     },
     {
-      "appid": 5664800,
-      "name": "La Revolution Simulator",
-      "slug": "la-revolution-simulator",
-      "score": 50,
-      "price_usd": 8.1,
+      "appid": 5533300,
+      "name": "Żyrardów Tycoon",
+      "slug": "yrard-w-tycoon",
+      "score": 53,
+      "price_usd": 9.99,
       "reasons": [
         "new_releases",
-        "fit:sim",
+        "fit:tycoon",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5664800/",
-      "suggested_calc": "la-revolution-simulator-calc"
+      "steam_url": "https://store.steampowered.com/app/5533300/",
+      "suggested_calc": "yrard-w-tycoon-calc"
     },
     {
-      "appid": 3880050,
-      "name": "Amanita",
-      "slug": "amanita",
+      "appid": 5631240,
+      "name": "Art of Beauty",
+      "slug": "art-of-beauty",
       "score": 38,
-      "price_usd": 5.99,
+      "price_usd": 13.49,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/3880050/",
-      "suggested_calc": "amanita-calc"
+      "steam_url": "https://store.steampowered.com/app/5631240/",
+      "suggested_calc": "art-of-beauty-calc"
     },
     {
-      "appid": 5250940,
-      "name": "Astrovein",
-      "slug": "astrovein",
-      "score": 38,
-      "price_usd": 8.49,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5250940/",
-      "suggested_calc": "astrovein-calc"
-    },
-    {
-      "appid": 5484370,
-      "name": "Catnip Wars 2: Empires",
-      "slug": "catnip-wars-2-empires",
-      "score": 38,
-      "price_usd": 11.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5484370/",
-      "suggested_calc": "catnip-wars-2-empires-calc"
-    },
-    {
-      "appid": 5313020,
-      "name": "Christmas Wonderland: Mega Bundle",
-      "slug": "christmas-wonderland-mega-bundle",
+      "appid": 780270,
+      "name": "Brimstone Brawlers - Early Access",
+      "slug": "brimstone-brawlers-early-access",
       "score": 38,
       "price_usd": 14.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5313020/",
-      "suggested_calc": "christmas-wonderland-mega-bundle-calc"
+      "steam_url": "https://store.steampowered.com/app/780270/",
+      "suggested_calc": "brimstone-brawlers-early-access-calc"
     },
     {
-      "appid": 5541350,
-      "name": "From Cave to Shelf",
-      "slug": "from-cave-to-shelf",
+      "appid": 4536740,
+      "name": "Echoes",
+      "slug": "echoes",
       "score": 38,
-      "price_usd": 5.1,
+      "price_usd": 7.64,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5541350/",
-      "suggested_calc": "from-cave-to-shelf-calc"
+      "steam_url": "https://store.steampowered.com/app/4536740/",
+      "suggested_calc": "echoes-calc"
     },
     {
       "appid": 5569420,
@@ -145,32 +119,6 @@
       "suggested_calc": "hentai-academy-the-last-summer-we-lied-calc"
     },
     {
-      "appid": 5131800,
-      "name": "Hero of the Kingdom: Echoes",
-      "slug": "hero-of-the-kingdom-echoes",
-      "score": 38,
-      "price_usd": 8.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5131800/",
-      "suggested_calc": "hero-of-the-kingdom-echoes-calc"
-    },
-    {
-      "appid": 2179180,
-      "name": "Hex Party",
-      "slug": "hex-party",
-      "score": 38,
-      "price_usd": 10.0,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/2179180/",
-      "suggested_calc": "hex-party-calc"
-    },
-    {
       "appid": 5606780,
       "name": "Hippos Hate Lava: Moon Rescue",
       "slug": "hippos-hate-lava-moon-rescue",
@@ -184,30 +132,82 @@
       "suggested_calc": "hippos-hate-lava-moon-rescue-calc"
     },
     {
-      "appid": 4604660,
-      "name": "Honel's Identification",
-      "slug": "honel-s-identification",
+      "appid": 5322090,
+      "name": "InCrimiNation",
+      "slug": "incrimination",
+      "score": 38,
+      "price_usd": 9.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5322090/",
+      "suggested_calc": "incrimination-calc"
+    },
+    {
+      "appid": 1417650,
+      "name": "Jaeger",
+      "slug": "jaeger",
+      "score": 38,
+      "price_usd": 12.79,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/1417650/",
+      "suggested_calc": "jaeger-calc"
+    },
+    {
+      "appid": 5765340,
+      "name": "Krampus: A Christmas Horror",
+      "slug": "krampus-a-christmas-horror",
       "score": 38,
       "price_usd": 7.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/4604660/",
-      "suggested_calc": "honel-s-identification-calc"
+      "steam_url": "https://store.steampowered.com/app/5765340/",
+      "suggested_calc": "krampus-a-christmas-horror-calc"
     },
     {
-      "appid": 5135690,
-      "name": "Meeting the World:AIRA",
-      "slug": "meeting-the-world-aira",
+      "appid": 4953020,
+      "name": "Oniro",
+      "slug": "oniro",
       "score": 38,
-      "price_usd": 8.09,
+      "price_usd": 8.49,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5135690/",
-      "suggested_calc": "meeting-the-world-aira-calc"
+      "steam_url": "https://store.steampowered.com/app/4953020/",
+      "suggested_calc": "oniro-calc"
+    },
+    {
+      "appid": 5687430,
+      "name": "Under The Cap",
+      "slug": "under-the-cap",
+      "score": 38,
+      "price_usd": 6.22,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5687430/",
+      "suggested_calc": "under-the-cap-calc"
+    },
+    {
+      "appid": 2406770,
+      "name": "Bodycam",
+      "slug": "bodycam",
+      "score": 30,
+      "price_usd": 24.99,
+      "reasons": [
+        "top_sellers",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/2406770/",
+      "suggested_calc": "bodycam-calc"
     }
   ]
 }

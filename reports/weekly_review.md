@@ -1,19 +1,19 @@
 # LootMath 自动化副业复盘看板
 
-> 生成时间：`2026-12-23 07:21` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
+> 生成时间：`2026-12-23 07:20` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
 
 ## 1. 站点资产与计算器深度
 | 指标 | 数值 | 说明 |
 | :--- | :---: | :--- |
-| 总页面数 / 可索引数 | `53` / `51` | 空兑换码页（2 页）已自动 `noindex` |
+| 总页面数 / 可索引数 | `54` / `52` | 空兑换码页（2 页）已自动 `noindex` |
 | Steam 高单价工具 | `8` | 欧美成年玩家，主力变现层 |
 | Roblox 流量工具 | `5` | 搜索引流层（COPPA 友好） |
 | 有效兑换码页 | `3` / `5` | 全部强制带 `https://` 来源链接 |
 | 待加深计算器（< 6 KB） | `4` | `anime-vanguards-traits` (4.6 KB), `fisch-value` (5.5 KB), `grow-a-garden` (5.3 KB), `sols-rng-odds` (4.0 KB) |
 
 ## 2. 无人化运行与推送健康度
-- **每日 09:17 云端自动任务**：已记录 `5` 次（路线图已完成 `10` 项 / 队列剩余 `5` 项；近 7 天 AI 实际产出 `1` 篇，跳过 `0` 次）
-- **最近一次自动产出**：`2026-12-23 cloud_daily/radar+playwright+deploy (skipped)`
+- **每日 09:17 云端自动任务**：已记录 `7` 次（路线图已完成 `11` 项 / 队列剩余 `4` 项；近 7 天 AI 实际产出 `2` 篇，跳过 `0` 次）
+- **最近一次自动产出**：`2026-12-23 cloud_daily/radar+playwright+deploy (ok)`
 - **最近一次 IndexNow 推送**：`2026-12-22 19:16:39 · live-incremental · HTTP 200 (6 URLs)`
 
 ## 3. 变现与招行收款就绪清单
@@ -31,15 +31,15 @@
 - **本地账本**：累计净进账 `¥0.00` · 已提现招行 `¥0.00` · 待提现 `¥0.00`
 
 ## 4. Steam 蓝海自动选题雷达（Top 5）
-上次扫描：`2026-12-22 19:13:05`（共扫描 55 款 Steam 游戏，自动剔除红海与已覆盖游戏）：
+上次扫描：`2026-12-23 07:19:04`（共扫描 55 款 Steam 游戏，自动剔除红海与已覆盖游戏）：
 
 | 评分 | 游戏名 | 价格 | 命中信号 | Steam 链接 |
 | :---: | :--- | :---: | :--- | :--- |
 | `68` | Modulus: Factory Automation | \$17.49 | search:automation factory, fit:factory, fit:automat | [Store](https://store.steampowered.com/app/2779120/) |
 | `54` | Color Factory: Automation Meets Canvas | \$2.99 | search:automation factory, fit:factory, fit:automat | [Store](https://store.steampowered.com/app/3454660/) |
 | `54` | Text Factory: Automation | \$2.09 | search:automation factory, fit:factory, fit:automat | [Store](https://store.steampowered.com/app/4827670/) |
-| `50` | La Revolution Simulator | \$8.10 | new_releases, fit:sim, indie_paid_band | [Store](https://store.steampowered.com/app/5664800/) |
-| `38` | Amanita | \$5.99 | new_releases, indie_paid_band | [Store](https://store.steampowered.com/app/3880050/) |
+| `53` | Żyrardów Tycoon | \$9.99 | new_releases, fit:tycoon, indie_paid_band | [Store](https://store.steampowered.com/app/5533300/) |
+| `38` | Art of Beauty | \$13.49 | new_releases, indie_paid_band | [Store](https://store.steampowered.com/app/5631240/) |
 
 ## 5. 老板每周 5 分钟复盘动作
 1. 打开 **Cloudflare Web Analytics**，看哪几个计算器页访问最多、跳出率最低。
