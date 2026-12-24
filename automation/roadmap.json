@@ -104,7 +104,7 @@
       "kind": "guide",
       "slug": "v-rising-dedicated-server-offline-hunts",
       "title": "How Much RAM Does a V Rising Co-op Server Need for 24/7 Servant Hunts? (Steam)",
-      "status": "queued"
+      "status": "shipped"
     },
     {
       "id": "lm-16",
@@ -125,6 +125,13 @@
       "kind": "guide",
       "slug": "palworld-jormuntide-ignis-cake-baking-speed",
       "title": "Palworld Cake Baking Speed: Lv4 vs Lv5 Kindling & Artisan Time Savings (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-19",
+      "kind": "guide",
+      "slug": "palworld-16gb-vs-24gb-server-memory-leak-guide",
+      "title": "Palworld Dedicated Server 16 GB vs 24 GB RAM: Avoiding UE5 Co-op Crashes (Steam)",
       "status": "queued"
     }
   ]

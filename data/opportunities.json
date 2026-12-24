@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23 18:58:37",
+  "fetched_at": "2026-12-24 18:40:12",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
@@ -53,162 +53,161 @@
       "suggested_calc": "text-factory-automation-calc"
     },
     {
-      "appid": 2144220,
-      "name": "DUNGEON ARTIFACT",
-      "slug": "dungeon-artifact",
+      "appid": 5685340,
+      "name": "CVLS: Cosmic Vessel Launch Simulator",
+      "slug": "cvls-cosmic-vessel-launch-simulator",
       "score": 50,
-      "price_usd": 7.99,
-      "reasons": [
-        "new_releases",
-        "fit:dungeon",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/2144220/",
-      "suggested_calc": "dungeon-artifact-calc"
-    },
-    {
-      "appid": 5174850,
-      "name": "Relocate Motorhomes Simulator",
-      "slug": "relocate-motorhomes-simulator",
-      "score": 50,
-      "price_usd": 19.99,
+      "price_usd": 16.99,
       "reasons": [
         "new_releases",
         "fit:sim",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/5174850/",
-      "suggested_calc": "relocate-motorhomes-simulator-calc"
+      "steam_url": "https://store.steampowered.com/app/5685340/",
+      "suggested_calc": "cvls-cosmic-vessel-launch-simulator-calc"
     },
     {
-      "appid": 5719970,
-      "name": "Dig Addict",
-      "slug": "dig-addict",
-      "score": 38,
-      "price_usd": 5.39,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5719970/",
-      "suggested_calc": "dig-addict-calc"
-    },
-    {
-      "appid": 5300330,
-      "name": "Drift Riot",
-      "slug": "drift-riot",
-      "score": 38,
-      "price_usd": 10.04,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5300330/",
-      "suggested_calc": "drift-riot-calc"
-    },
-    {
-      "appid": 5626680,
-      "name": "Go to Bed!",
-      "slug": "go-to-bed",
-      "score": 38,
-      "price_usd": 5.94,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5626680/",
-      "suggested_calc": "go-to-bed-calc"
-    },
-    {
-      "appid": 5393250,
-      "name": "Keep It Tidy! Tiny Helpers",
-      "slug": "keep-it-tidy-tiny-helpers",
-      "score": 38,
-      "price_usd": 6.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5393250/",
-      "suggested_calc": "keep-it-tidy-tiny-helpers-calc"
-    },
-    {
-      "appid": 3888480,
-      "name": "Little Re-collector",
-      "slug": "little-re-collector",
-      "score": 38,
-      "price_usd": 12.74,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/3888480/",
-      "suggested_calc": "little-re-collector-calc"
-    },
-    {
-      "appid": 1828470,
-      "name": "Lost In Socks",
-      "slug": "lost-in-socks",
-      "score": 38,
-      "price_usd": 5.94,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/1828470/",
-      "suggested_calc": "lost-in-socks-calc"
-    },
-    {
-      "appid": 5565910,
-      "name": "Mini Shipping",
-      "slug": "mini-shipping",
-      "score": 38,
-      "price_usd": 5.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5565910/",
-      "suggested_calc": "mini-shipping-calc"
-    },
-    {
-      "appid": 5026310,
-      "name": "OVERSWARM",
-      "slug": "overswarm",
-      "score": 38,
-      "price_usd": 8.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5026310/",
-      "suggested_calc": "overswarm-calc"
-    },
-    {
-      "appid": 5463680,
-      "name": "Path of Cultivation",
-      "slug": "path-of-cultivation",
-      "score": 38,
-      "price_usd": 9.59,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5463680/",
-      "suggested_calc": "path-of-cultivation-calc"
-    },
-    {
-      "appid": 4920650,
-      "name": "ROOM by ROOM",
-      "slug": "room-by-room",
+      "appid": 5795450,
+      "name": "Adaptors",
+      "slug": "adaptors",
       "score": 38,
       "price_usd": 9.99,
       "reasons": [
         "new_releases",
         "indie_paid_band"
       ],
-      "steam_url": "https://store.steampowered.com/app/4920650/",
-      "suggested_calc": "room-by-room-calc"
+      "steam_url": "https://store.steampowered.com/app/5795450/",
+      "suggested_calc": "adaptors-calc"
+    },
+    {
+      "appid": 5717110,
+      "name": "DELO №17",
+      "slug": "delo-17",
+      "score": 38,
+      "price_usd": 6.79,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5717110/",
+      "suggested_calc": "delo-17-calc"
+    },
+    {
+      "appid": 5702350,
+      "name": "Enigma 谜",
+      "slug": "enigma",
+      "score": 38,
+      "price_usd": 9.77,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5702350/",
+      "suggested_calc": "enigma-calc"
+    },
+    {
+      "appid": 5380250,
+      "name": "Milk Frog, Love Me Again",
+      "slug": "milk-frog-love-me-again",
+      "score": 38,
+      "price_usd": 8.24,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5380250/",
+      "suggested_calc": "milk-frog-love-me-again-calc"
+    },
+    {
+      "appid": 3354280,
+      "name": "MonGirl Conquest",
+      "slug": "mongirl-conquest",
+      "score": 38,
+      "price_usd": 14.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/3354280/",
+      "suggested_calc": "mongirl-conquest-calc"
+    },
+    {
+      "appid": 3382070,
+      "name": "Queen of treasure isle",
+      "slug": "queen-of-treasure-isle",
+      "score": 38,
+      "price_usd": 9.0,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/3382070/",
+      "suggested_calc": "queen-of-treasure-isle-calc"
+    },
+    {
+      "appid": 4942440,
+      "name": "RAIDEN FIGHTERS JET REMIX",
+      "slug": "raiden-fighters-jet-remix",
+      "score": 38,
+      "price_usd": 10.39,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4942440/",
+      "suggested_calc": "raiden-fighters-jet-remix-calc"
+    },
+    {
+      "appid": 4942420,
+      "name": "RAIDEN FIGHTERS REMIX",
+      "slug": "raiden-fighters-remix",
+      "score": 38,
+      "price_usd": 10.39,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4942420/",
+      "suggested_calc": "raiden-fighters-remix-calc"
+    },
+    {
+      "appid": 4942400,
+      "name": "RAIDEN FIGHTERS REMIX COLLECTION",
+      "slug": "raiden-fighters-remix-collection",
+      "score": 38,
+      "price_usd": 27.99,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/4942400/",
+      "suggested_calc": "raiden-fighters-remix-collection-calc"
+    },
+    {
+      "appid": 5672650,
+      "name": "Summit's Wrong",
+      "slug": "summit-s-wrong",
+      "score": 38,
+      "price_usd": 5.19,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5672650/",
+      "suggested_calc": "summit-s-wrong-calc"
+    },
+    {
+      "appid": 5681530,
+      "name": "Title 18",
+      "slug": "title-18",
+      "score": 38,
+      "price_usd": 12.18,
+      "reasons": [
+        "new_releases",
+        "indie_paid_band"
+      ],
+      "steam_url": "https://store.steampowered.com/app/5681530/",
+      "suggested_calc": "title-18-calc"
     }
   ]
 }

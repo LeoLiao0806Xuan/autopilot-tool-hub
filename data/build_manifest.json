@@ -1,17 +1,17 @@
 {
-  "built_at": "2026-12-23 18:59:10",
+  "built_at": "2026-12-24 18:41:35",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 14,
-  "guide_count": 17,
-  "total_urls": 55,
-  "indexable_urls": 53,
+  "guide_count": 18,
+  "total_urls": 56,
+  "indexable_urls": 54,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-24",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "0b66c625e9b13060",
+      "content_hash": "bf13b9b54f5022b3",
       "indexable": true
     },
     {
@@ -72,10 +72,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/v-rising-servant-calc/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-24",
       "priority": "0.95",
       "title": "V Rising Servant Expertise & Hunt Calculator",
-      "content_hash": "6b30d28f4cd2d849",
+      "content_hash": "b6302757b57144c2",
       "indexable": true
     },
     {
@@ -216,10 +216,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/v-rising/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-24",
       "priority": "0.8",
       "title": "V Rising Hub",
-      "content_hash": "3e51db3889003aca",
+      "content_hash": "5d68ff7d0fce37ff",
       "indexable": true
     },
     {
@@ -407,6 +407,14 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/v-rising-dedicated-server-offline-hunts/",
+      "lastmod": "2026-12-25",
+      "priority": "0.8",
+      "title": "V Rising Server RAM Guide: Hardware Sizing for 24/7 Dedicated Servant Hunts",
+      "content_hash": "312a5cce151da205",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/about/",
       "lastmod": "2026-12-20",
       "priority": "0.5",
@@ -424,10 +432,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-24",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "db77a19d3904fefb",
+      "content_hash": "be27329965008ae9",
       "indexable": true
     },
     {

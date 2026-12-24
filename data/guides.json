@@ -481,5 +481,44 @@
         "a": "One Carbon Battery (350) holds more charge than two Industrial Batteries (2 × 150 = 300) and matches two Industrial plus one Makeshift Battery (300 + 50 = 350), saving two daisy-chain slots."
       }
     ]
+  },
+  {
+    "slug": "v-rising-dedicated-server-offline-hunts",
+    "title": "V Rising Server RAM Guide: Hardware Sizing for 24/7 Dedicated Servant Hunts",
+    "description": "Calculate exact V Rising dedicated server RAM requirements to keep servant hunts ticking 24/7 offline, complete with formula applications for Gear Level and Servant Expertise.",
+    "game_slug": "v-rising",
+    "published_at": "2026-12-25",
+    "sections": [
+      {
+        "heading": "Determining Dedicated Server RAM Requirements",
+        "body": "Running a 24/7 V Rising dedicated server requires sufficient memory to handle continuous background game state processing, world ticking, and persistent servant missions while offline. Allocating 8 to 12 GB of RAM provides the necessary overhead to prevent memory leaks, hitching, and database save corruption during extended uptime cycles."
+      },
+      {
+        "heading": "Offline Progress Mechanics and Tick Processing",
+        "body": "On a dedicated server, time continues to run when all clan members log off. Long-duration 16-hour and 24-hour servant hunts tick down continuously in real-time. If the server lacks adequate RAM and encounters out-of-memory crashes, background simulation pauses, halting mission timers and delaying valuable material returns from regional zones."
+      },
+      {
+        "heading": "Servant Hunt Power Calculation Formula",
+        "body": "Mission success and loot yields depend directly on verified LootMath formulas: EffectivePower equals GearLevel multiplied by 10, plus TraitBonus, multiplied by 1 plus Expertise percentage, multiplied by SquadFactor, plus DurationBonus. High RAM ensures these persistent calculations run smoothly without interrupting the background game loop or mission state saves."
+      },
+      {
+        "heading": "Optimizing Blood Quality and Expertise Scaling",
+        "body": "Prioritize capturing 90 to 100 percent Blood Quality servants because higher quality rolls substantially higher Servant Expertise percentages. This expertise multiplier scales your EffectivePower upward, improving success odds and loot yields across high-tier regions. Keeping your server online 24/7 with 8 to 12 GB RAM ensures these high-value missions complete without interruption."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do servant hunts progress while offline on a dedicated server?",
+        "a": "Yes. On a 24/7 dedicated server, 16h and 24h hunts tick down continuously even when no clan members are online."
+      },
+      {
+        "q": "Why prioritize 90-100% Blood Quality servants?",
+        "a": "Higher blood quality rolls much higher Servant Expertise percent, boosting both Hunt Power and mission loot yield."
+      },
+      {
+        "q": "How much RAM should I allocate for a 24/7 V Rising server?",
+        "a": "An allocation of 8 to 12 GB of RAM lets your castle servant hunts tick down continuously 24/7 while your clan is offline."
+      }
+    ]
   }
 ]
