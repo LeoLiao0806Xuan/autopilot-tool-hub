@@ -520,5 +520,36 @@
         "a": "An allocation of 8 to 12 GB of RAM lets your castle servant hunts tick down continuously 24/7 while your clan is offline."
       }
     ]
+  },
+  {
+    "slug": "satisfactory-calculator-formula-guide",
+    "title": "Satisfactory Math & Sizing Guide: Exact Formulas & Breakpoints",
+    "description": "Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Satisfactory on Steam.",
+    "game_slug": "satisfactory",
+    "published_at": "2026-12-25",
+    "sections": [
+      {
+        "heading": "Core Scaling Formula for Satisfactory",
+        "body": "Satisfactory is a first-person open-world factory building game with a dash of exploration and combat. Play alone or with friends, explore an alien planet, create multi-story factories, and enter conveyor belt heaven! Use the formula PeakGB = (6.6 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers. to benchmark upgrades or co-op capacity before committing resources."
+      },
+      {
+        "heading": "Avoiding Common Mid-Game Bottlenecks",
+        "body": "Most Satisfactory progression slowdowns happen when bases or builds scale past initial headroom. Test 4-player vs 8-player loads or additive vs multiplicative breakpoints in the companion calculator above and share the pre-filled URL with teammates."
+      },
+      {
+        "heading": "Keeping Numbers Synced With Official Steam Patches",
+        "body": "LootMath monitors official Steam announcements for Satisfactory (AppID 526870) so major balance or performance updates trigger fresh scenario breakdowns automatically."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much RAM does a 4-player Satisfactory co-op server need?",
+        "a": "With a 6.6 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Satisfactory world typically fits comfortably in an 8–12 GB plan."
+      },
+      {
+        "q": "Why add 10–18% RAM headroom for Satisfactory multiplayer?",
+        "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+      }
+    ]
   }
 ]

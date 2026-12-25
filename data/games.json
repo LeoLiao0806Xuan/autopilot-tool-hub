@@ -1,6 +1,8 @@
 [
   {
     "slug": "palworld",
+    "appid": 1623730,
+    "hosting_eligible": true,
     "name": "Palworld",
     "platform": "Steam",
     "genre": "Survival / Creature Breeding",
@@ -13,6 +15,8 @@
   },
   {
     "slug": "valheim",
+    "appid": 892970,
+    "hosting_eligible": true,
     "name": "Valheim",
     "platform": "Steam",
     "genre": "Survival / Crafting RPG",
@@ -25,6 +29,8 @@
   },
   {
     "slug": "enshrouded",
+    "appid": 1203620,
+    "hosting_eligible": true,
     "name": "Enshrouded",
     "platform": "Steam",
     "genre": "Action RPG / Voxel Survival",
@@ -37,6 +43,8 @@
   },
   {
     "slug": "abiotic-factor",
+    "appid": 427410,
+    "hosting_eligible": true,
     "name": "Abiotic Factor",
     "platform": "Steam",
     "genre": "Co-op Sci-Fi Survival",
@@ -49,6 +57,8 @@
   },
   {
     "slug": "soulmask",
+    "appid": 2646460,
+    "hosting_eligible": true,
     "name": "Soulmask",
     "platform": "Steam",
     "genre": "Tribe Management / Survival",
@@ -61,6 +71,8 @@
   },
   {
     "slug": "core-keeper",
+    "appid": 1621690,
+    "hosting_eligible": true,
     "name": "Core Keeper",
     "platform": "Steam",
     "genre": "Co-op Underground Sandbox",
@@ -73,6 +85,8 @@
   },
   {
     "slug": "v-rising",
+    "appid": 1604030,
+    "hosting_eligible": true,
     "name": "V Rising",
     "platform": "Steam",
     "genre": "Vampire Survival / Castle RPG",
@@ -85,6 +99,8 @@
   },
   {
     "slug": "risk-of-rain-2",
+    "appid": 632360,
+    "hosting_eligible": false,
     "name": "Risk of Rain 2",
     "platform": "Steam",
     "genre": "Co-op Roguelike Shooter",
@@ -154,5 +170,20 @@
     "guide_slug": "sols-rng-luck-and-afk-odds",
     "badge": "Evergreen",
     "summary": "Convert '1 in X' aura odds with your Luck Multiplier and biome bonus into 50%/90% confidence AFK hours."
+  },
+  {
+    "slug": "satisfactory",
+    "appid": 526870,
+    "hosting_eligible": true,
+    "added_at": "2026-12-25",
+    "name": "Satisfactory",
+    "platform": "Steam",
+    "genre": "Adventure / Indie",
+    "calc_slug": "satisfactory-server-ram",
+    "calc_title": "Satisfactory Co-op Dedicated Server RAM & Spec Calculator",
+    "codes_slug": "",
+    "guide_slug": "satisfactory-calculator-formula-guide",
+    "badge": "Steam · 18,009 CCU",
+    "summary": "Calculate exact Satisfactory co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs."
   }
 ]

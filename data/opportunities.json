@@ -1,213 +1,110 @@
 {
-  "fetched_at": "2026-12-24 18:40:12",
+  "fetched_at": "2026-12-25 22:48:30",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
     "steam_search:multiplayer survival",
-    "steam_search:automation factory"
+    "steam_search:automation factory",
+    "steam_live_ccu",
+    "steam_appreviews"
   ],
   "errors": [],
-  "total_scanned": 55,
+  "total_scanned": 65,
+  "weekday_breakout_detected": false,
   "candidates": [
     {
-      "appid": 2779120,
-      "name": "Modulus: Factory Automation",
-      "slug": "modulus-factory-automation",
-      "score": 68,
-      "price_usd": 17.49,
+      "appid": 526870,
+      "name": "Satisfactory",
+      "slug": "satisfactory",
+      "score": 97,
+      "ccu": 18009,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 39.99,
       "reasons": [
-        "search:automation factory",
+        "ccu:18009",
+        "pool_b:verified_coop_hit",
         "fit:factory",
-        "fit:automat",
-        "indie_paid_band"
+        "paid_indie"
       ],
-      "steam_url": "https://store.steampowered.com/app/2779120/",
-      "suggested_calc": "modulus-factory-automation-calc"
+      "steam_url": "https://store.steampowered.com/app/526870/",
+      "suggested_calc": "satisfactory-calc"
     },
     {
-      "appid": 3454660,
-      "name": "Color Factory: Automation Meets Canvas",
-      "slug": "color-factory-automation-meets-canvas",
-      "score": 54,
-      "price_usd": 2.99,
+      "appid": 108600,
+      "name": "Project Zomboid",
+      "slug": "project-zomboid",
+      "score": 93,
+      "ccu": 47561,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 19.99,
       "reasons": [
-        "search:automation factory",
-        "fit:factory",
-        "fit:automat"
+        "ccu:47561",
+        "pool_b:verified_coop_hit",
+        "fit:zomboid",
+        "paid_indie"
       ],
-      "steam_url": "https://store.steampowered.com/app/3454660/",
-      "suggested_calc": "color-factory-automation-meets-canvas-calc"
+      "steam_url": "https://store.steampowered.com/app/108600/",
+      "suggested_calc": "project-zomboid-calc"
     },
     {
-      "appid": 4827670,
-      "name": "Text Factory: Automation",
-      "slug": "text-factory-automation",
-      "score": 54,
-      "price_usd": 2.09,
+      "appid": 1326470,
+      "name": "Sons Of The Forest",
+      "slug": "sons-of-the-forest",
+      "score": 91,
+      "ccu": 29775,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 29.99,
       "reasons": [
-        "search:automation factory",
-        "fit:factory",
-        "fit:automat"
+        "ccu:29775",
+        "pool_b:verified_coop_hit",
+        "fit:forest",
+        "paid_indie"
       ],
-      "steam_url": "https://store.steampowered.com/app/4827670/",
-      "suggested_calc": "text-factory-automation-calc"
+      "steam_url": "https://store.steampowered.com/app/1326470/",
+      "suggested_calc": "sons-of-the-forest-calc"
     },
     {
-      "appid": 5685340,
-      "name": "CVLS: Cosmic Vessel Launch Simulator",
-      "slug": "cvls-cosmic-vessel-launch-simulator",
-      "score": 50,
-      "price_usd": 16.99,
+      "appid": 251570,
+      "name": "7 Days to Die",
+      "slug": "7-days-to-die",
+      "score": 79,
+      "ccu": 26759,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 44.99,
       "reasons": [
-        "new_releases",
-        "fit:sim",
-        "indie_paid_band"
+        "ccu:26759",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
       ],
-      "steam_url": "https://store.steampowered.com/app/5685340/",
-      "suggested_calc": "cvls-cosmic-vessel-launch-simulator-calc"
+      "steam_url": "https://store.steampowered.com/app/251570/",
+      "suggested_calc": "7-days-to-die-calc"
     },
     {
-      "appid": 5795450,
-      "name": "Adaptors",
-      "slug": "adaptors",
-      "score": 38,
-      "price_usd": 9.99,
+      "appid": 1129580,
+      "name": "Medieval Dynasty",
+      "slug": "medieval-dynasty",
+      "score": 78,
+      "ccu": 2567,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 34.99,
       "reasons": [
-        "new_releases",
-        "indie_paid_band"
+        "ccu:2567",
+        "pool_b:verified_coop_hit",
+        "fit:dynasty",
+        "paid_indie"
       ],
-      "steam_url": "https://store.steampowered.com/app/5795450/",
-      "suggested_calc": "adaptors-calc"
-    },
-    {
-      "appid": 5717110,
-      "name": "DELO №17",
-      "slug": "delo-17",
-      "score": 38,
-      "price_usd": 6.79,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5717110/",
-      "suggested_calc": "delo-17-calc"
-    },
-    {
-      "appid": 5702350,
-      "name": "Enigma 谜",
-      "slug": "enigma",
-      "score": 38,
-      "price_usd": 9.77,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5702350/",
-      "suggested_calc": "enigma-calc"
-    },
-    {
-      "appid": 5380250,
-      "name": "Milk Frog, Love Me Again",
-      "slug": "milk-frog-love-me-again",
-      "score": 38,
-      "price_usd": 8.24,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5380250/",
-      "suggested_calc": "milk-frog-love-me-again-calc"
-    },
-    {
-      "appid": 3354280,
-      "name": "MonGirl Conquest",
-      "slug": "mongirl-conquest",
-      "score": 38,
-      "price_usd": 14.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/3354280/",
-      "suggested_calc": "mongirl-conquest-calc"
-    },
-    {
-      "appid": 3382070,
-      "name": "Queen of treasure isle",
-      "slug": "queen-of-treasure-isle",
-      "score": 38,
-      "price_usd": 9.0,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/3382070/",
-      "suggested_calc": "queen-of-treasure-isle-calc"
-    },
-    {
-      "appid": 4942440,
-      "name": "RAIDEN FIGHTERS JET REMIX",
-      "slug": "raiden-fighters-jet-remix",
-      "score": 38,
-      "price_usd": 10.39,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4942440/",
-      "suggested_calc": "raiden-fighters-jet-remix-calc"
-    },
-    {
-      "appid": 4942420,
-      "name": "RAIDEN FIGHTERS REMIX",
-      "slug": "raiden-fighters-remix",
-      "score": 38,
-      "price_usd": 10.39,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4942420/",
-      "suggested_calc": "raiden-fighters-remix-calc"
-    },
-    {
-      "appid": 4942400,
-      "name": "RAIDEN FIGHTERS REMIX COLLECTION",
-      "slug": "raiden-fighters-remix-collection",
-      "score": 38,
-      "price_usd": 27.99,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/4942400/",
-      "suggested_calc": "raiden-fighters-remix-collection-calc"
-    },
-    {
-      "appid": 5672650,
-      "name": "Summit's Wrong",
-      "slug": "summit-s-wrong",
-      "score": 38,
-      "price_usd": 5.19,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5672650/",
-      "suggested_calc": "summit-s-wrong-calc"
-    },
-    {
-      "appid": 5681530,
-      "name": "Title 18",
-      "slug": "title-18",
-      "score": 38,
-      "price_usd": 12.18,
-      "reasons": [
-        "new_releases",
-        "indie_paid_band"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5681530/",
-      "suggested_calc": "title-18-calc"
+      "steam_url": "https://store.steampowered.com/app/1129580/",
+      "suggested_calc": "medieval-dynasty-calc"
     }
   ]
 }

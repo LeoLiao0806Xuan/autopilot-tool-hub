@@ -8,8 +8,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
+import sys
 import threading
 import xml.etree.ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from calc_templates import validate_template_spec
 
 HUB_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = HUB_DIR / "docs"
@@ -176,9 +180,18 @@ def check_playwright() -> None:
             pg2.click("#lmDiscordBtn")
             pg2.wait_for_timeout(60)
             assert "Discord Summary Copied!" in pg2.inner_text("#lmDiscordBtn"), "Discord summary button failed"
+            pg2.click("#lmEmbedBtn")
+            pg2.wait_for_timeout(60)
+            assert "Embed Code Copied!" in pg2.inner_text("#lmEmbedBtn"), "Embed widget button failed"
             assert "NaN" not in pg2.inner_text("body")
             assert not errs and not errs2, f"Share round-trip errors: {errs} {errs2}"
             pg2.close()
+
+            pg_emb, errs_emb = visit("/calc/abiotic-power/index.html?embed=1")
+            assert not pg_emb.locator(".topbar").is_visible(), "Embed mode should hide .topbar"
+            assert "Powered by LootMath" in pg_emb.inner_text("body"), "Embed mode missing attribution link"
+            assert not errs_emb, f"Embed mode errors: {errs_emb}"
+            pg_emb.close()
 
             extra_paths = (
                 "/steam/index.html",
@@ -248,6 +261,28 @@ def check_coppa_and_privacy() -> None:
     print(f"[PASS] COPPA & privacy audit passed across {len(roblox_paths)} Roblox pages (0 GA4, 0 affiliate, privacy synced)")
 
 
+def check_v6_templates_and_dataset() -> None:
+    tpl_path = HUB_DIR / "data" / "template_calcs.json"
+    if tpl_path.exists():
+        tpls = json.loads(tpl_path.read_text(encoding="utf-8"))
+        for spec in tpls:
+            validate_template_spec(spec)
+    ds_path = DOCS_DIR / "datasets" / "lootmath-formulas.json"
+    assert ds_path.exists(), "Missing docs/datasets/lootmath-formulas.json"
+    ds = json.loads(ds_path.read_text(encoding="utf-8"))
+    assert ds.get("calculator_count", 0) >= 14 and len(ds.get("calculators", [])) == ds["calculator_count"]
+
+    # Ensure non-hosting single-player / P2P games never show "Running a multiplayer world in"
+    games = json.loads(GAMES_PATH.read_text(encoding="utf-8"))
+    for g in games:
+        if g.get("platform") == "Steam" and g.get("hosting_eligible") is False:
+            hub_txt = (DOCS_DIR / "games" / g["slug"] / "index.html").read_text(encoding="utf-8")
+            calc_txt = (DOCS_DIR / "calc" / g["calc_slug"] / "index.html").read_text(encoding="utf-8")
+            assert "Running a multiplayer world in" not in hub_txt, f"Misleading server hosting copy on {g['slug']} hub"
+            assert "Running a multiplayer world in" not in calc_txt, f"Misleading server hosting copy on {g['calc_slug']}"
+    print(f"[PASS] Open formula dataset ({ds['calculator_count']} calcs), template specs & hosting-eligibility routing valid")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fast", action="store_true")
@@ -258,6 +293,7 @@ def main() -> None:
     check_duplicate_titles()
     check_codes_integrity()
     check_coppa_and_privacy()
+    check_v6_templates_and_dataset()
     if not args.fast:
         check_playwright()
 

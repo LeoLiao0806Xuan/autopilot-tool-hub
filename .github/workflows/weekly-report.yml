@@ -1,4 +1,4 @@
-name: LootMath Weekly Owner Report (Email via Issue)
+name: LootMath Weekly Owner Report & Open Dataset Release
 
 on:
   schedule:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
@@ -24,32 +24,53 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate latest weekly dashboard
-        run: python scripts/review_dashboard.py
+      - name: Generate latest weekly dashboard & open formula dataset
+        run: |
+          python scripts/build_site.py
+          python scripts/review_dashboard.py
 
-      - name: Publish weekly report as GitHub Issue (idempotent once per Monday)
+      - name: Publish weekly report as GitHub Issue & sync Open Formula Dataset Release
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require("fs");
             const dateStr = new Date().toISOString().slice(0, 10);
             const title = `[Weekly Report] LootMath 每周复盘看板 (${dateStr})`;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
             if (context.eventName === "schedule") {
               const existing = await github.rest.issues.listForRepo({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                state: "all",
-                per_page: 15,
+                owner, repo, state: "all", per_page: 15,
               });
               if (existing.data.some(iss => iss.title === title)) {
                 console.log("Weekly report already sent today — skipping backup window.");
                 return;
               }
             }
+
             const report = fs.readFileSync("reports/weekly_review.md", "utf8");
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title,
-              body: report,
+            await github.rest.issues.create({ owner, repo, title, body: report });
+
+            // Also publish/refresh public GitHub Release asset for open formula dataset backlinks & AI citations
+            const tag = `dataset-${dateStr.slice(0, 7)}`;
+            let rel;
+            try {
+              rel = (await github.rest.repos.getReleaseByTag({ owner, repo, tag })).data;
+            } catch (_) {
+              rel = (await github.rest.repos.createRelease({
+                owner, repo, tag_name: tag,
+                name: `LootMath Open Game Formula Dataset (${dateStr.slice(0, 7)})`,
+                body: "CC-BY-4.0 structured JSON dataset of verified Steam & Roblox game math formulas and calculators from https://leoliao0806xuan.github.io/autopilot-tool-hub/",
+              })).data;
+            }
+            for (const a of (rel.assets || [])) {
+              if (a.name === "lootmath-formulas.json") {
+                await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: a.id });
+              }
+            }
+            await github.rest.repos.uploadReleaseAsset({
+              owner, repo, release_id: rel.id,
+              name: "lootmath-formulas.json",
+              data: fs.readFileSync("docs/datasets/lootmath-formulas.json", "utf8"),
             });

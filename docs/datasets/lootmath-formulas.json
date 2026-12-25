@@ -1,0 +1,294 @@
+{
+  "site": "LootMath",
+  "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
+  "generated_at": "2026-12-25 22:49:38",
+  "license": "CC-BY-4.0 (Attribution to LootMath URL required)",
+  "calculator_count": 15,
+  "calculators": [
+    {
+      "slug": "palworld-breeding",
+      "title": "Palworld Cake & 4-Passive Breeding Calculator",
+      "platform": "Steam",
+      "game_slug": "palworld",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/?embed=1",
+      "formula": "Cake = 5 Flour (15 Wheat) + 8 Red Berries + 7 Milk + 8 Eggs + 2 Honey per egg. Clean zero-noise parents (4+0, 3+1, or 2+2) yield roughly ~10% chance per egg of passing all 4 exact traits.",
+      "faqs": [
+        {
+          "q": "How many Cakes should I prep for a perfect 4-passive Pal?",
+          "a": "With zero junk passives on the parents, budget ~22–25 Cakes for a 90% confidence chance."
+        },
+        {
+          "q": "Does egg temperature comfort really cut incubation time in half?",
+          "a": "Yes. Matching the egg's preferred biome temperature reaches +100% speed (2× faster)."
+        }
+      ]
+    },
+    {
+      "slug": "valheim-crafting",
+      "title": "Valheim Ore, Coal & Upgrade Calculator",
+      "platform": "Steam",
+      "game_slug": "valheim",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/?embed=1",
+      "formula": "TotalIngots = BaseCraft + (UpgradePerLevel × (TargetLv − 1)). Smelting requires exactly 2 Coal (2 Wood in Charcoal Kiln) per 1 Ore at ~30s per ingot per Smelter.",
+      "faqs": [
+        {
+          "q": "Why is the coal ratio always 2:1?",
+          "a": "A standard Valheim Smelter consumes 2 pieces of Coal for every 1 Ore smelted into a metal ingot."
+        },
+        {
+          "q": "How many Longship trips does a full Iron set take?",
+          "a": "A Longship carries 18 stacks of 30 ore (540 total), easily hauling multiple full gear sets at once."
+        }
+      ]
+    },
+    {
+      "slug": "enshrouded-build",
+      "title": "Enshrouded Skill Points, Food & Flame Altar Planner",
+      "platform": "Steam",
+      "game_slug": "enshrouded",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/?embed=1",
+      "formula": "SkillPoints = (Level − 1) × 2 + ShroudRootBonus. Each Constitution point adds +50 HP, Endurance +10 Stamina, and Intelligence +20 Mana while food buffs are active.",
+      "faqs": [
+        {
+          "q": "Can I reset my Enshrouded skill tree if I change builds?",
+          "a": "Yes. Interact with any Flame Altar and pay 10 Runes for a full skill-point respec."
+        },
+        {
+          "q": "Do two identical foods stack?",
+          "a": "No. Only three distinct food slots stack simultaneously."
+        }
+      ]
+    },
+    {
+      "slug": "abiotic-power",
+      "title": "Abiotic Factor Night Blackout Battery Calculator",
+      "platform": "Steam",
+      "game_slug": "abiotic-factor",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/?embed=1",
+      "formula": "NightlyNeed = Sum(ApplianceDrawPerHr) × BlackoutHours. StoredCapacity = (Makeshift × 50) + (Industrial × 150). Add ~15% reserve buffer for defense spikes.",
+      "faqs": [
+        {
+          "q": "How should I wire multiple batteries?",
+          "a": "Daisy-chain them in series: Wall Socket → Battery 1 → Battery 2 → Power Strip → Appliances."
+        },
+        {
+          "q": "How long does the facility night blackout last?",
+          "a": "Typically 9 in-game hours from 9:00 PM until 6:00 AM."
+        }
+      ]
+    },
+    {
+      "slug": "soulmask-tribe",
+      "title": "Soulmask Tribe Smelting & Charcoal Calculator",
+      "platform": "Steam",
+      "game_slug": "soulmask",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/?embed=1",
+      "formula": "SpeedMultiplier = 1 + (WorkerProficiency / 120) × 0.65. TotalMinutes = (Ingots × BaseSecPerIngot) / (FurnaceCount × SpeedMultiplier × 60).",
+      "faqs": [
+        {
+          "q": "Does a higher Kiln proficiency worker speed up furnaces?",
+          "a": "Yes. Specialists with high proficiency noticeably cut batch completion times and reduce bottlenecks."
+        },
+        {
+          "q": "Why include extra wood for charcoal?",
+          "a": "Estimating 2 Wood per Charcoal prevents your kiln worker from stalling mid-run."
+        }
+      ]
+    },
+    {
+      "slug": "server-ram-calc",
+      "title": "Steam Co-op Server RAM & Spec Calculator",
+      "platform": "Steam",
+      "game_slug": "server-ram-calc",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/?embed=1",
+      "formula": "PeakGB = (BaseWorldGB + Players × PerPlayerGB) × ModFactor × WorldAgeFactor. Recommended plan rounds up PeakGB × 1.10 to standard hosting tiers (4–64 GB).",
+      "faqs": [
+        {
+          "q": "How much RAM does an 8-player Palworld dedicated server need?",
+          "a": "An 8-player mid-game Palworld world peaks near 18–21 GB RAM; a 24 GB plan with daily auto-restarts prevents UE5 out-of-memory crashes."
+        },
+        {
+          "q": "Why does Valheim need much less RAM than Palworld or Enshrouded?",
+          "a": "Valheim runs a lightweight Unity dedicated server (~3 GB base + 0.25 GB/player), whereas UE5 and voxel worlds hold far more world state in RAM."
+        }
+      ]
+    },
+    {
+      "slug": "core-keeper-mining",
+      "title": "Core Keeper Mining Damage & Drill Calculator",
+      "platform": "Steam",
+      "game_slug": "core-keeper",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/core-keeper-mining/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/core-keeper-mining/?embed=1",
+      "formula": "HitsToBreak = ceil(WallHP / MiningDamage). DrillOrePerHr = Drills × 360 (1 ore / 10s). SmeltersNeeded = ceil(DrillOrePerHr / 300).",
+      "faqs": [
+        {
+          "q": "How many Drills can fit around one Core Keeper ore boulder?",
+          "a": "Up to 8 Drills fit around a standard 2×2 boulder, yielding 2,880 ore/hr and emptying ~1,800 ore in ~38 minutes."
+        },
+        {
+          "q": "How many Smelters keep up with 8 Drills?",
+          "a": "At ~300 bars/hr per Smelter, 10 Smelters keep pace with an 8-drill boulder without belt backups."
+        }
+      ]
+    },
+    {
+      "slug": "v-rising-servant-calc",
+      "title": "V Rising Servant Expertise & Hunt Calculator",
+      "platform": "Steam",
+      "game_slug": "v-rising",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/v-rising-servant-calc/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/v-rising-servant-calc/?embed=1",
+      "formula": "EffectivePower = (GearLevel × 10 + TraitBonus) × (1 + Expertise%) × SquadFactor + DurationBonus.",
+      "faqs": [
+        {
+          "q": "Do servant hunts progress while offline on a dedicated server?",
+          "a": "Yes. On a 24/7 dedicated server, 16h and 24h hunts tick down continuously even when no clan members are online."
+        },
+        {
+          "q": "Why prioritize 90–100% Blood Quality servants?",
+          "a": "Higher blood quality rolls much higher Servant Expertise %, boosting both Hunt Power and mission loot yield."
+        }
+      ]
+    },
+    {
+      "slug": "risk-of-rain-2-proc",
+      "title": "Risk of Rain 2 Proc & Tougher Times Calculator",
+      "platform": "Steam",
+      "game_slug": "risk-of-rain-2",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/risk-of-rain-2-proc/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/risk-of-rain-2-proc/?embed=1",
+      "formula": "BlockChance = 1 − 1 / (1 + 0.15 × n), EffectiveHP = 1 + 0.15 × n, EffectiveProc = min(100%, ItemChance × SkillProcCoeff).",
+      "faqs": [
+        {
+          "q": "What block chance does 10 Tougher Times give?",
+          "a": "Exactly 60.0% block chance (2.50× Effective HP) via the hyperbolic formula 1 − 1 / (1 + 1.5)."
+        },
+        {
+          "q": "How many Lens-Maker's Glasses reach 100% Crit?",
+          "a": "Survivors have 1% base crit, so 10 Glasses (or 9 Glasses + Predatory Instincts + Harvester's Scythe) hits 100%."
+        }
+      ]
+    },
+    {
+      "slug": "fisch-value",
+      "title": "Fisch Catch & Mutation Value Calculator",
+      "platform": "Roblox",
+      "game_slug": "fisch",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/?embed=1",
+      "formula": "SellValue = (BaseC$PerKg × WeightKg) × Shiny(1.85) × Sparkling(1.85) × MutationMultiplier. BreakEvenRolls = floor((FinalValue − BaseValue) / AppraiseFee).",
+      "faqs": [
+        {
+          "q": "Do Shiny and Sparkling stack together in Fisch?",
+          "a": "Yes. Together they give ~3.42× before multiplying by any single mutation."
+        },
+        {
+          "q": "Can one fish hold two primary mutations?",
+          "a": "No. Only one mutation applies alongside Shiny/Sparkling."
+        }
+      ]
+    },
+    {
+      "slug": "grow-a-garden",
+      "title": "Grow a Garden Mutation Stack Calculator",
+      "platform": "Roblox",
+      "game_slug": "grow-a-garden",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/?embed=1",
+      "formula": "FinalValue = BasePrice × (ActualWeight / BaseWeight)² × GrowthMult × (1 + Σ(EnvMult − 1)).",
+      "faqs": [
+        {
+          "q": "Why does crop weight matter so much?",
+          "a": "Weight enters as a squared ratio—doubling a fruit's weight quadruples its sell value before mutations."
+        },
+        {
+          "q": "Is Rainbow stronger than Gold?",
+          "a": "Yes. Rainbow is 50× compared to Gold's 20× growth multiplier."
+        }
+      ]
+    },
+    {
+      "slug": "blox-fruits-trade",
+      "title": "Blox Fruits Trade Value (W/F/L) & Stat Calculator",
+      "platform": "Roblox",
+      "game_slug": "blox-fruits",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/?embed=1",
+      "formula": "TradeDelta = Sum(TheirCommunityValue) − Sum(YourCommunityValue). In-game trade lock triggers when min(BeliA, BeliB) < 0.60 × max(BeliA, BeliB). TotalStatPoints = (Level − 1) × 3.",
+      "faqs": [
+        {
+          "q": "Why do community values differ from Beli shop prices?",
+          "a": "PvP and grinding demand (e.g., Buddha, Portal, Dragon) drives player trading value far above static NPC Beli prices."
+        },
+        {
+          "q": "How do I reset my stats for free?",
+          "a": "Use an active stat reset code (such as KITT_RESET) before reallocating."
+        }
+      ]
+    },
+    {
+      "slug": "anime-vanguards-traits",
+      "title": "Anime Vanguards Trait Reroll & Gem Budget Calculator",
+      "platform": "Roblox",
+      "game_slug": "anime-vanguards",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/anime-vanguards-traits/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/anime-vanguards-traits/?embed=1",
+      "formula": "P(≥1 hit in n rolls) = 1 − (1 − p)ⁿ. Confidence rolls: n = ceil(ln(1 − C) / ln(1 − p)), where C = 0.50, 0.90, or 0.99.",
+      "faqs": [
+        {
+          "q": "Why isn't 1,000 rolls guaranteed to hit a 0.1% Monarch?",
+          "a": "Independent Bernoulli trials give 1 − 0.999¹⁰⁰⁰ ≈ 63.2% success; ~36.8% of players need over 1,000 rolls."
+        },
+        {
+          "q": "How many rerolls for a 90% chance at Monarch?",
+          "a": "2,302 trait rerolls give a 90% probability of hitting Monarch at least once."
+        }
+      ]
+    },
+    {
+      "slug": "sols-rng-odds",
+      "title": "Sol's RNG Aura Luck, Biome & AFK Hours Calculator",
+      "platform": "Roblox",
+      "game_slug": "sols-rng",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sols-rng-odds/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sols-rng-odds/?embed=1",
+      "formula": "EffectiveProb = min(1, (Luck × BiomeBonus) / BaseDenominator). SessionChance = 1 − (1 − p)ʳᵒˡˡˢ where rolls = (Hours × 3600) / SecondsPerRoll.",
+      "faqs": [
+        {
+          "q": "How many rolls happen in an 8-hour AFK session?",
+          "a": "At 1.2 seconds per roll, 8 hours produces roughly 24,000 rolls."
+        },
+        {
+          "q": "Does matching the native biome stack with Luck?",
+          "a": "Yes. Native biome reductions substantially improve your effective denominator."
+        }
+      ]
+    },
+    {
+      "slug": "satisfactory-server-ram",
+      "title": "Satisfactory Co-op Dedicated Server RAM & Spec Calculator",
+      "platform": "Steam",
+      "game_slug": "satisfactory",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/satisfactory-server-ram/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/satisfactory-server-ram/?embed=1",
+      "formula": "PeakGB = (6.6 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers.",
+      "faqs": [
+        {
+          "q": "How much RAM does a 4-player Satisfactory co-op server need?",
+          "a": "With a 6.6 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Satisfactory world typically fits comfortably in an 8–12 GB plan."
+        },
+        {
+          "q": "Why add 10–18% RAM headroom for Satisfactory multiplayer?",
+          "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+        }
+      ]
+    }
+  ]
+}

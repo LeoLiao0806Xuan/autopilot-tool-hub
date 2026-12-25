@@ -1,129 +1,137 @@
 {
-  "built_at": "2026-12-24 18:41:35",
+  "built_at": "2026-12-25 22:49:38",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 14,
-  "guide_count": 18,
-  "total_urls": 56,
-  "indexable_urls": 54,
+  "tool_count": 15,
+  "guide_count": 19,
+  "total_urls": 59,
+  "indexable_urls": 57,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-25",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "bf13b9b54f5022b3",
+      "content_hash": "8b8105b75580c388",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "2eeb7c836f25b67f",
+      "content_hash": "d7ab6c1bf1ec61a7",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/valheim-crafting/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Valheim Ore, Coal & Upgrade Calculator",
-      "content_hash": "24474c4e453d0db6",
+      "content_hash": "6df241fedc3e2230",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Enshrouded Skill Points, Food & Flame Altar Planner",
-      "content_hash": "f88afdc82dfd6a56",
+      "content_hash": "7fff78846d5aba7c",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "698b37925fa3f9fb",
+      "content_hash": "7cfc6e444f4b1eac",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Soulmask Tribe Smelting & Charcoal Calculator",
-      "content_hash": "4b2d51ec5df1f73d",
+      "content_hash": "5fb45c7f14d0adcf",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/server-ram-calc/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Steam Co-op Server RAM & Spec Calculator",
-      "content_hash": "e37d7dd39003337d",
+      "content_hash": "a6263ec6e1a1e132",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/core-keeper-mining/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Core Keeper Mining Damage & Drill Calculator",
-      "content_hash": "291ae8933f9e1bf0",
+      "content_hash": "39447f02c7febcc9",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/v-rising-servant-calc/",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "V Rising Servant Expertise & Hunt Calculator",
-      "content_hash": "b6302757b57144c2",
+      "content_hash": "a0ef1198f1897937",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/risk-of-rain-2-proc/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Risk of Rain 2 Proc & Tougher Times Calculator",
-      "content_hash": "f06d65eda454ab67",
+      "content_hash": "892b2085d64a7a57",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/fisch-value/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Fisch Catch & Mutation Value Calculator",
-      "content_hash": "31b569582e21f2de",
+      "content_hash": "055630032b0ac4aa",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/grow-a-garden/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Grow a Garden Mutation Stack Calculator",
-      "content_hash": "7503a01143aed138",
+      "content_hash": "091b74a0355b8637",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/blox-fruits-trade/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Blox Fruits Trade Value (W/F/L) & Stat Calculator",
-      "content_hash": "3fb03da80082e203",
+      "content_hash": "84ae7911929071a8",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/anime-vanguards-traits/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Anime Vanguards Trait Reroll & Gem Budget Calculator",
-      "content_hash": "746cd5e47e569752",
+      "content_hash": "abaa2f20e394f8fb",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sols-rng-odds/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Sol's RNG Aura Luck, Biome & AFK Hours Calculator",
-      "content_hash": "ca40fa3b79a2fa73",
+      "content_hash": "61204fb07bae98bc",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/satisfactory-server-ram/",
+      "lastmod": "2026-12-25",
+      "priority": "0.95",
+      "title": "Satisfactory Co-op Dedicated Server RAM & Spec Calculator",
+      "content_hash": "bac5aafa9c63efaa",
       "indexable": true
     },
     {
@@ -224,10 +232,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/risk-of-rain-2/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.8",
       "title": "Risk of Rain 2 Hub",
-      "content_hash": "e4e5b39c3dc8c587",
+      "content_hash": "ce83441ba2ee5edb",
       "indexable": true
     },
     {
@@ -268,6 +276,14 @@
       "priority": "0.8",
       "title": "Sol's RNG Hub",
       "content_hash": "fe793469d21b334d",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/satisfactory/",
+      "lastmod": "2026-12-25",
+      "priority": "0.8",
+      "title": "Satisfactory Hub",
+      "content_hash": "ba7320a90cec5580",
       "indexable": true
     },
     {
@@ -376,10 +392,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/risk-of-rain-2-proc-tougher-times-math/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.8",
       "title": "Risk of Rain 2 Proc Coefficients & Tougher Times Hyperbolic Math",
-      "content_hash": "e9cda5efc0f0ced4",
+      "content_hash": "e5cd42f2c7c4199b",
       "indexable": true
     },
     {
@@ -415,6 +431,14 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/satisfactory-calculator-formula-guide/",
+      "lastmod": "2026-12-25",
+      "priority": "0.8",
+      "title": "Satisfactory Math & Sizing Guide: Exact Formulas & Breakpoints",
+      "content_hash": "5f7b8c1497c18895",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/about/",
       "lastmod": "2026-12-20",
       "priority": "0.5",
@@ -432,10 +456,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-25",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "be27329965008ae9",
+      "content_hash": "0598a7ca599f0177",
       "indexable": true
     },
     {
@@ -448,10 +472,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/formulas/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-25",
       "priority": "0.85",
       "title": "Game Math Formulas",
-      "content_hash": "321cb8e1f0d9de41",
+      "content_hash": "94043ce6164cf224",
       "indexable": true
     }
   ]

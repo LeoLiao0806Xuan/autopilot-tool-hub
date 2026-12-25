@@ -115,12 +115,13 @@
     </div>
   </section>
 </main>
-<div class="wrap" style="padding-top:0;">
+<div class="wrap" id="lmExtraWrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share Build with Your Co-op Squad</strong><div style="font-size:13px;color:var(--subtle);">Copy a formatted Discord/Reddit result summary or a direct URL with your exact inputs pre-filled.</div></div>
+    <div><strong>Share or Embed This Calculator</strong><div style="font-size:13px;color:var(--subtle);">Copy a Discord squad summary, a pre-filled build URL, or an embeddable widget for your wiki/blog.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-primary btn-sm" id="lmDiscordBtn" type="button">Copy Discord Summary</button>
       <button class="btn btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-sm" id="lmEmbedBtn" type="button">Embed &lt;iframe&gt;</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
     </div>
   </section>
@@ -128,7 +129,7 @@
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
     <p style="margin:0;color:var(--muted);font-size:14px;">SkillPoints = (Level − 1) × 2 + ShroudRootBonus. Each Constitution point adds +50 HP, Endurance +10 Stamina, and Intelligence +20 Mana while food buffs are active.</p>
-    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or download our <a href="../../datasets/lootmath-formulas.json">Open JSON Formula Dataset</a>.</div>
   </section>
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--brand);background:linear-gradient(135deg, rgba(245,158,11,0.08), var(--card));">
   <div>
@@ -248,9 +249,19 @@
 (function(){
   const btn = document.getElementById('lmShareBtn');
   const dsc = document.getElementById('lmDiscordBtn');
+  const emb = document.getElementById('lmEmbedBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
   const storeKey = 'lootmath_state_enshrouded-build';
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    ['.topbar', '.breadcrumb', '#lmExtraWrap', '.footer'].forEach(sel => {
+      const n = document.querySelector(sel); if (n) n.style.display = 'none';
+    });
+    const credit = document.createElement('div');
+    credit.style.cssText = 'text-align:right;font-size:12px;padding:4px 16px 12px;color:#94a3b8;';
+    credit.innerHTML = 'Powered by <a href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/" target="_blank" rel="noopener">LootMath — Enshrouded Skill Points, Food &amp; Flame Altar Planner ↗</a>';
+    document.body.appendChild(credit);
+  }
   function collectState(){
     const st = {};
     scope.querySelectorAll('input[id], select[id]').forEach(el => {
@@ -320,6 +331,18 @@
       const prev = dsc.textContent;
       dsc.textContent = 'Discord Summary Copied!';
       setTimeout(() => { dsc.textContent = prev; }, 1500);
+    } catch (_) {}
+  });
+  if (emb) emb.addEventListener('click', () => {
+    try {
+      const snippet = '<iframe src="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/?embed=1" width="100%" height="640" style="border:1px solid #253045;border-radius:12px;" loading="lazy"></iframe>\n<p style="font-size:12px;"><a href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/enshrouded-build/">Powered by LootMath — Enshrouded Skill Points, Food &amp; Flame Altar Planner</a></p>';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).catch(() => {});
+      }
+      window.lootTrack('copy_embed_widget', {calc: 'enshrouded-build'});
+      const prev = emb.textContent;
+      emb.textContent = 'Embed Code Copied!';
+      setTimeout(() => { emb.textContent = prev; }, 1500);
     } catch (_) {}
   });
   if (rst) rst.addEventListener('click', () => {

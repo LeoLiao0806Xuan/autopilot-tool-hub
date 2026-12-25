@@ -82,6 +82,14 @@
       "kind": "cloud_daily",
       "item": "radar+playwright+deploy",
       "status": "ok"
+    },
+    {
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 22:48:43+08:00",
+      "kind": "game_expand",
+      "item": "satisfactory (coop_server_load@steam_spec_calibrated_fallback)",
+      "status": "ok",
+      "note": "CCU=18009 hosting=True"
     }
   ]
 }

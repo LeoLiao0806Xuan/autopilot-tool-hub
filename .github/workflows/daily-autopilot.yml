@@ -1,4 +1,4 @@
-name: LootMath Cloud Autopilot (S1 Full QA + Auto Deploy + Alerts)
+name: LootMath Cloud Autopilot (v6 Game Expansion + Full QA + Alerts)
 
 on:
   schedule:
@@ -10,6 +10,10 @@ on:
     inputs:
       force:
         description: "Force run even if today's update already completed"
+        required: false
+        default: "false"
+      force_new_game:
+        description: "Force ship 1 new Steam game today even on a normal weekday"
         required: false
         default: "false"
 
@@ -27,7 +31,7 @@ concurrency:
 jobs:
   cloud-autopilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     outputs:
       should_deploy: ${{ steps.guard.outputs.should_run }}
     steps:
@@ -44,7 +48,8 @@ jobs:
         run: |
           DONE=$(python scripts/cloud_run_logger.py --already-done-today)
           FORCE="${{ inputs.force || 'false' }}"
-          if [ "$FORCE" != "true" ] && [ "$DONE" = "true" ]; then
+          FORCE_GAME="${{ inputs.force_new_game || 'false' }}"
+          if [ "$FORCE" != "true" ] && [ "$FORCE_GAME" != "true" ] && [ "$DONE" = "true" ]; then
             echo "Today's cloud_daily update already succeeded — skipping duplicate trigger."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
           else
@@ -55,27 +60,47 @@ jobs:
         if: steps.guard.outputs.should_run == 'true'
         run: python scripts/cloud_run_logger.py --check-breaker
 
-      - name: Install Playwright & Chromium for full browser QA
+      - name: Install Playwright, Chromium & Google Auth for v6 pipeline
         if: steps.guard.outputs.should_run == 'true'
         run: |
           python -m pip install --upgrade pip
-          pip install playwright
+          pip install playwright google-auth requests
           python -m playwright install chromium --with-deps
 
-      - name: Run Steam Blue-Ocean Radar & Replenish Scenario Queue
+      - name: Run v6 CCU-Verified Dual-Pool Radar & Official Patch Listener
         if: steps.guard.outputs.should_run == 'true'
         run: |
           python scripts/discover_opportunities.py
-          python scripts/replenish_roadmap.py
+          python scripts/patch_listener.py
 
-      - name: Run Zero-Cost Cloud AI Structured Worker (Gemini Free -> GitHub Models Failover)
+      - name: Run GSC + GA4 Closed-Loop Autopilot & 45d/90d Lifecycle Pass
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+        run: python scripts/analytics_autopilot.py
+
+      - name: Run Autonomous Steam Game Expander (Sat/Sun Dual Launch + 15k-CCU Breakouts)
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.force_new_game || 'false' }}" = "true" ]; then
+            python scripts/auto_game_expander.py --force-one
+          else
+            python scripts/auto_game_expander.py
+          fi
+
+      - name: Replenish 3-Cluster Scenario Queue & Run Daily AI Structured Worker
         if: steps.guard.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/cloud_ai_worker.py
+        run: |
+          python scripts/replenish_roadmap.py
+          python scripts/cloud_ai_worker.py
 
-      - name: Build static site & run FULL Playwright + Math Assertions QA
+      - name: Build static site & run FULL Playwright + Math + COPPA + Embed QA
         if: steps.guard.outputs.should_run == 'true'
         run: |
           python scripts/build_site.py
@@ -84,7 +109,7 @@ jobs:
       - name: Record cloud run & refresh review dashboard
         if: steps.guard.outputs.should_run == 'true'
         run: |
-          python scripts/cloud_run_logger.py --kind cloud_daily --item "radar+playwright+deploy" --status ok
+          python scripts/cloud_run_logger.py --kind cloud_daily --item "v6-radar+expand+patch+playwright" --status ok
           python scripts/review_dashboard.py
 
       - name: Commit & push verified updates
@@ -92,9 +117,9 @@ jobs:
         run: |
           git config user.name "LootMath Cloud Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/opportunities.json data/build_manifest.json data/run_log.json data/guides.json automation/roadmap.json reports/weekly_review.md docs/
+          git add data/ automation/roadmap.json site_src/assets/games/ reports/weekly_review.md docs/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(cloud): daily verified Steam scenario, QA & dashboard refresh"
+            git commit -m "chore(cloud-v6): verified game/scenario expansion, patch check & QA"
             git pull --rebase origin main || true
             git push
           else
@@ -114,8 +139,8 @@ jobs:
       - name: Persist failure record to data/run_log.json so 3-strike breaker accumulates
         if: failure()
         run: |
-          git checkout -- docs/ data/guides.json automation/roadmap.json || true
-          python scripts/cloud_run_logger.py --kind cloud_daily --item "cloud-autopilot" --status failed --note "Workflow run ${{ github.run_id }} failed quality gate or AI worker"
+          git checkout -- docs/ data/games.json data/guides.json data/template_calcs.json automation/roadmap.json || true
+          python scripts/cloud_run_logger.py --kind cloud_daily --item "cloud-autopilot-v6" --status failed --note "Workflow run ${{ github.run_id }} failed quality gate"
           git config user.name "LootMath Cloud Bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/run_log.json
@@ -135,12 +160,12 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `[Alert] LootMath Cloud Autopilot Failed (${dateStr})`,
+              title: `[Alert] LootMath Cloud Autopilot v6 Failed (${dateStr})`,
               body: [
-                "### LootMath 云端自动化告警",
+                "### LootMath v6 云端自动化告警",
                 `- **失败时间 (UTC)**: ${new Date().toISOString()}`,
                 `- **工作流日志**: ${runUrl}`,
-                "- **说明**: 未通过质量闸门的页面已被丢弃，仅失败计数已记入 `data/run_log.json`（连续 3 次失败自动熔断）。",
+                "- **说明**: 未通过质量闸门的数据已自动丢弃回滚，仅失败计数已记入 `data/run_log.json`（连续 3 次失败自动熔断）。",
               ].join("\n"),
             });
 

@@ -102,12 +102,13 @@
     </div>
   </section>
 </main>
-<div class="wrap" style="padding-top:0;">
+<div class="wrap" id="lmExtraWrap" style="padding-top:0;">
   <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;">
-    <div><strong>Share Build with Your Co-op Squad</strong><div style="font-size:13px;color:var(--subtle);">Copy a formatted Discord/Reddit result summary or a direct URL with your exact inputs pre-filled.</div></div>
+    <div><strong>Share or Embed This Calculator</strong><div style="font-size:13px;color:var(--subtle);">Copy a Discord squad summary, a pre-filled build URL, or an embeddable widget for your wiki/blog.</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-primary btn-sm" id="lmDiscordBtn" type="button">Copy Discord Summary</button>
       <button class="btn btn-sm" id="lmShareBtn" type="button">Copy Share Link</button>
+      <button class="btn btn-sm" id="lmEmbedBtn" type="button">Embed &lt;iframe&gt;</button>
       <button class="btn btn-sm" id="lmResetBtn" type="button">Reset</button>
     </div>
   </section>
@@ -115,19 +116,15 @@
   <section class="panel">
     <h2>Formula &amp; Methodology</h2>
     <p style="margin:0;color:var(--muted);font-size:14px;">BlockChance = 1 − 1 / (1 + 0.15 × n), EffectiveHP = 1 + 0.15 × n, EffectiveProc = min(100%, ItemChance × SkillProcCoeff).</p>
-    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or browse <a href="../../formulas/index.html">all formulas</a>. All math runs locally in your browser.</div>
+    <div style="margin-top:10px;font-size:12.5px;color:var(--subtle);">Spot a patch change? <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report a formula update</a>, read our <a href="../../about/index.html">Verification Policy</a>, or download our <a href="../../datasets/lootmath-formulas.json">Open JSON Formula Dataset</a>.</div>
   </section>
-  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--brand);background:linear-gradient(135deg, rgba(245,158,11,0.08), var(--card));">
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
   <div>
-    <span class="badge steam" style="margin-bottom:6px;">Dedicated Co-op Hosting</span>
-    <div><strong>Running a multiplayer world in Risk of Rain 2?</strong></div>
-    <div style="font-size:13.5px;color:var(--muted);margin-top:3px;">Host lag-free co-op survival &amp; modding sessions with dedicated hardware.</div>
-    <div style="font-size:12px;color:var(--subtle);margin-top:4px;">Affiliate partner link (Shockbyte) — supports LootMath at no extra cost to you.</div>
+    <span class="badge steam" style="margin-bottom:6px;">Co-op Server Tools</span>
+    <div><strong>Also running Palworld, Valheim, Enshrouded, or V Rising with friends?</strong></div>
+    <div style="font-size:13px;color:var(--muted);margin-top:3px;">Estimate exact dedicated server RAM (4–64 GB) and compare co-op hosting specs.</div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <a class="btn btn-sm" href="../../calc/server-ram-calc/index.html">Size Your RAM</a>
-    <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=risk-of-rain-2" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'server_host',game:'Risk of Rain 2'})">Host a Dedicated Server on Shockbyte →</a>
-  </div>
+  <a class="btn btn-sm btn-primary" href="../../calc/server-ram-calc/index.html">Open Server RAM Sizer →</a>
 </section>
   <section class="panel"><h2>Risk of Rain 2 Scenario &amp; Formula Guides</h2><div class="grid-3"><a class="card" href="../../guides/risk-of-rain-2-proc-tougher-times-math/index.html" style="text-decoration:none;"><div style="font-size:12px;color:var(--subtle);margin-bottom:4px;">2026-12-21</div><div class="card-title">Risk of Rain 2 Proc Coefficients &amp; Tougher Times Hyperbolic Math</div><p class="card-desc">Why 10 Tougher Times equals exactly 60.0% block (2.5× Effective HP) and how survivor skill Proc Coefficients control Tri-Tip Dagger and AtG Missile chains.</p></a></div></section>
   <section class="panel"><h2>Frequently Asked Questions</h2><div class="faq-item"><strong>What block chance does 10 Tougher Times give?</strong><div>Exactly 60.0% block chance (2.50× Effective HP) via the hyperbolic formula 1 − 1 / (1 + 1.5).</div></div><div class="faq-item"><strong>How many Lens-Maker&#x27;s Glasses reach 100% Crit?</strong><div>Survivors have 1% base crit, so 10 Glasses (or 9 Glasses + Predatory Instincts + Harvester&#x27;s Scythe) hits 100%.</div></div></section>
@@ -188,9 +185,19 @@
 (function(){
   const btn = document.getElementById('lmShareBtn');
   const dsc = document.getElementById('lmDiscordBtn');
+  const emb = document.getElementById('lmEmbedBtn');
   const rst = document.getElementById('lmResetBtn');
   const scope = document.querySelector('main') || document;
   const storeKey = 'lootmath_state_risk-of-rain-2-proc';
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    ['.topbar', '.breadcrumb', '#lmExtraWrap', '.footer'].forEach(sel => {
+      const n = document.querySelector(sel); if (n) n.style.display = 'none';
+    });
+    const credit = document.createElement('div');
+    credit.style.cssText = 'text-align:right;font-size:12px;padding:4px 16px 12px;color:#94a3b8;';
+    credit.innerHTML = 'Powered by <a href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/risk-of-rain-2-proc/" target="_blank" rel="noopener">LootMath — Risk of Rain 2 Proc &amp; Tougher Times Calculator ↗</a>';
+    document.body.appendChild(credit);
+  }
   function collectState(){
     const st = {};
     scope.querySelectorAll('input[id], select[id]').forEach(el => {
@@ -260,6 +267,18 @@
       const prev = dsc.textContent;
       dsc.textContent = 'Discord Summary Copied!';
       setTimeout(() => { dsc.textContent = prev; }, 1500);
+    } catch (_) {}
+  });
+  if (emb) emb.addEventListener('click', () => {
+    try {
+      const snippet = '<iframe src="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/risk-of-rain-2-proc/?embed=1" width="100%" height="640" style="border:1px solid #253045;border-radius:12px;" loading="lazy"></iframe>\n<p style="font-size:12px;"><a href="https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/risk-of-rain-2-proc/">Powered by LootMath — Risk of Rain 2 Proc &amp; Tougher Times Calculator</a></p>';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).catch(() => {});
+      }
+      window.lootTrack('copy_embed_widget', {calc: 'risk-of-rain-2-proc'});
+      const prev = emb.textContent;
+      emb.textContent = 'Embed Code Copied!';
+      setTimeout(() => { emb.textContent = prev; }, 1500);
     } catch (_) {}
   });
   if (rst) rst.addEventListener('click', () => {
