@@ -185,5 +185,20 @@
     "guide_slug": "satisfactory-calculator-formula-guide",
     "badge": "Steam · 18,009 CCU",
     "summary": "Calculate exact Satisfactory co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs."
+  },
+  {
+    "slug": "project-zomboid",
+    "appid": 108600,
+    "hosting_eligible": true,
+    "added_at": "2026-12-26",
+    "name": "Project Zomboid",
+    "platform": "Steam",
+    "genre": "Indie / RPG",
+    "calc_slug": "project-zomboid-server-ram",
+    "calc_title": "Project Zomboid Co-op Dedicated Server RAM & Spec Calculator",
+    "codes_slug": "",
+    "guide_slug": "project-zomboid-calculator-formula-guide",
+    "badge": "Steam · 47,078 CCU",
+    "summary": "Calculate exact Project Zomboid co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs."
   }
 ]

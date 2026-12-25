@@ -111,7 +111,7 @@
       "kind": "guide",
       "slug": "palworld-22-cakes-90-percent-4-passive-math",
       "title": "Why 22 Cakes Is the 90% Confidence Budget for Clean 4-Passive Breeding in Palworld (Steam)",
-      "status": "queued"
+      "status": "shipped"
     },
     {
       "id": "lm-17",
@@ -132,6 +132,13 @@
       "kind": "guide",
       "slug": "palworld-16gb-vs-24gb-server-memory-leak-guide",
       "title": "Palworld Dedicated Server 16 GB vs 24 GB RAM: Avoiding UE5 Co-op Crashes (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-20",
+      "kind": "guide",
+      "slug": "palworld-nocturnal-vs-artisan-24-7-server-output",
+      "title": "Palworld Nocturnal on 24/7 Dedicated Servers: Overnight Ranch & Mining Output Math (Steam)",
       "status": "queued"
     }
   ]

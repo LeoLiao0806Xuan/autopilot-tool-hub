@@ -90,6 +90,29 @@
       "item": "satisfactory (coop_server_load@steam_spec_calibrated_fallback)",
       "status": "ok",
       "note": "CCU=18009 hosting=True"
+    },
+    {
+      "date": "2026-12-26",
+      "timestamp": "2026-12-26 02:41:12+08:00",
+      "kind": "game_expand",
+      "item": "project-zomboid (coop_server_load@steam_spec_calibrated_fallback)",
+      "status": "ok",
+      "note": "CCU=47078 hosting=True"
+    },
+    {
+      "date": "2026-12-26",
+      "timestamp": "2026-12-26 02:41:24+08:00",
+      "kind": "cloud_ai",
+      "item": "palworld-22-cakes-90-percent-4-passive-math@gemini-4-hydrogen",
+      "status": "ok",
+      "note": "Generated Steam guide for Palworld"
+    },
+    {
+      "date": "2026-12-26",
+      "timestamp": "2026-12-26 02:41:33+08:00",
+      "kind": "cloud_daily",
+      "item": "v6-radar+expand+patch+playwright",
+      "status": "ok"
     }
   ]
 }

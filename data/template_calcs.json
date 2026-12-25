@@ -32,5 +32,39 @@
       "base_vcpu": 4,
       "tick_note": "Calibrated from Satisfactory's official Steam PC memory profile (https://store.steampowered.com/app/526870/). Add +15–35% if running overhaul mods."
     }
+  },
+  {
+    "calc_slug": "project-zomboid-server-ram",
+    "game_slug": "project-zomboid",
+    "game_name": "Project Zomboid",
+    "platform": "Steam",
+    "template": "coop_server_load",
+    "title": "Project Zomboid Co-op Dedicated Server RAM & Spec Calculator",
+    "desc": "Calculate exact Project Zomboid co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs.",
+    "formula": "PeakGB = (4.4 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers.",
+    "added_at": "2026-12-26",
+    "hosting_eligible": true,
+    "source_urls": [
+      "https://store.steampowered.com/app/108600/"
+    ],
+    "faqs": [
+      [
+        "How much RAM does a 4-player Project Zomboid co-op server need?",
+        "With a 4.4 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Project Zomboid world typically fits comfortably in an 8–12 GB plan."
+      ],
+      [
+        "Why add 10–18% RAM headroom for Project Zomboid multiplayer?",
+        "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+      ]
+    ],
+    "params": {
+      "engine": "Project Zomboid Co-op World",
+      "base_ram_gb": 4.4,
+      "per_player_gb": 0.45,
+      "max_players": 16,
+      "default_players": 6,
+      "base_vcpu": 2,
+      "tick_note": "Calibrated from Project Zomboid's official Steam PC memory profile (https://store.steampowered.com/app/108600/). Add +15–35% if running overhaul mods."
+    }
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25 22:48:30",
+  "fetched_at": "2026-12-25 18:41:01",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
@@ -13,36 +13,17 @@
   "weekday_breakout_detected": false,
   "candidates": [
     {
-      "appid": 526870,
-      "name": "Satisfactory",
-      "slug": "satisfactory",
-      "score": 97,
-      "ccu": 18009,
-      "total_reviews": 0,
-      "is_new_release": false,
-      "weekday_breakout": false,
-      "price_usd": 39.99,
-      "reasons": [
-        "ccu:18009",
-        "pool_b:verified_coop_hit",
-        "fit:factory",
-        "paid_indie"
-      ],
-      "steam_url": "https://store.steampowered.com/app/526870/",
-      "suggested_calc": "satisfactory-calc"
-    },
-    {
       "appid": 108600,
       "name": "Project Zomboid",
       "slug": "project-zomboid",
       "score": 93,
-      "ccu": 47561,
+      "ccu": 47078,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
       "price_usd": 19.99,
       "reasons": [
-        "ccu:47561",
+        "ccu:47078",
         "pool_b:verified_coop_hit",
         "fit:zomboid",
         "paid_indie"
@@ -55,13 +36,13 @@
       "name": "Sons Of The Forest",
       "slug": "sons-of-the-forest",
       "score": 91,
-      "ccu": 29775,
+      "ccu": 21121,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
       "price_usd": 29.99,
       "reasons": [
-        "ccu:29775",
+        "ccu:21121",
         "pool_b:verified_coop_hit",
         "fit:forest",
         "paid_indie"
@@ -70,17 +51,53 @@
       "suggested_calc": "sons-of-the-forest-calc"
     },
     {
+      "appid": 294100,
+      "name": "RimWorld",
+      "slug": "rimworld",
+      "score": 79,
+      "ccu": 28854,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 34.99,
+      "reasons": [
+        "ccu:28854",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/294100/",
+      "suggested_calc": "rimworld-calc"
+    },
+    {
+      "appid": 322330,
+      "name": "Don't Starve Together",
+      "slug": "don-t-starve-together",
+      "score": 79,
+      "ccu": 23631,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 14.99,
+      "reasons": [
+        "ccu:23631",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/322330/",
+      "suggested_calc": "don-t-starve-together-calc"
+    },
+    {
       "appid": 251570,
       "name": "7 Days to Die",
       "slug": "7-days-to-die",
       "score": 79,
-      "ccu": 26759,
+      "ccu": 22997,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
       "price_usd": 44.99,
       "reasons": [
-        "ccu:26759",
+        "ccu:22997",
         "pool_b:verified_coop_hit",
         "paid_indie"
       ],
@@ -88,23 +105,185 @@
       "suggested_calc": "7-days-to-die-calc"
     },
     {
-      "appid": 1129580,
-      "name": "Medieval Dynasty",
-      "slug": "medieval-dynasty",
-      "score": 78,
-      "ccu": 2567,
+      "appid": 1149460,
+      "name": "ICARUS",
+      "slug": "icarus",
+      "score": 79,
+      "ccu": 16668,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
       "price_usd": 34.99,
       "reasons": [
-        "ccu:2567",
+        "ccu:16668",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/1149460/",
+      "suggested_calc": "icarus-calc"
+    },
+    {
+      "appid": 1129580,
+      "name": "Medieval Dynasty",
+      "slug": "medieval-dynasty",
+      "score": 78,
+      "ccu": 3135,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 34.99,
+      "reasons": [
+        "ccu:3135",
         "pool_b:verified_coop_hit",
         "fit:dynasty",
         "paid_indie"
       ],
       "steam_url": "https://store.steampowered.com/app/1129580/",
       "suggested_calc": "medieval-dynasty-calc"
+    },
+    {
+      "appid": 361420,
+      "name": "ASTRONEER",
+      "slug": "astroneer",
+      "score": 64,
+      "ccu": 12805,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 29.99,
+      "reasons": [
+        "ccu:12805",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/361420/",
+      "suggested_calc": "astroneer-calc"
+    },
+    {
+      "appid": 648800,
+      "name": "Raft",
+      "slug": "raft",
+      "score": 64,
+      "ccu": 12141,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 19.99,
+      "reasons": [
+        "ccu:12141",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/648800/",
+      "suggested_calc": "raft-calc"
+    },
+    {
+      "appid": 548430,
+      "name": "Deep Rock Galactic",
+      "slug": "deep-rock-galactic",
+      "score": 64,
+      "ccu": 10446,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 29.99,
+      "reasons": [
+        "ccu:10446",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/548430/",
+      "suggested_calc": "deep-rock-galactic-calc"
+    },
+    {
+      "appid": 440900,
+      "name": "Conan Exiles",
+      "slug": "conan-exiles",
+      "score": 64,
+      "ccu": 5958,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 39.99,
+      "reasons": [
+        "ccu:5958",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/440900/",
+      "suggested_calc": "conan-exiles-calc"
+    },
+    {
+      "appid": 1812450,
+      "name": "Bellwright",
+      "slug": "bellwright",
+      "score": 64,
+      "ccu": 5754,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 29.99,
+      "reasons": [
+        "ccu:5754",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/1812450/",
+      "suggested_calc": "bellwright-calc"
+    },
+    {
+      "appid": 264710,
+      "name": "Subnautica",
+      "slug": "subnautica",
+      "score": 64,
+      "ccu": 4481,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 29.99,
+      "reasons": [
+        "ccu:4481",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/264710/",
+      "suggested_calc": "subnautica-calc"
+    },
+    {
+      "appid": 962130,
+      "name": "Grounded",
+      "slug": "grounded",
+      "score": 64,
+      "ccu": 3353,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 39.99,
+      "reasons": [
+        "ccu:3353",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/962130/",
+      "suggested_calc": "grounded-calc"
+    },
+    {
+      "appid": 1366540,
+      "name": "Dyson Sphere Program",
+      "slug": "dyson-sphere-program",
+      "score": 64,
+      "ccu": 2649,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "price_usd": 19.99,
+      "reasons": [
+        "ccu:2649",
+        "pool_b:verified_coop_hit",
+        "paid_indie"
+      ],
+      "steam_url": "https://store.steampowered.com/app/1366540/",
+      "suggested_calc": "dyson-sphere-program-calc"
     }
   ]
 }

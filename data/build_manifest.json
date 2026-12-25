@@ -1,17 +1,17 @@
 {
-  "built_at": "2026-12-25 22:49:38",
+  "built_at": "2026-12-25 18:41:24",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 15,
-  "guide_count": 19,
-  "total_urls": 59,
-  "indexable_urls": 57,
+  "tool_count": 16,
+  "guide_count": 21,
+  "total_urls": 63,
+  "indexable_urls": 61,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
       "lastmod": "2026-12-25",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "8b8105b75580c388",
+      "content_hash": "9c5bff77bc1c5857",
       "indexable": true
     },
     {
@@ -19,7 +19,7 @@
       "lastmod": "2026-12-25",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "d7ab6c1bf1ec61a7",
+      "content_hash": "3a22124cff1307f8",
       "indexable": true
     },
     {
@@ -135,6 +135,14 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/project-zomboid-server-ram/",
+      "lastmod": "2026-12-25",
+      "priority": "0.95",
+      "title": "Project Zomboid Co-op Dedicated Server RAM & Spec Calculator",
+      "content_hash": "b86ca537b5594e30",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/blox-fruits/",
       "lastmod": "2026-12-20",
       "priority": "0.65",
@@ -176,10 +184,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/palworld/",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-25",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "b74c85b474361dfe",
+      "content_hash": "8fce5177d7eb42c1",
       "indexable": true
     },
     {
@@ -284,6 +292,14 @@
       "priority": "0.8",
       "title": "Satisfactory Hub",
       "content_hash": "ba7320a90cec5580",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/project-zomboid/",
+      "lastmod": "2026-12-25",
+      "priority": "0.8",
+      "title": "Project Zomboid Hub",
+      "content_hash": "485f5e7cc06646c5",
       "indexable": true
     },
     {
@@ -439,6 +455,22 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/project-zomboid-calculator-formula-guide/",
+      "lastmod": "2026-12-26",
+      "priority": "0.8",
+      "title": "Project Zomboid Math & Sizing Guide: Exact Formulas & Breakpoints",
+      "content_hash": "cc1d04e8f345c8a1",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/palworld-22-cakes-90-percent-4-passive-math/",
+      "lastmod": "2026-12-26",
+      "priority": "0.8",
+      "title": "Why 22 Cakes Hits 90% Odds for Clean 4-Passive Breeding in Palworld (Steam)",
+      "content_hash": "5a56946f9000779b",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/about/",
       "lastmod": "2026-12-20",
       "priority": "0.5",
@@ -459,7 +491,7 @@
       "lastmod": "2026-12-25",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "0598a7ca599f0177",
+      "content_hash": "155152589de01818",
       "indexable": true
     },
     {
@@ -475,7 +507,7 @@
       "lastmod": "2026-12-25",
       "priority": "0.85",
       "title": "Game Math Formulas",
-      "content_hash": "94043ce6164cf224",
+      "content_hash": "32942010607e773a",
       "indexable": true
     }
   ]

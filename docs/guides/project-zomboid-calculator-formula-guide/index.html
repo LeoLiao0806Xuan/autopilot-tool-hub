@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Zomboid Math &amp; Sizing Guide: Exact Formulas &amp; Breakpoints | LootMath</title>
+  <meta name="description" content="Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Project Zomboid on Steam." />
+  <link rel="canonical" href="https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/project-zomboid-calculator-formula-guide/" />
+  <meta property="og:site_name" content="LootMath" />
+  <meta property="og:title" content="Project Zomboid Math &amp; Sizing Guide: Exact Formulas &amp; Breakpoints | LootMath" />
+  <meta property="og:description" content="Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Project Zomboid on Steam." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/project-zomboid-calculator-formula-guide/" />
+  <meta property="og:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Project Zomboid Math &amp; Sizing Guide: Exact Formulas &amp; Breakpoints | LootMath" />
+  <meta name="twitter:description" content="Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Project Zomboid on Steam." />
+  <meta name="twitter:image" content="https://leoliao0806xuan.github.io/autopilot-tool-hub/og-card.png" />
+  <link rel="alternate" type="application/rss+xml" title="LootMath" href="../../rss.xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Project Zomboid Math & Sizing Guide: Exact Formulas & Breakpoints", "description": "Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Project Zomboid on Steam.", "datePublished": "2026-12-26"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much RAM does a 4-player Project Zomboid co-op server need?", "acceptedAnswer": {"@type": "Answer", "text": "With a 4.4 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Project Zomboid world typically fits comfortably in an 8–12 GB plan."}}, {"@type": "Question", "name": "Why add 10–18% RAM headroom for Project Zomboid multiplayer?", "acceptedAnswer": {"@type": "Answer", "text": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."}}]}</script>
+  <meta name="google-site-verification" content="b-eUYDRJcC_e6XZHbnqt1llRrho2FFTw5rJcX71QxIY" />
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e058286fc5754a51901e446936ee2971"}'></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YB5M2GMTHC"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-YB5M2GMTHC",{"allow_google_signals":false,"allow_ad_personalization_signals":false});window.lootTrack=function(e,p){gtag("event",e,p||{});};</script>
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">LM</span><span>LootMath</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../steam/index.html">Steam Tools</a>
+      <a href="../../roblox/index.html">Roblox Tools</a>
+      <a href="../../calc/server-ram-calc/index.html">Server RAM</a>
+      <a href="../../formulas/index.html">Formulas</a>
+      <a href="../../about/index.html">About</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap-narrow">
+  <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../../games/project-zomboid/index.html">Project Zomboid</a> / Guide</div>
+  
+  <article class="panel" style="padding:30px 32px;">
+    <h1 style="margin:0 0 8px;font-size:28px;">Project Zomboid Math &amp; Sizing Guide: Exact Formulas &amp; Breakpoints</h1>
+    <div style="font-size:12.5px;color:var(--subtle);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);">Updated 2026-12-26 · Project Zomboid (Steam)</div>
+    <p style="font-weight:600;color:var(--ink);">Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Project Zomboid on Steam.</p>
+    <h2>Core Scaling Formula for Project Zomboid</h2><p>Project Zomboid is the ultimate in zombie survival. Alone or in MP: you loot, build, craft, fight, farm and fish in a struggle to survive. A hardcore RPG skillset, a vast map, massively customisable sandbox and a cute tutorial raccoon await the unwary. So how will you die? All it takes is a bite.. Use the formula PeakGB = (4.4 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers. to benchmark upgrades or co-op capacity before committing resources.</p><h2>Avoiding Common Mid-Game Bottlenecks</h2><p>Most Project Zomboid progression slowdowns happen when bases or builds scale past initial headroom. Test 4-player vs 8-player loads or additive vs multiplicative breakpoints in the companion calculator above and share the pre-filled URL with teammates.</p><h2>Keeping Numbers Synced With Official Steam Patches</h2><p>LootMath monitors official Steam announcements for Project Zomboid (AppID 108600) so major balance or performance updates trigger fresh scenario breakdowns automatically.</p>
+    <h2>FAQ</h2><div class="faq-item"><strong>How much RAM does a 4-player Project Zomboid co-op server need?</strong><div>With a 4.4 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Project Zomboid world typically fits comfortably in an 8–12 GB plan.</div></div><div class="faq-item"><strong>Why add 10–18% RAM headroom for Project Zomboid multiplayer?</strong><div>Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers.</div></div>
+  </article>
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div><strong>Run the numbers interactively</strong><div style="font-size:13px;color:var(--subtle);">Open Project Zomboid Co-op Dedicated Server RAM &amp; Spec Calculator.</div></div>
+    <a class="btn btn-primary" href="../../calc/project-zomboid-server-ram/index.html">Launch Calculator →</a>
+  </section>
+  <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--brand);background:linear-gradient(135deg, rgba(245,158,11,0.08), var(--card));">
+  <div>
+    <span class="badge steam" style="margin-bottom:6px;">Dedicated Co-op Hosting</span>
+    <div><strong>Running a multiplayer world in Project Zomboid?</strong></div>
+    <div style="font-size:13.5px;color:var(--muted);margin-top:3px;">Keep your Project Zomboid co-op world online 24/7 with dedicated hardware.</div>
+    <div style="font-size:12px;color:var(--subtle);margin-top:4px;">Affiliate partner link (Shockbyte) — supports LootMath at no extra cost to you.</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn btn-sm" href="../../calc/server-ram-calc/index.html">Size Your RAM</a>
+    <a class="btn btn-primary btn-sm" href="https://shockbyte.com/billing/aff.php?aff=11834&amp;utm_source=lootmath&amp;utm_campaign=project-zomboid" target="_blank" rel="sponsored nofollow noopener noreferrer" onclick="window.lootTrack('affiliate_click',{type:'server_host',game:'Project Zomboid'})">Host a Dedicated Server on Shockbyte →</a>
+  </div>
+</section>
+</main>
+  <footer class="footer">
+  <div>© 2026 LootMath — The math behind the loot. Independent fan-made calculators. Not affiliated with Valve or Roblox Corporation.</div>
+  <div style="margin-top:6px;">
+    <a href="../../index.html">Home</a>·
+    <a href="../../about/index.html">About &amp; Methodology</a>·
+    <a href="../../privacy/index.html">Privacy Policy</a>·
+    <a href="../../sitemap.xml">Sitemap</a>·
+    <a href="../../rss.xml">RSS</a>·
+    <a href="../../llms.txt">llms.txt</a>·
+    <a href="https://github.com/LeoLiao0806Xuan/autopilot-tool-hub/issues/new" target="_blank" rel="noopener noreferrer">Report Formula / Request Game</a>
+  </div>
+</footer>
+</body>
+</html>

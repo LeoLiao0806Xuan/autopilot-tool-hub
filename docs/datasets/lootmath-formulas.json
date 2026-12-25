@@ -1,9 +1,9 @@
 {
   "site": "LootMath",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "generated_at": "2026-12-25 22:49:38",
+  "generated_at": "2026-12-25 18:41:24",
   "license": "CC-BY-4.0 (Attribution to LootMath URL required)",
-  "calculator_count": 15,
+  "calculator_count": 16,
   "calculators": [
     {
       "slug": "palworld-breeding",
@@ -286,6 +286,25 @@
         },
         {
           "q": "Why add 10–18% RAM headroom for Satisfactory multiplayer?",
+          "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+        }
+      ]
+    },
+    {
+      "slug": "project-zomboid-server-ram",
+      "title": "Project Zomboid Co-op Dedicated Server RAM & Spec Calculator",
+      "platform": "Steam",
+      "game_slug": "project-zomboid",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/project-zomboid-server-ram/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/project-zomboid-server-ram/?embed=1",
+      "formula": "PeakGB = (4.4 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers.",
+      "faqs": [
+        {
+          "q": "How much RAM does a 4-player Project Zomboid co-op server need?",
+          "a": "With a 4.4 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Project Zomboid world typically fits comfortably in an 8–12 GB plan."
+        },
+        {
+          "q": "Why add 10–18% RAM headroom for Project Zomboid multiplayer?",
           "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
         }
       ]

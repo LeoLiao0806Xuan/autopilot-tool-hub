@@ -551,5 +551,75 @@
         "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
       }
     ]
+  },
+  {
+    "slug": "project-zomboid-calculator-formula-guide",
+    "title": "Project Zomboid Math & Sizing Guide: Exact Formulas & Breakpoints",
+    "description": "Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Project Zomboid on Steam.",
+    "game_slug": "project-zomboid",
+    "published_at": "2026-12-26",
+    "sections": [
+      {
+        "heading": "Core Scaling Formula for Project Zomboid",
+        "body": "Project Zomboid is the ultimate in zombie survival. Alone or in MP: you loot, build, craft, fight, farm and fish in a struggle to survive. A hardcore RPG skillset, a vast map, massively customisable sandbox and a cute tutorial raccoon await the unwary. So how will you die? All it takes is a bite.. Use the formula PeakGB = (4.4 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers. to benchmark upgrades or co-op capacity before committing resources."
+      },
+      {
+        "heading": "Avoiding Common Mid-Game Bottlenecks",
+        "body": "Most Project Zomboid progression slowdowns happen when bases or builds scale past initial headroom. Test 4-player vs 8-player loads or additive vs multiplicative breakpoints in the companion calculator above and share the pre-filled URL with teammates."
+      },
+      {
+        "heading": "Keeping Numbers Synced With Official Steam Patches",
+        "body": "LootMath monitors official Steam announcements for Project Zomboid (AppID 108600) so major balance or performance updates trigger fresh scenario breakdowns automatically."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much RAM does a 4-player Project Zomboid co-op server need?",
+        "a": "With a 4.4 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Project Zomboid world typically fits comfortably in an 8–12 GB plan."
+      },
+      {
+        "q": "Why add 10–18% RAM headroom for Project Zomboid multiplayer?",
+        "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+      }
+    ]
+  },
+  {
+    "slug": "palworld-22-cakes-90-percent-4-passive-math",
+    "title": "Why 22 Cakes Hits 90% Odds for Clean 4-Passive Breeding in Palworld (Steam)",
+    "description": "Calculate exact Cake ingredients, 10% per-egg inheritance odds, and 2x temperature incubation speeds for 4-passive Palworld (Steam) breeding.",
+    "game_slug": "palworld",
+    "published_at": "2026-12-26",
+    "sections": [
+      {
+        "heading": "The Binomial Math Behind the 22-Cake Budget",
+        "body": "When both breeding parents carry zero unwanted traits in a 4+0, 3+1, or 2+2 setup, each egg has roughly a 10% chance (0.10) of inheriting all 4 exact passives. To find the batch size needed for 90% confidence, calculate 1 - (0.90)^n >= 0.90. At 21 Cakes, cumulative odds sit at 89.06% (1 - 0.90^21). At 22 Cakes, odds cross the threshold to 90.15% (1 - 0.90^22), making 22–25 Cakes (up to 92.82% at 25) the practical bulk target."
+      },
+      {
+        "heading": "Exact Bulk Ingredient Totals for 22 and 25 Cakes",
+        "body": "Each Cake costs 5 Flour (15 Wheat), 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey per egg. Scaling that recipe to 22 Cakes requires exactly 110 Flour (330 Wheat), 176 Red Berries, 154 Milk, 176 Eggs, and 44 Honey. If you prefer a 25-Cake safety buffer, stock 125 Flour (375 Wheat), 200 Red Berries, 175 Milk, 200 Eggs, and 50 Honey before assigning your pair to the Breeding Farm."
+      },
+      {
+        "heading": "Cutting Hatch Timers in Half With Temperature Comfort",
+        "body": "Breeding 22 to 25 eggs creates a heavy incubation bottleneck if your Egg Incubators run at baseline speed. Matching an egg's preferred biome temperature grants +100% incubation speed, making every timer 2x faster. Group Egg Incubators by thermal requirement and adjust nearby heat or cooling sources until every egg displays +100% speed so you can check passive rolls twice as fast."
+      },
+      {
+        "heading": "Parent Pairing Rules and Co-op Server Overhead",
+        "body": "Keep both parents strictly clean with 4+0, 3+1, or 2+2 trait distributions, because even one extra junk passive dilutes the pool and pushes you past the 22–25 Cake budget. If you run multiple Breeding Farms alongside Wheat, Berry, and Ranching Pals on a 4–8 player Palworld co-op world, allocate 16–24 GB RAM so Unreal Engine 5 handles continuous crafting, egg generation, and worker pathing smoothly."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How many Cakes should I prep for a perfect 4-passive Pal?",
+        "a": "With zero junk passives on the parents, budget ~22–25 Cakes for a 90% confidence chance. At roughly ~10% per egg, 22 Cakes gives 90.15% cumulative odds and 25 Cakes reaches 92.82%."
+      },
+      {
+        "q": "Does egg temperature comfort really cut incubation time in half?",
+        "a": "Yes. Matching the egg's preferred biome temperature reaches +100% speed (2x faster), cutting the time needed to hatch and inspect a full 22-egg breeding batch in half."
+      },
+      {
+        "q": "How much Wheat and Milk do 22 Cakes require in total?",
+        "a": "At 5 Flour (15 Wheat), 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey per Cake, 22 Cakes require 110 Flour (330 Wheat), 176 Red Berries, 154 Milk, 176 Eggs, and 44 Honey."
+      }
+    ]
   }
 ]
