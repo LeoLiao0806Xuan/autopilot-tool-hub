@@ -621,5 +621,75 @@
         "a": "At 5 Flour (15 Wheat), 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey per Cake, 22 Cakes require 110 Flour (330 Wheat), 176 Red Berries, 154 Milk, 176 Eggs, and 44 Honey."
       }
     ]
+  },
+  {
+    "slug": "sons-of-the-forest-calculator-formula-guide",
+    "title": "Optimizing Your Sons Of The Forest Dedicated Server",
+    "description": "A comprehensive guide to managing server hardware resources, memory leaks, and player scaling for smooth cooperative survival gameplay.",
+    "game_slug": "sons-of-the-forest",
+    "published_at": "2026-12-27",
+    "sections": [
+      {
+        "heading": "Understanding Base RAM Allocation",
+        "body": "Running a dedicated instance of Sons Of The Forest requires significant memory overhead right at startup. The game world, AI navmeshes, and saved state are loaded directly into memory, consuming approximately 7.7 GB before any players even connect to the session."
+      },
+      {
+        "heading": "Scaling Memory Per Connected Player",
+        "body": "As additional players join your island adventure, server RAM usage increases steadily. Each concurrent player adds network overhead, player inventory tracking, and localized structure data, requiring an estimated 0.6 GB of additional RAM per active participant."
+      },
+      {
+        "heading": "Hardware and vCPU Recommendations",
+        "body": "Cannibal AI behavior, physics calculations for building, and environmental interactions place a heavy burden on single-core CPU performance. Ensure your host machine uses high clock-speed processors paired with at least 16 GB of total system RAM to prevent rubberbanding and lag."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much RAM does a Sons Of The Forest dedicated server need?",
+        "a": "The official base RAM requirement starts around 7.7 GB for an empty world, scaling up depending on active players and structure density."
+      },
+      {
+        "q": "What is the maximum player count supported?",
+        "a": "Sons Of The Forest dedicated servers typically support up to 8 players concurrently in standard cooperative multiplayer configurations."
+      }
+    ]
+  },
+  {
+    "slug": "abiotic-factor-tesla-coil-night-raid-power-buffer",
+    "title": "Abiotic Factor Base Defense Power Math: Isolating Tesla Coils from Fridge Circuits",
+    "description": "Calculate exact battery counts for Abiotic Factor base defenses. Learn how to daisy-chain Makeshift and Industrial batteries to power fridges and Tesla coils through the 9 PM to 6 AM blackout.",
+    "game_slug": "abiotic-factor",
+    "published_at": "2026-12-27",
+    "sections": [
+      {
+        "heading": "Calculating Nightly Power Consumption and Blackout Duration",
+        "body": "The facility night blackout lasts for 9 in-game hours, starting at 9:00 PM and ending at 6:00 AM. To keep your appliances and base defense systems running without interruption, calculate your total power draw using the LootMath formula: NightlyNeed equals the sum of appliance draw per hour multiplied by the 9 blackout hours. Always factor in your active refrigeration and defense grid requirements before night falls."
+      },
+      {
+        "heading": "Battery Storage Capacity Math: Makeshift vs Industrial",
+        "body": "Battery storage capacity is calculated using standard game values: Makeshift batteries hold 50 units of power, while Industrial batteries hold 150 units. StoredCapacity is derived by taking your total Makeshift batteries multiplied by 50, plus your total Industrial batteries multiplied by 150. Ensure you add an extra 15 percent reserve buffer to your final capacity calculation to account for sudden defense spikes during creature raids."
+      },
+      {
+        "heading": "Daisy-Chaining Wiring Method for Base Defense Circuits",
+        "body": "To isolate high-draw defense systems like Tesla coils from your continuous refrigeration loads, wire your power networks using proper daisy-chaining in series. The correct connection path flows from the Wall Socket into Battery 1, then into Battery 2, through a Power Strip, and finally into your appliances and defenses. This setup prevents grid tripping and ensures smooth power distribution during intense night attacks."
+      },
+      {
+        "heading": "Dedicated Server Hardware Sizing for 24/7 Facility Runs",
+        "body": "If you are hosting a dedicated multiplayer session for your research group, server hardware overhead directly impacts simulation stability during base defenses. Running 6 to 8 GB of RAM keeps 4 to 8 scientists connected alongside active turrets and multiple facility sectors running smoothly 24/7. Proper server allocation prevents tick-rate degradation when Tesla coils discharge simultaneously during peak nighttime raids."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How should I wire multiple batteries together in a circuit?",
+        "a": "Daisy-chain them in series: Wall Socket to Battery 1, then to Battery 2, into a Power Strip, and finally to your appliances."
+      },
+      {
+        "q": "How long does the facility night blackout last?",
+        "a": "The blackout lasts for exactly 9 in-game hours, running continuously from 9:00 PM until 6:00 AM every single night."
+      },
+      {
+        "q": "How much power do Makeshift and Industrial batteries store?",
+        "a": "Makeshift batteries store 50 power units each, whereas Industrial upgrade batteries hold 150 power units each."
+      }
+    ]
   }
 ]

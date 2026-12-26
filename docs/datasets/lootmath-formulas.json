@@ -1,9 +1,9 @@
 {
   "site": "LootMath",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "generated_at": "2026-12-25 18:41:24",
+  "generated_at": "2026-12-26 17:42:38",
   "license": "CC-BY-4.0 (Attribution to LootMath URL required)",
-  "calculator_count": 16,
+  "calculator_count": 17,
   "calculators": [
     {
       "slug": "palworld-breeding",
@@ -306,6 +306,25 @@
         {
           "q": "Why add 10–18% RAM headroom for Project Zomboid multiplayer?",
           "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+        }
+      ]
+    },
+    {
+      "slug": "sons-of-the-forest-calc",
+      "title": "Sons Of The Forest Dedicated Server RAM and vCPU Capacity Calculator",
+      "platform": "Steam",
+      "game_slug": "sons-of-the-forest",
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sons-of-the-forest-calc/",
+      "embed_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sons-of-the-forest-calc/?embed=1",
+      "formula": "Total_RAM = Base_RAM + (Per_Player_RAM * Active_Players)",
+      "faqs": [
+        {
+          "q": "How much RAM does a Sons Of The Forest dedicated server need?",
+          "a": "The official base RAM requirement starts around 7.7 GB for an empty world, scaling up depending on active players and structure density."
+        },
+        {
+          "q": "What is the maximum player count supported?",
+          "a": "Sons Of The Forest dedicated servers typically support up to 8 players concurrently in standard cooperative multiplayer configurations."
         }
       ]
     }

@@ -66,5 +66,40 @@
       "base_vcpu": 2,
       "tick_note": "Calibrated from Project Zomboid's official Steam PC memory profile (https://store.steampowered.com/app/108600/). Add +15–35% if running overhaul mods."
     }
+  },
+  {
+    "calc_slug": "sons-of-the-forest-calc",
+    "game_slug": "sons-of-the-forest",
+    "game_name": "Sons Of The Forest",
+    "platform": "Steam",
+    "template": "coop_server_load",
+    "title": "Sons Of The Forest Dedicated Server RAM and vCPU Capacity Calculator",
+    "desc": "Calculate exact server hardware requirements, RAM allocation, and vCPU scaling for hosting Sons Of The Forest multiplayer co-op sessions with friends.",
+    "formula": "Total_RAM = Base_RAM + (Per_Player_RAM * Active_Players)",
+    "added_at": "2026-12-27",
+    "hosting_eligible": true,
+    "source_urls": [
+      "https://store.steampowered.com/app/1326470/",
+      "https://endnightgames.com/"
+    ],
+    "faqs": [
+      [
+        "How much RAM does a Sons Of The Forest dedicated server need?",
+        "The official base RAM requirement starts around 7.7 GB for an empty world, scaling up depending on active players and structure density."
+      ],
+      [
+        "What is the maximum player count supported?",
+        "Sons Of The Forest dedicated servers typically support up to 8 players concurrently in standard cooperative multiplayer configurations."
+      ]
+    ],
+    "params": {
+      "engine": "Unity",
+      "base_ram_gb": 7.7,
+      "per_player_gb": 0.6,
+      "max_players": 8,
+      "default_players": 4,
+      "base_vcpu": 2,
+      "tick_note": "Server runs on a fixed tick rate optimized for physics and cannibal AI pathfinding."
+    }
   }
 ]

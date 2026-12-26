@@ -1,17 +1,17 @@
 {
-  "built_at": "2026-12-25 18:41:24",
+  "built_at": "2026-12-26 17:42:38",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
-  "tool_count": 16,
-  "guide_count": 21,
-  "total_urls": 63,
-  "indexable_urls": 61,
+  "tool_count": 17,
+  "guide_count": 23,
+  "total_urls": 67,
+  "indexable_urls": 65,
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-26",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "9c5bff77bc1c5857",
+      "content_hash": "3aff6b170be9c9c7",
       "indexable": true
     },
     {
@@ -40,10 +40,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/abiotic-power/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-26",
       "priority": "0.95",
       "title": "Abiotic Factor Night Blackout Battery Calculator",
-      "content_hash": "7cfc6e444f4b1eac",
+      "content_hash": "18fab003b47be654",
       "indexable": true
     },
     {
@@ -143,6 +143,14 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sons-of-the-forest-calc/",
+      "lastmod": "2026-12-26",
+      "priority": "0.95",
+      "title": "Sons Of The Forest Dedicated Server RAM and vCPU Capacity Calculator",
+      "content_hash": "fa14e4f207ce913b",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/codes/blox-fruits/",
       "lastmod": "2026-12-20",
       "priority": "0.65",
@@ -208,10 +216,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/abiotic-factor/",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-26",
       "priority": "0.8",
       "title": "Abiotic Factor Hub",
-      "content_hash": "9c98791d05bf5930",
+      "content_hash": "042d8bab265cfc65",
       "indexable": true
     },
     {
@@ -300,6 +308,14 @@
       "priority": "0.8",
       "title": "Project Zomboid Hub",
       "content_hash": "485f5e7cc06646c5",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/sons-of-the-forest/",
+      "lastmod": "2026-12-26",
+      "priority": "0.8",
+      "title": "Sons Of The Forest Hub",
+      "content_hash": "de767ab9aae4c4ad",
       "indexable": true
     },
     {
@@ -471,6 +487,22 @@
       "indexable": true
     },
     {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/sons-of-the-forest-calculator-formula-guide/",
+      "lastmod": "2026-12-27",
+      "priority": "0.8",
+      "title": "Optimizing Your Sons Of The Forest Dedicated Server",
+      "content_hash": "97a1994e2c4dda2f",
+      "indexable": true
+    },
+    {
+      "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/abiotic-factor-tesla-coil-night-raid-power-buffer/",
+      "lastmod": "2026-12-27",
+      "priority": "0.8",
+      "title": "Abiotic Factor Base Defense Power Math: Isolating Tesla Coils from Fridge Circuits",
+      "content_hash": "210281748adcdc77",
+      "indexable": true
+    },
+    {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/about/",
       "lastmod": "2026-12-20",
       "priority": "0.5",
@@ -488,10 +520,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-26",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "155152589de01818",
+      "content_hash": "f57de9d914dbc952",
       "indexable": true
     },
     {
@@ -504,10 +536,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/formulas/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-26",
       "priority": "0.85",
       "title": "Game Math Formulas",
-      "content_hash": "32942010607e773a",
+      "content_hash": "e514a57ded939219",
       "indexable": true
     }
   ]

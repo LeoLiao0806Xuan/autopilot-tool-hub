@@ -118,7 +118,7 @@
       "kind": "guide",
       "slug": "abiotic-factor-tesla-coil-night-raid-power-buffer",
       "title": "Abiotic Factor Base Defense Power Math: Isolating Tesla Coils from Fridge Circuits (Steam)",
-      "status": "queued"
+      "status": "shipped"
     },
     {
       "id": "lm-18",
@@ -139,6 +139,13 @@
       "kind": "guide",
       "slug": "palworld-nocturnal-vs-artisan-24-7-server-output",
       "title": "Palworld Nocturnal on 24/7 Dedicated Servers: Overnight Ranch & Mining Output Math (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-21",
+      "kind": "guide",
+      "slug": "palworld-120-cake-raid-army-ranch-ratio",
+      "title": "Breeding a 15-Pal Raid Army in Palworld: Exact Mozzarina, Chikipi & Beegarde Ranch Ratios (Steam)",
       "status": "queued"
     }
   ]

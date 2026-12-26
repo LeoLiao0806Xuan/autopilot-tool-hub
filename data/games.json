@@ -200,5 +200,20 @@
     "guide_slug": "project-zomboid-calculator-formula-guide",
     "badge": "Steam · 47,078 CCU",
     "summary": "Calculate exact Project Zomboid co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs."
+  },
+  {
+    "slug": "sons-of-the-forest",
+    "appid": 1326470,
+    "hosting_eligible": true,
+    "added_at": "2026-12-27",
+    "name": "Sons Of The Forest",
+    "platform": "Steam",
+    "genre": "Action / Adventure",
+    "calc_slug": "sons-of-the-forest-calc",
+    "calc_title": "Sons Of The Forest Dedicated Server RAM and vCPU Capacity Calculator",
+    "codes_slug": "",
+    "guide_slug": "sons-of-the-forest-calculator-formula-guide",
+    "badge": "Steam · 25,898 CCU",
+    "summary": "Calculate exact server hardware requirements, RAM allocation, and vCPU scaling for hosting Sons Of The Forest multiplayer co-op sessions with friends."
   }
 ]

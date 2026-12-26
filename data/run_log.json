@@ -113,6 +113,29 @@
       "kind": "cloud_daily",
       "item": "v6-radar+expand+patch+playwright",
       "status": "ok"
+    },
+    {
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27 01:41:05+08:00",
+      "kind": "game_expand",
+      "item": "sons-of-the-forest (coop_server_load@dual_verified:gemini-3.5-flash-lite)",
+      "status": "ok",
+      "note": "CCU=25898 hosting=True"
+    },
+    {
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27 01:42:37+08:00",
+      "kind": "cloud_ai",
+      "item": "abiotic-factor-tesla-coil-night-raid-power-buffer@gemini-3.5-flash-lite",
+      "status": "ok",
+      "note": "Generated Steam guide for Abiotic Factor"
+    },
+    {
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27 01:42:48+08:00",
+      "kind": "cloud_daily",
+      "item": "v6-radar+expand+patch+playwright",
+      "status": "ok"
     }
   ]
 }
