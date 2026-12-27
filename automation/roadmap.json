@@ -125,7 +125,7 @@
       "kind": "guide",
       "slug": "palworld-jormuntide-ignis-cake-baking-speed",
       "title": "Palworld Cake Baking Speed: Lv4 vs Lv5 Kindling & Artisan Time Savings (Steam)",
-      "status": "queued"
+      "status": "shipped"
     },
     {
       "id": "lm-19",
@@ -146,6 +146,13 @@
       "kind": "guide",
       "slug": "palworld-120-cake-raid-army-ranch-ratio",
       "title": "Breeding a 15-Pal Raid Army in Palworld: Exact Mozzarina, Chikipi & Beegarde Ranch Ratios (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-22",
+      "kind": "guide",
+      "slug": "palworld-junk-passive-dilution-57-vs-22-eggs",
+      "title": "Why 1 Junk Passive Doubles Your Palworld Breeding Cost from 22 to 57 Cakes (Steam)",
       "status": "queued"
     }
   ]

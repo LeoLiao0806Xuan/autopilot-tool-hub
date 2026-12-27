@@ -1,20 +1,20 @@
 # LootMath 自动化副业复盘看板
 
-> 生成时间：`2026-12-26 17:42` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
+> 生成时间：`2026-12-27 18:01` · 线上站点：`https://leoliao0806xuan.github.io/autopilot-tool-hub/`
 
 ## 1. 站点资产与计算器深度
 | 指标 | 数值 | 说明 |
 | :--- | :---: | :--- |
-| 总页面数 / 可索引数 | `67` / `65` | 空兑换码页（2 页）已自动 `noindex` |
+| 总页面数 / 可索引数 | `68` / `66` | 空兑换码页（2 页）已自动 `noindex` |
 | Steam 高单价工具 | `11` | 欧美成年玩家，主力变现层 |
 | Roblox 流量工具 | `5` | 搜索引流层（COPPA 友好） |
 | 有效兑换码页 | `3` / `5` | 全部强制带 `https://` 来源链接 |
 | 待加深计算器（< 6 KB） | `4` | `anime-vanguards-traits` (4.6 KB), `fisch-value` (5.5 KB), `grow-a-garden` (5.3 KB), `sols-rng-odds` (4.0 KB) |
 
 ## 2. 无人化运行与推送健康度
-- **每日 09:17 云端自动任务**：已记录 `18` 次（路线图已完成 `15` 项 / 队列剩余 `4` 项；近 7 天 AI 实际产出 `5` 篇，跳过 `0` 次）
-- **最近一次自动产出**：`2026-12-27 cloud_daily/v6-radar+expand+patch+playwright (ok)`
-- **最近一次 IndexNow 推送**：`2026-12-25 18:42:06 · live-incremental · skipped (0 changed) (0 URLs)`
+- **每日 09:17 云端自动任务**：已记录 `20` 次（路线图已完成 `16` 项 / 队列剩余 `4` 项；近 7 天 AI 实际产出 `5` 篇，跳过 `0` 次）
+- **最近一次自动产出**：`2026-12-28 cloud_daily/v6-radar+expand+patch+playwright (ok)`
+- **最近一次 IndexNow 推送**：`2026-12-26 17:43:11 · live-incremental · HTTP 200 (9 URLs)`
 
 ## 3. 变现与招行收款就绪清单
 | 模块 | 状态 | 下一步触发条件 |
@@ -26,20 +26,20 @@
 | 独立 `.com` 域名 | ⏳ 待佣金解锁 | Shockbyte 首笔提现到 PayPal 后 0 垫资购买绑定 |
 | Google AdSense（电汇招行 `CMBCCNBS`） | ⏳ 待绑定 .com 后申请 | 绑定 `.com` 后申请，Steam 页自动开启 3 广告位 |
 | 游戏服务器高佣联盟（Shockbyte） | ✅ 已接入 (aff=11834) | 首月 70% 佣金（35 天成熟期，满 \$25 提现 PayPal） |
-| 90 天止损观察线（Day `7` / `90`） | 🟢 深度集群增长中 | 主攻 Palworld / Abiotic / V Rising 三大集群；第 90 天日均点击 <20 则转零耗能维护 |
+| 90 天止损观察线（Day `8` / `90`） | 🟢 深度集群增长中 | 主攻 Palworld / Abiotic / V Rising 三大集群；第 90 天日均点击 <20 则转零耗能维护 |
 
 - **本地账本**：累计净进账 `¥0.00` · 已提现招行 `¥0.00` · 待提现 `¥0.00`
 
 ## 4. Steam 蓝海自动选题雷达（Top 5）
-上次扫描：`2026-12-26 17:38:29`（共扫描 63 款 Steam 游戏，自动剔除红海与已覆盖游戏）：
+上次扫描：`2026-12-27 17:59:59`（共扫描 64 款 Steam 游戏，自动剔除红海与已覆盖游戏）：
 
 | 评分 | 游戏名 | 价格 | 命中信号 | Steam 链接 |
 | :---: | :--- | :---: | :--- | :--- |
-| `91` | Sons Of The Forest | \$29.99 | ccu:25898, pool_b:verified_coop_hit, fit:forest | [Store](https://store.steampowered.com/app/1326470/) |
-| `79` | RimWorld | \$34.99 | ccu:33387, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/294100/) |
-| `79` | Don't Starve Together | \$14.99 | ccu:30874, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/322330/) |
-| `79` | 7 Days to Die | \$44.99 | ccu:27231, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/251570/) |
-| `79` | ICARUS | \$34.99 | ccu:19301, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/1149460/) |
+| `79` | RimWorld | \$34.99 | ccu:33692, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/294100/) |
+| `79` | 7 Days to Die | \$44.99 | ccu:27382, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/251570/) |
+| `79` | Don't Starve Together | \$14.99 | ccu:23356, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/322330/) |
+| `79` | ICARUS | \$34.99 | ccu:22922, pool_b:verified_coop_hit, paid_indie | [Store](https://store.steampowered.com/app/1149460/) |
+| `78` | Medieval Dynasty | \$34.99 | ccu:4493, pool_b:verified_coop_hit, fit:dynasty | [Store](https://store.steampowered.com/app/1129580/) |
 
 ## 5. 老板每周 5 分钟复盘动作
 1. 打开 **Cloudflare Web Analytics**，看哪几个计算器页访问最多、跳出率最低。

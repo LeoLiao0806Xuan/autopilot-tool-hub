@@ -691,5 +691,44 @@
         "a": "Makeshift batteries store 50 power units each, whereas Industrial upgrade batteries hold 150 power units each."
       }
     ]
+  },
+  {
+    "slug": "palworld-jormuntide-ignis-cake-baking-speed",
+    "title": "Palworld Cake Baking Speed: Lv4 vs Lv5 Kindling & Artisan Time Savings",
+    "description": "Calculate exact Palworld cake crafting times for Level 4 and Level 5 Kindling Pals with Artisan. Master breeding batch sizing and server RAM requirements.",
+    "game_slug": "palworld",
+    "published_at": "2026-12-28",
+    "sections": [
+      {
+        "heading": "Base Cake Recipe and Ingredient Farming Mathematics",
+        "body": "Every breeding cycle requires a single Cake. The exact recipe demands 5 Flour, requiring 15 Wheat processed through a Grain Mill, alongside 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey. Stockpiling these ingredients efficiently requires dedicated Ranch assignments for Chikipi, Mozzarina, Beegarde, and farming plots for Wheat and Berries."
+      },
+      {
+        "heading": "Kindling Work Speed: Level 4 vs Level 5 Performance",
+        "body": "Baking speed scales directly with the Kindling work suitability level of your assigned Pal, combined with active work speed passives like Artisan, Serious, and Work Slave. A Level 5 Kindling Pal finishes a single batch substantially faster than a Level 4 variant, reducing bottleneck delays when mass-producing hundreds of breeding cakes for late-game Pal optimization."
+      },
+      {
+        "heading": "Breeding Inheritance Odds and Cake Budgets",
+        "body": "When breeding clean zero-noise parents utilizing 4+0, 3+1, or 2+2 passive distributions, you retain approximately a 10 percent chance per egg of inheriting all four target traits. To achieve a 90 percent statistical confidence window for a flawless passive Pal, budget between 22 and 25 pre-baked Cakes per target project."
+      },
+      {
+        "heading": "Server Hardware Sizing for Dedicated Co-op Bases",
+        "body": "Hosting a smooth Unreal Engine 5 multiplayer experience for a typical 4 to 8 player Palworld co-op world requires dedicating 16 to 24 GB of RAM. Insufficient memory allocation leads to stuttering during automated base crafting ticks, ranch drops, and simultaneous egg incubation processes across multiple breeding farms."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How many Cakes should I prep for a perfect 4-passive Pal?",
+        "a": "Budget roughly 22 to 25 Cakes to achieve a 90 percent confidence chance when breeding from clean zero-noise parents."
+      },
+      {
+        "q": "Does egg temperature comfort really cut incubation time in half?",
+        "a": "Yes. Matching the egg's preferred biome temperature grants a plus 100 percent speed bonus, making the incubation process run twice as fast."
+      },
+      {
+        "q": "How much RAM is needed for a 4 to 8 player Palworld server?",
+        "a": "Typical 4 to 8 player co-op worlds require 16 to 24 GB of RAM to maintain smooth Unreal Engine 5 performance during heavy base operations."
+      }
+    ]
   }
 ]
