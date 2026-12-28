@@ -61,6 +61,54 @@ def validate_template_spec(spec: dict) -> None:
         base_ram = float(p.get("base_ram_gb", 4.0))
         per_p = float(p.get("per_player_gb", 0.5))
         assert 1.0 <= base_ram <= 32.0 and 0.05 <= per_p <= 4.0, "Server RAM parameters out of realistic bounds"
+        # v7 Quality Gate: server estimators must not claim "exact" in title/description
+        td_low = (str(spec.get("title", "")) + " " + str(spec.get("desc", ""))).lower()
+        assert "exact" not in td_low, f"Server estimator '{spec.get('calc_slug')}' must use 'estimate' instead of 'exact'"
+        srcs = spec.get("source_urls") or []
+        assert any(str(u).startswith("https://") for u in srcs), f"Spec '{spec.get('calc_slug')}' missing https:// source_urls"
+
+
+def verify_spec_against_source_text(spec: dict, source_blob: str) -> tuple[bool, str]:
+    """Deterministic zero-LLM-quota source verifier (v7): checks names/numbers against fetched source text."""
+    blob = (source_blob or "").lower()
+    if len(blob) < 200:
+        return False, "source_text_too_short"
+    g_name = str(spec.get("game_name") or "").lower().strip()
+    if g_name and g_name.split()[0] not in blob:
+        return False, f"game_name_not_found_in_source:{g_name}"
+
+    tpl = spec.get("template")
+    p = spec.get("params") or {}
+    if tpl == "coop_server_load":
+        if not any(k in blob for k in ("dedicated server", "server", "ram", "memory")):
+            return False, "source_missing_server_ram_context"
+        base_int = str(int(round(float(p.get("base_ram_gb", 0)))))
+        if base_int not in blob and "gb" not in blob:
+            return False, f"base_ram_anchor_missing:{base_int}gb"
+        return True, "verified_server_source"
+
+    if tpl == "crafting_batch":
+        recs = p.get("recipes") or []
+        matched = sum(1 for r in recs if str(r.get("name", "")).lower() in blob)
+        if matched < max(2, len(recs) // 2):
+            return False, f"crafting_recipes_unverified:{matched}/{len(recs)}"
+        return True, f"verified_recipes:{matched}/{len(recs)}"
+
+    if tpl == "rng_confidence":
+        tgts = p.get("targets") or []
+        matched = sum(1 for t in tgts if str(t.get("name", "")).lower() in blob)
+        if matched < max(2, len(tgts) // 2):
+            return False, f"rng_targets_unverified:{matched}/{len(tgts)}"
+        return True, f"verified_targets:{matched}/{len(tgts)}"
+
+    if tpl == "multiplier_stack":
+        buffs = p.get("buffs") or []
+        matched = sum(1 for b in buffs if str(b.get("name", "")).lower().split("(")[0].strip() in blob)
+        if matched < max(2, len(buffs) // 2):
+            return False, f"buffs_unverified:{matched}/{len(buffs)}"
+        return True, f"verified_buffs:{matched}/{len(buffs)}"
+
+    return False, "unknown_template"
 
 
 def render_template_calc_html(spec: dict, aff_url: str = "") -> str:
@@ -319,33 +367,39 @@ def render_template_calc_html(spec: dict, aff_url: str = "") -> str:
         pk = (base_ram + cnt * per_p) * 1.15
         tier = next((t for t in (4, 6, 8, 12, 16, 24, 32, 48, 64) if t >= pk * 1.1), 64)
         tier_rows.append(f'<tr><td class="mono">{cnt} Players</td><td class="mono">{pk:.1f} GB</td><td class="mono"><strong>{tier} GB Plan</strong></td><td class="mono">{base_cpu + (2 if cnt >= 10 else 0)}+ vCPU</td></tr>')
+    src_links = " · ".join(
+        f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(u.replace("https://", "").split("/")[0])}</a>'
+        for u in (spec.get("source_urls") or [])[:3]
+        if str(u).startswith("https://")
+    )
+    src_note_html = f'<div style="font-size:12px;color:var(--subtle);margin-top:6px;">Sources: {src_links} · <em>Planning estimate: world scale and mod multipliers are heuristic headroom buffers on top of official dedicated server baselines.</em></div>' if src_links else ""
     return header + f"""
   <section class="panel">
     <div class="calc-grid">
       <div class="field"><label for="csPlayers">Concurrent Co-op Players (max {max_p})</label><input id="csPlayers" type="number" min="2" max="{max_p}" value="{def_p}" /></div>
-      <div class="field"><label for="csWorld">World Exploration &amp; Base Scale</label>
+      <div class="field"><label for="csWorld">World Exploration &amp; Base Scale (Est.)</label>
         <select id="csWorld">
           <option value="1.0">Fresh World (+0%)</option>
-          <option value="1.18" selected>Mid-Game Active Bases (+18%)</option>
-          <option value="1.35">Endgame Multi-Base / Heavy Entities (+35%)</option>
+          <option value="1.18" selected>Mid-Game Active Bases (+18% est.)</option>
+          <option value="1.35">Endgame Multi-Base / Heavy Entities (+35% est.)</option>
         </select>
       </div>
-      <div class="field"><label for="csMods">Mod / Plugin Load</label>
+      <div class="field"><label for="csMods">Mod / Plugin Load (Est.)</label>
         <select id="csMods">
           <option value="1.0" selected>Vanilla (+0%)</option>
-          <option value="1.15">Light QoL Mods (+15%)</option>
-          <option value="1.35">Heavy Overhaul Mods (+35%)</option>
+          <option value="1.15">Light QoL Mods (+15% est.)</option>
+          <option value="1.35">Heavy Overhaul Mods (+35% est.)</option>
         </select>
       </div>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-lbl">Recommended Plan RAM</div><div class="kpi-val brand" id="csPlan">-</div></div>
+      <div class="kpi"><div class="kpi-lbl">Est. Hosting Plan Tier</div><div class="kpi-val brand" id="csPlan">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Est. Peak RAM Load</div><div class="kpi-val" id="csPeak">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Recommended vCPU</div><div class="kpi-val" id="csCpu">-</div></div>
       <div class="kpi"><div class="kpi-lbl">Est. Upload Bandwidth</div><div class="kpi-val green" id="csBw">-</div></div>
     </div>
     <div class="verdict-box ok" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div><strong>{engine} Sizing Note</strong><div style="font-size:13px;color:var(--muted);margin-top:2px;">{tick_note}</div></div>
+      <div><strong>{engine} Sizing Note</strong><div style="font-size:13px;color:var(--muted);margin-top:2px;">{tick_note}</div>{src_note_html}</div>
       {cta_btn}
     </div>
   </section>

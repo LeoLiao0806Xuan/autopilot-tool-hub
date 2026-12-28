@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-27 18:00:52",
+  "built_at": "2026-12-28 10:41:55",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 17,
   "guide_count": 24,
@@ -8,10 +8,10 @@
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
-      "lastmod": "2026-12-27",
+      "lastmod": "2026-12-28",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "a3eb3a07758d4252",
+      "content_hash": "b9fc9dcde6d1a687",
       "indexable": true
     },
     {
@@ -128,26 +128,26 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/satisfactory-server-ram/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-28",
       "priority": "0.95",
-      "title": "Satisfactory Co-op Dedicated Server RAM & Spec Calculator",
-      "content_hash": "bac5aafa9c63efaa",
+      "title": "Satisfactory Dedicated Server RAM & Sizing Estimator",
+      "content_hash": "b6da5ed534af0c0f",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/project-zomboid-server-ram/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-28",
       "priority": "0.95",
-      "title": "Project Zomboid Co-op Dedicated Server RAM & Spec Calculator",
-      "content_hash": "b86ca537b5594e30",
+      "title": "Project Zomboid Dedicated Server RAM & Sizing Estimator",
+      "content_hash": "e12be422e392f891",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/sons-of-the-forest-calc/",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-28",
       "priority": "0.95",
-      "title": "Sons Of The Forest Dedicated Server RAM and vCPU Capacity Calculator",
-      "content_hash": "fa14e4f207ce913b",
+      "title": "Sons Of The Forest Dedicated Server RAM & vCPU Estimator",
+      "content_hash": "cd47939da6952329",
       "indexable": true
     },
     {
@@ -296,26 +296,26 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/satisfactory/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
       "title": "Satisfactory Hub",
-      "content_hash": "ba7320a90cec5580",
+      "content_hash": "60389a5116583d0d",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/project-zomboid/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
       "title": "Project Zomboid Hub",
-      "content_hash": "485f5e7cc06646c5",
+      "content_hash": "2095835b988e525f",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/sons-of-the-forest/",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
       "title": "Sons Of The Forest Hub",
-      "content_hash": "de767ab9aae4c4ad",
+      "content_hash": "bda0d268b5211edb",
       "indexable": true
     },
     {
@@ -464,18 +464,18 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/satisfactory-calculator-formula-guide/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
-      "title": "Satisfactory Math & Sizing Guide: Exact Formulas & Breakpoints",
-      "content_hash": "5f7b8c1497c18895",
+      "title": "Satisfactory Dedicated Server Sizing Guide: Official RAM Baselines & Factory Scaling",
+      "content_hash": "4dfd30b9a0cd3747",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/project-zomboid-calculator-formula-guide/",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
-      "title": "Project Zomboid Math & Sizing Guide: Exact Formulas & Breakpoints",
-      "content_hash": "cc1d04e8f345c8a1",
+      "title": "Project Zomboid Dedicated Server Sizing Guide: Build 42 RAM & JVM Heap Rules",
+      "content_hash": "f42150a03f6d358c",
       "indexable": true
     },
     {
@@ -488,10 +488,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/sons-of-the-forest-calculator-formula-guide/",
-      "lastmod": "2026-12-27",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
-      "title": "Optimizing Your Sons Of The Forest Dedicated Server",
-      "content_hash": "97a1994e2c4dda2f",
+      "title": "Sons Of The Forest Dedicated Server Sizing Guide: 8-Player Cap & RAM Estimates",
+      "content_hash": "5499993bcd2db8dc",
       "indexable": true
     },
     {
@@ -520,18 +520,18 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/privacy/",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-28",
       "priority": "0.4",
       "title": "Privacy Policy",
-      "content_hash": "33d7bb7597eec9b1",
+      "content_hash": "0f391c80bcea4a7e",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
-      "lastmod": "2026-12-27",
+      "lastmod": "2026-12-28",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "8a886a29086f390b",
+      "content_hash": "f0f33296ac049d8f",
       "indexable": true
     },
     {
@@ -544,10 +544,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/formulas/",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-28",
       "priority": "0.85",
       "title": "Game Math Formulas",
-      "content_hash": "e514a57ded939219",
+      "content_hash": "a8c7178f1516b29b",
       "indexable": true
     }
   ]

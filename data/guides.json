@@ -523,63 +523,63 @@
   },
   {
     "slug": "satisfactory-calculator-formula-guide",
-    "title": "Satisfactory Math & Sizing Guide: Exact Formulas & Breakpoints",
-    "description": "Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Satisfactory on Steam.",
+    "title": "Satisfactory Dedicated Server Sizing Guide: Official RAM Baselines & Factory Scaling",
+    "description": "Official Satisfactory Wiki dedicated server RAM requirements (8 GB minimum, 16 GB recommended), 4-player balance limits, and why factory complexity drives memory.",
     "game_slug": "satisfactory",
-    "published_at": "2026-12-25",
+    "published_at": "2026-12-28",
     "sections": [
       {
-        "heading": "Core Scaling Formula for Satisfactory",
-        "body": "Satisfactory is a first-person open-world factory building game with a dash of exploration and combat. Play alone or with friends, explore an alien planet, create multi-story factories, and enter conveyor belt heaven! Use the formula PeakGB = (6.6 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers. to benchmark upgrades or co-op capacity before committing resources."
+        "heading": "Official Dedicated Server RAM Baseline (8 GB Min / 16 GB Recommended)",
+        "body": "Per the official Satisfactory Wiki Dedicated Servers documentation, an early-game dedicated server starts at an 8 GB RAM minimum, while 16 GB RAM is recommended for mature worlds with sprawling factories and large save files. Client PC specs do not equal headless server usage, so always anchor sizing to dedicated server documentation."
       },
       {
-        "heading": "Avoiding Common Mid-Game Bottlenecks",
-        "body": "Most Satisfactory progression slowdowns happen when bases or builds scale past initial headroom. Test 4-player vs 8-player loads or additive vs multiplicative breakpoints in the companion calculator above and share the pre-filled URL with teammates."
+        "heading": "Why Factory Complexity Matters More Than Player Count",
+        "body": "Satisfactory is officially balanced for up to 4 concurrent players (higher caps can be configured, though stability past 4 is not guaranteed). Unlike shooter servers, memory and CPU load scale primarily with total machines, conveyor belts, trains, and save-file size—meaning a 2-player late-game mega-factory often needs more RAM than a fresh 4-player session."
       },
       {
-        "heading": "Keeping Numbers Synced With Official Steam Patches",
-        "body": "LootMath monitors official Steam announcements for Satisfactory (AppID 526870) so major balance or performance updates trigger fresh scenario breakdowns automatically."
+        "heading": "How Our Estimator Applies Planning Headroom",
+        "body": "Our companion estimator starts from the official 8.0 GB baseline plus an estimated 0.50 GB per player, then applies optional factory-scale (+18% / +35%) and mod heuristics as transparent planning assumptions to help you pick a safe 12 GB or 16 GB tier without autosave crashes."
       }
     ],
     "faqs": [
       {
-        "q": "How much RAM does a 4-player Satisfactory co-op server need?",
-        "a": "With a 6.6 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Satisfactory world typically fits comfortably in an 8–12 GB plan."
+        "q": "How much RAM does a 4-player Satisfactory dedicated server need?",
+        "a": "Per the official Satisfactory Wiki, start at 8 GB minimum for early worlds and plan 16 GB RAM for mid-to-late-game factories and heavy autosaves."
       },
       {
-        "q": "Why add 10–18% RAM headroom for Satisfactory multiplayer?",
-        "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+        "q": "Can a Satisfactory dedicated server host more than 4 players?",
+        "a": "You can raise the cap in configuration files, but Coffee Stain officially designs and balances the game for up to 4 players."
       }
     ]
   },
   {
     "slug": "project-zomboid-calculator-formula-guide",
-    "title": "Project Zomboid Math & Sizing Guide: Exact Formulas & Breakpoints",
-    "description": "Step-by-step scaling formulas, optimization breakpoints, and practical setup tips for Project Zomboid on Steam.",
+    "title": "Project Zomboid Dedicated Server Sizing Guide: Build 42 RAM & JVM Heap Rules",
+    "description": "Practical Project Zomboid dedicated server RAM estimates (Build 42 ~6 GB base + 0.5 GB/player), Java -Xmx behavior, and exploration spike planning.",
     "game_slug": "project-zomboid",
-    "published_at": "2026-12-26",
+    "published_at": "2026-12-28",
     "sections": [
       {
-        "heading": "Core Scaling Formula for Project Zomboid",
-        "body": "Project Zomboid is the ultimate in zombie survival. Alone or in MP: you loot, build, craft, fight, farm and fish in a struggle to survive. A hardcore RPG skillset, a vast map, massively customisable sandbox and a cute tutorial raccoon await the unwary. So how will you die? All it takes is a bite.. Use the formula PeakGB = (4.4 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers. to benchmark upgrades or co-op capacity before committing resources."
+        "heading": "Build 42 vs Build 41 Server Memory Baselines",
+        "body": "Project Zomboid servers follow a base-plus-player rule of thumb: Build 42 dedicated worlds typically require roughly 6 GB base RAM plus ~0.5 GB (500 MB) per connected player (8 GB for 3–4 vanilla players, 10–12 GB for 5–8 players). Legacy Build 41 servers run lighter at ~2 GB base + 0.5 GB per player."
       },
       {
-        "heading": "Avoiding Common Mid-Game Bottlenecks",
-        "body": "Most Project Zomboid progression slowdowns happen when bases or builds scale past initial headroom. Test 4-player vs 8-player loads or additive vs multiplicative breakpoints in the companion calculator above and share the pre-filled URL with teammates."
+        "heading": "Understanding Java (-Xmx) Memory Reservation and Map Splitting",
+        "body": "Because Project Zomboid runs on the Java Virtual Machine, it frequently reserves memory up to its -Xmx cap even when empty to prevent garbage-collection hitches. Memory spikes hardest when players split up across different towns, forcing the server to simulate multiple zombie-populated map cells simultaneously."
       },
       {
-        "heading": "Keeping Numbers Synced With Official Steam Patches",
-        "body": "LootMath monitors official Steam announcements for Project Zomboid (AppID 108600) so major balance or performance updates trigger fresh scenario breakdowns automatically."
+        "heading": "Budgeting Extra RAM for Workshop Mods and Custom Maps",
+        "body": "Adding heavy Steam Workshop modpacks or custom map expansions typically adds 2–4 GB of RAM overhead on top of the vanilla baseline. Use the companion estimator above to compare vanilla vs modded planning tiers transparently."
       }
     ],
     "faqs": [
       {
-        "q": "How much RAM does a 4-player Project Zomboid co-op server need?",
-        "a": "With a 4.4 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Project Zomboid world typically fits comfortably in an 8–12 GB plan."
+        "q": "How much RAM does a 4-player Project Zomboid dedicated server need?",
+        "a": "On Build 42, plan ~8 GB RAM for 3–4 vanilla players (~6 GB base + 0.5 GB/player), or 10–12 GB if running Steam Workshop mods and custom maps."
       },
       {
-        "q": "Why add 10–18% RAM headroom for Project Zomboid multiplayer?",
-        "a": "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+        "q": "Why does Project Zomboid use high RAM even with zero players online?",
+        "a": "The Java Virtual Machine pre-allocates heap memory up to the -Xmx ceiling to avoid stutter during chunk loading and zombie simulation."
       }
     ]
   },
@@ -624,32 +624,32 @@
   },
   {
     "slug": "sons-of-the-forest-calculator-formula-guide",
-    "title": "Optimizing Your Sons Of The Forest Dedicated Server",
-    "description": "A comprehensive guide to managing server hardware resources, memory leaks, and player scaling for smooth cooperative survival gameplay.",
+    "title": "Sons Of The Forest Dedicated Server Sizing Guide: 8-Player Cap & RAM Estimates",
+    "description": "Practical Sons Of The Forest dedicated server hardware estimates (6–8 GB minimum, 12–16 GB recommended for 8-player bases) and quad-core CPU requirements.",
     "game_slug": "sons-of-the-forest",
-    "published_at": "2026-12-27",
+    "published_at": "2026-12-28",
     "sections": [
       {
-        "heading": "Understanding Base RAM Allocation",
-        "body": "Running a dedicated instance of Sons Of The Forest requires significant memory overhead right at startup. The game world, AI navmeshes, and saved state are loaded directly into memory, consuming approximately 7.7 GB before any players even connect to the session."
+        "heading": "Official 8-Player Cap and Base RAM Requirements",
+        "body": "The official Sons Of The Forest dedicated server software natively caps simultaneous players at 8 (serverPlayers 8) and targets 64-bit Windows environments. Small 2–4 player squads with modest camps start around 6–8 GB RAM, whereas full 8-player lobbies with sprawling timber structures and long-running saves typically require 12–16 GB RAM."
       },
       {
-        "heading": "Scaling Memory Per Connected Player",
-        "body": "As additional players join your island adventure, server RAM usage increases steadily. Each concurrent player adds network overhead, player inventory tracking, and localized structure data, requiring an estimated 0.6 GB of additional RAM per active participant."
+        "heading": "Why Long-Running Saves and AI Pathfinding Drive Headroom",
+        "body": "As your group builds multi-story compounds and accumulates world state across in-game seasons, autosave snapshots and cannibal AI pathfinding increase both memory footprint and single-thread CPU demand. Running on NVMe SSD storage alongside a quad-core 3.0+ GHz processor helps prevent autosave hitches."
       },
       {
-        "heading": "Hardware and vCPU Recommendations",
-        "body": "Cannibal AI behavior, physics calculations for building, and environmental interactions place a heavy burden on single-core CPU performance. Ensure your host machine uses high clock-speed processors paired with at least 16 GB of total system RAM to prevent rubberbanding and lag."
+        "heading": "Transparent Estimator Assumptions",
+        "body": "Our companion estimator models a 6.0 GB baseline plus an estimated 0.75 GB per active player, layered with optional base-scale (+18% / +35%) planning multipliers. Treat these multipliers as practical sizing buffers rather than hard engine constants."
       }
     ],
     "faqs": [
       {
         "q": "How much RAM does a Sons Of The Forest dedicated server need?",
-        "a": "The official base RAM requirement starts around 7.7 GB for an empty world, scaling up depending on active players and structure density."
+        "a": "Plan 6–8 GB RAM for 2–4 players with small camps, and 12–16 GB RAM for full 8-player lobbies with large bases and long-running saves."
       },
       {
-        "q": "What is the maximum player count supported?",
-        "a": "Sons Of The Forest dedicated servers typically support up to 8 players concurrently in standard cooperative multiplayer configurations."
+        "q": "What is the official maximum player count supported?",
+        "a": "Sons Of The Forest dedicated servers natively cap simultaneous players at 8 (serverPlayers 8)."
       }
     ]
   },

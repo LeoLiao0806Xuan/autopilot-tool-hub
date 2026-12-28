@@ -1,0 +1,132 @@
+{
+  "updated_at": "2026-12-28",
+  "provider": "Shockbyte",
+  "note": "Verified dedicated-server & Shockbyte affiliate eligibility registry. Games with shockbyte_supported=false will NOT display generic server-hosting CTAs and are deprioritized in server-monetization expansion.",
+  "games": {
+    "palworld": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://tech.palworldgame.com/getting-started/requirements"
+    },
+    "valheim": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://valheim.fandom.com/wiki/Dedicated_servers"
+    },
+    "enshrouded": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://enshrouded.zendesk.com/hc/en-us/articles/16055622473757-Dedicated-Server-Setup"
+    },
+    "abiotic-factor": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://abioticfactor.wiki.gg/wiki/Dedicated_Server"
+    },
+    "soulmask": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://soulmask.fandom.com/wiki/Dedicated_Server"
+    },
+    "core-keeper": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://core-keeper.fandom.com/wiki/Dedicated_server"
+    },
+    "v-rising": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://github.com/StunlockStudios/vrising-dedicated-server-instructions"
+    },
+    "satisfactory": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://satisfactory.wiki.gg/wiki/Dedicated_servers"
+    },
+    "project-zomboid": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://pzwiki.net/wiki/Dedicated_server"
+    },
+    "sons-of-the-forest": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://sonsoftheforest.wiki.gg/wiki/Dedicated_Server"
+    },
+    "7-days-to-die": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://7daystodie.wiki.gg/wiki/Dedicated_Server"
+    },
+    "conan-exiles": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://conanexiles.fandom.com/wiki/Dedicated_Server"
+    },
+    "dont-starve-together": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://dontstarve.wiki.gg/wiki/Guides/Simple_Dedicated_Server_Setup"
+    },
+    "icarus": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://icarus.fandom.com/wiki/Dedicated_Server"
+    },
+    "astroneer": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://astroneer.wiki.gg/wiki/Dedicated_Server"
+    },
+    "necesse": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://necessewiki.com/Multiplayer"
+    },
+    "the-lord-of-the-rings-return-to-moria": {
+      "dedicated_server": true,
+      "shockbyte_supported": true,
+      "official_server_doc": "https://www.returntomoria.com/news-updates/dedicated-server-guide"
+    },
+    "grounded": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    },
+    "risk-of-rain-2": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    },
+    "rimworld": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    },
+    "subnautica": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    },
+    "dyson-sphere-program": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    },
+    "deep-rock-galactic": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    },
+    "raft": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    },
+    "medieval-dynasty": {
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "official_server_doc": ""
+    }
+  }
+}

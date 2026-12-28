@@ -256,9 +256,13 @@ def check_coppa_and_privacy() -> None:
     priv_txt = (DOCS_DIR / "privacy" / "index.html").read_text(encoding="utf-8")
     if (site.get("ga4_measurement_id") or "").strip():
         assert "Google Analytics 4" in priv_txt, "Privacy policy must disclose Google Analytics 4 when enabled"
+        assert "Consent Mode v2" in priv_txt, "Privacy policy must disclose GA4 Consent Mode v2 for EEA/UK/CH"
+        for sp in (DOCS_DIR / "steam" / "index.html", DOCS_DIR / "calc" / "palworld-breeding" / "index.html"):
+            stxt = sp.read_text(encoding="utf-8")
+            assert 'gtag("consent","default"' in stxt and '"analytics_storage":"denied"' in stxt, f"Missing GA4 Consent Mode v2 default-denied on {sp}"
     if site.get("cloudflare_pages_standby", True):
         assert (DOCS_DIR / "_headers").exists(), "Missing docs/_headers for Cloudflare Pages standby noindex"
-    print(f"[PASS] COPPA & privacy audit passed across {len(roblox_paths)} Roblox pages (0 GA4, 0 affiliate, privacy synced)")
+    print(f"[PASS] COPPA, Consent Mode v2 & privacy audit passed across {len(roblox_paths)} Roblox pages + Steam GA4 pages")
 
 
 def check_v6_templates_and_dataset() -> None:

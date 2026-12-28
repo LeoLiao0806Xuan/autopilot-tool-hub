@@ -272,6 +272,68 @@ def append_ai_log(item: str, status: str, note: str = "") -> None:
     RUN_LOG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+STOPWORDS = {
+    "the", "and", "for", "with", "how", "why", "best", "guide", "math", "steam",
+    "your", "from", "into", "that", "this", "what", "when", "does", "need", "exact",
+    "formula", "calculator", "server", "player", "players", "game", "tips", "vs",
+}
+
+
+def topic_tokens(text: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", (text or "").lower())
+    return {w for w in words if len(w) >= 3 and w not in STOPWORDS}
+
+
+def find_overlapping_guide(title: str, game_slug: str, guides: list[dict]) -> tuple[dict | None, float]:
+    """v7 Topic Deduplication Gate: detect keyword cannibalization within the same game."""
+    cand_toks = topic_tokens(title)
+    if not cand_toks:
+        return None, 0.0
+    best_g = None
+    best_sim = 0.0
+    for g in guides:
+        if g.get("game_slug") != game_slug:
+            continue
+        g_toks = topic_tokens(f"{g.get('title','')} {g.get('slug','').replace('-', ' ')}")
+        if not g_toks:
+            continue
+        inter = len(cand_toks & g_toks)
+        union = len(cand_toks | g_toks)
+        sim = inter / union if union else 0.0
+        if sim > best_sim:
+            best_sim = sim
+            best_g = g
+    return best_g, round(best_sim, 2)
+
+
+def weak_model_ratio_7d() -> tuple[float, int, int]:
+    """Return (weak_ratio, weak_count, total_ok_7d) for gemini-3.5-flash-lite over last 7 days."""
+    if not RUN_LOG_PATH.exists():
+        return 0.0, 0, 0
+    try:
+        runs = json.loads(RUN_LOG_PATH.read_text(encoding="utf-8")).get("runs", [])
+        cutoff = (datetime.now(CST) - timedelta(days=7)).strftime("%Y-%m-%d")
+        recent = [r for r in runs if r.get("kind") == "cloud_ai" and r.get("status") == "ok" and (r.get("date") or "") >= cutoff]
+        if not recent:
+            return 0.0, 0, 0
+        weak = sum(1 for r in recent if "flash-lite" in str(r.get("item", "")).lower())
+        return round(weak / len(recent), 2), weak, len(recent)
+    except Exception:
+        return 0.0, 0, 0
+
+
+def indexation_forces_update_only() -> bool:
+    hp = DATA_DIR / "site_health.json"
+    if not hp.exists():
+        return False
+    try:
+        h = json.loads(hp.read_text(encoding="utf-8"))
+        ratio = h.get("unindexed_ratio")
+        return ratio is not None and float(ratio) > 0.50
+    except Exception:
+        return False
+
+
 def main() -> None:
     site_cfg_path = HUB_DIR / "config" / "site.json"
     if site_cfg_path.exists():
@@ -323,20 +385,53 @@ def main() -> None:
     game_name = game_obj.get("name", target_game)
     game_summary = game_obj.get("summary", "")
     formula_anchor = load_verified_formula_anchor(target_game)
-    prompt = (
-        f"You are a hardcore, accuracy-obsessed game mechanics writer for LootMath.\n"
-        f"Write a concrete, scenario-driven English numerical answer page for the Steam game '{game_name}' "
-        f"answering this exact question/topic: '{target['title']}'.\n"
-        f"Verified summary for {game_name}: {game_summary}\n"
-        f"Verified LootMath formulas & facts (MUST stay 100% consistent with these numbers):\n{formula_anchor}\n"
-        "Strict accuracy & quality rules:\n"
-        "- NEVER invent fake item names, fake tools, fake patch numbers, or fake promo codes.\n"
-        "- Anchor your math examples directly to the verified formulas above; show worked step-by-step calculations players can immediately apply.\n"
-        "- Avoid generic AI filler ('vital', 'master', 'seamless', 'ensure optimal', 'delve into'). Write tight, practical player advice.\n"
-        "- Return ONLY valid JSON with keys: title (string, 30-95 chars), description (string, 90-200 chars), "
-        "sections (array of 4 objects with heading and body >= 140 chars each), "
-        "faqs (array of 3 objects with q and a >= 60 chars each)."
-    )
+
+    # v7 Update-First & Anti-Cannibalization Gate:
+    # Merge into an existing guide when (a) topic overlaps >= 0.30 with an existing same-game guide,
+    # (b) weak model ratio > 50% over last 7d, or (c) unindexed ratio > 50%.
+    overlap_guide, overlap_sim = find_overlapping_guide(target["title"], target_game, guides)
+    weak_ratio, weak_cnt, ok_cnt = weak_model_ratio_7d()
+    force_update = (overlap_guide is not None and overlap_sim >= 0.30) or (ok_cnt >= 3 and weak_ratio > 0.50) or indexation_forces_update_only()
+
+    merge_target = None
+    merge_reason = ""
+    if force_update:
+        if overlap_guide is not None and overlap_sim >= 0.30:
+            merge_target = overlap_guide
+            merge_reason = f"dedup_overlap={overlap_sim}"
+        else:
+            same_game = [g for g in guides if g.get("game_slug") == target_game and len(g.get("sections") or []) < 6]
+            if same_game:
+                same_game.sort(key=lambda x: (len(x.get("sections") or []), x.get("published_at") or ""))
+                merge_target = same_game[0]
+                merge_reason = f"update_first(weak_ratio={weak_ratio})"
+
+    if merge_target is not None:
+        prompt = (
+            f"You are a hardcore, accuracy-obsessed game mechanics editor for LootMath.\n"
+            f"We are DEEPENING an existing Steam guide '{merge_target['title']}' for '{game_name}' instead of creating a duplicate page ({merge_reason}).\n"
+            f"New scenario angle to add: '{target['title']}'.\n"
+            f"Existing section headings (do NOT repeat these): {[s['heading'] for s in merge_target.get('sections', [])]}\n"
+            f"Verified LootMath formulas & facts (MUST stay 100% consistent):\n{formula_anchor}\n"
+            "Strict accuracy rules:\n"
+            "- NEVER invent fake item names, fake tools, fake patch numbers, or fake promo codes.\n"
+            "- Return ONLY valid JSON with keys: section ({heading: string, body: string >= 160 chars}) and faq ({q: string, a: string >= 60 chars})."
+        )
+    else:
+        prompt = (
+            f"You are a hardcore, accuracy-obsessed game mechanics writer for LootMath.\n"
+            f"Write a concrete, scenario-driven English numerical answer page for the Steam game '{game_name}' "
+            f"answering this exact question/topic: '{target['title']}'.\n"
+            f"Verified summary for {game_name}: {game_summary}\n"
+            f"Verified LootMath formulas & facts (MUST stay 100% consistent with these numbers):\n{formula_anchor}\n"
+            "Strict accuracy & quality rules:\n"
+            "- NEVER invent fake item names, fake tools, fake patch numbers, or fake promo codes.\n"
+            "- Anchor your math examples directly to the verified formulas above; show worked step-by-step calculations players can immediately apply.\n"
+            "- Avoid generic AI filler ('vital', 'master', 'seamless', 'ensure optimal', 'delve into'). Write tight, practical player advice.\n"
+            "- Return ONLY valid JSON with keys: title (string, 30-95 chars), description (string, 90-200 chars), "
+            "sections (array of 4 objects with heading and body >= 140 chars each), "
+            "faqs (array of 3 objects with q and a >= 60 chars each)."
+        )
 
     raw_obj = None
     used_model = ""
@@ -360,12 +455,38 @@ def main() -> None:
         append_ai_log(target["slug"], "degraded_ai_unavailable", msg)
         return
 
+    if merge_target is not None:
+        try:
+            sec = raw_obj.get("section") or {}
+            faq = raw_obj.get("faq") or {}
+            h = str(sec.get("heading") or "").strip()
+            b = str(sec.get("body") or "").strip()
+            q = str(faq.get("q") or "").strip()
+            a = str(faq.get("a") or "").strip()
+            assert len(h) >= 5 and len(b) >= 100 and len(q) >= 8 and len(a) >= 30, "Deepening payload too thin"
+            blob = f"{h} {b} {q} {a}".lower()
+            for bad in BANNED_PHRASES:
+                assert bad not in blob, f"Rejected banned phrase '{bad}'"
+            merge_target.setdefault("sections", []).append({"heading": h, "body": b})
+            merge_target.setdefault("faqs", []).append({"q": q, "a": a})
+            merge_target["published_at"] = today_cst()
+            GUIDES_PATH.write_text(json.dumps(guides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            target["status"] = "shipped"
+            ROADMAP_PATH.write_text(json.dumps(rm_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            append_ai_log(f"update:{merge_target['slug']}@{used_model}", "ok", f"Deepened existing guide ({merge_reason}) instead of duplicate URL")
+            print(f"[OK] Cloud AI ({used_model}) deepened existing guide '{merge_target['slug']}' ({merge_reason}; roadmap {target['id']} -> shipped)")
+            return
+        except Exception as e:
+            print(f"[WARN] Deepening validation rejected: {e}")
+            append_ai_log(target["slug"], "rejected_gate", f"Deepen validation failed: {e}")
+            return
+
     try:
         guide_entry = validate_guide(raw_obj, target["slug"], target_game)
     except Exception as e:
         print(f"[WARN] Cloud AI worker failed schema/anti-hallucination validation (zero files modified): {e}")
-        append_ai_log(target["slug"], "failed", str(e))
-        sys.exit(1)
+        append_ai_log(target["slug"], "rejected_gate", str(e))
+        return
 
     guides.append(guide_entry)
     GUIDES_PATH.write_text(json.dumps(guides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

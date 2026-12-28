@@ -180,11 +180,11 @@
     "platform": "Steam",
     "genre": "Adventure / Indie",
     "calc_slug": "satisfactory-server-ram",
-    "calc_title": "Satisfactory Co-op Dedicated Server RAM & Spec Calculator",
+    "calc_title": "Satisfactory Dedicated Server RAM & Sizing Estimator",
     "codes_slug": "",
     "guide_slug": "satisfactory-calculator-formula-guide",
     "badge": "Steam · 18,009 CCU",
-    "summary": "Calculate exact Satisfactory co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs."
+    "summary": "Estimate Satisfactory dedicated server RAM (GB), vCPU cores, and bandwidth from 2 to 8 players anchored to the official Satisfactory Wiki 8 GB minimum / 16 GB recommended baseline."
   },
   {
     "slug": "project-zomboid",
@@ -195,11 +195,11 @@
     "platform": "Steam",
     "genre": "Indie / RPG",
     "calc_slug": "project-zomboid-server-ram",
-    "calc_title": "Project Zomboid Co-op Dedicated Server RAM & Spec Calculator",
+    "calc_title": "Project Zomboid Dedicated Server RAM & Sizing Estimator",
     "codes_slug": "",
     "guide_slug": "project-zomboid-calculator-formula-guide",
     "badge": "Steam · 47,078 CCU",
-    "summary": "Calculate exact Project Zomboid co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs."
+    "summary": "Estimate Project Zomboid dedicated server RAM (GB), JVM heap headroom, and vCPU cores for 2 to 16 players using Build 42 wiki baselines (6 GB base + ~0.5 GB/player)."
   },
   {
     "slug": "sons-of-the-forest",
@@ -210,10 +210,10 @@
     "platform": "Steam",
     "genre": "Action / Adventure",
     "calc_slug": "sons-of-the-forest-calc",
-    "calc_title": "Sons Of The Forest Dedicated Server RAM and vCPU Capacity Calculator",
+    "calc_title": "Sons Of The Forest Dedicated Server RAM & vCPU Estimator",
     "codes_slug": "",
     "guide_slug": "sons-of-the-forest-calculator-formula-guide",
     "badge": "Steam · 25,898 CCU",
-    "summary": "Calculate exact server hardware requirements, RAM allocation, and vCPU scaling for hosting Sons Of The Forest multiplayer co-op sessions with friends."
+    "summary": "Estimate Sons Of The Forest dedicated server RAM (6–16 GB) and vCPU sizing for up to the official 8-player native cap across early camps and endgame bases."
   }
 ]

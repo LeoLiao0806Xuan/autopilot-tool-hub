@@ -34,7 +34,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from calc_templates import render_template_calc_html, validate_template_spec
+from calc_templates import render_template_calc_html, validate_template_spec, verify_spec_against_source_text
 
 HUB_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = HUB_DIR / "data"
@@ -44,6 +44,8 @@ GAMES_PATH = DATA_DIR / "games.json"
 GUIDES_PATH = DATA_DIR / "guides.json"
 TPL_PATH = DATA_DIR / "template_calcs.json"
 RUN_LOG_PATH = DATA_DIR / "run_log.json"
+AFF_GAMES_PATH = DATA_DIR / "affiliate_games.json"
+HEALTH_PATH = DATA_DIR / "site_health.json"
 CST = timezone(timedelta(hours=8))
 
 MODEL_CANDIDATES = [
@@ -56,9 +58,51 @@ MULTIPLAYER_CAT_IDS = {1, 9, 27, 36, 38, 47, 49}  # Multi-player, Co-op, Cross-P
 
 
 def fetch_json(url: str, timeout: int = 15) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "LootMath-GameExpander/6.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "LootMath-GameExpander/7.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+
+def fetch_source_text(url: str, timeout: int = 15) -> str:
+    """Fetch plain text from an official dedicated server doc / wiki for deterministic v7 verification."""
+    if not url or not url.startswith("https://"):
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; LootMathVerifier/7.0)"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="ignore")
+        cleaned = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", raw, flags=re.IGNORECASE)
+        cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+        return re.sub(r"\s+", " ", cleaned).strip()[:60000]
+    except Exception as e:
+        print(f"[WARN] Source doc fetch failed for {url}: {e}")
+        return ""
+
+
+def load_expansion_throttle() -> tuple[str, list[int]]:
+    """Return (mode, allowed_weekdays) from data/site_health.json.
+    >50% unindexed -> paused; 25-50% or cold_start_default -> Saturday only (1/wk); <25% -> Sat/Sun (2/wk).
+    """
+    if not HEALTH_PATH.exists():
+        return "conservative_1_per_week", [5]
+    try:
+        h = json.loads(HEALTH_PATH.read_text(encoding="utf-8"))
+        ratio = h.get("unindexed_ratio")
+        if ratio is not None:
+            r = float(ratio)
+            if r > 0.50:
+                return "paused_unindexed_over_50pct", []
+            if r >= 0.25:
+                return "conservative_1_per_week", [5]
+            return "normal_weekend_2_per_week", [5, 6]
+        mode = h.get("throttle_mode") or "conservative_1_per_week"
+        if "paused" in mode:
+            return mode, []
+        if "2_per_week" in mode:
+            return mode, [5, 6]
+        return mode, [5]
+    except Exception:
+        return "conservative_1_per_week", [5]
 
 
 def already_shipped_game_today(today_str: str) -> bool:
@@ -299,14 +343,17 @@ def try_llm_dual_verified_bundle(api_key: str, cand: dict, st: dict, today_str: 
     slug = cand["slug"]
     g_name = st["name"]
     host_ok = st["hosting_eligible"]
+    doc_excerpt = st.get("official_doc_excerpt") or ""
+    doc_url = st.get("official_server_doc") or cand["steam_url"]
     gen_prompt = (
         f"You are LootMath's zero-hallucination game math engineer.\n"
-        f"Target Steam game: '{g_name}' (Steam AppID {cand['appid']}, URL {cand['steam_url']}).\n"
+        f"Target Steam game: '{g_name}' (Steam AppID {cand['appid']}, Official Server Doc: {doc_url}).\n"
         f"Official description: {st['short_desc']}\n"
-        f"Genres: {', '.join(st['genres'])} | Multiplayer/Co-op: {host_ok} | Official server base RAM est: {st['base_server_ram_gb']} GB\n"
-        "Task: Search/verify real public mechanics for this game. If the game has 100% well-known, verifiable crafting recipes, drop rates, or damage buffs, "
-        "build a JSON calculator spec using template 'crafting_batch', 'rng_confidence', or 'multiplier_stack'. "
-        "If exact item numbers are uncertain or brand-new, set uncertain=true so we use our verified server/scaling model instead — NEVER guess fake item names or fake numbers!\n"
+        f"Genres: {', '.join(st['genres'])} | Dedicated Server: {host_ok}\n"
+        f"Official Dedicated Server Documentation Excerpt (USE ONLY NUMBERS FROM THIS SOURCE; NEVER use client PC RAM):\n{doc_excerpt[:3200]}\n"
+        "Task: Extract verified dedicated server RAM, max_players, and vCPU specs from the official documentation excerpt above (using template 'coop_server_load'), "
+        "OR verified crafting/RNG/multiplier mechanics if clearly documented. NEVER use the word 'exact' for server sizing—use 'estimate'. "
+        "If the official documentation excerpt does NOT contain real server RAM/player specs, set uncertain=true so we skip publishing—NEVER guess!\n"
         "Return ONLY valid JSON with shape:\n"
         "{\n"
         '  "uncertain": false,\n'
@@ -383,7 +430,7 @@ def main() -> None:
 
     now = datetime.now(CST)
     today_str = now.strftime("%Y-%m-%d")
-    is_weekend = now.weekday() in (5, 6)  # Saturday=5, Sunday=6
+    throttle_mode, allowed_days = load_expansion_throttle()
 
     site_cfg = json.loads((HUB_DIR / "config" / "site.json").read_text(encoding="utf-8"))
     if site_cfg.get("maintenance_mode") and not args.force_one:
@@ -394,17 +441,29 @@ def main() -> None:
         print(f"[SKIP] Already shipped a new Steam game today ({today_str}).")
         return
 
+    if not args.force_one and not allowed_days:
+        print(f"[SKIP] Expansion paused by v7 indexation throttle ({throttle_mode}).")
+        append_run_log("throttle", "rejected_gate", f"Paused new-game expansion: {throttle_mode}")
+        return
+
     if not OPPS_PATH.exists():
         print("[SKIP] data/opportunities.json missing — run discover_opportunities.py first.")
         return
 
     opps = json.loads(OPPS_PATH.read_text(encoding="utf-8"))
     candidates = opps.get("candidates") or []
-    has_breakout = any(c.get("weekday_breakout") for c in candidates)
+    has_breakout = any(c.get("weekday_breakout") and c.get("shockbyte_supported") for c in candidates)
 
-    if not (args.force_one or is_weekend or has_breakout):
-        print(f"[SKIP] Weekday ({now.strftime('%a')}) with no >=15k CCU new breakout — waiting for Saturday/Sunday dual launch.")
+    if not (args.force_one or (now.weekday() in allowed_days) or has_breakout):
+        print(f"[SKIP] {now.strftime('%a')} not in allowed expansion days {allowed_days} (throttle={throttle_mode}) — update-first / audit day.")
         return
+
+    aff_map = {}
+    if AFF_GAMES_PATH.exists():
+        try:
+            aff_map = json.loads(AFF_GAMES_PATH.read_text(encoding="utf-8")).get("games") or {}
+        except Exception:
+            aff_map = {}
 
     games = json.loads(GAMES_PATH.read_text(encoding="utf-8"))
     guides = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
@@ -412,30 +471,70 @@ def main() -> None:
     existing_game_slugs = {g["slug"] for g in games}
     existing_appids = {int(g["appid"]) for g in games if g.get("appid")}
 
-    target = next(
-        (c for c in candidates if c["slug"] not in existing_game_slugs and int(c["appid"]) not in existing_appids),
-        None,
-    )
+    # v7 Monetization + Official Source Gate: only consider uncovered candidates that have
+    # dedicated_server + shockbyte_supported + an official_server_doc URL in affiliate_games.json
+    target = None
+    for c in candidates:
+        if c["slug"] in existing_game_slugs or int(c["appid"]) in existing_appids:
+            continue
+        aff_info = aff_map.get(c["slug"]) or {}
+        if aff_info.get("dedicated_server") and aff_info.get("shockbyte_supported") and aff_info.get("official_server_doc"):
+            target = c
+            break
+
     if not target:
-        print("[SKIP] No uncovered verified Steam candidate available.")
+        print("[GATE] No uncovered candidate with verified official_server_doc + Shockbyte support — skipping publish (v7 official-source-or-no-publish).")
+        append_run_log("candidate_pool", "rejected_gate", "No candidate met v7 official_server_doc + affiliate gate")
+        return
+
+    official_doc_url = (aff_map.get(target["slug"]) or {}).get("official_server_doc", "")
+    doc_text = fetch_source_text(official_doc_url)
+    if len(doc_text) < 200:
+        print(f"[GATE] Official server doc unreachable or empty for {target['slug']} ({official_doc_url}) — rejecting publish.")
+        append_run_log(target["slug"], "rejected_gate", f"Official server doc unreachable: {official_doc_url}")
         return
 
     st = fetch_steam_grounding(int(target["appid"]), target["name"])
+    st["official_server_doc"] = official_doc_url
+    st["official_doc_excerpt"] = doc_text[:4500]
     download_cover(st["header_image"], target["slug"], int(target["appid"]))
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print(f"[GATE] GEMINI_API_KEY missing and v7 prohibits unverified client-RAM fallback — skipping {target['slug']}.")
+        append_run_log(target["slug"], "rejected_gate", "No API key; client-RAM fallback disabled in v7")
+        return
+
     bundle = None
-    if api_key:
-        try:
-            bundle = try_llm_dual_verified_bundle(api_key, target, st, today_str)
-        except Exception as e:
-            print(f"[WARN] LLM dual-verified generation fell back to safe Steam-spec model: {e}")
+    try:
+        bundle = try_llm_dual_verified_bundle(api_key, target, st, today_str)
+    except Exception as e:
+        print(f"[GATE] Grounded generation failed for {target['slug']}: {e}")
+        append_run_log(target["slug"], "rejected_gate", f"LLM generation error: {str(e)[:160]}")
+        return
 
     if bundle is None:
-        spec, guide, mode_tag = build_safe_fallback_bundle(target, st, today_str)
-    else:
-        spec, guide, mode_tag = bundle
+        print(f"[GATE] Model flagged uncertain or failed audit for {target['slug']} — v7 does not publish unverified fallback.")
+        append_run_log(target["slug"], "rejected_gate", "Model uncertain or rejected; fallback disabled in v7")
+        return
 
+    spec, guide, mode_tag = bundle
+    # Ensure official doc URL is recorded and never claim "exact" on server estimator
+    if official_doc_url not in (spec.get("source_urls") or []):
+        spec["source_urls"] = [official_doc_url] + list(spec.get("source_urls") or [])
+    if spec.get("template") == "coop_server_load":
+        spec["title"] = re.sub(r"\bexact\b", "estimated", spec["title"], flags=re.IGNORECASE)
+        spec["desc"] = re.sub(r"\bexact\b", "estimated", spec["desc"], flags=re.IGNORECASE)
+
+    # v7 Deterministic Zero-LLM-Quota Source Text Verification
+    src_ok, src_reason = verify_spec_against_source_text(spec, doc_text)
+    if not src_ok:
+        print(f"[GATE] Deterministic source verifier rejected {target['slug']}: {src_reason}")
+        append_run_log(target["slug"], "rejected_gate", f"Source text mismatch: {src_reason}")
+        return
+
+    spec["verified_source_tier"] = "official_server_doc"
+    spec["noindex"] = False
     validate_template_spec(spec)
     render_template_calc_html(spec)
 

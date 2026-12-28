@@ -207,10 +207,13 @@ def analytics_and_meta(site: dict, mon: dict, is_roblox: bool = False) -> str:
         parts.append(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{esc(cf_tok)}"}}\'></script>')
     ga4 = (site.get("ga4_measurement_id") or "").strip()
     if ga4 and not is_roblox:
+        eea_regions = '["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]'
         parts.append(
-            f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4)}"></script>'
             f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}'
-            f'gtag("js",new Date());gtag("config","{esc(ga4)}",{{"allow_google_signals":false,"allow_ad_personalization_signals":false}});'
+            f'gtag("consent","default",{{"ad_storage":"denied","analytics_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","region":{eea_regions}}});'
+            f'</script>'
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4)}"></script>'
+            f'<script>gtag("js",new Date());gtag("config","{esc(ga4)}",{{"allow_google_signals":false,"allow_ad_personalization_signals":false}});'
             f'window.lootTrack=function(e,p){{gtag("event",e,p||{{}});}};</script>'
         )
     else:
@@ -461,6 +464,16 @@ def main() -> None:
 
     urls: list[dict] = []
     game_map = {g["slug"]: g for g in games}
+    aff_games_path = DATA_DIR / "affiliate_games.json"
+    aff_games_map = load_json(aff_games_path).get("games", {}) if aff_games_path.exists() else {}
+
+    def is_shockbyte_eligible(g_slug: str, base_flag: bool) -> bool:
+        if not base_flag:
+            return False
+        if g_slug in aff_games_map:
+            return bool(aff_games_map[g_slug].get("dedicated_server")) and bool(aff_games_map[g_slug].get("shockbyte_supported"))
+        return base_flag
+
     guides_by_game: dict[str, list[dict]] = {}
     for idx_g, gu_item in enumerate(guides):
         gs_key = gu_item.get("game_slug", "")
@@ -483,7 +496,7 @@ def main() -> None:
         g_slug = meta.get("game_slug", "")
         g_obj = game_map.get(g_slug, {})
         g_name = g_obj.get("name") or meta["title"].split()[0]
-        host_ok = bool(g_obj.get("hosting_eligible", meta.get("hosting_eligible", True)))
+        host_ok = is_shockbyte_eligible(g_slug, bool(g_obj.get("hosting_eligible", meta.get("hosting_eligible", True))))
         raw_body = raw_html.replace("<!--AD_TOP-->", ad_slot(mon, "adsense_slot_top"))
         c_hero_img = game_img_rel(g_slug, "../../")
         if c_hero_img and '<section class="hero">' in raw_body:
@@ -661,7 +674,8 @@ def main() -> None:
         ovr = title_overrides.get(canon) or {}
         page_title = ovr.get("title") or f"{meta['title']} | {site['site_name']}"
         page_desc = ovr.get("desc") or meta["desc"]
-        is_soft_noidx = canon in soft_noindex_set
+        tpl_noidx = bool((meta.get("_template_spec") or {}).get("noindex", False))
+        is_soft_noidx = (canon in soft_noindex_set) or tpl_noidx
         (out_dir / "index.html").write_text(
             shell(site, mon, page_title, page_desc, canon, "../../", body, lds, is_roblox=(meta["platform"] == "Roblox"), noindex=is_soft_noidx, og_image_url=og_image_url),
             encoding="utf-8",
@@ -778,7 +792,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
   </section>
   {hub_guides_html}
   <section class="panel"><span class="badge {plat_cls}">{esc(g['platform'])}</span><span class="badge info" style="margin-left:6px;">{esc(g['badge'])}</span><p style="margin:12px 0 0;color:var(--muted);">100% dedicated calculator with published formulas—no generic clones.</p></section>
-  {server_affiliate_box(mon, g['name'], is_steam=(g['platform'] == 'Steam'), hosting_eligible=bool(g.get('hosting_eligible', True)))}
+  {server_affiliate_box(mon, g['name'], is_steam=(g['platform'] == 'Steam'), hosting_eligible=is_shockbyte_eligible(g['slug'], bool(g.get('hosting_eligible', True))))}
 </main>"""
         g_ovr = title_overrides.get(canon) or {}
         page_title = g_ovr.get("title") or f"{g['name']} Calculator & Guide | {site['site_name']}"
@@ -814,7 +828,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
     <div><strong>Run the numbers interactively</strong><div style="font-size:13px;color:var(--subtle);">Open {esc(g['calc_title'])}.</div></div>
     <a class="btn btn-primary" href="../../calc/{esc(g['calc_slug'])}/index.html">Launch Calculator →</a>
   </section>
-  {server_affiliate_box(mon, g['name'], is_steam=(g['platform'] == 'Steam'), hosting_eligible=bool(g.get('hosting_eligible', True)))}
+  {server_affiliate_box(mon, g['name'], is_steam=(g['platform'] == 'Steam'), hosting_eligible=is_shockbyte_eligible(g['slug'], bool(g.get('hosting_eligible', True))))}
 </main>"""
         gu_ovr = title_overrides.get(canon) or {}
         page_title = gu_ovr.get("title") or f"{gu['title']} | {site['site_name']}"
@@ -849,7 +863,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         active_analytics.append("Cloudflare Web Analytics (cookie-free aggregate traffic measurement across the site)")
     if (site.get("ga4_measurement_id") or "").strip():
         active_analytics.append(
-            "Google Analytics 4 (loaded strictly on non-Roblox Steam & general portal pages with Google Signals and Ad Personalization disabled; completely omitted from all Roblox pages)"
+            "Google Analytics 4 (loaded strictly on non-Roblox Steam & general portal pages with Google Signals and Ad Personalization disabled, and Google Consent Mode v2 default-denied for EEA, UK, and Switzerland visitors; completely omitted from all Roblox pages)"
         )
     analytics_disclosure = "; and ".join(active_analytics) if active_analytics else "minimal server-free aggregate logs"
     has_aff = bool((mon.get("server_host_affiliate_url") or "").strip())
@@ -1207,6 +1221,17 @@ document.querySelectorAll('[data-copy]').forEach(btn => {{
         "urls": urls,
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    health_path = DATA_DIR / "site_health.json"
+    if health_path.exists():
+        try:
+            sh = load_json(health_path)
+            sh["indexable_pages"] = len(indexable_urls)
+            if sh.get("source") == "gsc_api" and len(indexable_urls) > 0:
+                idx_n = int(sh.get("indexed_pages") or 0)
+                sh["unindexed_ratio"] = round(max(0.0, 1.0 - idx_n / len(indexable_urls)), 3)
+            health_path.write_text(json.dumps(sh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        except Exception:
+            pass
     print(f"[OK] Built LootMath: 1 home + {len(all_calcs)} dedicated calculators + 3 category hubs + {len(codes)} code pages + {len(games)} games + {len(guides)} guides + about + privacy = {len(urls)} HTML pages ({len(indexable_urls)} indexable in sitemap, 0 shared calculators)")
 
 

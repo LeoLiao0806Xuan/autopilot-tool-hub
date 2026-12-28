@@ -38,6 +38,8 @@ def main() -> None:
     ledger = load_json(DATA_DIR / "ledger.json", {"orders": [], "withdrawals": []})
     roadmap = load_json(ROADMAP_PATH, {"roadmap": []}).get("roadmap", [])
     opps = load_json(DATA_DIR / "opportunities.json", {"candidates": []})
+    site_health = load_json(DATA_DIR / "site_health.json", {})
+    guides = load_json(DATA_DIR / "guides.json", [])
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     total_html = manifest.get("total_urls", 0)
@@ -57,6 +59,36 @@ def main() -> None:
     last_run = runs[-1] if runs else None
     ai_ok_7d = [r for r in runs[-14:] if r.get("kind") == "cloud_ai" and r.get("status") == "ok"]
     ai_skips = [r for r in runs[-7:] if r.get("kind") == "cloud_ai" and str(r.get("status", "")).startswith("skipped")]
+    weak_ok_7d = [r for r in ai_ok_7d if "flash-lite" in str(r.get("item", "")).lower()]
+    weak_pct = round(100.0 * len(weak_ok_7d) / len(ai_ok_7d), 1) if ai_ok_7d else 0.0
+    rejected_runs = [r for r in runs[-30:] if r.get("status") == "rejected_gate"]
+    rej_reasons: dict[str, int] = {}
+    for r in rejected_runs:
+        reason = str(r.get("note") or r.get("item") or "unknown").split(":")[0].strip()
+        rej_reasons[reason] = rej_reasons.get(reason, 0) + 1
+    top_rej = sorted(rej_reasons.items(), key=lambda x: -x[1])[:3]
+    top_rej_str = ", ".join(f"{k} ({v})" for k, v in top_rej) if top_rej else "暂无拦截"
+
+    # Topic overlap warning (v7)
+    by_game_cnt: dict[str, int] = {}
+    for gu in guides:
+        gs = gu.get("game_slug") or ""
+        if gs:
+            by_game_cnt[gs] = by_game_cnt.get(gs, 0) + 1
+    dense_games = [f"`{k}` ({v} 篇)" for k, v in sorted(by_game_cnt.items(), key=lambda x: -x[1]) if v >= 4]
+
+    # Indexation throttle & GH_PAT expiry reminder (v7)
+    throttle_mode = site_health.get("throttle_mode", "conservative_1_per_week")
+    unidx_ratio = site_health.get("unindexed_ratio")
+    unidx_str = f"{unidx_ratio*100:.1f}% 未收录" if unidx_ratio is not None else "冷启动默认（待配 GSC API）"
+    pat_created = site_health.get("gh_pat_created_at", "2026-12-22")
+    pat_warn_days = int(site_health.get("gh_pat_expiry_warn_days", 80))
+    try:
+        pat_age = (datetime.now() - datetime.strptime(pat_created, "%Y-%m-%d")).days
+    except Exception:
+        pat_age = 0
+    pat_status = f"⚠️ 已使用 {pat_age} 天，请尽快轮换 Cloudflare Worker `GH_PAT`！" if pat_age >= pat_warn_days else f"正常（已用 {pat_age} 天 / {pat_warn_days} 天提醒线）"
+
     queued_items = [x for x in roadmap if x.get("status") == "queued"]
     shipped_items = [x for x in roadmap if x.get("status") == "shipped"]
 
@@ -103,8 +135,13 @@ def main() -> None:
         f"| 有效兑换码页 | `{active_code_pages}` / `{len(codes)}` | 全部强制带 `https://` 来源链接 |",
         f"| 待加深计算器（< 6 KB） | `{len(shallow_calcs)}` | {', '.join(shallow_calcs) if shallow_calcs else '全部已达标'} |",
         f"",
-        f"## 2. 无人化运行与推送健康度",
+        f"## 2. 无人化运行与 v7 质量闸门健康度",
         f"- **每日 09:17 云端自动任务**：已记录 `{len(runs)}` 次（路线图已完成 `{len(shipped_items)}` 项 / 队列剩余 `{len(queued_items)}` 项；近 7 天 AI 实际产出 `{len(ai_ok_7d)}` 篇，跳过 `{len(ai_skips)}` 次）",
+        f"- **收录率与扩张节流**：`{unidx_str}` → 当前模式 `{throttle_mode}`（周一至周五更新优先，周六最多 1 款达标新游，周日复核）",
+        f"- **弱模型占比（近 7 天）**：`{weak_pct}%`（`{len(weak_ok_7d)}/{len(ai_ok_7d)}` 次落到 `flash-lite`；>50% 自动锁定为仅加深旧页）",
+        f"- **闸门拦截统计（近 30 条）**：共拒绝 `{len(rejected_runs)}` 次 · Top 原因：{top_rej_str}",
+        f"- **主题密度提醒**：{', '.join(dense_games) if dense_games else '各游戏分布均衡'}（重叠主题将自动合并进旧页）",
+        f"- **Cloudflare `GH_PAT` 凭据寿命**：{pat_status}",
         f"- **最近一次自动产出**：{last_run_str}",
         f"- **最近一次 IndexNow 推送**：{last_ping_str}",
         f"",
@@ -146,9 +183,9 @@ def main() -> None:
     lines.extend([
         "",
         "## 5. 老板每周 5 分钟复盘动作",
-        "1. 打开 **Cloudflare Web Analytics**，看哪几个计算器页访问最多、跳出率最低。",
+        "1. 打开 **Cloudflare Web Analytics & Bing Webmaster**，先看 Bing 收录页数与展示量（对新站更快且影响 ChatGPT Search）。",
         "2. 打开 **Google Search Console → Performance**，找曝光上升但排名在 8–20 位的关键词。",
-        "3. 如发现某个 Steam 游戏起量，只需把该游戏调整到 `automation/roadmap.json` 第一位，明早 09:00 自动加深。",
+        "3. 检查上方弱模型占比与闸门拦截原因；若某 Steam 游戏起量，只需把它调到 `automation/roadmap.json` 第一位。",
     ])
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)

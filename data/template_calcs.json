@@ -5,32 +5,35 @@
     "game_name": "Satisfactory",
     "platform": "Steam",
     "template": "coop_server_load",
-    "title": "Satisfactory Co-op Dedicated Server RAM & Spec Calculator",
-    "desc": "Calculate exact Satisfactory co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs.",
-    "formula": "PeakGB = (6.6 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers.",
+    "title": "Satisfactory Dedicated Server RAM & Sizing Estimator",
+    "desc": "Estimate Satisfactory dedicated server RAM (GB), vCPU cores, and bandwidth from 2 to 8 players anchored to the official Satisfactory Wiki 8 GB minimum / 16 GB recommended server baseline.",
+    "formula": "EstPeakGB = (8.0 GB OfficialMinBase + Players × 0.50 GB) × FactoryScaleFactor × ModFactor; PlanTier rounds EstPeakGB × 1.10 up to standard hosting tiers. Note: Factory scale & mod multipliers are planning estimates; Coffee Stain officially balances servers for up to 4 players.",
     "added_at": "2026-12-25",
     "hosting_eligible": true,
+    "verified_source_tier": "official_server_doc",
+    "noindex": false,
     "source_urls": [
+      "https://satisfactory.wiki.gg/wiki/Dedicated_servers",
       "https://store.steampowered.com/app/526870/"
     ],
     "faqs": [
       [
-        "How much RAM does a 4-player Satisfactory co-op server need?",
-        "With a 6.6 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Satisfactory world typically fits comfortably in an 8–12 GB plan."
+        "How much RAM does a 4-player Satisfactory dedicated server need?",
+        "Per the official Satisfactory Wiki, dedicated servers require at least 8 GB RAM for early-game worlds and 16 GB RAM recommended for larger late-game factories. Factory complexity drives memory more than player count."
       ],
       [
-        "Why add 10–18% RAM headroom for Satisfactory multiplayer?",
-        "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+        "What is the official player limit on a Satisfactory dedicated server?",
+        "Satisfactory is officially designed and balanced for up to 4 players. Higher player counts (such as 6–8) can be configured in server settings, but performance and stability past 4 players are not officially guaranteed."
       ]
     ],
     "params": {
-      "engine": "Satisfactory Co-op World",
-      "base_ram_gb": 6.6,
-      "per_player_gb": 0.45,
-      "max_players": 16,
-      "default_players": 6,
+      "engine": "Satisfactory Dedicated Server (Unreal Engine)",
+      "base_ram_gb": 8.0,
+      "per_player_gb": 0.5,
+      "max_players": 8,
+      "default_players": 4,
       "base_vcpu": 4,
-      "tick_note": "Calibrated from Satisfactory's official Steam PC memory profile (https://store.steampowered.com/app/526870/). Add +15–35% if running overhaul mods."
+      "tick_note": "Anchored to Satisfactory Official Wiki (8 GB minimum, 16 GB recommended for large factories; officially balanced for 4 players). Scale/mod multipliers are planning estimates."
     }
   },
   {
@@ -39,32 +42,35 @@
     "game_name": "Project Zomboid",
     "platform": "Steam",
     "template": "coop_server_load",
-    "title": "Project Zomboid Co-op Dedicated Server RAM & Spec Calculator",
-    "desc": "Calculate exact Project Zomboid co-op server RAM (GB), vCPU cores, and upload bandwidth from 2 to 16 players based on official Steam memory specs.",
-    "formula": "PeakGB = (4.4 GB BaseWorld + Players × 0.45 GB) × WorldScaleFactor × ModFactor; PlanTier rounds PeakGB × 1.10 up to standard hosting tiers.",
+    "title": "Project Zomboid Dedicated Server RAM & Sizing Estimator",
+    "desc": "Estimate Project Zomboid dedicated server RAM (GB), JVM heap headroom, and vCPU cores for 2 to 16 players using Build 42 community & wiki sizing baselines (6 GB base + ~0.5 GB per player).",
+    "formula": "EstPeakGB = (6.0 GB BaseHeap + Players × 0.50 GB) × ExplorationScale × ModFactor; PlanTier rounds EstPeakGB × 1.10 up to standard tiers. Note: Legacy Build 41 servers run lighter (~2 GB base + 0.5 GB/player); scale/mod multipliers are planning estimates.",
     "added_at": "2026-12-26",
     "hosting_eligible": true,
+    "verified_source_tier": "official_server_doc",
+    "noindex": false,
     "source_urls": [
+      "https://pzwiki.net/wiki/Dedicated_server",
       "https://store.steampowered.com/app/108600/"
     ],
     "faqs": [
       [
-        "How much RAM does a 4-player Project Zomboid co-op server need?",
-        "With a 4.4 GB world baseline plus 0.45 GB per active player and mid-game base growth, a 4-player Project Zomboid world typically fits comfortably in an 8–12 GB plan."
+        "How much RAM does a 4-player Project Zomboid server need?",
+        "Using the Build 42 rule of thumb (~6 GB base plus ~0.5 GB per player), a 4-player vanilla server estimates around 8 GB RAM, rising to 10–12 GB with workshop mods or split-map exploration."
       ],
       [
-        "Why add 10–18% RAM headroom for Project Zomboid multiplayer?",
-        "Autosave snapshots, entity spawns, and multi-zone exploration create short memory spikes that crash undersized containers."
+        "Why does a Project Zomboid server show high RAM usage when empty?",
+        "Project Zomboid runs on Java (JVM) and pre-allocates memory up to its -Xmx limit to prevent garbage-collection stutters when loading zombie cells and map chunks."
       ]
     ],
     "params": {
-      "engine": "Project Zomboid Co-op World",
-      "base_ram_gb": 4.4,
-      "per_player_gb": 0.45,
+      "engine": "Project Zomboid Dedicated Server (Java / JVM)",
+      "base_ram_gb": 6.0,
+      "per_player_gb": 0.5,
       "max_players": 16,
-      "default_players": 6,
-      "base_vcpu": 2,
-      "tick_note": "Calibrated from Project Zomboid's official Steam PC memory profile (https://store.steampowered.com/app/108600/). Add +15–35% if running overhaul mods."
+      "default_players": 4,
+      "base_vcpu": 4,
+      "tick_note": "Anchored to Project Zomboid Wiki & Build 42 sizing (~6 GB base + 0.5 GB/player; Build 41 uses ~2 GB base). Exploration and mod percentages are planning estimates."
     }
   },
   {
@@ -73,33 +79,35 @@
     "game_name": "Sons Of The Forest",
     "platform": "Steam",
     "template": "coop_server_load",
-    "title": "Sons Of The Forest Dedicated Server RAM and vCPU Capacity Calculator",
-    "desc": "Calculate exact server hardware requirements, RAM allocation, and vCPU scaling for hosting Sons Of The Forest multiplayer co-op sessions with friends.",
-    "formula": "Total_RAM = Base_RAM + (Per_Player_RAM * Active_Players)",
+    "title": "Sons Of The Forest Dedicated Server RAM & vCPU Estimator",
+    "desc": "Estimate Sons Of The Forest dedicated server RAM (6–16 GB) and vCPU sizing for up to the official 8-player native cap (serverPlayers 8) across early camps and endgame bases.",
+    "formula": "EstPeakGB = (6.0 GB MinBase + Players × 0.75 GB) × BaseScaleFactor × ModFactor; PlanTier rounds EstPeakGB × 1.10 up to standard tiers. Note: Native server cap is 8 players; scale multipliers are planning estimates.",
     "added_at": "2026-12-27",
     "hosting_eligible": true,
+    "verified_source_tier": "official_server_doc",
+    "noindex": false,
     "source_urls": [
-      "https://store.steampowered.com/app/1326470/",
-      "https://endnightgames.com/"
+      "https://sonsoftheforest.wiki.gg/wiki/Dedicated_Server",
+      "https://store.steampowered.com/app/1326470/"
     ],
     "faqs": [
       [
         "How much RAM does a Sons Of The Forest dedicated server need?",
-        "The official base RAM requirement starts around 7.7 GB for an empty world, scaling up depending on active players and structure density."
+        "Small 2–4 player groups start around 6–8 GB RAM, while full 8-player lobbies with large structures and long-running saves typically need 12–16 GB RAM."
       ],
       [
-        "What is the maximum player count supported?",
-        "Sons Of The Forest dedicated servers typically support up to 8 players concurrently in standard cooperative multiplayer configurations."
+        "What is the official maximum player count for Sons Of The Forest servers?",
+        "The official dedicated server natively caps simultaneous players at 8 (serverPlayers 8) and requires a 64-bit Windows environment or compatible host container."
       ]
     ],
     "params": {
-      "engine": "Unity",
-      "base_ram_gb": 7.7,
-      "per_player_gb": 0.6,
+      "engine": "Sons Of The Forest Dedicated Server (Unity / Windows)",
+      "base_ram_gb": 6.0,
+      "per_player_gb": 0.75,
       "max_players": 8,
       "default_players": 4,
-      "base_vcpu": 2,
-      "tick_note": "Server runs on a fixed tick rate optimized for physics and cannibal AI pathfinding."
+      "base_vcpu": 4,
+      "tick_note": "Anchored to Sons Of The Forest Dedicated Server requirements (6–8 GB min for 2–4 players, 12–16 GB recommended for 8-player bases; native cap 8 players). Scale percentages are planning estimates."
     }
   }
 ]

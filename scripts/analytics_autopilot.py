@@ -225,6 +225,33 @@ def main() -> None:
     lc["soft_noindex_urls"] = sorted(soft_noidx)
     lc["title_overrides"] = overrides
     LIFECYCLE_PATH.write_text(json.dumps(lc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # 4. v7 Live Indexation Rate Sync -> data/site_health.json
+    health_path = DATA_DIR / "site_health.json"
+    try:
+        sh = json.loads(health_path.read_text(encoding="utf-8")) if health_path.exists() else {}
+        indexable_cnt = int(manifest.get("indexable_urls") or len(manifest.get("urls") or []) or 1)
+        indexed_cnt = sum(1 for pm in page_metrics.values() if (pm.get("impressions") or 0) > 0)
+        unindexed_ratio = round(max(0.0, 1.0 - indexed_cnt / indexable_cnt), 3)
+        if unindexed_ratio > 0.50:
+            t_mode = "paused_unindexed_over_50pct"
+        elif unindexed_ratio >= 0.25:
+            t_mode = "conservative_1_per_week"
+        else:
+            t_mode = "normal_weekend_2_per_week"
+        sh.update({
+            "updated_at": datetime.now(CST).strftime("%Y-%m-%d"),
+            "source": "gsc_api",
+            "indexed_pages": indexed_cnt,
+            "indexable_pages": indexable_cnt,
+            "unindexed_ratio": unindexed_ratio,
+            "throttle_mode": t_mode,
+        })
+        health_path.write_text(json.dumps(sh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"[OK] Synced site_health.json from GSC: {indexed_cnt}/{indexable_cnt} active ({unindexed_ratio*100:.1f}% unindexed -> {t_mode})")
+    except Exception as e:
+        print(f"[WARN] Could not sync site_health.json: {e}")
+
     print(f"[OK] Lifecycle pass complete (45d rescued: {rescued_cnt}, 90d soft-noindex: {archived_cnt})")
 
 

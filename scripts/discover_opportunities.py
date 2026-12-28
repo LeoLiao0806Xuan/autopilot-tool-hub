@@ -25,6 +25,7 @@ DATA_DIR = HUB_DIR / "data"
 ROADMAP_PATH = HUB_DIR / "automation" / "roadmap.json"
 GAMES_PATH = DATA_DIR / "games.json"
 TPL_PATH = DATA_DIR / "template_calcs.json"
+AFF_GAMES_PATH = DATA_DIR / "affiliate_games.json"
 OUT_PATH = DATA_DIR / "opportunities.json"
 
 SATURATED_OR_SKIP_KEYWORDS = (
@@ -211,7 +212,14 @@ def main() -> None:
 
     pre_candidates.sort(key=lambda x: -x["pre_score"])
 
-    # Enrich top 22 candidates with live Steam CCU + review count traction gate
+    aff_map: dict[str, dict] = {}
+    if AFF_GAMES_PATH.exists():
+        try:
+            aff_map = json.loads(AFF_GAMES_PATH.read_text(encoding="utf-8")).get("games") or {}
+        except Exception:
+            aff_map = {}
+
+    # Enrich top 35 candidates with live Steam CCU + review count + v7 affiliate/server alignment
     verified_candidates: list[dict] = []
     for c in pre_candidates[:35]:
         appid = c["appid"]
@@ -240,7 +248,26 @@ def main() -> None:
         elif reviews >= 500:
             final_score += 8
 
-        weekday_breakout = bool(is_new and ccu >= 15000)
+        # v7 Monetization Alignment: Dedicated Server + Shockbyte Affiliate + Official Server Doc
+        aff_info = aff_map.get(c["slug"]) or {}
+        ded_srv = bool(aff_info.get("dedicated_server"))
+        sb_ok = bool(aff_info.get("shockbyte_supported"))
+        has_doc = bool(aff_info.get("official_server_doc"))
+        if ded_srv:
+            final_score += 30
+            reasons.insert(0, "dedicated_server")
+        elif c["slug"] in aff_map and not ded_srv:
+            # Explicitly single-player / non-dedicated-server game (e.g. RimWorld) -> deprioritize
+            final_score -= 45
+            reasons.append("no_dedicated_server")
+        if sb_ok:
+            final_score += 25
+            reasons.insert(0, "shockbyte_supported")
+        if has_doc:
+            final_score += 15
+            reasons.append("official_server_doc")
+
+        weekday_breakout = bool(is_new and ccu >= 15000 and ded_srv and sb_ok)
         if weekday_breakout:
             final_score += 35
             reasons.insert(0, "WEEKDAY_MEGA_BREAKOUT")
@@ -254,6 +281,9 @@ def main() -> None:
             "total_reviews": reviews,
             "is_new_release": is_new,
             "weekday_breakout": weekday_breakout,
+            "dedicated_server": ded_srv,
+            "shockbyte_supported": sb_ok,
+            "has_official_doc": has_doc,
             "price_usd": c["price_usd"],
             "reasons": reasons[:6],
             "steam_url": f"https://store.steampowered.com/app/{appid}/",
