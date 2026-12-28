@@ -132,7 +132,7 @@
       "kind": "guide",
       "slug": "palworld-16gb-vs-24gb-server-memory-leak-guide",
       "title": "Palworld Dedicated Server 16 GB vs 24 GB RAM: Avoiding UE5 Co-op Crashes (Steam)",
-      "status": "queued"
+      "status": "shipped"
     },
     {
       "id": "lm-20",
@@ -153,6 +153,13 @@
       "kind": "guide",
       "slug": "palworld-junk-passive-dilution-57-vs-22-eggs",
       "title": "Why 1 Junk Passive Doubles Your Palworld Breeding Cost from 22 to 57 Cakes (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-23",
+      "kind": "guide",
+      "slug": "palworld-huge-egg-incubator-count-wall-time",
+      "title": "Palworld Huge Egg Hatch Wall-Time: How Many Incubators Cut 40 Eggs Under 4 Hours? (Steam)",
       "status": "queued"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-28 10:41:55",
+  "built_at": "2026-12-28 18:03:03",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 17,
   "guide_count": 24,
@@ -11,15 +11,15 @@
       "lastmod": "2026-12-28",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "b9fc9dcde6d1a687",
+      "content_hash": "6eb3e48a90116f15",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/",
-      "lastmod": "2026-12-27",
+      "lastmod": "2026-12-28",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "5a0cd5f5ced7e7a4",
+      "content_hash": "1e80cf0352848da4",
       "indexable": true
     },
     {
@@ -192,10 +192,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/palworld/",
-      "lastmod": "2026-12-27",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "ee9c3c7f07e2cd15",
+      "content_hash": "b48872d0561e9a07",
       "indexable": true
     },
     {
@@ -440,10 +440,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/palworld-4-vs-8-player-server-ram/",
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-28",
       "priority": "0.8",
       "title": "How Much RAM Does a 4-Player vs 8-Player Palworld Dedicated Server Need? (Steam)",
-      "content_hash": "925b09b6930cbfce",
+      "content_hash": "742e17fedce55906",
       "indexable": true
     },
     {
@@ -531,7 +531,7 @@
       "lastmod": "2026-12-28",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "f0f33296ac049d8f",
+      "content_hash": "591a5d41c8f66fdc",
       "indexable": true
     },
     {

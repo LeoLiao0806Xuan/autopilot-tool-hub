@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28 10:44:01",
+  "fetched_at": "2026-12-28 18:01:26",
   "sources_ok": [
     "steam_featuredcategories",
     "steam_search:co-op survival crafting",
@@ -9,7 +9,7 @@
     "steam_appreviews"
   ],
   "errors": [],
-  "total_scanned": 65,
+  "total_scanned": 64,
   "weekday_breakout_detected": false,
   "candidates": [
     {
@@ -17,7 +17,7 @@
       "name": "7 Days to Die",
       "slug": "7-days-to-die",
       "score": 149,
-      "ccu": 19515,
+      "ccu": 24260,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -28,7 +28,7 @@
       "reasons": [
         "shockbyte_supported",
         "dedicated_server",
-        "ccu:19515",
+        "ccu:24260",
         "pool_b:verified_coop_hit",
         "paid_indie",
         "official_server_doc"
@@ -41,7 +41,7 @@
       "name": "ICARUS",
       "slug": "icarus",
       "score": 149,
-      "ccu": 16469,
+      "ccu": 20023,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -52,7 +52,7 @@
       "reasons": [
         "shockbyte_supported",
         "dedicated_server",
-        "ccu:16469",
+        "ccu:20023",
         "pool_b:verified_coop_hit",
         "paid_indie",
         "official_server_doc"
@@ -65,7 +65,7 @@
       "name": "ASTRONEER",
       "slug": "astroneer",
       "score": 134,
-      "ccu": 8413,
+      "ccu": 13136,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -76,7 +76,7 @@
       "reasons": [
         "shockbyte_supported",
         "dedicated_server",
-        "ccu:8413",
+        "ccu:13136",
         "pool_b:verified_coop_hit",
         "paid_indie",
         "official_server_doc"
@@ -89,7 +89,7 @@
       "name": "Conan Exiles",
       "slug": "conan-exiles",
       "score": 134,
-      "ccu": 5319,
+      "ccu": 6692,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -100,7 +100,7 @@
       "reasons": [
         "shockbyte_supported",
         "dedicated_server",
-        "ccu:5319",
+        "ccu:6692",
         "pool_b:verified_coop_hit",
         "paid_indie",
         "official_server_doc"
@@ -113,7 +113,7 @@
       "name": "Necesse",
       "slug": "necesse",
       "score": 122,
-      "ccu": 961,
+      "ccu": 1043,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -124,7 +124,7 @@
       "reasons": [
         "shockbyte_supported",
         "dedicated_server",
-        "ccu:961",
+        "ccu:1043",
         "pool_b:verified_coop_hit",
         "paid_indie",
         "official_server_doc"
@@ -137,7 +137,7 @@
       "name": "The Lord of the Rings: Return to Moria",
       "slug": "the-lord-of-the-rings-return-to-moria",
       "score": 104,
-      "ccu": 0,
+      "ccu": 1,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -160,7 +160,7 @@
       "name": "Don't Starve Together",
       "slug": "don-t-starve-together",
       "score": 79,
-      "ccu": 16485,
+      "ccu": 21749,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -169,7 +169,7 @@
       "has_official_doc": false,
       "price_usd": 14.99,
       "reasons": [
-        "ccu:16485",
+        "ccu:21749",
         "pool_b:verified_coop_hit",
         "paid_indie"
       ],
@@ -177,32 +177,11 @@
       "suggested_calc": "don-t-starve-together-calc"
     },
     {
-      "appid": 5275590,
-      "name": "Dirt Town",
-      "slug": "dirt-town",
-      "score": 77,
-      "ccu": 18474,
-      "total_reviews": 0,
-      "is_new_release": false,
-      "weekday_breakout": false,
-      "dedicated_server": false,
-      "shockbyte_supported": false,
-      "has_official_doc": false,
-      "price_usd": 24.99,
-      "reasons": [
-        "ccu:18474",
-        "top_sellers",
-        "paid_indie"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5275590/",
-      "suggested_calc": "dirt-town-calc"
-    },
-    {
       "appid": 1812450,
       "name": "Bellwright",
       "slug": "bellwright",
       "score": 64,
-      "ccu": 4495,
+      "ccu": 6847,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -211,7 +190,7 @@
       "has_official_doc": false,
       "price_usd": 29.99,
       "reasons": [
-        "ccu:4495",
+        "ccu:6847",
         "pool_b:verified_coop_hit",
         "paid_indie"
       ],
@@ -223,7 +202,7 @@
       "name": "Bodycam",
       "slug": "bodycam",
       "score": 62,
-      "ccu": 4864,
+      "ccu": 4919,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -232,7 +211,7 @@
       "has_official_doc": false,
       "price_usd": 24.99,
       "reasons": [
-        "ccu:4864",
+        "ccu:4919",
         "top_sellers",
         "paid_indie"
       ],
@@ -244,7 +223,7 @@
       "name": "ASKA",
       "slug": "aska",
       "score": 52,
-      "ccu": 633,
+      "ccu": 971,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -253,7 +232,7 @@
       "has_official_doc": false,
       "price_usd": 24.99,
       "reasons": [
-        "ccu:633",
+        "ccu:971",
         "pool_b:verified_coop_hit",
         "paid_indie"
       ],
@@ -261,31 +240,11 @@
       "suggested_calc": "aska-calc"
     },
     {
-      "appid": 5793160,
-      "name": "Frutiger Sportsplex",
-      "slug": "frutiger-sportsplex",
-      "score": 38,
-      "ccu": 208,
-      "total_reviews": 0,
-      "is_new_release": true,
-      "weekday_breakout": false,
-      "dedicated_server": false,
-      "shockbyte_supported": false,
-      "has_official_doc": false,
-      "price_usd": 7.19,
-      "reasons": [
-        "new_releases",
-        "paid_indie"
-      ],
-      "steam_url": "https://store.steampowered.com/app/5793160/",
-      "suggested_calc": "frutiger-sportsplex-calc"
-    },
-    {
       "appid": 294100,
       "name": "RimWorld",
       "slug": "rimworld",
       "score": 34,
-      "ccu": 26157,
+      "ccu": 31490,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -294,7 +253,7 @@
       "has_official_doc": false,
       "price_usd": 34.99,
       "reasons": [
-        "ccu:26157",
+        "ccu:31490",
         "pool_b:verified_coop_hit",
         "paid_indie",
         "no_dedicated_server"
@@ -306,8 +265,8 @@
       "appid": 1129580,
       "name": "Medieval Dynasty",
       "slug": "medieval-dynasty",
-      "score": 21,
-      "ccu": 2023,
+      "score": 33,
+      "ccu": 3779,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -316,7 +275,7 @@
       "has_official_doc": false,
       "price_usd": 34.99,
       "reasons": [
-        "ccu:2023",
+        "ccu:3779",
         "pool_b:verified_coop_hit",
         "fit:dynasty",
         "paid_indie",
@@ -330,7 +289,7 @@
       "name": "Raft",
       "slug": "raft",
       "score": 19,
-      "ccu": 8311,
+      "ccu": 12535,
       "total_reviews": 0,
       "is_new_release": false,
       "weekday_breakout": false,
@@ -339,13 +298,57 @@
       "has_official_doc": false,
       "price_usd": 19.99,
       "reasons": [
-        "ccu:8311",
+        "ccu:12535",
         "pool_b:verified_coop_hit",
         "paid_indie",
         "no_dedicated_server"
       ],
       "steam_url": "https://store.steampowered.com/app/648800/",
       "suggested_calc": "raft-calc"
+    },
+    {
+      "appid": 548430,
+      "name": "Deep Rock Galactic",
+      "slug": "deep-rock-galactic",
+      "score": 19,
+      "ccu": 10441,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "has_official_doc": false,
+      "price_usd": 29.99,
+      "reasons": [
+        "ccu:10441",
+        "pool_b:verified_coop_hit",
+        "paid_indie",
+        "no_dedicated_server"
+      ],
+      "steam_url": "https://store.steampowered.com/app/548430/",
+      "suggested_calc": "deep-rock-galactic-calc"
+    },
+    {
+      "appid": 264710,
+      "name": "Subnautica",
+      "slug": "subnautica",
+      "score": 19,
+      "ccu": 4634,
+      "total_reviews": 0,
+      "is_new_release": false,
+      "weekday_breakout": false,
+      "dedicated_server": false,
+      "shockbyte_supported": false,
+      "has_official_doc": false,
+      "price_usd": 29.99,
+      "reasons": [
+        "ccu:4634",
+        "pool_b:verified_coop_hit",
+        "paid_indie",
+        "no_dedicated_server"
+      ],
+      "steam_url": "https://store.steampowered.com/app/264710/",
+      "suggested_calc": "subnautica-calc"
     }
   ]
 }
