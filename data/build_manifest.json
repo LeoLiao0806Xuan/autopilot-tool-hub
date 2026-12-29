@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-28 18:03:03",
+  "built_at": "2026-12-29 19:55:08",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 17,
   "guide_count": 24,
@@ -8,18 +8,18 @@
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "6eb3e48a90116f15",
+      "content_hash": "173f4d1664e643d7",
       "indexable": true
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/palworld-breeding/",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "priority": "0.95",
       "title": "Palworld Cake & 4-Passive Breeding Calculator",
-      "content_hash": "1e80cf0352848da4",
+      "content_hash": "d0ee787b0430b100",
       "indexable": true
     },
     {
@@ -192,10 +192,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/palworld/",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "priority": "0.8",
       "title": "Palworld Hub",
-      "content_hash": "b48872d0561e9a07",
+      "content_hash": "ac53d79141a8d267",
       "indexable": true
     },
     {
@@ -360,10 +360,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/palworld-breeding-cake-efficiency/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-29",
       "priority": "0.8",
       "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
-      "content_hash": "d5797680f7b3bcda",
+      "content_hash": "f38f0be315054c8b",
       "indexable": true
     },
     {
@@ -528,10 +528,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "591a5d41c8f66fdc",
+      "content_hash": "5c95185386a3741c",
       "indexable": true
     },
     {

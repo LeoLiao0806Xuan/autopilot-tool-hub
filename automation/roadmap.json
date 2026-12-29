@@ -139,7 +139,7 @@
       "kind": "guide",
       "slug": "palworld-nocturnal-vs-artisan-24-7-server-output",
       "title": "Palworld Nocturnal on 24/7 Dedicated Servers: Overnight Ranch & Mining Output Math (Steam)",
-      "status": "queued"
+      "status": "shipped"
     },
     {
       "id": "lm-21",
@@ -160,6 +160,13 @@
       "kind": "guide",
       "slug": "palworld-huge-egg-incubator-count-wall-time",
       "title": "Palworld Huge Egg Hatch Wall-Time: How Many Incubators Cut 40 Eggs Under 4 Hours? (Steam)",
+      "status": "queued"
+    },
+    {
+      "id": "lm-24",
+      "kind": "guide",
+      "slug": "abiotic-factor-2-fridges-crafting-bench-night-wattage",
+      "title": "How Many Makeshift Batteries Keep 2 Fridges & Crafting Benches Alive All Night in Abiotic Factor? (Steam)",
       "status": "queued"
     }
   ]

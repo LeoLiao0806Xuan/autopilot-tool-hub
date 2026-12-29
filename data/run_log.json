@@ -166,6 +166,21 @@
       "kind": "cloud_daily",
       "item": "v6-radar+expand+patch+playwright",
       "status": "ok"
+    },
+    {
+      "date": "2026-12-30",
+      "timestamp": "2026-12-30 03:55:08+08:00",
+      "kind": "cloud_ai",
+      "item": "update:palworld-breeding-cake-efficiency@gemini-3.5-flash-lite",
+      "status": "ok",
+      "note": "Deepened existing guide (update_first(weak_ratio=0.71)) instead of duplicate URL"
+    },
+    {
+      "date": "2026-12-30",
+      "timestamp": "2026-12-30 03:55:17+08:00",
+      "kind": "cloud_daily",
+      "item": "v6-radar+expand+patch+playwright",
+      "status": "ok"
     }
   ]
 }

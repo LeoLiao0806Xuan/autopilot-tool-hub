@@ -135,7 +135,7 @@
     "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
     "description": "Set up a zero-bottleneck Cake farm and calculate realistic egg counts to breed perfect 4-passive combat or worker Pals.",
     "game_slug": "palworld",
-    "published_at": "2026-12-20",
+    "published_at": "2026-12-30",
     "sections": [
       {
         "heading": "The 5-Ingredient Cake Pipeline",
@@ -144,12 +144,20 @@
       {
         "heading": "Zero Noise Parent Strategy",
         "body": "To maximize 4-passive inheritance odds, keep parents completely free of unwanted extra traits—aim for a clean (2 + 2) or (3 + 1) split across the pair."
+      },
+      {
+        "heading": "Nocturnal on 24/7 Dedicated Servers: Overnight Ranch & Mining Output Math",
+        "body": "Running Palworld on a 24/7 dedicated server introduces unique persistence math for overnight automation. Because dedicated servers keep Unreal Engine 5 simulation loops running even when all players log off, Nocturnal Pals like Anubis, Basteor, or Helzephyr eliminate the sleep penalty entirely. Standard Pals idle and recover Sanity by sleeping in beds, resulting in zero production windows during offline hours. In contrast, Nocturnal units maintain a constant 100% work rate through the night cycle, maximizing ranch output for Honey, Milk, and Eggs while continuously mining ore. To prevent server lag or out-of-memory crashes during these extended headless sessions, ensure your host allocates sufficient RAM, keeping in mind that typical 4 to 8 player co-op worlds require 16 to 24 GB of RAM to sustain smooth performance over long automated runs."
       }
     ],
     "faqs": [
       {
         "q": "How many eggs should I budget for a perfect 4-passive Pal?",
         "a": "With clean parents carrying only the 4 desired traits and zero junk passives, budget roughly 10–25 eggs depending on RNG variance."
+      },
+      {
+        "q": "How does running a 24/7 dedicated server change overnight breeding and ranching output for Nocturnal Pals?",
+        "a": "Nocturnal Pals bypass the sleep cycle entirely, allowing uninterrupted resource generation and ranch drops like honey or cake ingredients while you are offline."
       }
     ]
   },
