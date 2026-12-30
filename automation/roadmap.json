@@ -2,6 +2,13 @@
   "policy": "Zero-Capital v5: Concentrate daily AI scenario pages on 3 flagship high-ticket server clusters (Palworld, Abiotic Factor, V Rising) + monitor breakout new Steam co-op launches; Roblox & other 5 Steam tools in maintenance.",
   "roadmap": [
     {
+      "id": "patch-soulmask-20261231",
+      "kind": "guide",
+      "slug": "soulmask-patch-20261231-math-changes",
+      "title": "Soulmask Update (Soulmask 1.0 Update Patch #29): Key Math, Crafting & Server Sizing Impact (Steam)",
+      "status": "shipped"
+    },
+    {
       "id": "lm-01",
       "kind": "calculator_deepen",
       "slug": "abiotic-power",

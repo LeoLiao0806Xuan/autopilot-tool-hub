@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-29 19:55:08",
+  "built_at": "2026-12-30 19:27:24",
   "base_url": "https://leoliao0806xuan.github.io/autopilot-tool-hub",
   "tool_count": 17,
   "guide_count": 24,
@@ -8,10 +8,10 @@
   "urls": [
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/",
-      "lastmod": "2026-12-29",
+      "lastmod": "2026-12-30",
       "priority": "1.0",
       "title": "LootMath — The Math Behind the Loot — Transparent Game Calculators",
-      "content_hash": "173f4d1664e643d7",
+      "content_hash": "03bf6ec461829a05",
       "indexable": true
     },
     {
@@ -48,10 +48,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/calc/soulmask-tribe/",
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-30",
       "priority": "0.95",
       "title": "Soulmask Tribe Smelting & Charcoal Calculator",
-      "content_hash": "5fb45c7f14d0adcf",
+      "content_hash": "04d641e805b406e9",
       "indexable": true
     },
     {
@@ -224,10 +224,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/games/soulmask/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-30",
       "priority": "0.8",
       "title": "Soulmask Hub",
-      "content_hash": "1bff903f08f07632",
+      "content_hash": "c523d9ce8ccfbb4d",
       "indexable": true
     },
     {
@@ -392,10 +392,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/guides/soulmask-tribe-automation-guide/",
-      "lastmod": "2026-12-21",
+      "lastmod": "2026-12-30",
       "priority": "0.8",
       "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast",
-      "content_hash": "a057fadca38a7710",
+      "content_hash": "3c68937b449eb614",
       "indexable": true
     },
     {
@@ -528,10 +528,10 @@
     },
     {
       "url": "https://leoliao0806xuan.github.io/autopilot-tool-hub/steam/",
-      "lastmod": "2026-12-29",
+      "lastmod": "2026-12-30",
       "priority": "0.9",
       "title": "Steam Calculators Hub",
-      "content_hash": "5c95185386a3741c",
+      "content_hash": "1bc05016b998f74d",
       "indexable": true
     },
     {

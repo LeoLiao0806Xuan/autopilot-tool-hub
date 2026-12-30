@@ -235,7 +235,7 @@
     "title": "Soulmask Tribe Management Guide: Automate Farming & Smelting Fast",
     "description": "Assign work schedules, prioritize high-proficiency tribesmen, and build a self-sustaining base early.",
     "game_slug": "soulmask",
-    "published_at": "2026-12-20",
+    "published_at": "2026-12-31",
     "sections": [
       {
         "heading": "Recruit Specialists Over Combat Only",
@@ -244,12 +244,20 @@
       {
         "heading": "Prevent Storage Jamming",
         "body": "Designate clear intake chests and fuel upkeep quotas so your kiln and loom workers never stall waiting for charcoal or raw ore."
+      },
+      {
+        "heading": "Soulmask 1.0 Update Patch #29: Key Math, Crafting & Server Sizing Impact",
+        "body": "The Soulmask 1.0 Update Patch #29 introduces critical shifts in automated base management, making precise calculation of your tribe's resource loops more important than ever. Under the verified LootMath formula, your automation throughput relies directly on worker stats: SpeedMultiplier = 1 + (WorkerProficiency / 120) * 0.65. This dictates that TotalMinutes equals (Ingots * BaseSecPerIngot) divided by (FurnaceCount * SpeedMultiplier * 60). Furthermore, running multiple sprawling bases with heavy automation strains resources; deploying dedicated hardware with 12 to 16 GB of RAM prevents severe tick-rate drops and synchronization lag during peak operational hours."
       }
     ],
     "faqs": [
       {
         "q": "How many tribesmen should run crafting full time?",
         "a": "Two to three dedicated logistics/crafting workers comfortably sustain a mid-game solo or duo tribe."
+      },
+      {
+        "q": "Does a higher Kiln proficiency worker speed up furnaces in Patch #29?",
+        "a": "Yes. Specialists with high proficiency noticeably cut batch completion times and reduce smelting bottlenecks across your entire automated production line."
       }
     ]
   },

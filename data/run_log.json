@@ -181,6 +181,21 @@
       "kind": "cloud_daily",
       "item": "v6-radar+expand+patch+playwright",
       "status": "ok"
+    },
+    {
+      "date": "2026-12-31",
+      "timestamp": "2026-12-31 03:27:24+08:00",
+      "kind": "cloud_ai",
+      "item": "update:soulmask-tribe-automation-guide@gemini-3.5-flash-lite",
+      "status": "ok",
+      "note": "Deepened existing guide (update_first(weak_ratio=0.71)) instead of duplicate URL"
+    },
+    {
+      "date": "2026-12-31",
+      "timestamp": "2026-12-31 03:27:34+08:00",
+      "kind": "cloud_daily",
+      "item": "v6-radar+expand+patch+playwright",
+      "status": "ok"
     }
   ]
 }
