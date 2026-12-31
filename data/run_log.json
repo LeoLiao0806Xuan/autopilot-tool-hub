@@ -196,6 +196,21 @@
       "kind": "cloud_daily",
       "item": "v6-radar+expand+patch+playwright",
       "status": "ok"
+    },
+    {
+      "date": "2027-01-01",
+      "timestamp": "2027-01-01 03:49:25+08:00",
+      "kind": "cloud_ai",
+      "item": "palworld-120-cake-raid-army-ranch-ratio",
+      "status": "rejected_gate",
+      "note": "Deepen validation failed: 'list' object has no attribute 'get'"
+    },
+    {
+      "date": "2027-01-01",
+      "timestamp": "2027-01-01 03:49:35+08:00",
+      "kind": "cloud_daily",
+      "item": "v6-radar+expand+patch+playwright",
+      "status": "ok"
     }
   ]
 }

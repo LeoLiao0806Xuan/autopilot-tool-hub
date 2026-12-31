@@ -175,6 +175,13 @@
       "slug": "abiotic-factor-2-fridges-crafting-bench-night-wattage",
       "title": "How Many Makeshift Batteries Keep 2 Fridges & Crafting Benches Alive All Night in Abiotic Factor? (Steam)",
       "status": "queued"
+    },
+    {
+      "id": "lm-25",
+      "kind": "guide",
+      "slug": "abiotic-factor-6-scientist-coop-server-ram-guide",
+      "title": "Abiotic Factor Dedicated Server RAM Sizing: 4 vs 8 Scientists Across Facility Sectors (Steam)",
+      "status": "queued"
     }
   ]
 }
