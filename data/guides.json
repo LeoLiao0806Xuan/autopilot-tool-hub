@@ -135,7 +135,7 @@
     "title": "Palworld Breeding Guide: Cake Automation & 4-Passive Inheritance Math",
     "description": "Set up a zero-bottleneck Cake farm and calculate realistic egg counts to breed perfect 4-passive combat or worker Pals.",
     "game_slug": "palworld",
-    "published_at": "2026-12-30",
+    "published_at": "2027-01-02",
     "sections": [
       {
         "heading": "The 5-Ingredient Cake Pipeline",
@@ -148,6 +148,10 @@
       {
         "heading": "Nocturnal on 24/7 Dedicated Servers: Overnight Ranch & Mining Output Math",
         "body": "Running Palworld on a 24/7 dedicated server introduces unique persistence math for overnight automation. Because dedicated servers keep Unreal Engine 5 simulation loops running even when all players log off, Nocturnal Pals like Anubis, Basteor, or Helzephyr eliminate the sleep penalty entirely. Standard Pals idle and recover Sanity by sleeping in beds, resulting in zero production windows during offline hours. In contrast, Nocturnal units maintain a constant 100% work rate through the night cycle, maximizing ranch output for Honey, Milk, and Eggs while continuously mining ore. To prevent server lag or out-of-memory crashes during these extended headless sessions, ensure your host allocates sufficient RAM, keeping in mind that typical 4 to 8 player co-op worlds require 16 to 24 GB of RAM to sustain smooth performance over long automated runs."
+      },
+      {
+        "heading": "Breeding a 15-Pal Raid Army in Palworld: Exact Mozzarina, Chikipi & Beegarde Ranch Ratios",
+        "body": "To successfully field a specialized 15-Pal raid army without stalling your production lines, you must calculate exact Ranch assignments based on continuous material consumption rates. A single Cake requires 5 Flour (derived from 15 Wheat), 8 Red Berries, 7 Milk, 8 Eggs, and 2 Honey. Because Milk, Eggs, and Honey are exclusively farmed via Ranch-assigned Mozzarina, Chikipi, and Beegarde respectively, maintaining a balanced ratio is mathematically critical. For continuous automated baking without surpluses jamming chests, structure your ranch with a 2:2:1 ratio of Mozzarina to Chikipi to Beegarde per dedicated breeding pen. This precise distribution ensures that passive generation rates match the exact ingredient ratios demanded by the 5-Ingredient Cake Pipeline, preventing any single resource bottleneck from halting your raid army's generational progress."
       }
     ],
     "faqs": [
@@ -158,6 +162,10 @@
       {
         "q": "How does running a 24/7 dedicated server change overnight breeding and ranching output for Nocturnal Pals?",
         "a": "Nocturnal Pals bypass the sleep cycle entirely, allowing uninterrupted resource generation and ranch drops like honey or cake ingredients while you are offline."
+      },
+      {
+        "q": "How many Cakes should I prep for a perfect 4-passive Pal?",
+        "a": "With zero junk passives on the clean zero-noise parents, you should budget approximately 22 to 25 Cakes to achieve a 90% statistical confidence chance of hatching your desired 4-passive trait combination."
       }
     ]
   },
